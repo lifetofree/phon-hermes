@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# dispatch-watchdog.sh — trigger จิ๋ว: เจอไฟล์ digest ใหม่ใน outbox → dispatch one-shot ให้ Research Scout
+# ทำงานโดย systemd user timer ทุก 15 นาที — ไม่มี LLM, ไม่มีการคิด — แค่ตรวจไฟล์ + INSERT task
+INBOX="/home/lifetofree/hermes-agent/content-study/watchdog-inbox"
+BOT="cmwj4m5adhxy4qzmaggcvv38a"   # Research Scout (จุดรับแรกตามแผน Chief)
+SPACE="47b98329ab2ebec3a6bb65c2ca2e240a"
+USER_ID="Y4aTxhNrF9OTEEwLDx9zqqQ0yNYK1wKp"
+shopt -s nullglob
+for f in "$INBOX"/*.md; do
+  base=$(basename "$f")
+  [ "$base" = "AGENT_BRIEF.md" ] && continue
+  [ -e "$f.dispatched" ] && continue
+  echo "[dispatch-watchdog] เจอไฟล์ใหม่: $base — dispatch ให้ Research Scout"
+  TID="wd$(date +%s)$RANDOM$RANDOM"
+  cat > /tmp/wd_task.sql <<SQL
+INSERT INTO tasks (id, "spaceId", "botId", "threadId", "userId", prompt, status, "createdAt", "updatedAt")
+VALUES (
+  'cmx$TID',
+  '$SPACE',
+  '$BOT',
+  (SELECT "threadId" FROM tasks WHERE "botId"='$BOT' ORDER BY "createdAt" DESC LIMIT 1),
+  '$USER_ID',
+  'ได้รับ digest ใหม่จาก Watchdog (OpenBot agent ฝั่ง PHON-SERVER) — ทำตามนี้:
+
+ไฟล์ digest: /mnt/hermes-agent/content-study/watchdog-inbox/$base
+มาตรฐานการเลือก: /mnt/hermes-agent/content-study/watchdog-inbox/AGENT_BRIEF.md
+
+กติกาบังคับ (จากแผนที่ Chief เสนอ พรอนุมัติแล้ว):
+1. ไฟล์ digest ต้นฉบับ = อ่านอย่างเดียว ห้ามแก้ไข (รักษาหลักฐานต้นทาง)
+2. เขียนผลรับของเจ้าแยกไว้ที่ /mnt/inbox/watchdog-scout/$base.scout.md (โฟลเดอร์นี้เขียนได้ — ห้ามพยายามเขียนใต้ /mnt/hermes-agent เพราะ mount นั้น read-only)
+3. สร้างหน้าใน Notion DB "Idea" (database_id 41adf8d8-8d8c-81a0-9ef3-c75ebe456111, native MCP เท่านั้น) ต่อหัวข้อที่ผ่านเกณฑ์:
+   - Name = ชื่อหัวข้อ, Note = สรุปสั้น + คะแนน Watchdog + มติ Critic + ลิงก์ Source
+   - Type = "Research"
+   - ห้ามตั้ง Status / ห้ามสร้างใน Content Drafts (ฐานนั้นสำหรับหัวข้อที่พรเลือกแล้วเท่านั้น — Image Gen กวาด gen ปกอัตโนมัติ)
+   - ห้ามตั้ง Status / Platform ใด ๆ (รอพรเลือก)
+4. หลังจบ: สรุปย่อหน้าเดียวว่าได้สร้างกี่หน้า ชื่ออะไรบ้าง',
+  'queued', now(), now()
+);
+SELECT id, status FROM tasks WHERE id='cmx$TID';
+SQL
+  docker cp /tmp/wd_task.sql rakazo-postgres-1:/tmp/wd_task.sql && \
+  docker exec rakazo-postgres-1 psql -U rakazo -d rakazo -f /tmp/wd_task.sql > /tmp/wd_task_out.txt 2>&1 && \
+  TID_FULL=$(grep -oE "cmxwd[0-9]+[0-9]+" /tmp/wd_task_out.txt | head -1) && \
+  docker exec rakazo-postgres-1 psql -U rakazo -d rakazo -c "INSERT INTO runs (id, \"spaceId\", \"botId\", \"threadId\", \"taskId\", \"userId\", status, trigger, \"createdAt\", \"updatedAt\") SELECT 'run$TID', '$SPACE', '$BOT', \"threadId\", 'cmx$TID', '$USER_ID', 'queued', 'manual', now(), now() FROM tasks WHERE id='cmx$TID';" > /dev/null 2>&1
+  touch "$f.dispatched"
+  echo "[dispatch-watchdog] dispatched: $TID_FULL"
+done
+rm -f /tmp/wd_task.sql /tmp/wd_task_out.txt
