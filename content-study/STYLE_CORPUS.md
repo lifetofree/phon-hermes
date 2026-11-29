@@ -111,6 +111,14 @@ All quotes below are verbatim from the corpus (same orthography as source files)
 | 2026-10-30 | skill-stacking-enough-composition-leverage | web-archive/skill-stacking-enough-composition-leverage.md | 105 | A |
 | 2026-10-31 | unasked-questions-workflow-silence-signal | web-archive/unasked-questions-workflow-silence-signal.md | 121 | A |
 | 2026-10-31 | open-weights-bargaining-power-ai | web-archive/open-weights-bargaining-power-ai.md | 252 | A |
+| 2026-11-22 | left-digit-effect-perception-step | web-archive/left-digit-effect-perception-step.md | 224 | A |
+| 2026-11-22 | wispr-flow-37day-usage | web-archive/wispr-flow-37day-usage.md | 224 | B |
+| 2026-11-23 | rakazo-9router-model-fallback | web-archive/rakazo-9router-model-fallback.md | 307 | B |
+| 2026-11-24 | nvidia-bus-factor-single-point-of-failure | web-archive/nvidia-bus-factor-single-point-of-failure.md | 183 | A |
+| 2026-11-25 | ai-team-3-options-rakazo-vs-openbot | web-archive/ai-team-3-options-rakazo-vs-openbot.md | 247 | B |
+| 2026-11-26 | observational-learning-reproduction-gap | web-archive/observational-learning-reproduction-gap.md | 197 | A |
+| 2026-11-26 | openbot-local-first-doc-review | web-archive/openbot-local-first-doc-review.md | 270 | B |
+| 2026-11-27 | vivo-x500-battery-size-camera-system | web-archive/vivo-x500-battery-size-camera-system.md | 141 | B |
 
 Type key: A = System/Mindset, B = Tool Review, C = other. (Word count = `wc -w` on the archived file, including front-matter lines.)
 
@@ -2461,6 +2469,19 @@ Skills: freeze list = publish acceptance markers (171) / removal test = conditio
 - สังเกต: B-lists 4×4 (สิ่งที่เกิด = เห็น/ลงมือ/ผลให้ชี้/ยอมรับ ↔ สิ่งที่ไม่เกิด = ไม่มีภาพ/เวลาไม่เสีย/เสียหายไม่เกิด/งานซ้ำหาย) = วัตถุดิบ expander ของ publish — v1 มีองก์นี้แค่ 1 บรรทัด
 - critic ยืนยัน do-not-build เอง (ไม่แนะนำ Root Cause method/เครื่องมือ — "จะกลายเป็นบทสอนแก้ปัญหา")
 - archive `vault/artifacts/20261102-problem-prevention-benz-dna-critique-r1-gate-B.md` (20KB verbatim) — draft + Notion body ไม่แตะ — Status → rewritten — **รอ publish version จาก owner**
+
+### 2026-11-29 — new posts: left-digit-effect-perception-step, wispr-flow-37day-usage, rakazo-9router-model-fallback, nvidia-bus-factor-single-point-of-failure, ai-team-3-options-rakazo-vs-openbot, observational-learning-reproduction-gap, openbot-local-first-doc-review, vivo-x500-battery-size-camera-system
+
+8 posts (เผยแพร่ 2026-11-22..27; 141–307 คำ — ชุดสั้นต่อเนื่องกับ batch 10-11). ยืนยันหลัก: "#สรุปแบบวิศวกรเป็ด" 3 ช่อง (สาระ/เงื่อนไข/มุมสังเกต) 6/8, "." separators ทั้งชุด, ตัวเลขจริง + ขอบเขต "ยังไม่ได้/ยังตัดสินไม่ได้" ทุกบท, core tags #Adduckivity #DuckOS 8/8 — แต่ #NeuroDivergent เหลือ 5/8 (หายจริงใน left-digit/wispr/ai-team ต่อเนื่อง owner-call รอบ 11-21).
+
+- left-digit-effect-perception-step: (1) คือฉบับ publish ของรอบ 11-21 ที่จดไว้แล้ว — ยืนยันทุก move ที่บันทึก (citations JCR 2005 / Cognition 2023 / AER 2012 / Management Science 2012, "ขอบเขตต้องพกไปด้วย", #NeuroDivergent หายจริง). (2) รูปประยุกต์ = เคสตัวเลขของตัวเอง (จับเวลาติดตั้ง Rakazo ได้ 20 นาที ปฏิเสธเขียน "19 นาที" เพราะข้ามเลขหัว) + กฎพก 2 ข้อ — honesty-led application ในสาย pricing.
+- wispr-flow-37day-usage: (1) hook ใหม่ของ corpus: own-dashboard data เป็นตัวเปิด (สองหมวดที่ตั้งใจซื้อมาใช้ = 0% ของคำ). (2) number-base discipline ชัดสุดใน corpus — แยก สตรีค 37 วัน / 26,858 คำเดสก์ท็อป / 53,417 คำรวม และประกาศ "ตัวเลขสองฐานนี้ไม่ใช่ตัวเดียวกัน". (3) ปิดแบบ unknown-verdict สามทาง (ซื้อผิดตัว / ใช้ตามประโยชน์จริง / แอปจัดหมวดไม่ครบ — ตัวเลขยังตัดสินไม่ได้) ต่อเนื่องกับ data-not-verdict family (note 10).
+- rakazo-9router-model-fallback: (1) ใหม่: epistemic status ขึ้น title "(ยังไม่ได้ลอง)" — สถานะการทดลองกลายเป็นส่วนของหัวเรื่อง ไม่ใช่แค่ท้ายบท. (2) ใหม่: section "แผนวัดครั้งต่อไป" — pre-registered measurement plan เป็นหมวดของบท (บันทึกโควตาก่อน / งานชุดเดียว / วัด 2 ตัวแปร). (3) ยืนยัน: วันที่ตรวจเอกสารในวงเล็บ "(docs.9router.com, ตรวจ 23 พ.ย. 2026)" + หัวข้อ "สิ่งที่เอกสารไม่ได้บอก".
+- nvidia-bus-factor-single-point-of-failure: (1) ข่าวตลาดหุ้นเข้า WP ผ่านเลนส์ระบบ (single point of failure — คำใน vocabulary เดิมของ 9router) — news-event lane รูป self-published. (2) ใหม่: section "ลำดับเหตุการณ์" timeline + guard line "ลำดับนี้บอกแค่ว่าอะไรเกิดก่อนหลัง ไม่ได้บอกว่าอะไรเป็นสาเหตุ". (3) "มุมสังเกต" กลายเป็นคำถาม bus-factor "ถ้างานนี้ขาดเราไป 30 วัน อะไรหยุดก่อน" — รูปคำถามใหม่ของ slot นี้. (4) drift: artifact ต่อบรรทัด — วันที่ใน timeline เกาะกลุ่ม ("...ตำแหน่ง12 พ.ย. Huang ลาออก16 พ.ย.") ไม่มีตัวคั่น.
+- ai-team-3-options-rakazo-vs-openbot: (1) ยืนยัน disclosure block เปิดบทที่กำลังก่อตัว ("พรใช้ Rakazo ทำงานจริงทุกวัน...พรจึงมีอคติเข้าข้างมันอยู่แล้ว" + วันที่ตรวจข้อมูล). (2) drift: "#สรุปแบบวิศวกรเป็ด" ถูกใช้เป็น container ของ CTA keyword ("คอมเมนต์ \"sleep\"") โดยไม่มี 3 ช่องสรุป — ครั้งแรกที่ label เป็ดไม่แบกสาระ. (3) ใหม่: footer "ที่มา: ..." หลัง hashtags — รวมแหล่งที่มาเป็นบรรทัดปิดบท.
+- observational-learning-reproduction-gap: (1) บท meta — โจทย์คือการดูงานคนอื่น (ตรงกับงาน content-study เอง); โครง ทฤษฎี+gloss → ย่อย 4 ขั้นเลข 1-4 → "กลับมาที่พร". (2) ใหม่: 3 ช่องสรุปเปลี่ยนชื่อ slot เป็น "สาระของเรื่อง — / ที่เป็ดมอง — / จุดเริ่ม —" (em-dash) + aphorism ปิดหลังมุมสังเกต — ตระกูล label เริ่มแตก variant.
+- openbot-local-first-doc-review: (1) ใหม่: บรรทัดสถานะจัดรูปชัดเปิดบท "สถานะบทความนี้:" + บล็อก "ก่อนอ่าน:" (แยก เอกสาร/ความเห็น/อคติ) — disclosure convention รูปเต็ม. (2) ใหม่: 3 ช่องสรุปแบบ bracket "[สาระ] [เงื่อนไข] [มุมสังเกต]" — label รูปใหม่ของสัปดาห์เดียวกับ vivo. (3) ยืนยัน title-marker "(ยังไม่ได้ลองติดตั้ง)" + แยก "เป็นข้ออ้างของเอกสาร พรยังไม่ได้พิสูจน์". (4) drift เล็ก: 8 hashtags — แถว tag ยาวสุดของ corpus.
+- vivo-x500-battery-size-camera-system: (1) drift สำคัญสุดของชุด: template placeholder หลุดลง publish — "[ยังเป็นประมาณการ / ราคาทางการคือ X]", "อุปกรณ์เสริม [ใส่ราคาถ้ามี]", "ที่มา: [ลิงก์ข่าวใน comment นะครับ]" — ครั้งแรกใน corpus ที่ bracket ยังไม่เติมจากร่างติดหลงลงของจริง. (2) ยืนยัน disclosure ("บอกก่อนว่าพรใช้ iPhone...ยังไม่ได้จับเครื่องจริง") + bracket-closer ตาม openbot (11-26). (3) สั้นสุดของชุด (141 คำ) — gadget spec-read เป็น topic ใหม่บน WP.
 
 ## pair #98 — ai-harness-body-brain (published 2026-11-04)
 
