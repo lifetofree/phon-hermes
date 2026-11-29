@@ -28,11 +28,10 @@ VALUES (
 กติกาบังคับ (จากแผนที่ Chief เสนอ พรอนุมัติแล้ว):
 1. ไฟล์ digest ต้นฉบับ = อ่านอย่างเดียว ห้ามแก้ไข (รักษาหลักฐานต้นทาง)
 2. เขียนผลรับของเจ้าแยกไว้ที่ /mnt/inbox/watchdog-scout/$base.scout.md (โฟลเดอร์นี้เขียนได้ — ห้ามพยายามเขียนใต้ /mnt/hermes-agent เพราะ mount นั้น read-only)
-3. สร้างหน้าใน Notion DB "Idea" (database_id 41adf8d8-8d8c-81a0-9ef3-c75ebe456111, native MCP เท่านั้น) ต่อหัวข้อที่ผ่านเกณฑ์:
-   - Name = ชื่อหัวข้อ, Note = สรุปสั้น + คะแนน Watchdog + มติ Critic + ลิงก์ Source
-   - Type = "Research"
-   - ห้ามตั้ง Status / ห้ามสร้างใน Content Drafts (ฐานนั้นสำหรับหัวข้อที่พรเลือกแล้วเท่านั้น — Image Gen กวาด gen ปกอัตโนมัติ)
-   - ห้ามตั้ง Status / Platform ใด ๆ (รอพรเลือก)
+3. สร้างหน้าใน Notion DB "Research Topics" (database_id 427df8d8-8d8c-815e-98d1-e2f3f0bfb8df, native MCP เท่านั้น) ต่อหัวข้อที่ผ่านเกณฑ์:
+   - Name = ชื่อหัวข้อ, Note = สรุปสั้น + ลิงก์ Source, Score = คะแนน Watchdog (ตัวเลข), Verdict = มติ Critic
+   - Status = "รอเลือก", Digest date = วันที่ของ digest
+   - ห้ามสร้างใน Content Drafts (ฐานนั้นสำหรับหัวข้อที่พรเลือกแล้วเท่านั้น — Image Gen กวาด gen ปกอัตโนมัติ) และห้ามใช้ Idea DB (ห้องส่วนตัวของพร)
 4. หลังจบ: สรุปย่อหน้าเดียวว่าได้สร้างกี่หน้า ชื่ออะไรบ้าง',
   'queued', now(), now()
 );

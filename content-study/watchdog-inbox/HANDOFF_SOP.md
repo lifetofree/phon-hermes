@@ -12,13 +12,17 @@
 Research Scout (Rakazo) — dispatch one-shot ต่อไฟล์
   อ่าน digest แบบ READ-ONLY (ห้ามแก้ต้นฉบับ)
   เขียนผลรับที่ /mnt/inbox/watchdog-scout/<ชื่อไฟล์>.scout.md
-  สร้างหน้าใน Idea DB (Type="Research") — ห้ามแตะ Content Drafts
+  สร้างหน้าใน Research Topics DB (Status="รอเลือก") — ห้ามแตะ Content Drafts
    ▼
 พรเลือกหัวข้อ (owner decision — ไม่มีใครเลือกแทน)
    ▼
 หัวข้อที่ถูกเลือก → Content Drafts (Status="Phon picked")
-  → Image Gen ทำปก (routine ทำงานเฉพาะ Status="Phon picked")
-  → Adduck Writer เขียน → Benz Critic ตรวจ
+  → dispatch AW เขียนบท (one-shot พร้อมบรีฟครบ)
+  → Benz Critic ตรวจ (Chief routine 17:30 ทุกวัน) → ไม่ผ่าน = แก้ วนจนผ่าน
+  → ผ่าน = ตั้ง Status="🟦 Ready"
+  → Image Gen routine gen ปก + metadata (Slug/Alt Text/Filename)
+     **เฉพาะ Status="🟦 Ready" เท่านั้น** (ห้าม gen ก่อน Critic ผ่าน)
+  → พรอนุมัติเผยแพร่จริงเป็นขั้นสุดท้าย
 ```
 
 ## พาธทั้งหมด (เป็นโฟลเดอร์เดียวกัน 3 มุมมอง)
