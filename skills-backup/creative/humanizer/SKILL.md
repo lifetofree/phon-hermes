@@ -638,6 +638,17 @@ Provide:
 - Made the voice more personal and less "assembled" (varied rhythm, fewer placeholders)
 
 
+## Thai adduckivity house voice (canon for this user's Thai content)
+
+For Thai long-form content written for the adduckivity brand, the house canon is `~/hermes-agent/rakazo/kit/Rakazo_Drafting_Voice_Guide.md` in the phon-hermes repo (fleet bots write against it; a critic bot audits it with a 6-FAIL checklist). Thai-specific tells found in real drafts, beyond the generic patterns above:
+
+- **Textbook-flourish words** (kill them and state the consequence as a concrete image instead): ไม่ยิ่งหย่อนไปกว่ากัน, ภาระมหาศาล, พังทลายลงทันที, อย่างสิ้นเชิง, อย่างน่าตกใจ. Example fix: 'ค่าประมวลผลต่อรอบพุ่งขึ้นอย่างน่าตกใจ' → 'ค่าประมวลผลต่อรอบพุ่งขึ้นเงียบ ๆ แบบที่เจอตอนจดบิลปลายเดือน'.
+- **Uniform one-sentence paragraphs** — one flat short sentence per block is the single loudest Thai AI tell. Mix ≥15-word and ≤6-word sentences.
+- **Announcement openers** ('ข้อจำกัดแรกคือ…', 'สิ่งที่ต้องระวังคือ…') — open from the situation instead ('ลองดูเคส… ทันทีที่ Sentry ร้องเตือน').
+- **Stray '.' placeholder paragraphs** between sections.
+- **Stance marker is 'พร มองว่า'** (brand third-person), not 'ผม' — long-form website articles use neutral observer voice with 'พร มองว่า' beats; IG-style posts use the แอดเป็ด first-person-พร voice. Do not 'fix' third-person self-reference to first person without knowing the channel.
+- Check word count against the format spec (long-form web = 2,500–3,000 words) — a polished but half-length draft is a FAIL even when the voice is clean.
+
 ## Attribution
 
 This skill is ported from [blader/humanizer](https://github.com/blader/humanizer) (MIT licensed), which is itself based on [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), maintained by WikiProject AI Cleanup. The patterns documented there come from observations of thousands of instances of AI-generated text on Wikipedia.

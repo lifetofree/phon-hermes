@@ -45,3 +45,26 @@ Non-negotiable guards (each maps to a real past failure):
 - QC reads: Notion `table_row.cells` are lists of rich_text DIRECTLY (iterate and join each cell's list — no `.get("rich_text")` inside a cell); a long page read needs pagination AND a >60s timeout or the children endpoint times out mid-loop.
 - `/v1/search` is FUZZY: querying the section heading loosely matches ~100 pages that merely mention 'chapter list' in prose — never infer widespread duplicate/old sections from a search hit count; open sample pages and check for actual `heading_2` + `table` blocks.
 - Book pages hold per-chapter reading notes as `heading_3` (`Chapter #N- …`) — partially filled and that is fine; the new table is additive context, and a missing-chapter-notes page still gets a full table.
+
+## Full-library reset to a NEW database (owner-decree pattern)
+"Reset ฐาน" from this owner means: backup the old database → build a NEW database object with the SAME schema → rebuild from the authoritative source list — the OLD database stays untouched so anyone can still open its data (owner corrected an in-place archive-and-rebuild on this). Layers: old db = accessible archive · backup db (schema-mirrored copy of every row) = safety net · new db = production going forward.
+
+### New-db creation
+- Mirror the old schema by type: scalar types map straight (select/multi_select keep their option lists); `status` type is API-uncreatable → use select; relations fail when mirrored with dual_property — add them as one-way `{"relation":{"database_id":…}}` (validated) on a second PATCH pass; a property whose whole-batch create 400s is usually one bad entry (e.g. relations) — split the pass and add the failures individually to find it.
+
+### Per-book page format (the owner-verified pilot)
+- Row fields: Title verbatim from the source list · Author from the list · Energy Group assessed by the bot from the reading-energy profile (🟢 G.1 light browse / 🟡 G.2 medium / 🟠 G.3 heavy theory / 🔴 Boss academic-deep) · Status ⬜ QUEUED for new · Tags ONLY from the db's existing tag set · Year only when actually known (empty over guessed) · Source URL = the source-list link · Progress 0.
+- Body order: cover image block FIRST → inline "Chapter List" database. REST cannot append a child_database block — create it with `POST /v1/databases` (parent page_id, `is_inline: true`, schema: Name(title) / #(rich_text) / Chapter Title (Original) / Core Message (ฉบับ PHON) / ผ่านฟิลเตอร์ 3 Laws ของ OPB / Status select ⬜ QUEUED·⏳ LOADING...·✅ INSTALLED).
+- Covers from Amazon: CDN pattern `https://images-na.ssl-images-amazon.com/images/P/{ASIN}.01.L.jpg` works per-ASIN without scraping. Owner preference: convert to .webp (Pillow q85 ≈ −27%) before upload — uploads go through the hosted Notion connector only (see SKILL.md Notion bullet); REST tokens can't touch file_uploads.
+
+### Chapter list rules
+- Restore existing chapter data VERBATIM (titles, Thai core messages, per-chapter statuses including INSTALLED/LOADING) — never reset reading state to QUEUED on rebuild.
+- RE-SORT at the destination: Intro → part headers BEFORE the first chapter of their section → chapter numbers ascending → Appx/Conclusion last. Never carry the source table's row order across — old queues come out scrambled and the owner reads by order.
+- TOC source hierarchy: real published TOCs (Open Library, publisher pages, web) → consumer Gemini chat as a WITNESS ONLY for books nothing else covers — its answers ride Google's Books index but may be model recall, so cross-check ≥1 other trace + structural sanity (Intro first, contiguous chapter numbers, parts precede their chapters, appendix last) before insert; mismatches go to an owner-decision list.
+- Kindle cloud books are DRM-walled — no direct TOC pull from the cloud library; local epub/mobi files (if the owner ever keeps them) are the only true one-shot source.
+
+### List hygiene + phase split
+- One row per TITLE (duplicate purchases merge onto the first ASIN); an omnibus/box-set = one row whose chapter rows are the sub-volumes; skip only rows the source list itself duplicates.
+- Build a template row (status QUEUED, instruction paragraph + empty Chapter List) — the owner duplicates it for future manual adds (a real dropdown template is UI-only; API cannot create db templates).
+- ONE BRIEF = ONE PHASE: bulk row creation (fast, scriptable) and per-book TOC hunting (slow, web research) are separate dispatches. A run that started on a brief cannot be re-steered — prompt edits mid-run have no effect; folding a slow research phase into a fast bulk phase makes the fast work crawl and forces a costly kill/requeue.
+- Route rebuild work to the book-domain bot (Book Keeper) with a fully self-contained brief; Hermes keeps judgment + the cover-upload phase (the hosted connector lives on the Hermes profile — bots cannot file-upload).
