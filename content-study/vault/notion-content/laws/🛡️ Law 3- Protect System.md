@@ -6,7 +6,7 @@ name: "🛡️ Law 3: Protect System"
 
 # 🛡️ Law 3: Protect System
 
-174 content (166 published, 8 ยังไม่ published)
+182 content (176 published, 6 ยังไม่ published)
 
 ## ✅ Published
 
@@ -176,6 +176,16 @@ name: "🛡️ Law 3: Protect System"
 - [[rakazo-4-layer-integration-vs-active-config|ต่อแอปกับ Rakazo — ระบบรองรับ 4 ชั้น แต่บนเครื่อ]] — 2026-11-19
 - [[rakazo-self-hosted-ai-agent-governance|Rakazo บนเครื่องเราเอง — ติดตั้ง AI Agent ได้แล้]] — 2026-11-19
 - [[grok-bot-vs-rakazo-cloud-vs-self-hosted|Grok Bot กับ Rakazo — AI Teammates แนวคิดใกล้กัน]] — 2026-11-20
+- [[rakazo-notion-second-brain-audit-leaks|Rakazo ต่อ Notion เป็น second brain: 4 วันแรกได้]] — 2026-11-21
+- [[wispr-flow-37day-usage|ซื้อมาพิมพ์อีเมลกับข้อความงาน แต่แผงสถิติเขียนว่]] — 2026-11-22
+- [[left-digit-effect-perception-step|ราคาต่างกัน 1 เซนต์ แต่สมองรู้สึกต่างเป็นขั้น: L]] — 2026-11-22
+- [[rakazo-9router-model-fallback|ตั้งโมเดลสำรองใน Rakazo แล้ว งานก็ยังพัง 5-6 งาน]] — 2026-11-23
+- [[nvidia-bus-factor-single-point-of-failure|Nvidia ดีดราวหนึ่งในสามในวันเดียว หลังข่าวว่าคนเ]] — 2026-11-24
+- [[ai-team-3-options-rakazo-vs-openbot|ทีม AI ทำงานแทนคุณ มี 3 ตัวเลือกที่พรดูอยู่ แล้ว]] — 2026-11-25
+- [[openbot-local-first-doc-review|OpenBot (openbot.run): ทีม AI ประจำเครื่องแบบ Lo]] — 2026-11-26
+- [[observational-learning-reproduction-gap|ดูเป็น ไม่ได้แปลว่าทำได้]] — 2026-11-26
+- [[vivo-x500-battery-size-camera-system|Vivo X500: แบตใหญ่ ตัวเล็ก กล้องเป็นระบบ]] — 2026-11-27
+- [[openbot-copilotkit-intro|OpenBot by CopilotKit: AI Coworker ระดับองค์กร ต]] — 2026-11-27
 
 ## · ยังไม่ published
 
@@ -183,7 +193,5 @@ name: "🛡️ Law 3: Protect System"
 - [[context-switching-hidden-cost|ต้นทุนที่มองไม่เห็นของการ 'โดนทัก': ทำไมคำว่า "ข]] — 2026-05-14
 - [[4-background-apps-memory-leak-brain-ram|แฉ 4 Background Apps เบื้องหลังที่ทำ Memory Leak]] — 2026-06-03
 - [[github-dependabot-fix-dependencies-deploy-crash|🛠️ GitHub Dependabot ตัวช่วยดูแล Dependencies เว]] — 2026-06-18
-- [[rakazo-notion-second-brain-audit-leaks|Rakazo ต่อ Notion เป็น second brain: 4 วันแรกได้]] — 2026-11-21
-- [[observational-learning-reproduction-gap|ดูเป็น ไม่ได้แปลว่าทำได้]] — 2026-11-25
 - [[inner-citadel-protect-system|"ป้อมปราการภายใน" วิธีปกป้องแบตเตอรี่สมองจากดราม]] — no date
 - [[golden-window-dopamine-protection|ตื่นมาไถมือถือ = ทำลายแบตเตอรี่สมอง ทำไมคุณถึงเส]] — no date

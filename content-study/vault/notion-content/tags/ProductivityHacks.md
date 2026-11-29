@@ -6,7 +6,7 @@ name: "ProductivityHacks"
 
 # ProductivityHacks
 
-7 content (7 published, 0 ยังไม่ published)
+10 content (9 published, 1 ยังไม่ published)
 
 ## ✅ Published
 
@@ -17,3 +17,9 @@ name: "ProductivityHacks"
 - [[rustdesk-remote-desktop|rustdesk]] — 2026-08-28
 - [[20260905-cnt-autoclaw-one-click-ai-agent|AutoClaw — AI Agent ที่แค่กด Install ทีเดียว แล้]] — 2026-09-04
 - [[20260906-cnt-autoclaw-zcode-workflow|AutoClaw x ZCode: 2 เครื่องมือ 1 แผน — Workflow ]] — 2026-09-06
+- [[openbot-local-first-doc-review|OpenBot (openbot.run): ทีม AI ประจำเครื่องแบบ Lo]] — 2026-11-26
+- [[openbot-copilotkit-intro|OpenBot by CopilotKit: AI Coworker ระดับองค์กร ต]] — 2026-11-27
+
+## · ยังไม่ published
+
+- [[composio-rakazo-agent-runtime|Rakazo x Composio: การแยกสมองออกจากมือเท้าของ AI]] — 2026-11-28

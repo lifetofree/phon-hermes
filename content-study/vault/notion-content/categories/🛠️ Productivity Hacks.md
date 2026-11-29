@@ -6,7 +6,7 @@ name: "🛠️ Productivity Hacks"
 
 # 🛠️ Productivity Hacks
 
-29 content (27 published, 2 ยังไม่ published)
+30 content (28 published, 2 ยังไม่ published)
 
 ## ✅ Published
 
@@ -37,8 +37,9 @@ name: "🛠️ Productivity Hacks"
 - [[wispr-notetaker-meeting-afterwork-cost|งานประชุมจบแล้ว แต่ทำไมงานยังไม่จบ? ลองดูว่า Wis]] — 2026-10-24
 - [[read-what-you-love-action-precedes-motivation|อ่านสิ่งที่รัก จนกว่าจะรักการอ่าน]] — 2026-10-24
 - [[notetaker-seminar-signal-vs-redundant-noise|สัมมนาหนึ่งชั่วโมงที่พูดวนซ้ำ — สรุปที่ได้กลับเห]] — 2026-10-25
+- [[observational-learning-reproduction-gap|ดูเป็น ไม่ได้แปลว่าทำได้]] — 2026-11-26
 
 ## · ยังไม่ published
 
 - [[context-switching-hidden-cost|ต้นทุนที่มองไม่เห็นของการ 'โดนทัก': ทำไมคำว่า "ข]] — 2026-05-14
-- [[observational-learning-reproduction-gap|ดูเป็น ไม่ได้แปลว่าทำได้]] — 2026-11-25
+- [[composio-rakazo-agent-runtime|Rakazo x Composio: การแยกสมองออกจากมือเท้าของ AI]] — 2026-11-28

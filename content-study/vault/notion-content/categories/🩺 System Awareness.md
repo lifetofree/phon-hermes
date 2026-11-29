@@ -6,7 +6,7 @@ name: "🩺 System Awareness"
 
 # 🩺 System Awareness
 
-37 content (33 published, 4 ยังไม่ published)
+39 content (35 published, 4 ยังไม่ published)
 
 ## ✅ Published
 
@@ -43,6 +43,8 @@ name: "🩺 System Awareness"
 - [[busy-thinking-stimulus-response-gap|คิดไม่เป็น — หรือไม่ได้คิด เมื่อความยุ่งกินช่องว]] — 2026-11-10
 - [[temporal-attention-countdown-presence|เวลาของเรา ก็กำลังนับถอยหลังอยู่เช่นกัน]] — 2026-11-12
 - [[event-vs-story-stop-repeating-pain|ชีวิตมันยาก หรือเรากำลังทำให้มันยากขึ้นด้วยความค]] — 2026-11-14
+- [[wispr-flow-37day-usage|ซื้อมาพิมพ์อีเมลกับข้อความงาน แต่แผงสถิติเขียนว่]] — 2026-11-22
+- [[vivo-x500-battery-size-camera-system|Vivo X500: แบตใหญ่ ตัวเล็ก กล้องเป็นระบบ]] — 2026-11-27
 
 ## · ยังไม่ published
 

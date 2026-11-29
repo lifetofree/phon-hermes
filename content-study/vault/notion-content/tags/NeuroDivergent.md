@@ -6,7 +6,7 @@ name: "NeuroDivergent"
 
 # NeuroDivergent
 
-148 content (142 published, 6 ยังไม่ published)
+155 content (150 published, 5 ยังไม่ published)
 
 ## ✅ Published
 
@@ -152,6 +152,14 @@ name: "NeuroDivergent"
 - [[rakazo-4-layer-integration-vs-active-config|ต่อแอปกับ Rakazo — ระบบรองรับ 4 ชั้น แต่บนเครื่อ]] — 2026-11-19
 - [[grok-bot-vs-rakazo-cloud-vs-self-hosted|Grok Bot กับ Rakazo — AI Teammates แนวคิดใกล้กัน]] — 2026-11-20
 - [[ai-team-workflow-chief-bot-handoff|คนสั่งงานครั้งเดียว — แล้ว AI ทั้งทีมทำงานต่อกัน]] — 2026-11-20
+- [[rakazo-notion-second-brain-audit-leaks|Rakazo ต่อ Notion เป็น second brain: 4 วันแรกได้]] — 2026-11-21
+- [[rakazo-9router-model-fallback|ตั้งโมเดลสำรองใน Rakazo แล้ว งานก็ยังพัง 5-6 งาน]] — 2026-11-23
+- [[nvidia-bus-factor-single-point-of-failure|Nvidia ดีดราวหนึ่งในสามในวันเดียว หลังข่าวว่าคนเ]] — 2026-11-24
+- [[ai-team-3-options-rakazo-vs-openbot|ทีม AI ทำงานแทนคุณ มี 3 ตัวเลือกที่พรดูอยู่ แล้ว]] — 2026-11-25
+- [[openbot-local-first-doc-review|OpenBot (openbot.run): ทีม AI ประจำเครื่องแบบ Lo]] — 2026-11-26
+- [[observational-learning-reproduction-gap|ดูเป็น ไม่ได้แปลว่าทำได้]] — 2026-11-26
+- [[vivo-x500-battery-size-camera-system|Vivo X500: แบตใหญ่ ตัวเล็ก กล้องเป็นระบบ]] — 2026-11-27
+- [[openbot-copilotkit-intro|OpenBot by CopilotKit: AI Coworker ระดับองค์กร ต]] — 2026-11-27
 
 ## · ยังไม่ published
 
@@ -159,5 +167,4 @@ name: "NeuroDivergent"
 - [[context-switching-hidden-cost|ต้นทุนที่มองไม่เห็นของการ 'โดนทัก': ทำไมคำว่า "ข]] — 2026-05-14
 - [[brain-runtime-error-404-cache-cleaner|ทำไมตอนบ่ายถึงชอบขึ้น Error 404 (หาไม่เจอ) และวิ]] — 2026-05-25
 - [[4-background-apps-memory-leak-brain-ram|แฉ 4 Background Apps เบื้องหลังที่ทำ Memory Leak]] — 2026-06-03
-- [[rakazo-notion-second-brain-audit-leaks|Rakazo ต่อ Notion เป็น second brain: 4 วันแรกได้]] — 2026-11-21
-- [[observational-learning-reproduction-gap|ดูเป็น ไม่ได้แปลว่าทำได้]] — 2026-11-25
+- [[composio-rakazo-agent-runtime|Rakazo x Composio: การแยกสมองออกจากมือเท้าของ AI]] — 2026-11-28

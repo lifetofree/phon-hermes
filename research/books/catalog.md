@@ -1,13 +1,13 @@
 ---
-hash: 9f18028631
-count: 251
+hash: 43d4168e52
+count: 254
 source: Notion Books Library 2ffdf8d8-8d8c-8096-934a-c05c3b5d93a0
 synced: see git log
 ---
 
 # Books Library — catalog (synced จาก Notion)
 
-รวม **251 เล่ม** — ต้นทาง: [Notion Books Library](https://www.notion.so/2ffdf8d88d8c8096934ac05c3b5d93a0) — แก้ข้อมูลที่ Notion แล้วรัน sync อีกครั้ง
+รวม **254 เล่ม** — ต้นทาง: [Notion Books Library](https://www.notion.so/2ffdf8d88d8c8096934ac05c3b5d93a0) — แก้ข้อมูลที่ Notion แล้วรัน sync อีกครั้ง
 
 > กติกา: ไฟล์นี้ = แคตตาล็อกเท่านั้น (generated — ห้ามแก้มือ)
 > เล่มที่เริ่มอ่านจริง/สกัด quote → เปิดโฟลเดอร์รายเล่ม `books/<slug>/` (book.md + quotes.md + notes.md) ตาม README — quote ที่โพสต์อ้างได้ต้องอยู่ใน quotes.md ก่อนเสมอ
@@ -16,7 +16,7 @@ synced: see git log
 
 ### 🟢 G.1 (4)
 
-- **Four Thousand Weeks** — Oliver Burkeman · [Notion](https://www.notion.so/2ffdf8d88d8c80b88b50d12ae19b3008)
+- **Four Thousand Weeks** — Oliver Burkeman · #Productivity #Philosophy · [Notion](https://www.notion.so/2ffdf8d88d8c80b88b50d12ae19b3008)
   - Beyond Control — Beyond Control
   - Ten Tools for Embracing Your Finitude — Ten Tools for Embracing Your Finitude · ⬜ QUEUED
     > 10 เครื่องมือภาคปฏิบัติ (Actionable Tools)
@@ -51,7 +51,7 @@ synced: see git log
     > เวลาที่เป็นอิสระ แต่ไม่มีใครให้แชร์ด้วย คือเวลาที่ไร้ค่า (Time is Network Goods)
   - The Impatience Spiral — The Impatience Spiral · ⬜ QUEUED
     > ยิ่งรีบ โลกยิ่งดูช้า ฝึกรอให้เป็น แล้วจะเห็นความงาม
-- **Keep Going** — Austin Kleon · [Notion](https://www.notion.so/2ffdf8d88d8c80dfbf06cd3b2cf08f78)
+- **Keep Going** — Austin Kleon · #Creativity #Resilience · [Notion](https://www.notion.so/2ffdf8d88d8c80dfbf06cd3b2cf08f78)
   - Every Day is Groundhog Day — Every Day is Groundhog Day · ✅ INSTALLED
     > Reset ระบบทุกวัน อย่ามองไกล ให้โฟกัสแค่ 24 ชม. ตรงหน้า (เริ่มใหม่ได้เสมอ)
   - Build a Bliss Station — Build a Bliss Station · ⏳ LOADING...
@@ -72,7 +72,7 @@ synced: see git log
     > ออกไปเดินซะ ออกซิเจนไล่ปีศาจ (ความคิดลบ) แก้บั๊กสมองตื้อด้วยการขยับร่างกาย
   - Plant Your Garden — Plant Your Garden · ⬜ QUEUED
     > ชีวิตคือฤดูกาล ปลูกต้นไม้ต้องใจเย็น โฟกัสที่การดูแล ไม่ใช่เร่งเก็บผลลัพธ์ (Long-game)
-- **Steal Like an Artist** — Austin Kleon · [Notion](https://www.notion.so/2ffdf8d88d8c80fba181cd46632d45a8)
+- **Steal Like an Artist** — Austin Kleon · #Creativity #IdeaGeneration · [Notion](https://www.notion.so/2ffdf8d88d8c80fba181cd46632d45a8)
   - Steal Like an Artist — Steal Like an Artist · ⬜ QUEUED
     > Everything is a Remix: ไม่มีอะไรออริจินัล 100% งานใหม่คือการเอาของเก่า 2-3 อย่างมาผสมกัน (จงขโมยแบบนักสะสม ไม่ใช่โจร).
   - Don't Wait Until You Know Who You Are to Get Started — Don't Wait Until You Know Who You Are to Get Started · ⬜ QUEUED
@@ -93,7 +93,7 @@ synced: see git log
     > Take Care of Yourself: รักษาสุขภาพ, ประหยัดเงิน, เก็บแรงไว้ทำงาน... การใช้ชีวิตที่ "น่าเบื่อและมีระเบียบ" จะทำให้เรามีแรงสร้างสรรค์งานที่บ้าคลั่งได้.
   - Creativity Is Subtraction — Creativity Is Subtraction · ✅ INSTALLED
     > Choose What to Leave Out: ความคิดสร้างสรรค์คือการ "เลือกทิ้ง"... ในยุคที่ข้อมูลล้น RAM การรู้ว่าอะไร "ไม่ต้องทำ" สำคัญกว่ารู้ว่าต้องทำอะไร.
-- **The One-Page Financial Plan** — Carl Richards · [Notion](https://www.notion.so/2ffdf8d88d8c80cf9430c94b566cebfa)
+- **The One-Page Financial Plan** — Carl Richards · #VisualThinking #Finance · [Notion](https://www.notion.so/2ffdf8d88d8c80cf9430c94b566cebfa)
   - Why Is Money Really Important to You? — Why Is Money Really Important to You? · ⬜ QUEUED
     > เงินเป็นแค่ทรัพยากรรันชีวิต นิยามเป้าหมายให้ชัดเพื่อไม่ให้ Ego และสิ่งเร้าภายนอกมาชี้นำระบบ
   - Guessing Your Financial Future — Guessing Your Financial Future · ⬜ QUEUED
@@ -117,7 +117,7 @@ synced: see git log
 
 ### 🟡 G.2 (18)
 
-- **Brain Hacks: Life-Changing Strategies to Improve Executive Functioning** — Dr. Lara Honos-Webb · [Notion](https://www.notion.so/3e6df8d88d8c80438d89fae40862b8d9)
+- **Brain Hacks: Life-Changing Strategies to Improve Executive Functioning** — Dr. Lara Honos-Webb · #Neuroscience #SystemsThinking #Productivity #Management · [Notion](https://www.notion.so/3e6df8d88d8c80438d89fae40862b8d9)
   - What is executive functioning? — What is executive functioning? · ⬜ QUEUED
     > ⚙️ ทำความรู้จักระบบหลังบ้าน: Executive Function ก็เหมือน OS ของสมอง บทนี้จะสอนให้คุณประเมินหา "บั๊ก (Bug)" ของตัวเองว่าระบบเราค้างที่จุดไหน
   - Attention & Focus — Attention & Focus · ⬜ QUEUED
@@ -132,7 +132,7 @@ synced: see git log
     > 🛡️ สร้าง Firewall กันนิสัยลั่น: แฮ็กวงจรสมองเพื่อหยุดพฤติกรรม "หุนหันพลันแล่น (Impulse)" ติดตั้งหน้าต่าง Pop-up แจ้งเตือนก่อนที่ร่างกายจะกด Run อัตโนมัติ
   - Your Road to Success — Your Road to Success · ⬜ QUEUED
     > 🚀 ตั้งค่า Auto-Update: จับ Patch ทั้งหมดจากบทที่ 1-6 มารวมกัน เพื่อให้คุณรัน Custom OS เวอร์ชันที่ดีที่สุด และพร้อมพัฒนาตัวเองแบบอัตโนมัติ
-- **Business Made Simple** — Donald Miller · [Notion](https://www.notion.so/2ffdf8d88d8c80449898e0589b862081)
+- **Business Made Simple** — Donald Miller · #Management #Business · [Notion](https://www.notion.so/2ffdf8d88d8c80449898e0589b862081)
   - Character: What You're Made Of — Character: What You're Made Of · ⬜ QUEUED
     > ธุรกิจสะท้อนตัวตนผู้สร้าง มองตัวเองเป็น Value Creator เลิกใช้อารมณ์นำแล้วสร้างระบบที่พึ่งพาตัวเองให้น้อยลง
   - Leadership: How to Unite a Team — Leadership: How to Unite a Team · ⬜ QUEUED
@@ -155,7 +155,7 @@ synced: see git log
     > บริหารงานด้วย Execution Checklist และ Daily Standup สั้นๆ เปลี่ยนเป้าหมายลอยๆ ให้กลายเป็นความรับผิดชอบที่วัดผลได้
   - Execution: How to Build an Ideas-to-Action Machine — Execution: How to Build an Ideas-to-Action Machine · ⬜ QUEUED
     > สร้างเครื่องจักรเปลี่ยนไอเดียให้เป็นงานจริง กำหนด Owner และ Deadline ชัดเจน ตัดโปรเจกต์ไร้ทิศทางก่อนสูบพลังงานระบบ
-- **Don't Believe Everything You Think** — Joseph Nguyen · [Notion](https://www.notion.so/2ffdf8d88d8c80bf910cd29a24b31456)
+- **Don't Believe Everything You Think** — Joseph Nguyen · #Mindfulness #MentalHealth · [Notion](https://www.notion.so/2ffdf8d88d8c80bf910cd29a24b31456)
   - The Root Cause of All Suffering — The Root Cause of All Suffering · ⬜ QUEUED
     > ความทุกข์ไม่ได้เกิดจากสถานะภายนอก แต่เกิดจากความคิดที่เราปรุงแต่งขึ้นมาเอง
   - What is Thinking? — What is Thinking? · ⬜ QUEUED
@@ -182,7 +182,7 @@ synced: see git log
     > สติคือตัวมอนิเตอร์ระบบ (Diagnostic Tool) การมองเห็นความคิดทำให้เราหลุดจากการเป็นทาสของมัน
   - What Now? — What Now? · ⬜ QUEUED
     > ใช้ชีวิตและรันระบบจากความว่างและเสถียรภาพภายใน โดยไม่ปล่อยให้ความคิดลวงเข้ามาขโมยพลังงาน
-- **Extra Focus** — Jesse J. Anderson · [Notion](https://www.notion.so/2ffdf8d88d8c8017b05fc2f45a29eed2)
+- **Extra Focus** — Jesse J. Anderson · #Productivity #ADHD · [Notion](https://www.notion.so/2ffdf8d88d8c8017b05fc2f45a29eed2)
   - Understanding Your Brain — Understanding Your Brain · ⬜ QUEUED
     > สมอง Neurodivergent ไม่ได้พัง แค่ระบบขับเคลื่อนด้วยความสนใจ (Interest-based) ไม่ใช่ความสำคัญ
   - Motivation and Focus — Motivation and Focus · ⏳ LOADING...
@@ -199,7 +199,7 @@ synced: see git log
     > นิสัยไม่ได้สร้างด้วยวินัยเหล็ก แต่เกิดจากการผูกเข้ากับรูทีนเดิมที่มีอยู่แล้วเพื่อลดต้นทุนการคิด
   - Embracing Your ADHD — Embracing Your ADHD · ⬜ QUEUED
     > หยุดพยายามฝืนทำตัวเป็นเครื่องจักร ยอมรับฮาร์ดแวร์ตามจริงแล้วออกแบบระบบให้ซัพพอร์ตจุดอ่อน
-- **Hook Point** — Brendan Kane · [Notion](https://www.notion.so/2ffdf8d88d8c8088be4ed1ac6f45a788)
+- **Hook Point** — Brendan Kane · #Marketing #SocialMedia · [Notion](https://www.notion.so/2ffdf8d88d8c8088be4ed1ac6f45a788)
   - The 3-Second Rule — The 3-Second Rule · ⬜ QUEUED
     > สมองคนเราตัดสินใจใน 3 วินาที ถ้าเปิดตัวด้วยความเวิ่นเว้อระบบจะถูกปัดทิ้งทันที ต้องใช้แรงกระแทกความสนใจให้หยุดตั้งแต่เฟรมแรก
   - How to Craft a Hook Point — How to Craft a Hook Point · ⬜ QUEUED
@@ -214,7 +214,7 @@ synced: see git log
     > การสร้าง Asset ไม่ใช่การเดา แต่คือวงจรรันการทดลองเล็กๆ (Tiny Experiment) เพื่อเก็บผลลัพธ์มาปรับแต่งระบบ
   - Hook Points Aren't Just for Social Media — Hook Points Aren't Just for Social Media · ⬜ QUEUED
     > การวางจุดดึงดูดคือการออกแบบระบบคัดกรอง ไม่ว่าจะนำไปใช้กับข้อเสนอ สินค้า หรือการจัดวางขอบเขตชีวิต
-- **How to Be Better at Almost Everything** — Pat Flynn · [Notion](https://www.notion.so/2ffdf8d88d8c8025b3d4cd9a91ba3703)
+- **How to Be Better at Almost Everything** — Pat Flynn · #SkillBuilding #Learning · [Notion](https://www.notion.so/2ffdf8d88d8c8025b3d4cd9a91ba3703)
   - The Generalist Manifesto — The Generalist Manifesto · ⬜ QUEUED
     > เลิกพยายามเป็นที่หนึ่งในเรื่องเดียว การเก่งระดับ 80% ในหลายด้านแล้วเอามาผสมกัน (Skill Stacking) ชนะผู้เชี่ยวชาญเดี่ยวด้วยต้นทุนที่ต่ำกว่ามาก
   - The Five Principles of Generalism — The Five Principles of Generalism · ⬜ QUEUED
@@ -235,7 +235,7 @@ synced: see git log
     > เสียงคัดค้านและแรงต้านในหัวเป็นแค่อุปสรรคชั่วคราว วางกติกากรอบเวลาเพื่อบังคับลงมือทำก่อนที่อารมณ์จะพาถอย
   - The Lifelong Generalist — The Lifelong Generalist · ⬜ QUEUED
     > การรันระบบระยะยาวไม่ใช่การวิ่งสปรินต์ รักษาคลังทักษะให้ปรับเปลี่ยนได้ตามความเป็นจริงที่เปลี่ยนไปโดยไม่ต้องเริ่มจากศูนย์
-- **It Doesn't Have to Be Crazy at Work** — Jason Fried · [Notion](https://www.notion.so/2ffdf8d88d8c80deb613e46a7d37b0db)
+- **It Doesn't Have to Be Crazy at Work** — Jason Fried · #Management #Growth · [Notion](https://www.notion.so/2ffdf8d88d8c80deb613e46a7d37b0db)
   - PART 1: FIRST — PART 1: FIRST
   - It's crazy at work — It's crazy at work · ⬜ QUEUED
     > ระบบที่เสียงดังและวุ่นวาย คือสัญญาณของระบบที่พัง
@@ -375,7 +375,7 @@ synced: see git log
     > ระบบที่ดีที่สุดคือปัจจุบัน ไม่ใช่อดีต
   - Choose calm — Choose calm · ⬜ QUEUED
     > ทางเลือกอยู่ที่เรา: จะเลือกความดัง หรือจะเลือกความเงียบ
-- **Man vs Maths - Understanding the Curious Mathematics That Power Our World** — Timothy Revell · [Notion](https://www.notion.so/303df8d88d8c8072bec2ee738b4eaef8)
+- **Man vs Maths - Understanding the Curious Mathematics That Power Our World** — Timothy Revell · #SystemsThinking #DecisionMaking #DuckOS_Core · [Notion](https://www.notion.so/303df8d88d8c8072bec2ee738b4eaef8)
   - Introduction: Man vs mathematics — Introduction: Man vs mathematics · ⬜ QUEUED
     > คณิตศาสตร์ไม่ใช่ "วิชาเรียน" แต่คือ "OS ของโลกความจริง"
   - Search theory: Where's the treasure? — Search theory: Where's the treasure? · ⬜ QUEUED
@@ -404,7 +404,7 @@ synced: see git log
     > จับโกหกคนด้วยกฎของตัวเลข (Benford's Law: ตัวเลขไม่เคยหลอกใคร)
   - Conclusion: Man vs mathematics vs the world — Conclusion: Man vs mathematics vs the world · ⬜ QUEUED
     > คุณคือตัวแปร X ในสมการของโลกนี้
-- **Meditations: A New Translation** — Marcus Aurelius (Translated by Gregory Hays) · [Notion](https://www.notion.so/311df8d88d8c80cfb033c793fa15b183)
+- **Meditations: A New Translation** — Marcus Aurelius (Translated by Gregory Hays) · #Stoicism #Boundaries #Mindset #SystemsThinking · [Notion](https://www.notion.so/311df8d88d8c80cfb033c793fa15b183)
   - Debts and Lessons — Debts and Lessons · ⬜ QUEUED
     > ถอดรหัสระบบความคิดจากผู้อื่น เก็บเฉพาะ Data ที่ใช้งานได้ ตัดอารมณ์ทิ้ง
   - On the River Granicus — On the River Granicus
@@ -429,7 +429,7 @@ synced: see git log
     > ความโกรธคือ System Error ถ้าจับสัญญาณอารมณ์ได้ = สั่ง Shutdown
   - Book 12 — Book 12 · ⬜ QUEUED
     > ยอมรับข้อจำกัดของระบบ (N-System) ถอดปลั๊กเมื่อถึงเวลาพัก
-- **Rework** — Jason Fried · [Notion](https://www.notion.so/2ffdf8d88d8c80b5ba11fd7aa194313a)
+- **Rework** — Jason Fried · #Management #Productivity · [Notion](https://www.notion.so/2ffdf8d88d8c80b5ba11fd7aa194313a)
   - First — First · ⬜ QUEUED
     > โลกความจริงไม่ได้โหดร้ายอย่างที่คิด ปฏิเสธคำขู่ของคนที่ล้มเหลวแล้วตั้งระบบลุยเอง
   - Takedowns — Takedowns · ⬜ QUEUED
@@ -454,7 +454,7 @@ synced: see git log
     > วัฒนธรรมองค์กรไม่ใช่ของตกแต่งสวยหรู แต่มันคือพฤติกรรมจริงที่ระบบทำซ้ำทุกวัน
   - Inspiration — Inspiration · ⬜ QUEUED
     > แรงบันดาลใจมีอายุสั้นเหมือนผลไม้สด เมื่อมีไอเดียให้ลงมือเปลี่ยนเป็นโครงสร้างทันที
-- **Scientific Advertising** — Claude Hopkins · [Notion](https://www.notion.so/2ffdf8d88d8c802daa11d55b30597d31)
+- **Scientific Advertising** — Claude Hopkins · #Marketing #History · [Notion](https://www.notion.so/2ffdf8d88d8c802daa11d55b30597d31)
   - How Advertising Laws Are Established — How Advertising Laws Are Established · ✅ INSTALLED
     > Data > Opinion: กฎโฆษณาไม่ได้นั่งเทียนเขียน แต่เกิดจากการวัดผลจริง (Test & Measure).
   - Just Salesmanship — Just Salesmanship · ✅ INSTALLED
@@ -497,7 +497,7 @@ synced: see git log
     > Name is Ad: ชื่อแบรนด์ต้องบอกได้ทันทีว่า "ขายอะไร" หรือ "ดียังไง" (อย่าตั้งชื่อเท่ๆ ที่ต้องมาแปลไทยเป็นไทย).
   - Good Business — Good Business · ⬜ QUEUED
     > Profit is King: สรุปสุดท้าย... โฆษณาไม่ใช่เรื่องฟลุ๊ค แต่มันคือธุรกิจที่ต้องทำกำไรอย่างปลอดภัย.
-- **Seneca's Letters from a Stoic** — Lucius Annaeus Seneca · [Notion](https://www.notion.so/31fdf8d88d8c8050a5f0fb26d5a2ea3d)
+- **Seneca's Letters from a Stoic** — Lucius Annaeus Seneca · #Stoicism #Mindset #Productivity #Entrepreneurship #SystemsThinking · [Notion](https://www.notion.so/31fdf8d88d8c8050a5f0fb26d5a2ea3d)
   - On Saving Time — On Saving Time · ⬜ QUEUED
     > เวลาคือ Runway (M) ที่มีจำกัดที่สุด ห้ามเสียไปกับการอธิบาย
   - On Discursiveness in Reading — On Discursiveness in Reading · ⬜ QUEUED
@@ -528,7 +528,7 @@ synced: see git log
     > การย้ายสถานที่ (Location) ไม่ช่วยถ้า Mindset เดิมยังอยู่
   - On the Futility of Learning Maxims — On the Futility of Learning Maxims · ⬜ QUEUED
     > อย่าจำแค่คำคม ให้สร้างระบบคิดของตัวเอง
-- **Show Your Work!** — Austin Kleon · [Notion](https://www.notion.so/2ffdf8d88d8c8032a27bda55a17a6df5)
+- **Show Your Work!** — Austin Kleon · #Creativity #PersonalBranding · [Notion](https://www.notion.so/2ffdf8d88d8c8032a27bda55a17a6df5)
   - You Don't Have to Be a Genius
 (ไม่ต้องเป็นอัจฉริยะ) — You Don't Have to Be a Genius
 (ไม่ต้องเป็นอัจฉริยะ) · ⬜ QUEUED
@@ -567,7 +567,7 @@ synced: see git log
 (อยู่ให้ทน) — Stick Around
 (อยู่ให้ทน) · ⬜ QUEUED
     > ใครอึดกว่า ชนะ 🏁 / เกมนี้ไม่ได้วัดกันที่ใครวิ่งเร็ว แต่วัดกันที่ใคร "ไม่เลิก" อย่ายอมแพ้ แค่ยังไม่ตายและทำต่อไปเรื่อยๆ... วันของเราจะมาถึง
-- **The Almanack of Naval Ravikant** — Eric Jorgenson · [Notion](https://www.notion.so/2ffdf8d88d8c80b6b639c2f371165e54)
+- **The Almanack of Naval Ravikant** — Eric Jorgenson · #Wealth #Philosophy #Stoicism · [Notion](https://www.notion.so/2ffdf8d88d8c80b6b639c2f371165e54)
   - Understanding Wealth — Understanding Wealth · ⬜ QUEUED
     > ความมั่งคั่งคือการมี Asset ที่รันระบบและทำเงินแทนเราแม้ในขณะหลับ
   - Building Wealth: Leverage — Building Wealth: Leverage · ⏳ LOADING...
@@ -584,7 +584,7 @@ synced: see git log
     > การ Maintenance ร่างกาย จิตใจ และจิตวิญญาณ คือภารกิจหลักที่ไม่มีใครทำแทนได้
   - Philosophy: The Meaning of Life — Philosophy: The Meaning of Life · ⬜ QUEUED
     > ความหมายของชีวิตในระดับ Macro
-- **The Almanack of Naval Ravikant (TH)** — Eric Jorgenson · [Notion](https://www.notion.so/2ffdf8d88d8c80749bd9c061d84c0136)
+- **The Almanack of Naval Ravikant (TH)** — Eric Jorgenson · #ThaiEdit #Wealth #Philosophy · [Notion](https://www.notion.so/2ffdf8d88d8c80749bd9c061d84c0136)
   - บทนำ (Introduction) — บทนำ (Introduction) · ⬜ QUEUED
     > คู่มือใช้งานสมองมนุษย์เวอร์ชันอัปเกรด ไม่ใช่หนังสือธรรมดา
   - สร้างความมั่งคั่ง (Building Wealth) — สร้างความมั่งคั่ง (Building Wealth) · ⬜ QUEUED
@@ -605,7 +605,7 @@ synced: see git log
     > ร่างกายคือเครื่องจักรเดียวที่เปลี่ยนไม่ได้ ดูแลก่อนหาเงิน
   - ปรัชญา (Philosophy) — ปรัชญา (Philosophy) · ⬜ QUEUED
     > ยอมรับความจริงว่าวันหนึ่งเราจะตาย แล้วใช้ชีวิตให้คุ้มค่าที่สุด
-- **The Book of Five Rings (Modern)** — Miyamoto Musashi · [Notion](https://www.notion.so/2ffdf8d88d8c80e79ce9dd5443610659)
+- **The Book of Five Rings (Modern)** — Miyamoto Musashi · #Strategy #Philosophy · [Notion](https://www.notion.so/2ffdf8d88d8c80e79ce9dd5443610659)
   - The Earth Book (คัมภีร์ปฐพี) — The Earth Book (คัมภีร์ปฐพี) · ⬜ QUEUED
     > Foundation & System Design: การวางรากฐานระบบให้แข็งแกร่ง ไม่ใช่สู้ไปวันๆ ต้องรู้สัดส่วนแบตเตอรี่ตัวเอง และวางเป้าหมายระยะยาว (Trajectory) ให้เป็นเหมือนวิศวกรที่คำนวณโครงสร้างไว้แล้ว
   - Book of Water (คัมภีร์วารี) — Book of Water (คัมภีร์วารี) · ⬜ QUEUED
@@ -616,7 +616,7 @@ synced: see git log
     > External Agendas: การรู้เท่าทันระบบของคนอื่น (Other Schools) เพื่อไม่ให้ To-Do List ของเราถูกแทรกแซงด้วย Agenda ของคนอื่น โฟกัสแต่แก่นแท้ของระบบตัวเองเท่านั้น
   - The Book of Void (คัมภีร์สูญตา) — The Book of Void (คัมภีร์สูญตา) · ⬜ QUEUED
     > Ultimate Deep Work: สภาวะที่ระบบฝังลึกจนกลายเป็นสัญชาตญาณ การลงมือทำไหลลื่นโดยไม่ต้องพึ่งพาพลังใจ (Willpower) หรือแรงจูงใจใดๆ ทำงานได้แม้ในวันที่ไร้อารมณ์
-- **The Daily Stoic: 366 Meditations on Wisdom, Perseverance, and the Art of Living** — Ryan Holiday · [Notion](https://www.notion.so/311df8d88d8c80f8a62efbca375baf65)
+- **The Daily Stoic: 366 Meditations on Wisdom, Perseverance, and the Art of Living** — Ryan Holiday · #Stoicism #Productivity #Mindset #Philosophy #SystemsThinking · [Notion](https://www.notion.so/311df8d88d8c80f8a62efbca375baf65)
   - Jan: Clarity — Jan: Clarity · ⬜ QUEUED
     > 👁️ Sensor Calibration: ปรับเลนส์รับข้อมูล แยกให้ออกว่าอะไรคือ System File ที่ควบคุมไม่ได้ และอะไรคือ User Data ที่เราควบคุมได้ (Dichotomy of Control)
   - Feb: Passions and Emotions — Feb: Passions and Emotions · ⬜ QUEUED
@@ -641,7 +641,7 @@ synced: see git log
     > ♻️ Accept Terms & Conditions: กดยอมรับทุกสิ่งที่ระบบสุ่มมาให้ (Amor Fati) และเปลี่ยน "บั๊ก" ของชีวิตให้เป็น "ฟีเจอร์เด่น"
   - Dec: Meditation on Mortality — Dec: Meditation on Mortality · ⬜ QUEUED
     > ⏳ System Countdown: แจ้งเตือนว่าแบตเตอรี่มีวันหมด (Memento Mori) ลบแอปไร้สาระทิ้ง แล้วรันเฉพาะโปรแกรมที่สำคัญที่สุดก่อนหมดเวลา
-- **Tiny Experiments** — Anne-Laure Le Cunff · [Notion](https://www.notion.so/2ffdf8d88d8c80728a2dca4bd9d8092d)
+- **Tiny Experiments** — Anne-Laure Le Cunff · #Growth #Learning · [Notion](https://www.notion.so/2ffdf8d88d8c80728a2dca4bd9d8092d)
   - Introduction: The Experimental Mindset — Introduction: The Experimental Mindset · ⏳ LOADING...
     > เลิกตั้งเป้าหมายใหญ่ที่กดดันระบบประสาท ให้เปลี่ยนชีวิตเป็นห้องทดลองขนาดเล็กที่ล้มเหลวได้โดยไม่เจ็บตัว
   - De-Risking Life: The Cost of Inaction — De-Risking Life: The Cost of Inaction · ⬜ QUEUED
@@ -663,7 +663,7 @@ synced: see git log
 
 ### 🟠 G.3 (15)
 
-- **Atomic Habits** — James Clear · [Notion](https://www.notion.so/2ffdf8d88d8c803cb877f3dcd55e4c3f)
+- **Atomic Habits** — James Clear · #Habits #Psychology · [Notion](https://www.notion.so/2ffdf8d88d8c803cb877f3dcd55e4c3f)
   - The Surprising Power of Atomic Habits — The Surprising Power of Atomic Habits · ⏳ LOADING...
     > สะสม 1% ต่อวัน = Compound Interest ของชีวิต
   - How Your Habits Shape Your Identity — How Your Habits Shape Your Identity · ⬜ QUEUED
@@ -704,7 +704,7 @@ synced: see git log
     > ทำสิ่งที่ยากกว่าความสามารถเรานิดหน่อย (Flow State)
   - The Downside of Building Good Habits — The Downside of Building Good Habits · ⬜ QUEUED
     > นิสัย + การทบทวน = ความเชี่ยวชาญ (อย่าหลงตัวเอง)
-- **Clear Thinking** — Shane Parrish · [Notion](https://www.notion.so/2ffdf8d88d8c8057b186db7637ce07ad)
+- **Clear Thinking** — Shane Parrish · #CriticalThinking #DecisionMaking #Management #MentalModels #SystemsThinking · [Notion](https://www.notion.so/2ffdf8d88d8c8057b186db7637ce07ad)
   - Default to Clarity — Default to Clarity · ⬜ QUEUED
     > สร้างสภาพแวดล้อมบังคับ ให้สิ่งที่ถูกเป็น Default
   - The Ego Default — The Ego Default · ⬜ QUEUED
@@ -762,7 +762,7 @@ synced: see git log
     > สร้าง Asset ที่ยืนระยะได้ แทนการใช้แรงงานชั่วคราว
   - Memento Mori — Memento Mori · ⬜ QUEUED
     > เวลาและแรงมีจำกัด ตัด Port ที่ไม่จำเป็นทิ้งให้หมด
-- **Deep Work** — Cal Newport · [Notion](https://www.notion.so/2ffdf8d88d8c80d28c34e560577cb598)
+- **Deep Work** — Cal Newport · #Focus #Productivity · [Notion](https://www.notion.so/2ffdf8d88d8c80d28c34e560577cb598)
   - Introduction — Introduction · ⏳ LOADING...
     > จุดเริ่มต้น: เรื่องราวของ Jung ในหอคอย และทำไมโลกยุคนี้ถึงต้องการ "งานลึก"
   - THE IDEA — THE IDEA
@@ -783,7 +783,7 @@ synced: see git log
     > ตัดสายน้ำเกลือโซเชียล: เลิกใช้เน็ตเป็นเครื่องช่วยหายใจแก้เหงา เลือกใช้เฉพาะเครื่องมือที่จำเป็น
   - Rule #4: Drain the Shallows — Rule #4: Drain the Shallows · ⬜ QUEUED
     > รีดไขมันงานตื้น: บีบงานจุกจิก (ตอบแชท/เมล) ให้เหลือเวลาน้อยที่สุด เก็บแรงไว้ "งานช้าง"
-- **Dopamine Nation: Finding Balance in the Age of Indulgence** — Dr. Anna Lembke · [Notion](https://www.notion.so/306df8d88d8c8023a787f795483dbe18)
+- **Dopamine Nation: Finding Balance in the Age of Indulgence** — Dr. Anna Lembke · #Neuroscience #Psychology #Level_G3 #Storytelling #Focus #DuckOS_Input · [Notion](https://www.notion.so/306df8d88d8c8023a787f795483dbe18)
   - Our Masturbation Machines — Our Masturbation Machines · ✅ INSTALLED
     > 📉 The Problem: โลกยุคนี้คือบ่อขยะ Dopamine ราคาถูก (Cheap Dopamine) สมองเราไม่ได้ถูก Design มาให้รับ Input มหาศาลขนาดนี้ เกิดภาวะ System Overload
   - Running Away from Pain — Running Away from Pain · ✅ INSTALLED
@@ -802,7 +802,7 @@ synced: see git log
     > 🗣️ Debug Mode: "ความซื่อสัตย์แบบสุดโต่ง" ช่วยซ่อม Prefrontal Cortex (ส่วนควบคุม) การโกหกคือการปล่อย Bug เข้าสมองที่ทำให้วงจรเสพติดทำงานต่อ
   - Prosocial Shame — Prosocial Shame · ⬜ QUEUED
     > 🤝 Network Protocol: เปลี่ยนความอับอาย (Toxic Shame) ให้เป็นความเชื่อมโยง (Connection) มนุษย์ต้องการ Server กลาง (สังคม/กลุ่ม) เพื่อช่วยประคอง System
-- **Ego is the Enemy** — Ryan Holiday · [Notion](https://www.notion.so/314df8d88d8c80d08950fb4072c37109)
+- **Ego is the Enemy** — Ryan Holiday · #Stoicism #SystemsThinking #Mindset · [Notion](https://www.notion.so/314df8d88d8c80d08950fb4072c37109)
   - ASPIRE (ตอนทะยานอยาก : ช่วงเริ่มต้นรันระบบ) — ASPIRE (ตอนทะยานอยาก : ช่วงเริ่มต้นรันระบบ)
   - To Be or To Do? — To Be or To Do? · ⬜ QUEUED
     > อยากมีซีน (Ego) หรืออยากได้งาน (Execute): เลือกว่าจะทำตัวเด่น หรือจะก้มหน้ารันโค้ดเงียบๆ
@@ -850,7 +850,7 @@ synced: see git log
   - Always Love — Always Love · ⬜ QUEUED
     > Hate is a CPU Hog: ความแค้นกิน RAM มหาศาล การปล่อยผ่านคือการกด Force Quit ที่ดีที่สุด
   - FAILURE (ตอนล้มเหลว : ช่วงระบบ Crash) — FAILURE (ตอนล้มเหลว : ช่วงระบบ Crash)
-- **Essentialism** — Greg Mckeown · [Notion](https://www.notion.so/2ffdf8d88d8c800b8608dfbd9d3cc810)
+- **Essentialism** — Greg Mckeown · #Productivity #Minimalism · [Notion](https://www.notion.so/2ffdf8d88d8c800b8608dfbd9d3cc810)
   - ESSENCE — ESSENCE
     > ปรับ Mindset: คุณมีพลังจำกัด เลิกทำตัวเป็นฮีโร่
   - The Essentialist — The Essentialist · ⏳ LOADING...
@@ -899,7 +899,7 @@ synced: see git log
     > อยู่กับปัจจุบัน (Now) อดีตแก้ไขไม่ได้ อนาคตยังมาไม่ถึง อย่าเอามาคิดให้รกสมอง
   - Be — Be · ⬜ QUEUED
     > Essentialism ไม่ใช่สิ่งที่ "ทำ" เป็นครั้งคราว แต่มันคือ OS ที่ต้องรันตลอดไป
-- **Feel-Good Productivity** — Ali Abdaal · [Notion](https://www.notion.so/2ffdf8d88d8c80af9f80e2fdcb6888e7)
+- **Feel-Good Productivity** — Ali Abdaal · #Growth #Productivity · [Notion](https://www.notion.so/2ffdf8d88d8c80af9f80e2fdcb6888e7)
   - Play — Play · ⬜ QUEUED
     > ความสนุกไม่ใช่เรื่องไร้สาระ แต่คือกลไกลดแรงเสียดทาน (Friction) เพื่อให้ระบบเริ่มขยับได้ง่ายขึ้น
   - Power — Power · ⬜ QUEUED
@@ -918,7 +918,7 @@ synced: see git log
     > การพักผ่อนไม่ใช่รางวัลหลังทำงานเสร็จ แต่คือการบำรุงรักษาฮาร์ดแวร์ (Rest is Maintenance) ให้อยู่รอด
   - Realign — Realign · ⬜ QUEUED
     > ตรวจสอบทิศทางเป็นระยะ สิ่งที่เคยสำคัญอาจกลายเป็น Noise ตัดสิ่งที่หมดความจำเป็นทิ้งไป
-- **Hooked: How to Build Habit-Forming Products** — Nir Eyal · [Notion](https://www.notion.so/3e4df8d88d8c80dd90a4ddd54de7f41b)
+- **Hooked: How to Build Habit-Forming Products** — Nir Eyal · #Psychology #Habits #ProductDesign #DuckOS_Core · [Notion](https://www.notion.so/3e4df8d88d8c80dd90a4ddd54de7f41b)
   - The Habit Habit — The Habit Habit · ⏳ LOADING...
     > นิสัยคือพฤติกรรมอัตโนมัติที่สมองทำโดยไม่ต้องคิด ระบบที่ดีต้องสร้างเพื่อลดการใช้พลังงานสมองส่วนหน้า
   - Trigger — Trigger · ⬜ QUEUED
@@ -935,7 +935,7 @@ synced: see git log
     > กรณีศึกษาการเปลี่ยนคัมภีร์เป็นลูปพฤติกรรมประจำวัน ย่อยสิ่งใหญ่ให้กลายเป็น Tiny Functional Node
   - Habit Testing and Where to Find Habit-Forming Opportunities — Habit Testing and Where to Find Habit-Forming Opportunities · ⬜ QUEUED
     > สังเกตสิ่งที่ผู้ใช้ทำจริง (Data/Evidence) ไม่ใช่สิ่งที่เขาบอกว่าอยากทำ แล้วสร้างกลไกแก้บั๊กจากความจริง
-- **How to Think Like a Roman Emperor: The Stoic Philosophy of Marcus Aurelius** — Donald Robertson · [Notion](https://www.notion.so/31ddf8d88d8c80268571c17f1bf7203a)
+- **How to Think Like a Roman Emperor: The Stoic Philosophy of Marcus Aurelius** — Donald Robertson · #Stoicism #Psychology #Neuroscience #DuckOS · [Notion](https://www.notion.so/31ddf8d88d8c80268571c17f1bf7203a)
   - The Dead Emperor — The Dead Emperor · ⬜ QUEUED
     > End of Life (EOL): ทรัพยากรเวลาและพลังงานมีจำกัด ไม่ต้องฝืนทำสิ่งที่เกินกำลังรันของระบบ
   - The Truest Words — The Truest Words · ⬜ QUEUED
@@ -952,7 +952,7 @@ synced: see git log
     > System Overheat: อารมณ์โกรธคือสภาวะเครื่องร้อนจัด กฎเหล็กคือห้าม execute คำสั่งใดๆ ให้ Force Shutdown รอจนเครื่องเย็น
   - Death and the View from Above — Death and the View from Above · ⬜ QUEUED
     > High-Level Audit: ซูมดูการทำงานของระบบทั้งหมด อะไรกินทรัพยากร (Effort สูง) หรือต้องคอยอธิบาย ให้ Redesign หรือตัดทิ้ง
-- **Rest: Why You Get More Done When You Work Less** — Alex Soojung-Kim Pang · [Notion](https://www.notion.so/311df8d88d8c80f89c62cd5a424bedeb)
+- **Rest: Why You Get More Done When You Work Less** — Alex Soojung-Kim Pang · #Neuroscience #IdleMode #Productivity #Psychology #SystemsThinking · [Notion](https://www.notion.so/311df8d88d8c80f89c62cd5a424bedeb)
   - The Problem of Rest — The Problem of Rest · ⬜ QUEUED
     > ⚠️ System Bug: ทำไมเราถึงโดนสังคมล้างสมองให้เชื่อว่าการรันเครื่อง 100% ตลอดเวลาคือเรื่องดี และมองการพักผ่อน (Rest) เป็นความขี้เกียจ
   - The Science of Rest — The Science of Rest · ⏳ LOADING...
@@ -977,7 +977,7 @@ synced: see git log
     > 🎮 Sandbox Mode: หางานอดิเรกที่ท้าทาย (เช่น ปีนเขา เล่นดนตรี) เพื่อบังคับให้สมองสลับไปใช้พลังงานส่วนอื่น เป็นการพักแบบ Active
   - Sabbaticals — Sabbaticals · ⬜ QUEUED
     > ✈️ Major OS Update: ปิด Server ชั่วคราว (ลาพักร้อนยาวๆ แบบตัดขาดงาน) เพื่ออัปเกรดระบบครั้งใหญ่ และกลับมาพร้อมวิสัยทัศน์ใหม่
-- **Same as Ever** — Morgan Housel · [Notion](https://www.notion.so/2ffdf8d88d8c80499973dce678d78eed)
+- **Same as Ever** — Morgan Housel · #History #Psychology · [Notion](https://www.notion.so/2ffdf8d88d8c80499973dce678d78eed)
   - Hanging by a Thread — Hanging by a Thread · ⬜ QUEUED
     > ประวัติศาสตร์แขวนอยู่บนเส้นด้าย เลิกทำนายอนาคต ให้สร้างระบบที่ทนทานต่อความบังเอิญ
   - Risk Is What You Don't See — Risk Is What You Don't See · ⬜ QUEUED
@@ -1024,7 +1024,7 @@ synced: see git log
     > ความซับซ้อนสร้างภาพลวงตาว่ากำลังทำงาน งานที่ดีที่สุดคือตัดส่วนเกินออกจนเหลือแก่น
   - Wounds Heal, Scars Last — Wounds Heal, Scars Last · ⬜ QUEUED
     > แผลเป็นทางความคิดเปลี่ยนพฤติกรรมตลอดกาล ดึงข้อมูลความล้มเหลวมาเป็นเกราะป้องกัน
-- **The Great Mental Models Volume 1:General Thinking Concepts** — Shane Parrish · [Notion](https://www.notion.so/2ffdf8d88d8c80ec89cbf865ae5c30fb)
+- **The Great Mental Models Volume 1:General Thinking Concepts** — Shane Parrish · #CriticalThinking #MentalModels · [Notion](https://www.notion.so/2ffdf8d88d8c80ec89cbf865ae5c30fb)
   - Introduction — Introduction · ⏳ LOADING...
     > โมเดลความคิดไม่ใช่สูตรสำเร็จ แต่คือกล่องเครื่องมือที่ช่วยลดจุดบอดในการตัดสินใจ
   - The Map is Not the Territory — The Map is Not the Territory · ⬜ QUEUED
@@ -1043,7 +1043,7 @@ synced: see git log
     > ในบรรดาคำอธิบายหรือวิธีแก้ปัญหาที่ให้ผลเท่ากัน วิธีที่เรียบง่ายที่สุดและมีสมมติฐานน้อยที่สุดคือตัวเลือกที่ดีที่สุด (The Power of Omission)
   - Hanlon’s Razor — Hanlon’s Razor · ⬜ QUEUED
     > อย่าด่วนสรุปว่าคนอื่นประสงค์ร้าย ในเมื่อความผิดพลาดส่วนใหญ่เกิดจากความไม่รู้หรือระบบไม่เอื้อ เลิกเดาใจแล้วดูที่ Process จริง (Protocol: REAL-01)
-- **The Molecule of More** — Daniel Z. Lieberman & Michael E. Long · [Notion](https://www.notion.so/31fdf8d88d8c80809798f4c9407cbcbf)
+- **The Molecule of More** — Daniel Z. Lieberman & Michael E. Long · #Neuroscience #Psychology #SystemsThinking #DuckOS #Entrepreneurship · [Notion](https://www.notion.so/31fdf8d88d8c80809798f4c9407cbcbf)
   - Love — Love · ⬜ QUEUED
     > สมองโหยหา "โปรเจกต์ใหม่/ไอเดียใหม่" ตลอดเวลา (Dopamine) แต่การรักษาระบบให้อยู่รอดต้องใช้สารเคมีแห่ง "ปัจจุบัน" (Here & Now)
   - Drugs — Drugs · ⬜ QUEUED
@@ -1058,7 +1058,7 @@ synced: see git log
     > การวิ่งตาม "สิ่งที่ดีกว่า" อย่างไม่จบสิ้น คือลูป "งานกรรมกร" ระดับเซลล์ประสาท ต้องใช้ Asset Lock-in มาหยุดลูปนี้
   - Harmony — Harmony · ⬜ QUEUED
     > จุดสมดุลระดับ Architect: ใช้ Dopamine วางแผนสร้าง Asset + ใช้ H&N (Here & Now) ดื่มด่ำกับความสุขในปัจจุบันที่ระบบรันแทนเรา
-- **The Obstacle is the Way** — Ryan Holiday · [Notion](https://www.notion.so/2ffdf8d88d8c80d489f9f7517e375ad8)
+- **The Obstacle is the Way** — Ryan Holiday · #Stoicism #Resilience · [Notion](https://www.notion.so/2ffdf8d88d8c80d489f9f7517e375ad8)
   - Preface / Introduction — Preface / Introduction · ⬜ QUEUED
     > อุปสรรคไม่ใช่ทางตัน แต่มันคือ "วัตถุดิบ" ในการอัปเกรดระบบ
   - THE DISCIPLINE OF PERCEPTION (วินัยแห่งการควบคุมมุมมอง) — THE DISCIPLINE OF PERCEPTION (วินัยแห่งการควบคุมมุมมอง)
@@ -1128,7 +1128,7 @@ synced: see git log
     > Memento Mori: แบตเตอรี่ชีวิตมีจำกัด ระลึกถึงความตายแล้วลงมือทำซะ
   - Prepare to Start Again — Prepare to Start Again · ⬜ QUEUED
     > พร้อมรีบูต: เมื่อเคลียร์ปัญหานี้จบ ปัญหาใหม่ก็จะมา... แค่พร้อมรันลูปใหม่
-- **The Psychology of Money: Timeless lessons on wealth, greed, and happiness** — Morgan Housel · [Notion](https://www.notion.so/2ffdf8d88d8c80e6b3b6c31c8fec10fd)
+- **The Psychology of Money: Timeless lessons on wealth, greed, and happiness** — Morgan Housel · #Wealth #Growth #BehavioralFinance #Level_G3 #Storytelling #DuckOS_Asset · [Notion](https://www.notion.so/2ffdf8d88d8c80e6b3b6c31c8fec10fd)
   - No One's Crazy — No One's Crazy · ⏳ LOADING...
     > 🧠 Context: ไม่มีใครบ้า... คนเราตัดสินใจเรื่องเงินจาก "ประสบการณ์ส่วนตัว" ไม่ใช่ Excel
   - Luck & Risk — Luck & Risk · ⬜ QUEUED
@@ -1168,7 +1168,7 @@ synced: see git log
 
 ### 🔴 Boss (4)
 
-- **Behave: The Biology of Humans at Our Best and Worst** — Robert Sapolsky · [Notion](https://www.notion.so/314df8d88d8c80e3adaef55f5e4c6b94)
+- **Behave: The Biology of Humans at Our Best and Worst** — Robert Sapolsky · #Neuroscience #Psychology #SystemsThinking #HardwareManual · [Notion](https://www.notion.so/314df8d88d8c80e3adaef55f5e4c6b94)
   - The Behavior — The Behavior · ⬜ QUEUED
     > Output is purely Mechanical: พฤติกรรมคือผลลัพธ์ทางกายภาพ เลิกให้ค่ากับ "เจตนา" (System 1) ให้มองแค่ว่าแอคชั่นที่ออกมาคืออะไร
   - One Second Before — One Second Before · ⏳ LOADING...
@@ -1189,7 +1189,7 @@ synced: see git log
     > The Tribal Bug: สมองมีบั๊กแบ่ง "พวกเรา-พวกเขา" ภายในเสี้ยววินาที (รันผ่าน Amygdala) ต้องใช้ PFC บังคับ Override อคตินี้ทิ้งไป
   - and Free Will — ...and Free Will · ⬜ QUEUED
     > The Illusion of Free Will: เจตจำนงเสรีไม่มีอยู่จริง ทุกพฤติกรรมคือสมการชีววิทยา เลิกดราม่า ตัดสินคนด้วยศีลธรรม แล้วแก้ปัญหาที่กลไก (Fix the Bug)
-- **The Brain That Changes Itself** — Norman Doidge · [Notion](https://www.notion.so/311df8d88d8c80059807e8895433e325)
+- **The Brain That Changes Itself** — Norman Doidge · #Neuroscience #Psychology #SystemsThinking #HighCognitiveLoad · [Notion](https://www.notion.so/311df8d88d8c80059807e8895433e325)
   - A Woman Perpetually Falling — A Woman Perpetually Falling · ⏳ LOADING...
     > เมื่อระบบ Balance ล่มสลาย ทุกอย่างจะพัง ต้องหาจุดยึดโยงใหม่เพื่อรักษาสถียรภาพ
   - Building Herself a Better Brain — Building Herself a Better Brain · ⬜ QUEUED
@@ -1212,7 +1212,7 @@ synced: see git log
     > การซ่อมบำรุงระบบระยะยาว (Maintenance) เพื่อป้องกัน System Decay
   - More than the Sum of Her Parts — More than the Sum of Her Parts · ⬜ QUEUED
     > ภาพรวมระบบที่ยืดหยุ่นและปรับตัวได้เองโดยไม่ต้องมีคนควบคุม
-- **Thinking in Systems** — Donella Meadows · [Notion](https://www.notion.so/2ffdf8d88d8c803db947f9c1a4ee9c7d)
+- **Thinking in Systems** — Donella Meadows · #Future #SystemsThinking · [Notion](https://www.notion.so/2ffdf8d88d8c803db947f9c1a4ee9c7d)
   - The Basics — The Basics · ⏳ LOADING...
     > เข้าใจ Stock และ Flow เพื่อแยกแยะ "ปริมาณ" ออกจาก "แรงขับเคลื่อน"
   - A Brief Visit to the Systems Zoo — A Brief Visit to the Systems Zoo · ⬜ QUEUED
@@ -1227,7 +1227,7 @@ synced: see git log
     > หา "จุดคานดีด" ที่ใช้ Effort น้อยที่สุด แต่เปลี่ยนผลลัพธ์ของระบบได้มากที่สุด
   - Living in a World of Systems — Living in a World of Systems · ⬜ QUEUED
     > เปลี่ยนปรัชญาจากการ "ควบคุม" เป็นการ "ออกแบบและเต้นไปตามจังหวะระบบ"
-- **Thinking, Fast and Slow** — Daniel Kahneman · [Notion](https://www.notion.so/313df8d88d8c8007bcf2e1fa7ca3bded)
+- **Thinking, Fast and Slow** — Daniel Kahneman · #Neuroscience #Psychology #SystemsThinking #CriticalThinking #Economics · [Notion](https://www.notion.so/313df8d88d8c8007bcf2e1fa7ca3bded)
   - The Characters of the Story — The Characters of the Story · ⏳ LOADING...
     > สมองมี 2 ระบบ: System 1 (อารมณ์/Auto-pilot) และ System 2 (เหตุผล/Protocol)
   - Attention and Effort — Attention and Effort · ⬜ QUEUED
@@ -1305,228 +1305,234 @@ synced: see git log
   - Thinking About Life — Thinking About Life · ⬜ QUEUED
     > ภาพลวงตาของการโฟกัส (Focusing Illusion) ทำให้เราอินกับเรื่องบางเรื่องมากเกินไป
 
-## ⬜ QUEUED (210)
+## ⬜ QUEUED (213)
 
 ### 🟢 G.1 (6)
 
-- **Amazing Decisions** — Dan Ariely · [Notion](https://www.notion.so/2ffdf8d88d8c80c6ba0cf2d5612e7f91)
-- **Brain Hacks: 200+ Way to boost you brain power** — Dr. Lara Honos-Webb · [Notion](https://www.notion.so/311df8d88d8c80339810c21d77a4dc63)
+- **Amazing Decisions** — Dan Ariely · #Storytelling #Psychology · [Notion](https://www.notion.so/2ffdf8d88d8c80c6ba0cf2d5612e7f91)
+- **Brain Hacks: 200+ Way to boost you brain power** — Dr. Lara Honos-Webb · #Neuroscience #SystemsThinking #Productivity #Management · [Notion](https://www.notion.so/311df8d88d8c80339810c21d77a4dc63)
   - Chapter #1
-- **Storytelling with Data** — Cole Knaflic · [Notion](https://www.notion.so/2ffdf8d88d8c80b69363f8239b63f4c6)
-- **Very Good Copy** — Eddie Shleyner · [Notion](https://www.notion.so/2ffdf8d88d8c8096902af60e9b361958)
-- **Weird Philosophy** — Brandon Robshaw · [Notion](https://www.notion.so/2ffdf8d88d8c807f945fc77701bd1fb3)
-- **Your Money** — Carl Richards · [Notion](https://www.notion.so/2ffdf8d88d8c80518b83c9ded664bf2d)
+- **Storytelling with Data** — Cole Knaflic · #Design #Communication · [Notion](https://www.notion.so/2ffdf8d88d8c80b69363f8239b63f4c6)
+- **Very Good Copy** — Eddie Shleyner · #Copywriting · [Notion](https://www.notion.so/2ffdf8d88d8c8096902af60e9b361958)
+- **Weird Philosophy** — Brandon Robshaw · #Philosophy #CriticalThinking · [Notion](https://www.notion.so/2ffdf8d88d8c807f945fc77701bd1fb3)
+- **Your Money** — Carl Richards · #VisualThinking #Finance · [Notion](https://www.notion.so/2ffdf8d88d8c80518b83c9ded664bf2d)
 
 ### 🟡 G.2 (57)
 
-- **$100M Leads** — Alex Hormozi · [Notion](https://www.notion.so/2ffdf8d88d8c80caa1ddc059b13b097e)
-- **$100M Lost Chapters** — Alex Hormozi · [Notion](https://www.notion.so/2ffdf8d88d8c8042b469f902c2ec8e06)
-- **$100M Offers** — Alex Hormozi · [Notion](https://www.notion.so/2ffdf8d88d8c80308205f2d892fb8039)
-- **$100M Offers Money Models** — Alex Hormozi · [Notion](https://www.notion.so/3e6df8d88d8c80abab9cffd40909ba2d)
-- **100 Ways to Improve Your Writing** — Gary Provost · [Notion](https://www.notion.so/2ffdf8d88d8c80138c31ea6d6a047854)
-- **A Calendar of Wisdom** — Leo Tolstoy · [Notion](https://www.notion.so/2ffdf8d88d8c8008a5b4f72ed4c12b4e)
-- **AI Can't Write But You Can** — Tom Albrighton · [Notion](https://www.notion.so/2ffdf8d88d8c8041980dd72196aa6d64)
-- **Beyond Thoughts** — Joseph Nguyen · [Notion](https://www.notion.so/2ffdf8d88d8c80278f0dcf830443699b)
-- **Boundaries = Freedom** — Joseph Nguyen · [Notion](https://www.notion.so/2ffdf8d88d8c806a9ad1f4e175b42a69)
-- **Company of One** — Paul Jarvis · [Notion](https://www.notion.so/2ffdf8d88d8c800da423fed7eb90fb37)
-- **Company of One (TH)** — Paul Jarvis · [Notion](https://www.notion.so/2ffdf8d88d8c8034a604fb0fb5ae4c79)
-- **Copywrong to Copywriter** — Tait Ischia · [Notion](https://www.notion.so/2ffdf8d88d8c807994dcfc0f8ee4a71f)
-- **Dokkōdō** — Miyamoto Musashi · [Notion](https://www.notion.so/2ffdf8d88d8c80b6a1c9c367773f8149)
-- **Everybody Writes** — Ann Handley · [Notion](https://www.notion.so/2ffdf8d88d8c8024a7d4da1a7446fe73)
-- **Focus on What Matters** — Darius Foroux · [Notion](https://www.notion.so/2ffdf8d88d8c806a8282e9adafd981b8)
-- **Growth Hacker Marketing** — Ryan Holiday · [Notion](https://www.notion.so/2ffdf8d88d8c8077a9e6ef44737c8502)
-- **HBR Guide to Generative AI** — Elisa Farri · [Notion](https://www.notion.so/2ffdf8d88d8c8026953ed357f4520e2b)
-- **Lean Marketing** — Allan Dib · [Notion](https://www.notion.so/2ffdf8d88d8c80fe8a6bd58f225b9adf)
-- **Learn Like a Pro** — Barbara Oakley · [Notion](https://www.notion.so/2ffdf8d88d8c80d6a13ec2f6a02d32a5)
-- **Manifest** — Roxie Nafousi · [Notion](https://www.notion.so/2ffdf8d88d8c80a49f26fae9021b6224)
-- **Marketing Made Simple** — Donald Miller · [Notion](https://www.notion.so/2ffdf8d88d8c8097abaef998a0af8031)
-- **Million Dollar Weekend** — Noah Kagan · [Notion](https://www.notion.so/2ffdf8d88d8c806c9050ce26898caeed)
-- **Mini Book Model** — Chris Stanley · [Notion](https://www.notion.so/2ffdf8d88d8c80f4a73adab69bea1985)
-- **Negotiation Made Simple** — John Lowry · [Notion](https://www.notion.so/2ffdf8d88d8c80e788c4c9a584fc208a)
-- **One Plus One Equals Three** — Dave Trott · [Notion](https://www.notion.so/2ffdf8d88d8c805293abf8c8c4b8a3c7)
-- **Reasons to Stay Alive** — Matt Haig · [Notion](https://www.notion.so/2ffdf8d88d8c80f49d46e128ac011ed5)
-- **Reinvent Yourself At Any Age** — Patricia del Valle · [Notion](https://www.notion.so/2ffdf8d88d8c80e883e6fa17af8d721e)
-- **Remote** — Jason Fried · [Notion](https://www.notion.so/2ffdf8d88d8c80689c10cd4cc82040c1)
-- **Rules for a Knight** — Ethan Hawke · [Notion](https://www.notion.so/2ffdf8d88d8c803cbd24f97bf8e6a861)
-- **Seven Brief Lessons on Physics** — Carlo Rovelli · [Notion](https://www.notion.so/2ffdf8d88d8c80bc8134d95fd337f0a1)
-- **Simple Marketing For Smart People** — Billy Broas · [Notion](https://www.notion.so/2ffdf8d88d8c80f39611db4007c1c144)
-- **Stoicism for New Life** — Michael Whiteclear · [Notion](https://www.notion.so/2ffdf8d88d8c808d8469fe915c041ad2)
-- **Stop Reading the News** — Rolf Dobelli · [Notion](https://www.notion.so/2ffdf8d88d8c805fb0e7e0bbef81ce19)
-- **Suddenly Talented** — Sean D'Souza · [Notion](https://www.notion.so/2ffdf8d88d8c8017987bf535953e2a9d)
-- **Surrounded by Idiots** — Thomas Erikson · [Notion](https://www.notion.so/2ffdf8d88d8c80a19dffc7cb410a21ad)
-- **The 1-Page Marketing Plan** — Allan Dib · [Notion](https://www.notion.so/2ffdf8d88d8c80e3a9ccd3102473ff66)
-- **The 5 Types of Wealth** — Sahil Bloom · [Notion](https://www.notion.so/2ffdf8d88d8c80dc9000e4bf28133ebc)
-- **The Anthology of Balaji** — Eric Jorgenson · [Notion](https://www.notion.so/2ffdf8d88d8c805aac9dfc4176023fa2)
-- **The Art of the Good Life** — Rolf Dobelli · [Notion](https://www.notion.so/2ffdf8d88d8c8032ae81c2265dcf5b73)
-- **The Art of Thinking Clearly** — Rolf Dobelli · [Notion](https://www.notion.so/2ffdf8d88d8c8098b7a7e6799e6b2edc)
-- **The Book of Elon** — Eric Jorgenson · [Notion](https://www.notion.so/2ffdf8d88d8c80889adaf8e910d353f0)
-- **The Brain Audit** — Sean D'Souza · [Notion](https://www.notion.so/2ffdf8d88d8c80839168dcfb98a2ebca)
-- **The Comfort Book** — Matt Haig · [Notion](https://www.notion.so/2ffdf8d88d8c8091b748ce93fe9d94cb)
-- **The Let Them Theory** — Mel Robbins · [Notion](https://www.notion.so/2ffdf8d88d8c80179cc7d4106ce3c6fd)
-- **The Little Book of Stoicism** — Jonas Salzgeber · [Notion](https://www.notion.so/2ffdf8d88d8c80ffbbdfea628b932ff2)
-- **The PARA Method** — Tiago Forte · [Notion](https://www.notion.so/2ffdf8d88d8c805f8c8bf1a4801300e4)
-- **The Science of Getting Rich** — Wallace D. Wattles · [Notion](https://www.notion.so/2ffdf8d88d8c80d0a955d40c3293a441)
-- **The Unfair Advantage** — Ash Ali · [Notion](https://www.notion.so/2ffdf8d88d8c803895a6e45f4a33023a)
-- **The Wealth Money Can't Buy** — Robin Sharma · [Notion](https://www.notion.so/2ffdf8d88d8c8055b7e4dd006c1c2b9c)
-- **Think Faster, Talk Smarter ***** — Matt Abrahams · [Notion](https://www.notion.so/333df8d88d8c802bafe7c768436978bb)
-- **This is Lean** — Niklas Modig · [Notion](https://www.notion.so/2ffdf8d88d8c80d6aa81ecc015eb40ad)
-- **This Is Marketing** — Seth Godin · [Notion](https://www.notion.so/2ffdf8d88d8c8072b29ac09afac0d31b)
-- **This Is Strategy** — Seth Godin · [Notion](https://www.notion.so/2ffdf8d88d8c803d8eaccf1def6272f3)
-- **To-Do List Formula** — Damon Zahariades · [Notion](https://www.notion.so/2ffdf8d88d8c809ea935e35011e9c79b)
-- **Tools Of Titans** — Timothy Ferriss · [Notion](https://www.notion.so/2ffdf8d88d8c80f6998cd6f1be2c44a4)
-- **When to Rob a Bank** — Steven D. Levitt · [Notion](https://www.notion.so/2ffdf8d88d8c8088a7bacf05baace01c)
-- **Why Has Nobody Told Me This Before?** — Dr. Julie Smith · [Notion](https://www.notion.so/2ffdf8d88d8c80ad9be2d673c32ac70c)
+- **$100M Leads** — Alex Hormozi · #Business #Marketing · [Notion](https://www.notion.so/2ffdf8d88d8c80caa1ddc059b13b097e)
+- **$100M Lost Chapters** — Alex Hormozi · #Business #Sales · [Notion](https://www.notion.so/2ffdf8d88d8c8042b469f902c2ec8e06)
+- **$100M Offers** — Alex Hormozi · #Business #Marketing · [Notion](https://www.notion.so/2ffdf8d88d8c80308205f2d892fb8039)
+- **$100M Offers Money Models** — Alex Hormozi · #Business #ValueEquation #ProductDesign · [Notion](https://www.notion.so/3e6df8d88d8c80abab9cffd40909ba2d)
+- **100 Ways to Improve Your Writing** — Gary Provost · #Writing #Communication · [Notion](https://www.notion.so/2ffdf8d88d8c80138c31ea6d6a047854)
+- **A Calendar of Wisdom** — Leo Tolstoy · #Productivity #Philosophy · [Notion](https://www.notion.so/2ffdf8d88d8c8008a5b4f72ed4c12b4e)
+- **AI Can't Write But You Can** — Tom Albrighton · #Writing #AI · [Notion](https://www.notion.so/2ffdf8d88d8c8041980dd72196aa6d64)
+- **Beyond Thoughts** — Joseph Nguyen · #Philosophy #MentalHealth · [Notion](https://www.notion.so/2ffdf8d88d8c80278f0dcf830443699b)
+- **Boundaries = Freedom** — Joseph Nguyen · #Boundaries #MentalHealth · [Notion](https://www.notion.so/2ffdf8d88d8c806a9ad1f4e175b42a69)
+- **Company of One** — Paul Jarvis · #Entrepreneurship #Minimalism · [Notion](https://www.notion.so/2ffdf8d88d8c800da423fed7eb90fb37)
+- **Company of One (TH)** — Paul Jarvis · #ThaiEdit #Business #Entrepreneurship · [Notion](https://www.notion.so/2ffdf8d88d8c8034a604fb0fb5ae4c79)
+- **Copywrong to Copywriter** — Tait Ischia · #Copywriting #Communication · [Notion](https://www.notion.so/2ffdf8d88d8c807994dcfc0f8ee4a71f)
+- **Dokkōdō** — Miyamoto Musashi · #Strategy #Philosophy · [Notion](https://www.notion.so/2ffdf8d88d8c80b6a1c9c367773f8149)
+- **Everybody Writes** — Ann Handley · #Writing #ContentMarketing · [Notion](https://www.notion.so/2ffdf8d88d8c8024a7d4da1a7446fe73)
+- **Focus on What Matters** — Darius Foroux · #Productivity #Minimalism · [Notion](https://www.notion.so/2ffdf8d88d8c806a8282e9adafd981b8)
+- **Growth Hacker Marketing** — Ryan Holiday · #Marketing #Growth · [Notion](https://www.notion.so/2ffdf8d88d8c8077a9e6ef44737c8502)
+- **HBR Guide to Generative AI** — Elisa Farri · #Business #AI · [Notion](https://www.notion.so/2ffdf8d88d8c8026953ed357f4520e2b)
+- **Lean Marketing** — Allan Dib · #Marketing #Growth · [Notion](https://www.notion.so/2ffdf8d88d8c80fe8a6bd58f225b9adf)
+- **Learn Like a Pro** — Barbara Oakley · #Learning #Neuroscience #SkillBuilding · [Notion](https://www.notion.so/2ffdf8d88d8c80d6a13ec2f6a02d32a5)
+- **Manifest** — Roxie Nafousi · #Growth #Mindset · [Notion](https://www.notion.so/2ffdf8d88d8c80a49f26fae9021b6224)
+- **Marketing Made Simple** — Donald Miller · #Marketing · [Notion](https://www.notion.so/2ffdf8d88d8c8097abaef998a0af8031)
+- **Million Dollar Weekend** — Noah Kagan · #Entrepreneurship #Productivity · [Notion](https://www.notion.so/2ffdf8d88d8c806c9050ce26898caeed)
+- **Mini Book Model** — Chris Stanley · #Writing · [Notion](https://www.notion.so/2ffdf8d88d8c80f4a73adab69bea1985)
+- **Negotiation Made Simple** — John Lowry · #Business #Negotiation · [Notion](https://www.notion.so/2ffdf8d88d8c80e788c4c9a584fc208a)
+- **One Plus One Equals Three** — Dave Trott · #Creativity #Storytelling · [Notion](https://www.notion.so/2ffdf8d88d8c805293abf8c8c4b8a3c7)
+- **Reasons to Stay Alive** — Matt Haig · #Biography #MentalHealth · [Notion](https://www.notion.so/2ffdf8d88d8c80f49d46e128ac011ed5)
+- **Reinvent Yourself At Any Age** — Patricia del Valle · #Growth · [Notion](https://www.notion.so/2ffdf8d88d8c80e883e6fa17af8d721e)
+- **Remote** — Jason Fried · #Management · [Notion](https://www.notion.so/2ffdf8d88d8c80689c10cd4cc82040c1)
+- **Rules for a Knight** — Ethan Hawke · #Philosophy · [Notion](https://www.notion.so/2ffdf8d88d8c803cbd24f97bf8e6a861)
+- **Seven Brief Lessons on Physics** — Carlo Rovelli · #Science · [Notion](https://www.notion.so/2ffdf8d88d8c80bc8134d95fd337f0a1)
+- **Simple Marketing For Smart People** — Billy Broas · #Marketing #Communication · [Notion](https://www.notion.so/2ffdf8d88d8c80f39611db4007c1c144)
+- **Stoicism for New Life** — Michael Whiteclear · #Stoicism #Philosophy · [Notion](https://www.notion.so/2ffdf8d88d8c808d8469fe915c041ad2)
+- **Stop Reading the News** — Rolf Dobelli · #Focus #MentalHealth · [Notion](https://www.notion.so/2ffdf8d88d8c805fb0e7e0bbef81ce19)
+- **Suddenly Talented** — Sean D'Souza · #SkillBuilding #Learning · [Notion](https://www.notion.so/2ffdf8d88d8c8017987bf535953e2a9d)
+- **Surrounded by Idiots** — Thomas Erikson · #Communication #Psychology · [Notion](https://www.notion.so/2ffdf8d88d8c80a19dffc7cb410a21ad)
+- **The 1-Page Marketing Plan** — Allan Dib · #Strategy #Marketing · [Notion](https://www.notion.so/2ffdf8d88d8c80e3a9ccd3102473ff66)
+- **The 5 Types of Wealth** — Sahil Bloom · #Wealth #Lifestyle · [Notion](https://www.notion.so/2ffdf8d88d8c80dc9000e4bf28133ebc)
+- **The Anthology of Balaji** — Eric Jorgenson · #Tech #Future · [Notion](https://www.notion.so/2ffdf8d88d8c805aac9dfc4176023fa2)
+- **The Art of the Good Life** — Rolf Dobelli · #Philosophy #CriticalThinking · [Notion](https://www.notion.so/2ffdf8d88d8c8032ae81c2265dcf5b73)
+- **The Art of Thinking Clearly** — Rolf Dobelli · #CriticalThinking · [Notion](https://www.notion.so/2ffdf8d88d8c8098b7a7e6799e6b2edc)
+- **The Book of Elon** — Eric Jorgenson · #Mindset #Strategy · [Notion](https://www.notion.so/2ffdf8d88d8c80889adaf8e910d353f0)
+- **The Brain Audit** — Sean D'Souza · #Marketing #Psychology · [Notion](https://www.notion.so/2ffdf8d88d8c80839168dcfb98a2ebca)
+- **The Comfort Book** — Matt Haig · #MentalHealth · [Notion](https://www.notion.so/2ffdf8d88d8c8091b748ce93fe9d94cb)
+- **The Let Them Theory** — Mel Robbins · #Mindfulness #Mindset · [Notion](https://www.notion.so/2ffdf8d88d8c80179cc7d4106ce3c6fd)
+- **The Little Book of Stoicism** — Jonas Salzgeber · #Stoicism #Philosophy · [Notion](https://www.notion.so/2ffdf8d88d8c80ffbbdfea628b932ff2)
+- **The PARA Method** — Tiago Forte · #Business #PKM · [Notion](https://www.notion.so/2ffdf8d88d8c805f8c8bf1a4801300e4)
+- **The Science of Getting Rich** — Wallace D. Wattles · #Wealth #Mindset · [Notion](https://www.notion.so/2ffdf8d88d8c80d0a955d40c3293a441)
+- **The Unfair Advantage** — Ash Ali · #Entrepreneurship #Mindset · [Notion](https://www.notion.so/2ffdf8d88d8c803895a6e45f4a33023a)
+- **The Wealth Money Can't Buy** — Robin Sharma · #Growth #Philosophy · [Notion](https://www.notion.so/2ffdf8d88d8c8055b7e4dd006c1c2b9c)
+- **Think Faster, Talk Smarter ***** — Matt Abrahams · #Communication #DecisionMaking #CriticalThinking · [Notion](https://www.notion.so/333df8d88d8c802bafe7c768436978bb)
+- **This is Lean** — Niklas Modig · #Productivity #Management · [Notion](https://www.notion.so/2ffdf8d88d8c80d6aa81ecc015eb40ad)
+- **This Is Marketing** — Seth Godin · #Marketing #Philosophy · [Notion](https://www.notion.so/2ffdf8d88d8c8072b29ac09afac0d31b)
+- **This Is Strategy** — Seth Godin · #Strategy #Business · [Notion](https://www.notion.so/2ffdf8d88d8c803d8eaccf1def6272f3)
+- **To-Do List Formula** — Damon Zahariades · #Productivity · [Notion](https://www.notion.so/2ffdf8d88d8c809ea935e35011e9c79b)
+- **Tools Of Titans** — Timothy Ferriss · #Communication #Growth · [Notion](https://www.notion.so/2ffdf8d88d8c80f6998cd6f1be2c44a4)
+- **When to Rob a Bank** — Steven D. Levitt · #Economics #CriticalThinking · [Notion](https://www.notion.so/2ffdf8d88d8c8088a7bacf05baace01c)
+- **Why Has Nobody Told Me This Before?** — Dr. Julie Smith · #Tech #Psychology · [Notion](https://www.notion.so/2ffdf8d88d8c80ad9be2d673c32ac70c)
 
-### 🟠 G.3 (120)
+### 🟠 G.3 (121)
 
-- **12 Rules for Life** — Jordan B. Peterson · [Notion](https://www.notion.so/2ffdf8d88d8c80369ab8f4ef875bfd98)
-- **21 Lessons for the 21st Century** — Yuval Noah Harari · [Notion](https://www.notion.so/2ffdf8d88d8c80ca9fdefdba58d865f4)
-- **7 Powers** — Hamilton Helmer · [Notion](https://www.notion.so/2ffdf8d88d8c80ef8191cf91c88f1873)
-- **Alexander Hamilton** — Ron Chernow · [Notion](https://www.notion.so/2ffdf8d88d8c80bd837efb4383e4f2ec)
-- **Algorithms to Live By** — Brian Christian · [Notion](https://www.notion.so/2ffdf8d88d8c80dc98c9c7345c9f1188)
-- **Benjamin Franklin** — Walter Isaacson · [Notion](https://www.notion.so/2ffdf8d88d8c8022992ff44543ac3382)
-- **Bird by Bird** — Anne Lamott · [Notion](https://www.notion.so/2ffdf8d88d8c8031b4b5f6160e3e389f)
-- **Blue Ocean Strategy** — W. Chan Kim · [Notion](https://www.notion.so/2ffdf8d88d8c80439a8dc7d2b0c3c950)
-- **Building a Second Brain** — Tiago Forte · [Notion](https://www.notion.so/2ffdf8d88d8c80fd85d0c58d49c0df96)
-- **Building a StoryBrand 2.0** — Donald Miller · [Notion](https://www.notion.so/2ffdf8d88d8c80dda7a0ce7b664a04b1)
-- **Built to Last** — Jim Collins · [Notion](https://www.notion.so/2ffdf8d88d8c8076a8adfd233248e5d0)
-- **Can't Hurt Me** — David Goggins · [Notion](https://www.notion.so/2ffdf8d88d8c8064a21bcaa95e4522bc)
-- **Chatter** — Ethan Kross · [Notion](https://www.notion.so/2ffdf8d88d8c806697c4f74cd6019d8b)
-- **Churchill** — Andrew Roberts · [Notion](https://www.notion.so/2ffdf8d88d8c805291bacb1a633912ab)
-- **Click** — John Zeratsky · [Notion](https://www.notion.so/2ffdf8d88d8c80dea62bc9c170ddbd7e)
-- **Competition Demystified** — Bruce Greenwald · [Notion](https://www.notion.so/2ffdf8d88d8c8016bef6df3302def324)
-- **Contagious** — Jonah Berger · [Notion](https://www.notion.so/2ffdf8d88d8c8064b58cfa2524ef7c1e)
-- **Courage Is Calling** — Ryan Holiday · [Notion](https://www.notion.so/2ffdf8d88d8c805a9bc9e16f042f4dbd)
-- **Creativity Inc.** — Ed Catmull · [Notion](https://www.notion.so/2ffdf8d88d8c802f81c2cf28eab8f7de)
-- **Crossing the Chasm** — Geoffrey Moore · [Notion](https://www.notion.so/2ffdf8d88d8c8038a6d2ca7e7ef7f461)
-- **David and Goliath** — Malcolm Gladwell · [Notion](https://www.notion.so/2ffdf8d88d8c8076a0d2d5568e413f0d)
-- **Die With Zero** — Bill Perkins · [Notion](https://www.notion.so/2ffdf8d88d8c80308c58e495d5ff4da8)
-- **Digital Minimalism** — Cal Newport · [Notion](https://www.notion.so/2ffdf8d88d8c80e7baf2fa17c3810579)
-- **Discipline Is Destiny** — Ryan Holiday · [Notion](https://www.notion.so/2ffdf8d88d8c80b1bf53c52767604ac7)
-- **Dollars and Sense** — Dan Ariely · [Notion](https://www.notion.so/2ffdf8d88d8c80bc8e13ede63bca9d89)
-- **Don't Make Me Think** — Steve Krug · [Notion](https://www.notion.so/2ffdf8d88d8c80aa9399c141eedd6ccc)
-- **Effortless** — Greg Mckeown · [Notion](https://www.notion.so/2ffdf8d88d8c80ac98b4c66f95fa4e71)
-- **Einstein** — Walter Isaacson · [Notion](https://www.notion.so/2ffdf8d88d8c8004b85addb8d42f0169)
-- **Elon Musk** — Walter Isaacson · [Notion](https://www.notion.so/2ffdf8d88d8c803284add153b25ef0e2)
-- **Endless Customers** — Marcus Sheridan · [Notion](https://www.notion.so/2ffdf8d88d8c8086b40be3f988e70eaa)
-- **Everything Is F*cked** — Mark Manson · [Notion](https://www.notion.so/2ffdf8d88d8c80849591c20505c7ff33)
-- **Factfulness** — Hans Rosling · [Notion](https://www.notion.so/2ffdf8d88d8c80469d3debd0aede7f95)
-- **Freakonomics** — Steven D. Levitt · [Notion](https://www.notion.so/2ffdf8d88d8c80f39453ed3636450008)
-- **Give and Take** — Adam Grant · [Notion](https://www.notion.so/2ffdf8d88d8c8040820fe8a26070c5a2)
-- **Good Strategy Bad Strategy** — Richard Rumelt · [Notion](https://www.notion.so/2ffdf8d88d8c8093a40ec2abe935ac4d)
-- **Good to Great** — Jim Collins · [Notion](https://www.notion.so/2ffdf8d88d8c80e3acc6cd80a32bd207)
-- **Grant** — Ron Chernow · [Notion](https://www.notion.so/2ffdf8d88d8c80cda21cef5102733847)
-- **Great by Choice** — Jim Collins · [Notion](https://www.notion.so/2ffdf8d88d8c8067b5c5e04a087c3c84)
-- **Guns Germs and Steel** — Jared Diamond · [Notion](https://www.notion.so/2ffdf8d88d8c808fab06d9fa3bf5e796)
-- **Happy Sexy Millionaire** — Steven Bartlett · [Notion](https://www.notion.so/2ffdf8d88d8c80c48e97c87f328a5205)
-- **Hidden Potential** — Adam Grant · [Notion](https://www.notion.so/2ffdf8d88d8c808593c3f6521faf356e)
-- **High Output Management** — Andrew Grove · [Notion](https://www.notion.so/2ffdf8d88d8c80a0b2cdea69d79f825a)
-- **Homo Deus** — Yuval Noah Harari · [Notion](https://www.notion.so/2ffdf8d88d8c809cabf9c84abcc28ea1)
-- **How to Fail at Almost Everything...** — Scott Adams · [Notion](https://www.notion.so/2ffdf8d88d8c8009a67ce658347afc3d)
-- **How to Take Smart Notes** — Sönke Ahrens · [Notion](https://www.notion.so/2ffdf8d88d8c802abf3ef5b7d7c93eb4)
-- **How to Win Friends...** — Dale Carnegie · [Notion](https://www.notion.so/2ffdf8d88d8c80409780ca36f73d2b7e)
-- **Indistractable** — Nir Eyal · [Notion](https://www.notion.so/2ffdf8d88d8c8034b326ef90bb5ff251)
-- **Influence** — Robert Cialdini · [Notion](https://www.notion.so/2ffdf8d88d8c8037be4aeeefd15aae68)
-- **Leadership** — Doris Kearns Goodwin · [Notion](https://www.notion.so/2ffdf8d88d8c802ea5ebf046448717cb)
-- **Leonardo da Vinci** — Walter Isaacson · [Notion](https://www.notion.so/2ffdf8d88d8c80d7b288cb0ae46d762f)
-- **Made to Stick** — Chip Heath · [Notion](https://www.notion.so/2ffdf8d88d8c80b6b14af7faa16b2328)
-- **Make Time** — Jake Knapp · [Notion](https://www.notion.so/2ffdf8d88d8c80ac8cf8e75fd565c688)
-- **Man's Search for Meaning** — Viktor E. Frankl · [Notion](https://www.notion.so/2ffdf8d88d8c80ebbff4d40455cb4381)
-- **Marcus Aurelius: The Stoic Emperor** — Donald Robertson · [Notion](https://www.notion.so/2ffdf8d88d8c80f29940c8d95e097e13)
-- **Mastery** — Robert Greene · [Notion](https://www.notion.so/2ffdf8d88d8c80d9ab40f72b1c912e3d)
-- **Measure What Matters** — John Doerr · [Notion](https://www.notion.so/2ffdf8d88d8c8092b6a9e7f895f10856)
-- **Misbehaving** — Richard Thaler · [Notion](https://www.notion.so/2ffdf8d88d8c8077b695ecb74d77db62)
-- **Napoleon** — Andrew Roberts · [Notion](https://www.notion.so/2ffdf8d88d8c801a8699fabe89f566cf)
-- **Never Split the Difference** — Chris Voss · [Notion](https://www.notion.so/2ffdf8d88d8c80158674fc70eb1845c2)
-- **No Rules Rules** — Reed Hastings · [Notion](https://www.notion.so/2ffdf8d88d8c8029bbd3cc64d01f7cea)
-- **Nudge** — Richard Thaler · [Notion](https://www.notion.so/2ffdf8d88d8c803dafd6d8422cfdf823)
-- **Only the Paranoid Survive** — Andrew Grove · [Notion](https://www.notion.so/2ffdf8d88d8c8001981be6f52b293417)
-- **Originals** — Adam Grant · [Notion](https://www.notion.so/2ffdf8d88d8c803e9658fac3d1cba1a3)
-- **Outliers** — Malcolm Gladwell · [Notion](https://www.notion.so/2ffdf8d88d8c80068ebbdea95ac072e3)
-- **Peak Mind** — Amishi P. Jha · [Notion](https://www.notion.so/2ffdf8d88d8c8059a693fae125ae8400)
-- **Playing to Win** — A.G. Lafley · [Notion](https://www.notion.so/2ffdf8d88d8c806ab8b6db326bedfdb9)
-- **Pre-Suasion** — Robert Cialdini · [Notion](https://www.notion.so/2ffdf8d88d8c80afb23cccfd3b3ebd07)
-- **Predictably Irrational** — Dan Ariely · [Notion](https://www.notion.so/2ffdf8d88d8c80c0b842c7a5ab630f64)
-- **Principles** — Ray Dalio · [Notion](https://www.notion.so/2ffdf8d88d8c80c4b5aaf1e1360918fc)
-- **Purpose & Profit** — Dan Koe · [Notion](https://www.notion.so/2ffdf8d88d8c8049a459d6775bf1dbd8)
-- **Range** — David J. Epstein · [Notion](https://www.notion.so/2ffdf8d88d8c8050bf52de336591c82d)
-- **Right Thing Right Now** — Ryan Holiday · [Notion](https://www.notion.so/2ffdf8d88d8c80438b21d1598fe90513)
-- **Sapiens** — Yuval Noah Harari · [Notion](https://www.notion.so/2ffdf8d88d8c8055b68ed71c48dafb43)
-- **Setting the Table** — Danny Meyer · [Notion](https://www.notion.so/2ffdf8d88d8c80b885c5d2f3921960a1)
-- **Shoe Dog** — Phil Knight · [Notion](https://www.notion.so/2ffdf8d88d8c806e85faed78054929cb)
-- **Slow Productivity** — Cal Newport · [Notion](https://www.notion.so/2ffdf8d88d8c8005981dcc8ce8e2cb95)
-- **So Good They Can't Ignore You** — Cal Newport · [Notion](https://www.notion.so/2ffdf8d88d8c8037a4fdc9deca59539d)
-- **Sprint** — Jake Knapp · [Notion](https://www.notion.so/2ffdf8d88d8c80b2a63cdf6c283f14a6)
-- **Steve Jobs** — Walter Isaacson · [Notion](https://www.notion.so/2ffdf8d88d8c80438d7de9ca7620e7bd)
-- **Stillness Is the Key** — Ryan Holiday · [Notion](https://www.notion.so/2ffdf8d88d8c80d0940efedb6d9c3506)
-- **Super Thinking** — Gabriel Weinberg · [Notion](https://www.notion.so/2ffdf8d88d8c80989865f4d3bf1870df)
-- **Superfreakonomics** — Steven D. Levitt · [Notion](https://www.notion.so/2ffdf8d88d8c80bb980cdc8086f83518)
-- **Switch** — Chip Heath · [Notion](https://www.notion.so/2ffdf8d88d8c800abf69eb770cb04ffd)
-- **Talking to Strangers** — Malcolm Gladwell · [Notion](https://www.notion.so/2ffdf8d88d8c8017adbfd6d865e789a7)
-- **Team of Rivals** — Doris Kearns Goodwin · [Notion](https://www.notion.so/2ffdf8d88d8c80c2b3fbd09fb9846e80)
-- **The 48 Laws of Power** — Robert Greene · [Notion](https://www.notion.so/2ffdf8d88d8c808ca363f5b14974610e)
-- **The Art of Spending Money** — Morgan Housel · [Notion](https://www.notion.so/2ffdf8d88d8c8014a2aaf77350291fb2)
-- **The Catalyst** — Jonah Berger · [Notion](https://www.notion.so/2ffdf8d88d8c8058a6eceb5ca443778b)
-- **The Compound Effect** — Darren Hardy · [Notion](https://www.notion.so/2ffdf8d88d8c80fba4cec3c7cec50e63)
-- **The Creative Act** — Rick Rubin · [Notion](https://www.notion.so/2ffdf8d88d8c80d68197d18c6bf6152d)
-- **The Crux** — Richard Rumelt · [Notion](https://www.notion.so/2ffdf8d88d8c809e86d1fb4ae27cf2c2)
-- **The Design of Everyday Things** — Don Norman · [Notion](https://www.notion.so/2ffdf8d88d8c80ee9bcaca095fddd1a3)
-- **The Diary of a CEO** — Steven Bartlett · [Notion](https://www.notion.so/2ffdf8d88d8c805882b1cc3decc1c090)
-- **The Hard Thing About Hard Things** — Ben Horowitz · [Notion](https://www.notion.so/2ffdf8d88d8c80d1b5ded2522432bae4)
-- **The Innovator's Dilemma** — Clayton Christensen · [Notion](https://www.notion.so/2ffdf8d88d8c80e9a728d54cfa626818)
-- **The Laws of Creativity** — Joey Cofone · [Notion](https://www.notion.so/2ffdf8d88d8c80bd9735cd23df165929)
-- **The Laws of Human Nature** — Robert Greene · [Notion](https://www.notion.so/2ffdf8d88d8c808c92fbd98396616bee)
-- **The Lean Startup** — Eric Ries · [Notion](https://www.notion.so/2ffdf8d88d8c80149846deea1df6a629)
-- **The One Thing** — Gary Keller · [Notion](https://www.notion.so/2ffdf8d88d8c80a4a2c6d1cb9c161b4d)
-- **The One Thing (TH)** — Gary Keller · [Notion](https://www.notion.so/2ffdf8d88d8c801c8925d3ae063cc342)
-- **The Paradox of Choice** — Barry Schwartz · [Notion](https://www.notion.so/2ffdf8d88d8c804fbecef14a90a3b151)
-- **The Subtle Art of Not Giving a F*ck** — Mark Manson · [Notion](https://www.notion.so/2ffdf8d88d8c803eb2b2c1be07f30a69)
-- **The Tipping Point** — Malcolm Gladwell · [Notion](https://www.notion.so/2ffdf8d88d8c8039900ae93453d00700)
-- **The Upside of Irrationality** — Dan Ariely · [Notion](https://www.notion.so/2ffdf8d88d8c80fa95b5d91548a96aaa)
-- **They Ask You Answer** — Marcus Sheridan · [Notion](https://www.notion.so/2ffdf8d88d8c80059999f23455d8822a)
-- **Think Again** — Adam Grant · [Notion](https://www.notion.so/2ffdf8d88d8c8014a98ec36d5276424a)
-- **Think Like a Freak** — Steven D. Levitt · [Notion](https://www.notion.so/2ffdf8d88d8c80f7bc42e230868e6233)
-- **Thinking in Bets** — Annie Duke · [Notion](https://www.notion.so/2ffdf8d88d8c802cbccbc42fbe6d3041)
-- **Titan** — Ron Chernow · [Notion](https://www.notion.so/2ffdf8d88d8c80908e61f0be920ae6f1)
-- **Together** — Vivek Murthy · [Notion](https://www.notion.so/2ffdf8d88d8c80b1a13cfdeac429233e)
-- **Trillion Dollar Coach** — Eric Schmidt · [Notion](https://www.notion.so/2ffdf8d88d8c80ecb6ceed477bb21d7b)
-- **Understanding Michael Porter** — Joan Magretta · [Notion](https://www.notion.so/2ffdf8d88d8c8004add0d39b4f7862a9)
-- **Unreasonable Hospitality** — Will Guidara · [Notion](https://www.notion.so/2ffdf8d88d8c8030a42cfdc93b43aeab)
-- **Washington** — Ron Chernow · [Notion](https://www.notion.so/2ffdf8d88d8c80128a5ae885a9d924f3)
-- **Why Nations Fail** — Daron Acemoglu · [Notion](https://www.notion.so/2ffdf8d88d8c8071bfa2d07f1fca1235)
-- **Wisdom Takes Work** — Ryan Holiday · [Notion](https://www.notion.so/2ffdf8d88d8c8084a288e9ba47f9faa6)
-- **Writing to Learn** — William Zinsser · [Notion](https://www.notion.so/2ffdf8d88d8c809c9eb1f21579358264)
-- **Your Money or Your Life** — Vicki Robin · [Notion](https://www.notion.so/2ffdf8d88d8c80128ebdd075a620c1b7)
-- **Your Next Five Moves** — Patrick Bet-David · [Notion](https://www.notion.so/2ffdf8d88d8c8003ad5af9c3cc696315)
-- **Zero to One** — Peter Thiel · [Notion](https://www.notion.so/2ffdf8d88d8c8033b7ecc240571433e6)
+- **12 Rules for Life** — Jordan B. Peterson · #Business #Psychology · [Notion](https://www.notion.so/2ffdf8d88d8c80369ab8f4ef875bfd98)
+- **21 Lessons for the 21st Century** — Yuval Noah Harari · #History #Future · [Notion](https://www.notion.so/2ffdf8d88d8c80ca9fdefdba58d865f4)
+- **7 Powers** — Hamilton Helmer · #Strategy #Business · [Notion](https://www.notion.so/2ffdf8d88d8c80ef8191cf91c88f1873)
+- **Alexander Hamilton** — Ron Chernow · #Biography #History · [Notion](https://www.notion.so/2ffdf8d88d8c80bd837efb4383e4f2ec)
+- **Algorithms to Live By** — Brian Christian · #Tech #DecisionMaking · [Notion](https://www.notion.so/2ffdf8d88d8c80dc98c9c7345c9f1188)
+- **Benjamin Franklin** — Walter Isaacson · #Biography #History · [Notion](https://www.notion.so/2ffdf8d88d8c8022992ff44543ac3382)
+- **Bird by Bird** — Anne Lamott · #Writing #Creativity · [Notion](https://www.notion.so/2ffdf8d88d8c8031b4b5f6160e3e389f)
+- **Blue Ocean Strategy** — W. Chan Kim · #Strategy #Business · [Notion](https://www.notion.so/2ffdf8d88d8c80439a8dc7d2b0c3c950)
+- **Building a Second Brain** — Tiago Forte · #Notetaking #PKM · [Notion](https://www.notion.so/2ffdf8d88d8c80fd85d0c58d49c0df96)
+- **Building a StoryBrand 2.0** — Donald Miller · #Marketing #Storytelling · [Notion](https://www.notion.so/2ffdf8d88d8c80dda7a0ce7b664a04b1)
+- **Built to Last** — Jim Collins · #Management #Business · [Notion](https://www.notion.so/2ffdf8d88d8c8076a8adfd233248e5d0)
+- **Can't Hurt Me** — David Goggins · #Resilience #Mindset · [Notion](https://www.notion.so/2ffdf8d88d8c8064a21bcaa95e4522bc)
+- **Chatter** — Ethan Kross · #SelfTalk #Psychology · [Notion](https://www.notion.so/2ffdf8d88d8c806697c4f74cd6019d8b)
+- **Churchill** — Andrew Roberts · #History #Biography · [Notion](https://www.notion.so/2ffdf8d88d8c805291bacb1a633912ab)
+- **Click** — John Zeratsky · #IdeaGeneration #Management · [Notion](https://www.notion.so/2ffdf8d88d8c80dea62bc9c170ddbd7e)
+- **Competition Demystified** — Bruce Greenwald · #Strategy #Economics · [Notion](https://www.notion.so/2ffdf8d88d8c8016bef6df3302def324)
+- **Contagious** — Jonah Berger · #Marketing #Psychology · [Notion](https://www.notion.so/2ffdf8d88d8c8064b58cfa2524ef7c1e)
+- **Courage Is Calling** — Ryan Holiday · #Stoicism #Mindset · [Notion](https://www.notion.so/2ffdf8d88d8c805a9bc9e16f042f4dbd)
+- **Creativity Inc.** — Ed Catmull · #Creativity #History · [Notion](https://www.notion.so/2ffdf8d88d8c802f81c2cf28eab8f7de)
+- **Crossing the Chasm** — Geoffrey Moore · #Marketing #Tech · [Notion](https://www.notion.so/2ffdf8d88d8c8038a6d2ca7e7ef7f461)
+- **David and Goliath** — Malcolm Gladwell · #Strategy #Psychology · [Notion](https://www.notion.so/2ffdf8d88d8c8076a0d2d5568e413f0d)
+- **Die With Zero** — Bill Perkins · #Finance #Lifestyle · [Notion](https://www.notion.so/2ffdf8d88d8c80308c58e495d5ff4da8)
+- **Digital Minimalism** — Cal Newport · #Focus #DigitalWellbeing · [Notion](https://www.notion.so/2ffdf8d88d8c80e7baf2fa17c3810579)
+- **Discipline Is Destiny** — Ryan Holiday · #Stoicism · [Notion](https://www.notion.so/2ffdf8d88d8c80b1bf53c52767604ac7)
+- **Dollars and Sense** — Dan Ariely · #Finance #Psychology · [Notion](https://www.notion.so/2ffdf8d88d8c80bc8e13ede63bca9d89)
+- **Don't Make Me Think** — Steve Krug · #UXDesign #Tech · [Notion](https://www.notion.so/2ffdf8d88d8c80aa9399c141eedd6ccc)
+- **Effortless** — Greg Mckeown · #Productivity · [Notion](https://www.notion.so/2ffdf8d88d8c80ac98b4c66f95fa4e71)
+- **Einstein** — Walter Isaacson · #Science #Biography · [Notion](https://www.notion.so/2ffdf8d88d8c8004b85addb8d42f0169)
+- **Elon Musk** — Walter Isaacson · #Biography #Tech · [Notion](https://www.notion.so/2ffdf8d88d8c803284add153b25ef0e2)
+- **Endless Customers** — Marcus Sheridan · #Sales #Marketing · [Notion](https://www.notion.so/2ffdf8d88d8c8086b40be3f988e70eaa)
+- **Everything Is F*cked** — Mark Manson · #Philosophy #Growth · [Notion](https://www.notion.so/2ffdf8d88d8c80849591c20505c7ff33)
+- **Factfulness** — Hans Rosling · #Philosophy #Tech · [Notion](https://www.notion.so/2ffdf8d88d8c80469d3debd0aede7f95)
+- **Freakonomics** — Steven D. Levitt · #Economics #CriticalThinking · [Notion](https://www.notion.so/2ffdf8d88d8c80f39453ed3636450008)
+- **Give and Take** — Adam Grant · #Management #Psychology · [Notion](https://www.notion.so/2ffdf8d88d8c8040820fe8a26070c5a2)
+- **Good Strategy Bad Strategy** — Richard Rumelt · #Strategy #CriticalThinking · [Notion](https://www.notion.so/2ffdf8d88d8c8093a40ec2abe935ac4d)
+- **Good to Great** — Jim Collins · #Management #Business · [Notion](https://www.notion.so/2ffdf8d88d8c80e3acc6cd80a32bd207)
+- **Grant** — Ron Chernow · #Biography #History · [Notion](https://www.notion.so/2ffdf8d88d8c80cda21cef5102733847)
+- **Great by Choice** — Jim Collins · #Management #Business · [Notion](https://www.notion.so/2ffdf8d88d8c8067b5c5e04a087c3c84)
+- **Guns Germs and Steel** — Jared Diamond · #History · [Notion](https://www.notion.so/2ffdf8d88d8c808fab06d9fa3bf5e796)
+- **Happy Sexy Millionaire** — Steven Bartlett · #Entrepreneurship #Mindset · [Notion](https://www.notion.so/2ffdf8d88d8c80c48e97c87f328a5205)
+- **Hidden Potential** — Adam Grant · #Growth #Learning · [Notion](https://www.notion.so/2ffdf8d88d8c808593c3f6521faf356e)
+- **High Output Management** — Andrew Grove · #Productivity #Management · [Notion](https://www.notion.so/2ffdf8d88d8c80a0b2cdea69d79f825a)
+- **Homo Deus** — Yuval Noah Harari · #Future #History · [Notion](https://www.notion.so/2ffdf8d88d8c809cabf9c84abcc28ea1)
+- **How Emotions Are Made: The Secret Life of the Brain** — Lisa Feldman Barrett · #Psychology #Neuroscience #Science · [Notion](https://www.notion.so/426df8d88d8c81e99641c0e948421bbc)
+- **How to Fail at Almost Everything...** — Scott Adams · #SystemsThinking #Growth · [Notion](https://www.notion.so/2ffdf8d88d8c8009a67ce658347afc3d)
+- **How to Take Smart Notes** — Sönke Ahrens · #Zettelkasten #PKM · [Notion](https://www.notion.so/2ffdf8d88d8c802abf3ef5b7d7c93eb4)
+- **How to Win Friends...** — Dale Carnegie · #Communication #SocialSkills · [Notion](https://www.notion.so/2ffdf8d88d8c80409780ca36f73d2b7e)
+- **Indistractable** — Nir Eyal · #Focus #Psychology · [Notion](https://www.notion.so/2ffdf8d88d8c8034b326ef90bb5ff251)
+- **Influence** — Robert Cialdini · #Marketing #Persuasion · [Notion](https://www.notion.so/2ffdf8d88d8c8037be4aeeefd15aae68)
+- **Leadership** — Doris Kearns Goodwin · #History #Leadership · [Notion](https://www.notion.so/2ffdf8d88d8c802ea5ebf046448717cb)
+- **Leonardo da Vinci** — Walter Isaacson · #Creativity #Biography · [Notion](https://www.notion.so/2ffdf8d88d8c80d7b288cb0ae46d762f)
+- **Made to Stick** — Chip Heath · #IdeaGeneration #Communication · [Notion](https://www.notion.so/2ffdf8d88d8c80b6b14af7faa16b2328)
+- **Make Time** — Jake Knapp · #Focus #Productivity · [Notion](https://www.notion.so/2ffdf8d88d8c80ac8cf8e75fd565c688)
+- **Man's Search for Meaning** — Viktor E. Frankl · #Philosophy #Psychology · [Notion](https://www.notion.so/2ffdf8d88d8c80ebbff4d40455cb4381)
+- **Marcus Aurelius: The Stoic Emperor** — Donald Robertson · #Biography #History · [Notion](https://www.notion.so/2ffdf8d88d8c80f29940c8d95e097e13)
+- **Mastery** — Robert Greene · #History #SkillBuilding · [Notion](https://www.notion.so/2ffdf8d88d8c80d9ab40f72b1c912e3d)
+- **Measure What Matters** — John Doerr · #Business #Management · [Notion](https://www.notion.so/2ffdf8d88d8c8092b6a9e7f895f10856)
+- **Misbehaving** — Richard Thaler · #Economics #History · [Notion](https://www.notion.so/2ffdf8d88d8c8077b695ecb74d77db62)
+- **Napoleon** — Andrew Roberts · #History #Biography · [Notion](https://www.notion.so/2ffdf8d88d8c801a8699fabe89f566cf)
+- **Never Split the Difference** — Chris Voss · #Negotiation #Psychology · [Notion](https://www.notion.so/2ffdf8d88d8c80158674fc70eb1845c2)
+- **No Rules Rules** — Reed Hastings · #History #Business · [Notion](https://www.notion.so/2ffdf8d88d8c8029bbd3cc64d01f7cea)
+- **Nudge** — Richard Thaler · #Economics #Psychology · [Notion](https://www.notion.so/2ffdf8d88d8c803dafd6d8422cfdf823)
+- **Only the Paranoid Survive** — Andrew Grove · #Strategy #Business · [Notion](https://www.notion.so/2ffdf8d88d8c8001981be6f52b293417)
+- **Originals** — Adam Grant · #Creativity #Growth · [Notion](https://www.notion.so/2ffdf8d88d8c803e9658fac3d1cba1a3)
+- **Outliers** — Malcolm Gladwell · #Sociology #Growth · [Notion](https://www.notion.so/2ffdf8d88d8c80068ebbdea95ac072e3)
+- **Peak Mind** — Amishi P. Jha · #Focus #Neuroscience · [Notion](https://www.notion.so/2ffdf8d88d8c8059a693fae125ae8400)
+- **Playing to Win** — A.G. Lafley · #Strategy #Business · [Notion](https://www.notion.so/2ffdf8d88d8c806ab8b6db326bedfdb9)
+- **Pre-Suasion** — Robert Cialdini · #Marketing #Persuasion · [Notion](https://www.notion.so/2ffdf8d88d8c80afb23cccfd3b3ebd07)
+- **Predictably Irrational** — Dan Ariely · #Economics #Psychology · [Notion](https://www.notion.so/2ffdf8d88d8c80c0b842c7a5ab630f64)
+- **Principles** — Ray Dalio · #Business #Mindset · [Notion](https://www.notion.so/2ffdf8d88d8c80c4b5aaf1e1360918fc)
+- **Purpose & Profit** — Dan Koe · #สร้างสรรค์ #Entrepreneurship #Philosophy · [Notion](https://www.notion.so/2ffdf8d88d8c8049a459d6775bf1dbd8)
+- **Range** — David J. Epstein · #Management #Learning · [Notion](https://www.notion.so/2ffdf8d88d8c8050bf52de336591c82d)
+- **Right Thing Right Now** — Ryan Holiday · #Philosophy #Stoicism · [Notion](https://www.notion.so/2ffdf8d88d8c80438b21d1598fe90513)
+- **Sapiens** — Yuval Noah Harari · #History · [Notion](https://www.notion.so/2ffdf8d88d8c8055b68ed71c48dafb43)
+- **Setting the Table** — Danny Meyer · #Business · [Notion](https://www.notion.so/2ffdf8d88d8c80b885c5d2f3921960a1)
+- **Shoe Dog** — Phil Knight · #Biography #Entrepreneurship · [Notion](https://www.notion.so/2ffdf8d88d8c806e85faed78054929cb)
+- **Slow Productivity** — Cal Newport · #Productivity #Mindset · [Notion](https://www.notion.so/2ffdf8d88d8c8005981dcc8ce8e2cb95)
+- **So Good They Can't Ignore You** — Cal Newport · #Management #SkillBuilding · [Notion](https://www.notion.so/2ffdf8d88d8c8037a4fdc9deca59539d)
+- **Sprint** — Jake Knapp · #Creativity #Business · [Notion](https://www.notion.so/2ffdf8d88d8c80b2a63cdf6c283f14a6)
+- **Steve Jobs** — Walter Isaacson · #Biography #Tech · [Notion](https://www.notion.so/2ffdf8d88d8c80438d7de9ca7620e7bd)
+- **Stillness Is the Key** — Ryan Holiday · #Stoicism #Mindfulness · [Notion](https://www.notion.so/2ffdf8d88d8c80d0940efedb6d9c3506)
+- **Super Thinking** — Gabriel Weinberg · #CriticalThinking #MentalModels · [Notion](https://www.notion.so/2ffdf8d88d8c80989865f4d3bf1870df)
+- **Superfreakonomics** — Steven D. Levitt · #Economics #CriticalThinking · [Notion](https://www.notion.so/2ffdf8d88d8c80bb980cdc8086f83518)
+- **Switch** — Chip Heath · #Growth #Psychology · [Notion](https://www.notion.so/2ffdf8d88d8c800abf69eb770cb04ffd)
+- **Talking to Strangers** — Malcolm Gladwell · #Communication #Psychology · [Notion](https://www.notion.so/2ffdf8d88d8c8017adbfd6d865e789a7)
+- **Team of Rivals** — Doris Kearns Goodwin · #History · [Notion](https://www.notion.so/2ffdf8d88d8c80c2b3fbd09fb9846e80)
+- **The 48 Laws of Power** — Robert Greene · #Business #History · [Notion](https://www.notion.so/2ffdf8d88d8c808ca363f5b14974610e)
+- **The Art of Spending Money** — Morgan Housel · #Finance #Psychology · [Notion](https://www.notion.so/2ffdf8d88d8c8014a2aaf77350291fb2)
+- **The Catalyst** — Jonah Berger · #Growth #Persuasion · [Notion](https://www.notion.so/2ffdf8d88d8c8058a6eceb5ca443778b)
+- **The Compound Effect** — Darren Hardy · #Growth #Productivity · [Notion](https://www.notion.so/2ffdf8d88d8c80fba4cec3c7cec50e63)
+- **The Creative Act** — Rick Rubin · #Creativity #Philosophy · [Notion](https://www.notion.so/2ffdf8d88d8c80d68197d18c6bf6152d)
+- **The Crux** — Richard Rumelt · #Strategy #CriticalThinking · [Notion](https://www.notion.so/2ffdf8d88d8c809e86d1fb4ae27cf2c2)
+- **The Design of Everyday Things** — Don Norman · #Design #Psychology · [Notion](https://www.notion.so/2ffdf8d88d8c80ee9bcaca095fddd1a3)
+- **The Diary of a CEO** — Steven Bartlett · #Business #Leadership · [Notion](https://www.notion.so/2ffdf8d88d8c805882b1cc3decc1c090)
+- **The Hard Thing About Hard Things** — Ben Horowitz · #Management #Entrepreneurship · [Notion](https://www.notion.so/2ffdf8d88d8c80d1b5ded2522432bae4)
+- **The Innovator's Dilemma** — Clayton Christensen · #Creativity #Business · [Notion](https://www.notion.so/2ffdf8d88d8c80e9a728d54cfa626818)
+- **The Laws of Creativity** — Joey Cofone · #Creativity #Mindset · [Notion](https://www.notion.so/2ffdf8d88d8c80bd9735cd23df165929)
+- **The Laws of Human Nature** — Robert Greene · #History #Psychology · [Notion](https://www.notion.so/2ffdf8d88d8c808c92fbd98396616bee)
+- **The Lean Startup** — Eric Ries · #Learning #Business · [Notion](https://www.notion.so/2ffdf8d88d8c80149846deea1df6a629)
+- **The One Thing** — Gary Keller · #Focus #Productivity · [Notion](https://www.notion.so/2ffdf8d88d8c80a4a2c6d1cb9c161b4d)
+- **The One Thing (TH)** — Gary Keller · #Focus #ThaiEdit #Productivity · [Notion](https://www.notion.so/2ffdf8d88d8c801c8925d3ae063cc342)
+- **The Paradox of Choice** — Barry Schwartz · #DecisionMaking #Psychology · [Notion](https://www.notion.so/2ffdf8d88d8c804fbecef14a90a3b151)
+- **The Subtle Art of Not Giving a F*ck** — Mark Manson · #Philosophy #Mindset · [Notion](https://www.notion.so/2ffdf8d88d8c803eb2b2c1be07f30a69)
+- **The Tipping Point** — Malcolm Gladwell · #Future #Sociology · [Notion](https://www.notion.so/2ffdf8d88d8c8039900ae93453d00700)
+- **The Upside of Irrationality** — Dan Ariely · #Economics #Psychology · [Notion](https://www.notion.so/2ffdf8d88d8c80fa95b5d91548a96aaa)
+- **They Ask You Answer** — Marcus Sheridan · #Sales #ContentMarketing · [Notion](https://www.notion.so/2ffdf8d88d8c80059999f23455d8822a)
+- **Think Again** — Adam Grant · #CriticalThinking · [Notion](https://www.notion.so/2ffdf8d88d8c8014a98ec36d5276424a)
+- **Think Like a Freak** — Steven D. Levitt · #Economics #CriticalThinking · [Notion](https://www.notion.so/2ffdf8d88d8c80f7bc42e230868e6233)
+- **Thinking in Bets** — Annie Duke · #Probability #DecisionMaking · [Notion](https://www.notion.so/2ffdf8d88d8c802cbccbc42fbe6d3041)
+- **Titan** — Ron Chernow · #Biography #Business · [Notion](https://www.notion.so/2ffdf8d88d8c80908e61f0be920ae6f1)
+- **Together** — Vivek Murthy · #Communication #MentalHealth · [Notion](https://www.notion.so/2ffdf8d88d8c80b1a13cfdeac429233e)
+- **Trillion Dollar Coach** — Eric Schmidt · #Management #Leadership · [Notion](https://www.notion.so/2ffdf8d88d8c80ecb6ceed477bb21d7b)
+- **Understanding Michael Porter** — Joan Magretta · #Strategy #Business · [Notion](https://www.notion.so/2ffdf8d88d8c8004add0d39b4f7862a9)
+- **Unreasonable Hospitality** — Will Guidara · #Management #Marketing · [Notion](https://www.notion.so/2ffdf8d88d8c8030a42cfdc93b43aeab)
+- **Washington** — Ron Chernow · #Biography #History · [Notion](https://www.notion.so/2ffdf8d88d8c80128a5ae885a9d924f3)
+- **Why Nations Fail** — Daron Acemoglu · #History #Economics · [Notion](https://www.notion.so/2ffdf8d88d8c8071bfa2d07f1fca1235)
+- **Wisdom Takes Work** — Ryan Holiday · #Stoicism · [Notion](https://www.notion.so/2ffdf8d88d8c8084a288e9ba47f9faa6)
+- **Writing to Learn** — William Zinsser · #Writing #Learning · [Notion](https://www.notion.so/2ffdf8d88d8c809c9eb1f21579358264)
+- **Your Money or Your Life** — Vicki Robin · #FIRE #Finance · [Notion](https://www.notion.so/2ffdf8d88d8c80128ebdd075a620c1b7)
+- **Your Next Five Moves** — Patrick Bet-David · #Strategy #Business · [Notion](https://www.notion.so/2ffdf8d88d8c8003ad5af9c3cc696315)
+- **Zero to One** — Peter Thiel · #Future #Business · [Notion](https://www.notion.so/2ffdf8d88d8c8033b7ecc240571433e6)
 
 ### 🔴 Boss (27)
 
-- **A History of Western Philosophy** — Bertrand Russell · [Notion](https://www.notion.so/2ffdf8d88d8c80d89452d876e1609587)
-- **Antifragile** — Nassim Taleb · [Notion](https://www.notion.so/2ffdf8d88d8c80db9ecde1100de2c245)
-- **Capital in the Twenty-First Century** — Thomas Piketty · [Notion](https://www.notion.so/2ffdf8d88d8c80ae9480f1c311708217)
-- **Chip War** — Chris Miller · [Notion](https://www.notion.so/2ffdf8d88d8c8032acc3fe5cc7f91965)
-- **Das Kapital** — Karl Marx · [Notion](https://www.notion.so/2ffdf8d88d8c805db97ccfcb51bf38f2)
-- **Fooled by Randomness** — Nassim Taleb · [Notion](https://www.notion.so/2ffdf8d88d8c80df8298f0921bf12661)
-- **Gödel Escher Bach** — Douglas Hofstadter · [Notion](https://www.notion.so/2ffdf8d88d8c8055b9c0c94b2bf03b8a)
-- **How to Read a Book** — Mortimer J. Adler · [Notion](https://www.notion.so/2ffdf8d88d8c8014b7a3cbbc45f48e29)
-- **Human Compatible** — Stuart Russell · [Notion](https://www.notion.so/2ffdf8d88d8c80b7a7d1e47a47ca9b2f)
-- **Life 3.0** — Max Tegmark · [Notion](https://www.notion.so/2ffdf8d88d8c808d887cf48be0bfdc88)
-- **More Money Than God** — Sebastian Mallaby · [Notion](https://www.notion.so/2ffdf8d88d8c803fa8eff5a4fd0e9934)
-- **Noise** — Daniel Kahneman · [Notion](https://www.notion.so/2ffdf8d88d8c802482d0fc1e039f7074)
-- **Skin in the Game** — Nassim Taleb · [Notion](https://www.notion.so/2ffdf8d88d8c8037ab06e0d585f8615a)
-- **Superintelligence** — Nick Bostrom · [Notion](https://www.notion.so/2ffdf8d88d8c80d99cedd8063b944562)
-- **The Age of AI** — Henry Kissinger · [Notion](https://www.notion.so/2ffdf8d88d8c80af88a4e800c8559987)
-- **The Bed of Procrustes** — Nassim Taleb · [Notion](https://www.notion.so/2ffdf8d88d8c80a292a5f0afc853175b)
-- **The Beginning of Infinity** — David Deutsch · [Notion](https://www.notion.so/2ffdf8d88d8c80a08526e4f0d81d8daa)
-- **The Black Swan** — Nassim Taleb · [Notion](https://www.notion.so/2ffdf8d88d8c80a7bc5deacc35c05724)
-- **The Coming Wave** — Mustafa Suleyman · [Notion](https://www.notion.so/2ffdf8d88d8c80afac3cf84a59a63ca3)
-- **The Critique of Pure Reason** — Immanuel Kant · [Notion](https://www.notion.so/2ffdf8d88d8c80a4b3b3de0bfa44a7ad)
-- **The Experience Machine** — Andy Clark · [Notion](https://www.notion.so/2ffdf8d88d8c80558779e78808364d18)
-- **The Fabric of Reality** — David Deutsch · [Notion](https://www.notion.so/2ffdf8d88d8c807c8cb1d606b7a782cc)
-- **The Goal** — Eliyahu M. Goldratt · [Notion](https://www.notion.so/2ffdf8d88d8c804ea40ace588f4c9f6a)
-- **The Power Broker** — Robert Caro · [Notion](https://www.notion.so/2ffdf8d88d8c809ca260dfaf366398b7)
-- **The Practical Critical Thinking, Logic & Problem Solving Blueprint (10 in 1)** — Charlie J Roth · [Notion](https://www.notion.so/324df8d88d8c809a922bfab4c1efde34)
-- **The Wealth of Nations** — Adam Smith · [Notion](https://www.notion.so/2ffdf8d88d8c80318dfefcf0a1880a6d)
-- **The World for Sale** — Javier Blas · [Notion](https://www.notion.so/2ffdf8d88d8c8041b347fdde2042a20d)
+- **A History of Western Philosophy** — Bertrand Russell · #History #Philosophy · [Notion](https://www.notion.so/2ffdf8d88d8c80d89452d876e1609587)
+- **Antifragile** — Nassim Taleb · #Probability #Philosophy · [Notion](https://www.notion.so/2ffdf8d88d8c80db9ecde1100de2c245)
+- **Capital in the Twenty-First Century** — Thomas Piketty · #Economics · [Notion](https://www.notion.so/2ffdf8d88d8c80ae9480f1c311708217)
+- **Chip War** — Chris Miller · #History #Tech · [Notion](https://www.notion.so/2ffdf8d88d8c8032acc3fe5cc7f91965)
+- **Das Kapital** — Karl Marx · #History #Economics · [Notion](https://www.notion.so/2ffdf8d88d8c805db97ccfcb51bf38f2)
+- **Fooled by Randomness** — Nassim Taleb · #Economics #Probability · [Notion](https://www.notion.so/2ffdf8d88d8c80df8298f0921bf12661)
+- **Gödel Escher Bach** — Douglas Hofstadter · #Creativity #Psychology · [Notion](https://www.notion.so/2ffdf8d88d8c8055b9c0c94b2bf03b8a)
+- **How to Read a Book** — Mortimer J. Adler · #Learning #SkillBuilding · [Notion](https://www.notion.so/2ffdf8d88d8c8014b7a3cbbc45f48e29)
+- **Human Compatible** — Stuart Russell · #AI #Philosophy · [Notion](https://www.notion.so/2ffdf8d88d8c80b7a7d1e47a47ca9b2f)
+- **Life 3.0** — Max Tegmark · #Future #AI · [Notion](https://www.notion.so/2ffdf8d88d8c808d887cf48be0bfdc88)
+- **More Money Than God** — Sebastian Mallaby · #Finance #History · [Notion](https://www.notion.so/2ffdf8d88d8c803fa8eff5a4fd0e9934)
+- **Noise** — Daniel Kahneman · #Statistics #DecisionMaking · [Notion](https://www.notion.so/2ffdf8d88d8c802482d0fc1e039f7074)
+- **Skin in the Game** — Nassim Taleb · #Probability #Philosophy · [Notion](https://www.notion.so/2ffdf8d88d8c8037ab06e0d585f8615a)
+- **Superintelligence** — Nick Bostrom · #Future #AI · [Notion](https://www.notion.so/2ffdf8d88d8c80d99cedd8063b944562)
+- **The Age of AI** — Henry Kissinger · #History #AI · [Notion](https://www.notion.so/2ffdf8d88d8c80af88a4e800c8559987)
+- **The Bed of Procrustes** — Nassim Taleb · #Philosophy #Stoicism · [Notion](https://www.notion.so/2ffdf8d88d8c80a292a5f0afc853175b)
+- **The Beginning of Infinity** — David Deutsch · #Science #Philosophy · [Notion](https://www.notion.so/2ffdf8d88d8c80a08526e4f0d81d8daa)
+- **The Black Swan** — Nassim Taleb · #Probability #Philosophy · [Notion](https://www.notion.so/2ffdf8d88d8c80a7bc5deacc35c05724)
+- **The Coming Wave** — Mustafa Suleyman · #AI #Science · [Notion](https://www.notion.so/2ffdf8d88d8c80afac3cf84a59a63ca3)
+- **The Critique of Pure Reason** — Immanuel Kant · #Philosophy · [Notion](https://www.notion.so/2ffdf8d88d8c80a4b3b3de0bfa44a7ad)
+- **The Experience Machine** — Andy Clark · #Philosophy #Neuroscience · [Notion](https://www.notion.so/2ffdf8d88d8c80558779e78808364d18)
+- **The Fabric of Reality** — David Deutsch · #Science #Philosophy · [Notion](https://www.notion.so/2ffdf8d88d8c807c8cb1d606b7a782cc)
+- **The Goal** — Eliyahu M. Goldratt · #Business · [Notion](https://www.notion.so/2ffdf8d88d8c804ea40ace588f4c9f6a)
+- **The Power Broker** — Robert Caro · #History #Biography · [Notion](https://www.notion.so/2ffdf8d88d8c809ca260dfaf366398b7)
+- **The Practical Critical Thinking, Logic & Problem Solving Blueprint (10 in 1)** — Charlie J Roth · #CriticalThinking #SystemsThinking #HighBattery · [Notion](https://www.notion.so/324df8d88d8c809a922bfab4c1efde34)
+- **The Wealth of Nations** — Adam Smith · #Economics #History · [Notion](https://www.notion.so/2ffdf8d88d8c80318dfefcf0a1880a6d)
+- **The World for Sale** — Javier Blas · #Finance #Economics · [Notion](https://www.notion.so/2ffdf8d88d8c8041b347fdde2042a20d)
+
+### — (2)
+
+- **(untitled)** · [Notion](https://www.notion.so/426df8d88d8c8059971ac95b2b65eb24)
+- **(untitled)** · [Notion](https://www.notion.so/420df8d88d8c80e5983ef164a156843e)
 

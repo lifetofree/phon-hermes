@@ -6,7 +6,7 @@ name: "⚙️ System Core"
 
 # ⚙️ System Core
 
-107 content (103 published, 4 ยังไม่ published)
+108 content (104 published, 4 ยังไม่ published)
 
 ## ✅ Published
 
@@ -113,6 +113,7 @@ name: "⚙️ System Core"
 - [[feedback-loop-closed-system-telemetry-ai|ปล่อยยานขึ้นไปได้ แล้วเราเรียนรู้อะไรจากการเดินท]] — 2026-11-15
 - [[focus-sprint-bounded-output-definition-of-done|ทำงานทั้งวัน แต่ทำไมยังรู้สึกว่าไม่มีอะไรเสร็จ?]] — 2026-11-15
 - [[cognitive-reserve-brain-network-redundancy|สมองมีร่องรอยอัลไซเมอร์ แต่ทำไมบางคนยังไม่มีอากา]] — 2026-11-17
+- [[nvidia-bus-factor-single-point-of-failure|Nvidia ดีดราวหนึ่งในสามในวันเดียว หลังข่าวว่าคนเ]] — 2026-11-24
 
 ## · ยังไม่ published
 

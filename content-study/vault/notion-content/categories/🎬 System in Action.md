@@ -6,7 +6,7 @@ name: "🎬 System in Action"
 
 # 🎬 System in Action
 
-18 content (17 published, 1 ยังไม่ published)
+21 content (21 published, 0 ยังไม่ published)
 
 ## ✅ Published
 
@@ -27,7 +27,7 @@ name: "🎬 System in Action"
 - [[rakazo-4-layer-integration-vs-active-config|ต่อแอปกับ Rakazo — ระบบรองรับ 4 ชั้น แต่บนเครื่อ]] — 2026-11-19
 - [[rakazo-self-hosted-ai-agent-governance|Rakazo บนเครื่องเราเอง — ติดตั้ง AI Agent ได้แล้]] — 2026-11-19
 - [[ai-team-workflow-chief-bot-handoff|คนสั่งงานครั้งเดียว — แล้ว AI ทั้งทีมทำงานต่อกัน]] — 2026-11-20
-
-## · ยังไม่ published
-
 - [[rakazo-notion-second-brain-audit-leaks|Rakazo ต่อ Notion เป็น second brain: 4 วันแรกได้]] — 2026-11-21
+- [[rakazo-9router-model-fallback|ตั้งโมเดลสำรองใน Rakazo แล้ว งานก็ยังพัง 5-6 งาน]] — 2026-11-23
+- [[openbot-local-first-doc-review|OpenBot (openbot.run): ทีม AI ประจำเครื่องแบบ Lo]] — 2026-11-26
+- [[openbot-copilotkit-intro|OpenBot by CopilotKit: AI Coworker ระดับองค์กร ต]] — 2026-11-27

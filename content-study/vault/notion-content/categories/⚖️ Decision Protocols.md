@@ -6,7 +6,7 @@ name: "⚖️ Decision Protocols"
 
 # ⚖️ Decision Protocols
 
-23 content (23 published, 0 ยังไม่ published)
+25 content (25 published, 0 ยังไม่ published)
 
 ## ✅ Published
 
@@ -33,3 +33,5 @@ name: "⚖️ Decision Protocols"
 - [[stress-deconstruction-dichotomy-of-control|เครียดมาแล้ว — แต่เครียดกับอะไร]] — 2026-10-27
 - [[blind-spots-counting-fallacy-margin-of-safety|คนที่ Blind Spot น้อยชนะ — แต่เราอาจนับของตัวเอง]] — 2026-11-03
 - [[grok-bot-vs-rakazo-cloud-vs-self-hosted|Grok Bot กับ Rakazo — AI Teammates แนวคิดใกล้กัน]] — 2026-11-20
+- [[left-digit-effect-perception-step|ราคาต่างกัน 1 เซนต์ แต่สมองรู้สึกต่างเป็นขั้น: L]] — 2026-11-22
+- [[ai-team-3-options-rakazo-vs-openbot|ทีม AI ทำงานแทนคุณ มี 3 ตัวเลือกที่พรดูอยู่ แล้ว]] — 2026-11-25
