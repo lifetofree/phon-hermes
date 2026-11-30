@@ -12,7 +12,7 @@ STALLED=$(python3 - <<'PYEOF'
 import json, os, urllib.request
 tok = os.environ.get('NOTION_API_KEY') or os.environ.get('NOTION_TOKEN')
 req = urllib.request.Request("https://api.notion.com/v1/databases/3ccdf8d8-8d8c-81ae-bdf8-cb9eb1821520/query", method='POST',
-    data=json.dumps({"page_size":20,"filter":{"property":"Status","select":{"name":"🔍 Benz review"}}}).encode(),
+    data=json.dumps({"page_size":20,"filter":{"property":"Status","select":{"equals":"🔍 Benz review"}}}).encode(),
     headers={"Authorization":"Bearer "+tok,"Notion-Version":"2022-06-28","Content-Type":"application/json"})
 d=json.load(urllib.request.urlopen(req))
 from datetime import datetime, timezone
