@@ -79,6 +79,8 @@ for p in pub:
         continue  # งานยุคก่อน pipeline / ชื่อคนละรุ่น = ไม่ยุ่ง เงียบผ่าน
     d=cands[0]
     if status(d)=='✅ Published': continue
+    if status(d) in ('🧬 DNA review','📝 Metadata','🔍 Benz review'):
+        continue  # ช่วง review กำลังวิ่ง — sync publish ห้ามทับสถานะ review
     api("pages/"+d['id'],'PATCH',{"properties":{"Status":{"select":{"name":"✅ Published"}}}})
     log(f"✓ sync published → Content Drafts: {hd[:60]} (https://www.notion.so/{d['id'].replace('-','')})")
     done.append(hd)
