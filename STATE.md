@@ -24,6 +24,16 @@
 - duck-os/Rakazo_Drafting_Voice_Guide.md → v1.1: เพิ่ม §2.1 กฎรวม 13 ข้อ + exemplar lines จาก publish
 - ค้าง: หน้า Notion `421df8d8…` ยังถือ v1 Status draft (เจตนา diverge แบบ left-digit) — ถ้าพรอัปเดตหน้าเป็นฉบับ publish ค่อยจัดคู่; wp_link รอ URL
 
+## Session 2026-11-30 (สาย content ใหม่ + n8n — สรุปวันนี้ทั้งหมด)
+
+- **Pipeline ใหม่:** Research Topics Status="เลือกแล้ว" → watcher (timer 10 นาที, scripts/check-research-picked.sh) → Chief ย้ายเข้า Content Drafts + dispatch AW → AW↔Benz วนตรวจกันเอง (กฎถาวรใน bots.instructions ของ AW: รายงานลง /mnt/inbox/aw-reports/, แก้เสร็จยิง Benz ทันที, blocker นอกขอบเขต=ตอบพร้อมเหตุผล) → 🟦 Ready → Image Gen (gate) → Benz DNA ของพร → ผม rewrite/สั่ง AW → ✅ Published; ชุด Status: ✍️ AW writing / 🔍 Benz review / 🧬 DNA review / 🟦 Ready / ✅ Published
+- **บทในสาย:** ① Cloudflare Search for Agents (Benz PASS — ตารางแทน FB-format แล้ว — รอ DNA พร) ② GWS MCP (DNA r2 แก้ครบ 6+5 ข้อ — **หน้าใหม่ 428df8d88d8c814d8a8bc480cf9612f9** ชื่อ "Google ไม่ได้ห้าม REST แต่ agent จะถูกบีบโควตา 1 ก.พ.", หน้าเก่า archived; data sheet = web-archive/20261130-gws-mcp-dna-data-sheet.md — GA จริง 24 พ.ย. / Addendum §1 มีประโยคจริง / 1 ก.พ.=บีบโควตา, 1 เม.ย.=คิดเงิน Scaled)
+- **บั๊กที่ต้องจำ:** rakazo runs.trigger ต้องเป็น 'user' (ใส่ 'manual' = console โหลด thread ไม่ขึ้น FK validation); Notion select filter = {"equals":...} ไม่ใช่ {"name":...}; FB-format ห้าม ##/#/# heading นำหน้า + em-dash "—" ต้องกวาดหมด (NR14 — agent ต้องกวาดของตัวเองด้วย); จุดบีท "·" = ใส่ทุก rebuild (owner ย้ำ); verdict channel แยก property ตามคนเขียน (Benz Verdict / Review Note) เพราะเขียนทับกัน; rakazo bot replies แบบ reply-chain โดน FK ตัด (120 ครั้ง) = ช่อง message บอท↔บอทไม่น่าเชื่อถือ ใช้ property/file แทน
+- **n8n live:** http://phon-server.scorpion-tint.ts.net:5678 (พรสร้าง owner account แล้ว) — workflow **"Content Pipeline v1 (live)" ACTIVE** (id wD2nXWkCzu1crfvB; placeholder ตัวเก่า v9QmZpauFT7bgzp5 รอลบใน UI) — nodes: schedule 10 นาที → เช็ค Research Topics → ยิง Chief (ผ่าน bridge) → จับวงจรค้าง; **bridge = ~/hermes-agent/n8n-bridge/listener.py** (bind 172.17.0.1:7788 — docker-bridge IP เท่านั้น, token ที่ ~/n8n-bridge/token, systemd user unit n8n-bridge)
+- **⚠️ env ของ systemd user timers:** ต้องมี ~/.config/environment.d/content-pipeline.conf (NOTION_API_KEY) + `systemctl --user set-environment` — **timers ทั้งสามตัวเคยพังเงียบ ๆ เพราะ key = None** (TypeError concat None) แก้แล้ว 30 พ.ย.; timers ปัจจุบัน: dispatch-watchdog (15 น.) / check-research-picked (10 น.) / check-loop-stall (10 น.)
+- **Books Library:** ล้าง template fill (option C) — resume v3 วิ่งอยู่ (429 backoff + IPv4 force) ; พรีวิวชุดใหญ่ = Chief ถือ task (cmxchief06prev, รอ clear จบ)
+- **ค้างต่อ:** metadata PART 5 ของ GWS (AW ทำอยู่ cmxaw10meta) + ปก (Image Gen รอบ 30 น.) + Cloudflare DNA + e-book Rakazo รวมเล่ม (outline รอผมเตรียม) + CopilotKit accept-terms (พรยังไม่รัน) + ZCode headless (ปิดแล้ว)
+
 ## Content workflow ปัจจุบัน (คงเดิม)
 
 - Skill หลัก: `skills/content-pipeline/SKILL.md` (items ถึง 355 — 313-316 จาก #78-#80, 317 opener-post class, 318 owner-pick-non-top-ranked-gate, 319 insight-level ladder (L1-4 ปกติ / L5-6 event-driven เฉพาะมีกลไก+เคสจริง — owner rule), 343-347 จาก #100, 348 Legibility gate + 352-355 จาก #101) + `references/pair-history.md`
