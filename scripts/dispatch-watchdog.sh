@@ -8,7 +8,7 @@ USER_ID="Y4aTxhNrF9OTEEwLDx9zqqQ0yNYK1wKp"
 shopt -s nullglob
 for f in "$INBOX"/*.md; do
   base=$(basename "$f")
-  [ "$base" = "AGENT_BRIEF.md" ] && continue
+  case "$base" in AGENT_BRIEF.md|HANDOFF_SOP.md) continue;; esac
   [ -e "$f.dispatched" ] && continue
   echo "[dispatch-watchdog] เจอไฟล์ใหม่: $base — dispatch ให้ Research Scout"
   TID="wd$(date +%s)$RANDOM$RANDOM"
