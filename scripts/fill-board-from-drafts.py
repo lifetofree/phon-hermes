@@ -64,9 +64,10 @@ def meta_from_blocks(pid):
     if m: out['meta_th']=m.group(1).strip()
     return out
 
-# 1) drafts ที่ 🟦 Ready
-ready=api(f"databases/{DRAFTS}/query",'POST',{"page_size":30,"filter":{"property":"Status","select":{"equals":"🟦 Ready"}}}).get('results',[])
-board=api(f"databases/{PHON_BOARD}/query",'POST',{"page_size":50}).get('results',[])
+# 1) drafts ที่ 🟦 Ready (สลับ page_size กัน Notion query cache ส่ง snapshot เก่า)
+ps=50 - (int(datetime.now().strftime('%M')) % 3)
+ready=api(f"databases/{DRAFTS}/query",'POST',{"page_size":ps,"filter":{"property":"Status","select":{"equals":"🟦 Ready"}}}).get('results',[])
+board=api(f"databases/{PHON_BOARD}/query",'POST',{"page_size":ps if ps!=50 else 49}).get('results',[])
 done=set(json.load(open(STATE))) if os.path.exists(STATE) else set()
 changed=[]
 for d in ready:
