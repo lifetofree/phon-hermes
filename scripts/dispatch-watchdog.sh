@@ -36,11 +36,12 @@ VALUES (
   'queued', now(), now()
 );
 SELECT id, status FROM tasks WHERE id='cmx$TID';
+-- หมายเหตุ: trigger ต้องเป็นค่าที่ระบบรับ ('user') ไม่ใช่ 'manual' — ค่าผิดทำให้ console โหลด thread ไม่ขึ้น
 SQL
   docker cp /tmp/wd_task.sql rakazo-postgres-1:/tmp/wd_task.sql && \
   docker exec rakazo-postgres-1 psql -U rakazo -d rakazo -f /tmp/wd_task.sql > /tmp/wd_task_out.txt 2>&1 && \
   TID_FULL=$(grep -oE "cmxwd[0-9]+[0-9]+" /tmp/wd_task_out.txt | head -1) && \
-  docker exec rakazo-postgres-1 psql -U rakazo -d rakazo -c "INSERT INTO runs (id, \"spaceId\", \"botId\", \"threadId\", \"taskId\", \"userId\", status, trigger, \"createdAt\", \"updatedAt\") SELECT 'run$TID', '$SPACE', '$BOT', \"threadId\", 'cmx$TID', '$USER_ID', 'queued', 'manual', now(), now() FROM tasks WHERE id='cmx$TID';" > /dev/null 2>&1
+  docker exec rakazo-postgres-1 psql -U rakazo -d rakazo -c "INSERT INTO runs (id, \"spaceId\", \"botId\", \"threadId\", \"taskId\", \"userId\", status, trigger, \"createdAt\", \"updatedAt\") SELECT 'run$TID', '$SPACE', '$BOT', \"threadId\", 'cmx$TID', '$USER_ID', 'queued', 'user', now(), now() FROM tasks WHERE id='cmx$TID';" > /dev/null 2>&1
   touch "$f.dispatched"
   echo "[dispatch-watchdog] dispatched: $TID_FULL"
 done
