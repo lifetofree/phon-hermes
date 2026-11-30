@@ -51,16 +51,23 @@ for d in drafts:
     draft_by_title.setdefault(title(d).strip(), []).append(d)
 
 done=[]
+import re
+def norm(s):
+    s=s.lower().strip()
+    s=re.sub(r'[:：\-–—·.\"\'\(\)\[\],!?]+',' ',s)
+    return re.sub(r'\s+',' ',s).strip()
 for p in pub:
     if p.get('archived'): continue
     hd=title(p,'Headline').strip()
     if not hd: continue
-    cands = draft_by_title.get(hd, [])
+    nh=norm(hd)
+    exact=[d for t,ds in draft_by_title.items() if norm(t)==nh for d in ds]
+    cands = exact if exact else []
     if not cands:
-        cands = [d for t,ds in draft_by_title.items() if hd and (hd in t or t in hd) for d in ds]
+        c = [d for t,ds in draft_by_title.items() if nh and (nh in norm(t) or norm(t) in nh) for d in ds]
+        if len(c)==1: cands=c
     if len(cands)!=1:
-        log(f"⚠️ ข้าม (หา draft ไม่ชัด: {len(cands)} ตัว): {hd[:60]}")
-        continue
+        continue  # งานยุคก่อน pipeline / ชื่อคนละรุ่น = ไม่ยุ่ง เงียบผ่าน
     d=cands[0]
     if status(d)=='✅ Published': continue
     api("pages/"+d['id'],'PATCH',{"properties":{"Status":{"select":{"name":"✅ Published"}}}})
