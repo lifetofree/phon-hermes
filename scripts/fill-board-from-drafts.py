@@ -86,13 +86,13 @@ for d in ready:
         continue  # พรยังไม่สร้างแถว — รอรอบหน้า
     # 3) เติมเฉพาะช่องว่าง
     m=meta_from_blocks(d['id'])
-    slug=m.get('slug','')
+    slug=re.sub(r'^\d{8}-CNT-','',m.get('slug','').strip().upper())
     dt=d.get('last_edited_time','')[:10].replace('-','')
-    cid=(f"{dt}-CNT-{slug.upper()}"[:60]) if slug else ''
+    cid=(f"{dt}-CNT-{slug}"[:60]) if slug else ''
     patch={}
     def put(k,val):
         if val and not cur(row,k): patch[k]={"rich_text":[{"text":{"content":str(val)}}]}
-    put('Slug', slug)
+    put('Slug', slug)  # Slug = ContentID ตัด วันที่-CNT- ออก (กติกาพร)
     put('ContentID', cid)
     put('FileName', cid)
     put('Excerpt', m.get('meta_th'))
