@@ -56,13 +56,22 @@ def norm(s):
     s=s.lower().strip()
     s=re.sub(r'[:：\-–—·.\"\'\(\)\[\],!?]+',' ',s)
     return re.sub(r'\s+',' ',s).strip()
+def dlink(p):
+    v=p['properties'].get('Draft Link',{})
+    return v.get('url') if v.get('type')=='url' else None
 for p in pub:
     if p.get('archived'): continue
     hd=title(p,'Headline').strip()
     if not hd: continue
     nh=norm(hd)
-    exact=[d for t,ds in draft_by_title.items() if norm(t)==nh for d in ds]
-    cands = exact if exact else []
+    cands=[]
+    lk=dlink(p)
+    if lk:
+        did=lk.rstrip('/').split('/')[-1].replace('-','')
+        cands=[d for d in drafts if d['id'].replace('-','')==did]
+    if not cands:
+        nh=norm(hd)
+        cands=[d for t,ds in draft_by_title.items() if norm(t)==nh for d in ds]
     if not cands:
         c = [d for t,ds in draft_by_title.items() if nh and (nh in norm(t) or norm(t) in nh) for d in ds]
         if len(c)==1: cands=c

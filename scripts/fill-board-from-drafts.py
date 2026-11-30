@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """fill-board-from-drafts.py — เติมช่องบนบอร์ด production ของพรจาก Content Drafts ที่ 🟦 Ready
 สิทธิ์: ผม (KhaoKlong) คนเดียว — whitelist: ContentID, Slug, FileName, Excerpt, Hashtag, AltText, Draft Link
+ห้ามเด็ดขาด: Headline และ Content = พรลงเองเสมอ (ไม่แตะทั้งการเขียนและการสร้างแถว)
 กติกา: เติมเฉพาะช่องว่าง (ห้ามทับของพร) | ไม่สร้างแถวเอง (รอแถวที่พรสร้าง) | log ทุกจุด"""
 import json, os, urllib.request, urllib.error, re, time
 from datetime import datetime
