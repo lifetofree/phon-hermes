@@ -95,3 +95,12 @@
 - [ ] คำเน้น ≤2 (บน) ≤1 (ล่าง) และเป็นคำที่เนื้อส่งมอบ
 - [ ] ภาพ: มาสคอตครบ, 606×370, ไม่มี text ในภาพ, พื้นที่วาง title ว่างพอ
 - [ ] alt text แนบมาด้วย (ประโยคบรรยาย, ไม่ใช่คำสำคัญ, มีมาสคอต, 8–20 คำ)
+
+## 8. Hermes self-gen (ฉุกเฉิน — เมื่อ owner สั่งข้าม IG เท่านั้น, ต้องได้อนุมัติเสมอ)
+
+บทเรียนครั้งแรก 1 ธ.ค. 2026 (ปก #Qwen-Audio-3.1, owner สั่งข้าม IG):
+
+- **ComfyUI ของเครื่องนี้ = systemd user unit `comfyui-server.service`** (GPU1, port 8190, output → `~/ComfyUI-Shared/output`) — runbook `~/rakazo-inbox/cover-image-updated/z-image-comfyui-runbook-server-20261122.md` เรียกตัวนี้ว่า "server"; เจอ 8190 ตาย = start unit นี้ได้ (ไม่ติดกฎห้าม restart ของ llama.cpp)
+- **ไม่มี template JSON บน host** — ต่อ graph เองได้: UNETLoader `z_image_turbo_bf16` → ModelSamplingAuraFlow **shift 3** → KSampler euler/simple **steps 8 cfg 1 denoise 1**; CLIPLoader `qwen_3_4b` **type lumina2**; VAE `z_image_vae`; gen 608×376 → Lanczos → 606×370 ครั้งเดียว; ยิง 3 seed แยก request
+- **refs/ตัวอย่างจริงบน host:** ปก 9router ใน `~/rakazo-inbox/cover-image-updated/` (โฟลเดอร์เดียวกับ runbook); `/home/rakazo/shared/...` มีใน container IG เท่านั้น ไม่มีบน host
+- **⚠️ บทเรียน QC (สำคัญ):** ตา vision ของ Hermes **ผ่านแว่นสีที่ไม่ใช่ดำมาแล้ว** (owner เจอหลังส่งมอบ ปก Qwen ใช้จริงไป) → ก่อนส่งมอบทุกใบ: crop ซูมเฉพาะโซนแว่น+หมวกดูแยก (identity 3 ชิ้นต้องเห็นชัดใน crop) และยิง qa-toolkit (`cap_metric` red_over_glasses) เมื่อเข้าถึงได้; ถ้าตรวจครบไม่ได้ต้องแจ้ง owner ว่า "ยังไม่ผ่าน QA ครบ" พร้อมไฟล์ — ห้ามอ้าง pass จากตาเดียว
