@@ -52,6 +52,15 @@ A Notion write is NOT done when the API returns 200 — it is done when the read
 
 Never reconstruct page IDs from truncated prints (a shortened ID 404s on PATCH and sends you debugging the wrong thing) — carry the full `id` from the JSON response. Write the page URL into index.json FROM the API response (`entry['link'] = resp['url']`), never hand-typed.
 
+## Shipping to the Adduckivity Content DB (published CNT, `303df8d8-8d8c-8013-baa1-c2fd25e7c9a5`)
+
+**Division of labor (owner ruling 1 ธ.ค. 2026 — Hermes ยิงเกินโปรแกรมมาแล้ว 1 ครั้ง):**
+- **Owner creates the row himself** (Headline ตรงกับหัวข้อใน Content Draft) — Hermes ห้ามสร้าง row และห้ามกรอก properties อื่น
+- **Hermes fills ONLY the `Note` property = the metatag**, format exactly:
+  `SEO Image Title: <english seo title>\n\nImage Caption: <caption>` (pattern จาก row `20261125-CNT-AI-TEAM-3-OPTIONS-RAKAZO-VS-OPENBOT`)
+- Row conventions (FYI, owner-set): ContentID/FileName `YYYYMMDD-CNT-SLUG` (uppercase), Status `🟦 Ready` = รอโพสต์, Platform maps draft "Website" → `WP,FB,TH,IG` (AG-UI precedent), `Draft Link` = URL of the Content Drafts page, `AltText` = cover alt text, `Site URL`/`Facebook URL` filled at publish.
+- Copying a draft body into another page: GET children → strip READ-ONLY keys or 400: rich_text items carry `plain_text` (never send), block content can carry `icon: null` (strip all null-valued keys); rebuild rich_text as `{type:"text", text:{content,link?}, annotations?}`.
+
 ## Error triage (observed in this workspace)
 
 - 400 `invalid_request_url` on PATCH → usually a missing `-X PATCH` (POST defaulted) or a truncated page ID — check transport before suspecting the token.
