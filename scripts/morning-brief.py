@@ -66,22 +66,24 @@ def to_ict(start_raw):
 
 def calendar_today_tomorrow(urls):
     now = datetime.datetime.now(ICT)
-    window = {now.date(), (now + datetime.timedelta(days=1)).date()}
+    today_d = now.date()
+    tomorrow_d = (now + datetime.timedelta(days=1)).date()
+    window = {today_d, tomorrow_d}
     out = []
     for ics_url in urls:
         try:
             req = urllib.request.Request(ics_url, headers={"User-Agent": "morning-brief/1.0"})
             ics = urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "ignore")
         except Exception as e:
-            out.append({"when": "error", "title": f"(ดึงปฏิทินล้มเหลว: {str(e)[:40]})", "loc": ""})
+            out.append({"day": today_d, "when": "error", "title": f"(ดึงปฏิทินล้มเหลว: {str(e)[:40]})", "loc": ""})
             continue
         for e in parse_events(unfold(ics)):
             dt = to_ict(e.get("start_raw", ""))
             if dt and dt.date() in window:
-                when = dt.strftime("%d/%m %H:%M") if dt.hour or dt.minute else dt.strftime("%d/%m (เต็มวัน)")
-                out.append({"when": when, "title": e.get("title", "(ไม่มีหัวข้อ)"), "loc": e.get("loc", "")})
-    out.sort(key=lambda x: x["when"])
-    return out
+                when = dt.strftime("%H:%M") if dt.hour or dt.minute else "(เต็มวัน)"
+                out.append({"day": dt.date(), "when": when, "title": e.get("title", "(ไม่มีหัวข้อ)"), "loc": e.get("loc", "")})
+    out.sort(key=lambda x: (x["when"] == "error", x["day"], x["when"]))
+    return out, today_d, tomorrow_d
 
 def newsletter_items():
     """จดหมาย 24 ชม.ล่าสุดจาก newsletter (มี List-Unsubscribe) — คืน [(sender, subject)]"""
@@ -112,13 +114,24 @@ def main():
     urls = [v for k, v in sorted(env.items()) if k.startswith("ICAL_URL") and v]
     if not urls:
         print("ไม่มี ICAL_URL ใน env"); sys.exit(1)
-    evs = calendar_today_tomorrow(urls)
-    lines = ["📅 ปฏิทินวันนี้-พรุ่งนี้ (" + datetime.datetime.now(ICT).strftime("%d/%m") + ")"]
-    if evs:
-        for e in evs:
+    evs, today_d, tomorrow_d = calendar_today_tomorrow(urls)
+    lines = ["📅 ปฏิทิน 48 ชม. (" + datetime.datetime.now(ICT).strftime("%d/%m") + ")"]
+    todays = [e for e in evs if e["day"] == today_d]
+    tomorrows = [e for e in evs if e["day"] == tomorrow_d]
+    lines.append("")
+    lines.append("🎯 วันนี้ต้องทำ (" + today_d.strftime("%d/%m") + ")")
+    if todays:
+        for e in todays:
+            lines.append("⏰ [" + e["when"] + "] **" + e["title"] + "**" + ((" — " + e["loc"]) if e["loc"] else ""))
+    else:
+        lines.append("• วันนี้ไม่มีนัดหมาย — ว่างทั้งวัน")
+    lines.append("")
+    lines.append("📋 พรุ่งนี้ล่วงหน้า (" + tomorrow_d.strftime("%d/%m") + ")")
+    if tomorrows:
+        for e in tomorrows:
             lines.append("• [" + e["when"] + "] " + e["title"] + ((" — " + e["loc"]) if e["loc"] else ""))
     else:
-        lines.append("• ไม่มีนัดหมายในช่วงนี้")
+        lines.append("• พรุ่งนี้ยังไม่มีนัดหมาย")
     # Tasks (ไฟล์จากทีมบอท — routine 07:40 ไทย)
     tasks_path = "/home/lifetofree/rakazo-inbox/morning-brief/tasks.json"
     try:
@@ -155,7 +168,7 @@ def main():
     import re as _re
     report = _re.sub(r"(https?://[^\s<]+)", r"<\1>", report)  # กัน Discord unfurl รูป/พรีวิว
     print(report)
-    json.dump({"calendar": evs, "report": report}, open("/tmp/morning-brief-preview.json", "w"), ensure_ascii=False)
+    json.dump({"calendar": evs, "report": report}, open("/tmp/morning-brief-preview.json", "w"), ensure_ascii=False, default=str)
     if "--send" in sys.argv:
         subprocess.run(["/home/lifetofree/.local/bin/hermes", "send", "-t", "discord:#morning-brief", report],
                        capture_output=True, text=True, timeout=60)
