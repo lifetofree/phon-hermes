@@ -23,7 +23,8 @@ Numbered folds live in two places:
 | 360–365 | File maintenance | #103 ZCode r2 content patterns (duration≠proof, auto/manual split, attested-negative scope, heading contracts, used-surface limits, cross-level bridge) |
 | 366–372 | File maintenance | #103 ZCode r3 calibration (claims-total symmetry, assist-verbs, anchor lines, parse-once, same-scope negatives, "ตรวจ" disambiguation, limitation taxonomy + closer scope) |
 | 373 | File maintenance | #105 data-forward redo (research catches→body as win-conditions, title EXPECT-KEEP re-audit on redo) |
-| 552–553 | Benz verdict ops | verdict landing (latest-wins `Benz Verdict`/`Review Note`/`Benz Title` properties vs per-round body sections) + standing loop: every Benz verdict → Hermes reads, reverse-engineers catch+method, folds it, teaches AW in next dispatch brief (owner 1 ธ.ค. 2026) |
+| 552–553 | Benz verdict ops | verdict landing (latest-wins `Benz Verdict`/`Review Note`/`Benz Title` properties vs per-round body sections; `Benz Verdict` reserved for real Benz DNA only) + standing loop: every Benz verdict → Hermes reads, reverse-engineers catch+method, folds it, teaches AW in next dispatch brief (owner 1 ธ.ค. 2026) |
+| 554–557 | real Benz DNA — #anthropic-delay | primary-source rule for exec-essay announcements, announce≠measured self-contradiction, translation-drift/quote-length/one-sided-critique, reviewer bias disclosure (owner 2 ธ.ค. 2026) |
 
 ## Cross-skill pointers
 
