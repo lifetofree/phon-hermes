@@ -18,6 +18,8 @@ d=json.load(urllib.request.urlopen(req))
 from datetime import datetime, timezone
 now=datetime.now(timezone.utc)
 for p in d.get('results',[]):
+    note=''.join(x.get('plain_text','') for x in p['properties'].get('Review Note',{}).get('rich_text',[]))
+    if 'BODY FROZEN' in note: continue  # ธง 🧊 freeze (owner decree) — ห้าม nudge หน้านี้ทุกกรณี
     t=''.join(x.get('plain_text','') for x in p['properties'].get('Name',{}).get('title',[]))
     ed=datetime.fromisoformat(p.get('last_edited_time'))
     if (now-ed).total_seconds() > 30*60:
@@ -44,7 +46,7 @@ VALUES (
   (SELECT "threadId" FROM tasks WHERE "botId"='$AW' ORDER BY "createdAt" DESC LIMIT 1),
   '$USER_ID',
   'ระบบตรวจพบวงจร AW↔Benz ค้าง (หน้า "$TITLE" ไม่แก้ >30 นาที + Benz ไม่มี run >40 นาที):
-ทำตาม Loop protocol ทันที: เขียนรายงานลง /mnt/inbox/aw-reports/loop-status.md ว่า Benz พูดอะไรล่าสุด แล้วหาก Benz ผ่าน = flip 🟦 Ready / ยังไม่ผ่าน = แก้และยิง Benz รอบใหม่ทันที',
+ทำตาม Loop protocol ทันที: เขียนรายงานลง /mnt/inbox/aw-reports/loop-status.md ว่า Benz พูดอะไรล่าสุด แล้วหาก Benz ผ่าน = flip 🧬 DNA review แล้วรายงานรอ owner ทำรอบ DNA (ห้ามพุ่ง 🟦 Ready เด็ดขาด — 🟦 ได้เฉพาะหลัง 📝 Metadata ครบ PART 5 ตาม decree) / ยังไม่ผ่าน = แก้และยิง Benz รอบใหม่ทันที',
   'queued', now(), now()
 );
 SQL

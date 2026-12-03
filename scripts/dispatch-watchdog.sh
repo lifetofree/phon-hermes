@@ -9,7 +9,18 @@ shopt -s nullglob
 for f in "$INBOX"/*.md; do
   base=$(basename "$f")
   case "$base" in AGENT_BRIEF.md|HANDOFF_SOP.md) continue;; esac
-  [ -e "$f.dispatched" ] && continue
+  if [ -e "$f.dispatched" ]; then
+    # retry guard (owner 2 ธ.ค.): marker ไม่ใช่ปลายทาง — run ที่ fail เกิน 2 ชม. = ปลด marker ยิงใหม่
+    ROW=$(docker exec rakazo-postgres-1 psql -U rakazo -d rakazo -t -A -c "SELECT coalesce(r.status,'none') || '|' || coalesce(extract(epoch from now()-r.\"startedAt\")::int, 0) FROM runs r JOIN tasks t ON t.id=r.\"taskId\" JOIN bots b ON b.id=r.\"botId\" WHERE b.name='Research Scout' AND t.prompt LIKE '%$base%' ORDER BY r.\"startedAt\" DESC LIMIT 1;" 2>/dev/null | tr -d ' \n')
+    ST=${ROW%%|*}; AGE=${ROW##*|}
+    case "$ST" in
+      completed) continue;;
+      running|queued|waiting_input) continue;;
+    esac
+    if [ -z "$AGE" ] || [ "$AGE" -lt 7200 ] 2>/dev/null; then continue; fi
+    echo "[dispatch-watchdog] retry: $base (last=$ST age=${AGE}s) — ปลด marker ยิงใหม่"
+    rm -f "$f.dispatched"
+  fi
   echo "[dispatch-watchdog] เจอไฟล์ใหม่: $base — dispatch ให้ Research Scout"
   TID="wd$(date +%s)$RANDOM$RANDOM"
   cat > /tmp/wd_task.sql <<SQL
