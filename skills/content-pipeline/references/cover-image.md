@@ -114,4 +114,10 @@
    `{"type":"image","image":{"type":"file_upload","file_upload":{"id":"<id>"},"caption":[{"text":{"content":"ปก: <ชื่อไฟล์>"}}]}}`
    - caption ต้องขึ้นต้น "ปก:" เสมอ (ตัวกำกับสำหรับกฎ preservation)
 3. กติกา AW: parity sync ต้องคง image block caption "ปก:*" ไว้เสมอ (md ไม่ต้องมีรูป — parity ตรวจเฉพาะ text block) — กฎอยู่ใน instructions ของ AW แล้ว
-4. ปกเก่าที่ยังไม่ได้ฝัง (Kimi/OS-Omni/OpenAI/preflight/Anthropic — ค้างเพราะ IG no-op): เช้า 3 ธ.ค. ตรวจ IG ตัวบอทแล้วฝังให้ครบ
+4. ลำดับ: ฝังเฉพาะหลัง 🏁 พร้อมโพสต์ (ดูหัวข้อลำดับการฝังด้านล่าง) · ปกเก่าที่ยังไม่ได้ฝัง (Kimi/OS-Omni/OpenAI/preflight/Anthropic — ค้างเพราะ IG no-op): เช้า 3 ธ.ค. ตรวจ IG ตัวบอทแล้วฝังให้ครบ
+
+### ลำดับการฝัง (owner 3 ธ.ค. 2026)
+**ฝัง image block ลง body = เฉพาะหลังสถานะ "🏁 พร้อมโพสต์" เท่านั้น** — ห้ามฝังก่อน:
+- AW sync parity ระหว่าง 🔧 อาจชน/ตัดบล็อกที่แทรกก่อนเวลา
+- ปกต้องมาจากเนื้อหาฉบับสุดท้าย (Benz DNA อาจสั่งแก้ให้ภาพเปลี่ยนตาม)
+- gen ได้ก่อนหน้านั้นได้ แต่ "ดึงลง body" เกิดหลัง 🏁 เท่านั้น · หลังฝังแล้วอัปเดต Cover Image File + Alt Text ให้ครบ
