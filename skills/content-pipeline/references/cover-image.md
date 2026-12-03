@@ -104,3 +104,14 @@
 - **ไม่มี template JSON บน host** — ต่อ graph เองได้: UNETLoader `z_image_turbo_bf16` → ModelSamplingAuraFlow **shift 3** → KSampler euler/simple **steps 8 cfg 1 denoise 1**; CLIPLoader `qwen_3_4b` **type lumina2**; VAE `z_image_vae`; gen 608×376 → Lanczos → 606×370 ครั้งเดียว; ยิง 3 seed แยก request
 - **refs/ตัวอย่างจริงบน host:** ปก 9router ใน `~/rakazo-inbox/cover-image-updated/` (โฟลเดอร์เดียวกับ runbook); `/home/rakazo/shared/...` มีใน container IG เท่านั้น ไม่มีบน host
 - **⚠️ บทเรียน QC (สำคัญ):** ตา vision ของ Hermes **ผ่านแว่นสีที่ไม่ใช่ดำมาแล้ว** (owner เจอหลังส่งมอบ ปก Qwen ใช้จริงไป) → ก่อนส่งมอบทุกใบ: crop ซูมเฉพาะโซนแว่น+หมวกดูแยก (identity 3 ชิ้นต้องเห็นชัดใน crop) และยิง qa-toolkit (`cap_metric` red_over_glasses) เมื่อเข้าถึงได้; ถ้าตรวจครบไม่ได้ต้องแจ้ง owner ว่า "ยังไม่ผ่าน QA ครบ" พร้อมไฟล์ — ห้ามอ้าง pass จากตาเดียว
+
+## §9 ฝังปกใน body หน้า Notion (owner 3 ธ.ค. 2026 — ทางที่อนุมัติ)
+หลัง QC/resize ผ่าน IG ต้องฝังรูปลง body ของหน้า Notion เองด้วย (คนเปิดหน้าเห็นปกทันที ใช้ได้เลย):
+1. อัปโหลดผ่าน Notion File Upload API — header `Notion-Version: 2025-09-03`:
+   - `POST /file_uploads` `{"mode":"single_part","filename":"<ชื่อไฟล์>","content_type":"image/jpeg"}`
+   - `POST /file_uploads/{id}/send` (multipart field `file`) → status ต้องเป็น `uploaded`
+2. แทรก image block ต่อจาก block แรกของ body (stat-line) ด้วย `PATCH /blocks/{page}/children` + `"after": <block-0-id>`:
+   `{"type":"image","image":{"type":"file_upload","file_upload":{"id":"<id>"},"caption":[{"text":{"content":"ปก: <ชื่อไฟล์>"}}]}}`
+   - caption ต้องขึ้นต้น "ปก:" เสมอ (ตัวกำกับสำหรับกฎ preservation)
+3. กติกา AW: parity sync ต้องคง image block caption "ปก:*" ไว้เสมอ (md ไม่ต้องมีรูป — parity ตรวจเฉพาะ text block) — กฎอยู่ใน instructions ของ AW แล้ว
+4. ปกเก่าที่ยังไม่ได้ฝัง (Kimi/OS-Omni/OpenAI/preflight/Anthropic — ค้างเพราะ IG no-op): เช้า 3 ธ.ค. ตรวจ IG ตัวบอทแล้วฝังให้ครบ
