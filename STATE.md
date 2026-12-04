@@ -263,3 +263,8 @@
 - **ทางแก้เสนอ owner:** คอมเมนต์แก้บนโพสต์ FB (5 บรรทัด พร้อมใน archive)
 - **fold ใหม่:** content-pipeline 551 — fact-delta ต้องเป็น "PATCH BEFORE PUBLISH" 3-5 บรรทัดบนสุดของ archive+รายงาน ไม่ใช่ตารางท้าย
 - **Residual เปิดค้าง:** หน้าเทียบ 423df8d8 (row 2 + license row + เสียง ผม×6) · หน้า OpenBot.run 424df8d8-8126 ซ้ำ 100 blocks · เสียงซีรีส์ ruling พร vs ผม (รอ owner ตัดสิน — ครั้งที่ 3 แล้ว, fold 550)
+
+## ⏰ GLM 5.4 ฟรี (starter plan) — 4 ธ.ค. → **จันทร์ 7 ธ.ค. 08:00 ICT**
+- Hermes `model.default=glm-5.4` (ใช้เฉพาะ Hermes — fleet/bots ยัง MiniMax เดิม)
+- **พฤหัส/จันทร์เช้า: สลับกลับ** `hermes config set model.default glm-5.3-flash` (token ฟรีหมดวันจันทร์ 8 โมง)
+- บริบท: วันเผา token — Benz Critic Notion-write พังทั้งวัน (session clear + ยิงใหม่ไม่หาย) → ผมตรวจแทน 3 บท (loss-framed-hook / one-receipt-per-claim / single-keyword-cta) flip 🟦 รอส่ง Benz DNA 4 ธ.ค. ~23:00
