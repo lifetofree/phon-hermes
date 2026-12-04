@@ -36,14 +36,15 @@ VALUES (
 ไฟล์ digest: /mnt/hermes-agent/content-study/watchdog-inbox/$base
 มาตรฐานการเลือก: /mnt/hermes-agent/content-study/watchdog-inbox/AGENT_BRIEF.md
 
-กติกาบังคับ (จากแผนที่ Chief เสนอ พรอนุมัติแล้ว):
+กติกาบังคับ (โหมดทับของเดิม — owner 4 ธ.ค.):
 1. ไฟล์ digest ต้นฉบับ = อ่านอย่างเดียว ห้ามแก้ไข (รักษาหลักฐานต้นทาง)
 2. เขียนผลรับของเจ้าแยกไว้ที่ /mnt/inbox/watchdog-scout/$base.scout.md (โฟลเดอร์นี้เขียนได้ — ห้ามพยายามเขียนใต้ /mnt/hermes-agent เพราะ mount นั้น read-only)
-3. สร้างหน้าใน Notion DB "Research Topics" (database_id 427df8d8-8d8c-815e-98d1-e2f3f0bfb8df, native MCP เท่านั้น) ต่อหัวข้อที่ผ่านเกณฑ์:
-   - Name = ชื่อหัวข้อ, Note = สรุปสั้น + ลิงก์ Source, Score = คะแนน Watchdog (ตัวเลข), Verdict = มติ Critic
-   - Status = "รอเลือก", Digest date = วันที่ของ digest
+3. สำหรับหัวข้อที่ผ่านเกณฑ์ ให้เช็ค Notion DB "Research Topics" (database_id 427df8d8-8d8c-815e-98d1-e2f3f0bfb8df, native MCP เท่านั้น) ก่อนทุกหัวข้อ:
+   - มีหน้า Status = "รอเลือก" ที่หัวข้อ/แหล่งตรงกันอยู่แล้ว = อัปเดตทับหน้าเดิม (PATCH: Note, Score, Hook, Post ideas, CTA, Digest date) — ห้ามสร้างหน้าซ้ำเด็ดขาด
+   - ยังไม่มี = สร้างหน้าใหม่: Name, Note (สรุปสั้น + ลิงก์ Source), Score (ตัวเลข), Verdict (มติ Critic), Hook, Post ideas, CTA (จาก digest — สามช่องนี้บังคับมีทุกหัวข้อ), Status = "รอเลือก", Digest date
+   - ห้ามแตะหน้า Status = เลือกแล้ว / ตัด / ส่งเขียนแล้ว ทุกกรณี
    - ห้ามสร้างใน Content Drafts (ฐานนั้นสำหรับหัวข้อที่พรเลือกแล้วเท่านั้น — Image Gen กวาด gen ปกอัตโนมัติ) และห้ามใช้ Idea DB (ห้องส่วนตัวของพร)
-4. หลังจบ: สรุปย่อหน้าเดียวว่าได้สร้างกี่หน้า ชื่ออะไรบ้าง',
+4. หลังจบ: สรุปย่อหน้าเดียวว่า อัปเดตทับกี่หน้า สร้างใหม่กี่หน้า ชื่ออะไรบ้าง',
   'queued', now(), now()
 );
 SELECT id, status FROM tasks WHERE id='cmx$TID';
