@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; background:#020617; font-family:'Noto Sans Thai','JetBrains Mono',sans-serif; color:#e2e8f0; }
+  .wrap { width:1860px; padding:28px 34px; }
+  .hdr { display:flex; align-items:center; gap:14px; margin-bottom:8px; }
+  .dot { width:10px; height:10px; border-radius:50%; background:#34d399; box-shadow:0 0 12px #34d399; animation:pulse 2s infinite; }
+  @keyframes pulse { 50% { opacity:.4 } }
+  h1 { font-size:26px; margin:0; color:#f1f5f9; }
+  .sub { font-size:14px; color:#64748b; margin:4px 0 18px 24px; }
+  svg text { font-family:'Noto Sans Thai',sans-serif; }
+  svg .mono { font-family:'JetBrains Mono',monospace; }
+</style>
+</head>
+<body><div class="wrap">
+<div class="hdr"><div class="dot"></div><h1>Content Pipeline v2 — Flow Process (5 ธ.ค. 2026)</h1></div>
+<div class="sub">หนึ่ง stage = หนึ่ง feeder · จบต้องมีของ · task ตาย = run ตาย · สายข้อความ = Benz DNA · สายรูป = Image Gen</div>
+
+<svg width="1790" height="1050" viewBox="0 0 1790 1050">
+<defs>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.5"/>
+  </pattern>
+  <marker id="arr" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+    <polygon points="0 0, 9 3.5, 0 7" fill="#64748b"/>
+  </marker>
+  <marker id="arrG" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+    <polygon points="0 0, 9 3.5, 0 7" fill="#34d399"/>
+  </marker>
+  <marker id="arrR" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+    <polygon points="0 0, 9 3.5, 0 7" fill="#fb7185"/>
+  </marker>
+  <marker id="arrA" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+    <polygon points="0 0, 9 3.5, 0 7" fill="#fbbf24"/>
+  </marker>
+</defs>
+<rect width="1790" height="1050" fill="url(#grid)"/>
+
+<!-- ══ GUARDS BAND (rose dashed) ══ -->
+<rect x="40" y="700" width="1710" height="180" rx="12" fill="rgba(136,19,55,0.18)" stroke="#fb7185" stroke-width="1.5" stroke-dasharray="8,4"/>
+<text x="70" y="735" font-size="17" fill="#fb7185" font-weight="700">🛡️ GUARDS — ดักทุกจุดที่เคยติด (watcher ทุก 5 นาที · flock กันซ้อน)</text>
+<g font-size="13.5" fill="#fecdd3">
+  <g>
+    <rect x="70" y="760" width="255" height="95" rx="6" fill="#0f172a"/>
+    <rect x="70" y="760" width="255" height="95" rx="6" fill="rgba(136,19,55,0.35)" stroke="#fb7185" stroke-width="1.2"/>
+    <text x="86" y="788" font-weight="700">🚑 Health-gate</text>
+    <text x="86" y="812" fill="#94a3b8" font-size="11.5">ล้ม ≥3 runs / 20 นาที</text>
+    <text x="86" y="832" fill="#94a3b8" font-size="11.5">ไม่มีสำเร็จ = ระงับ dispatch</text>
+  </g>
+  <g>
+    <rect x="345" y="760" width="255" height="95" rx="6" fill="#0f172a"/>
+    <rect x="345" y="760" width="255" height="95" rx="6" fill="rgba(136,19,55,0.35)" stroke="#fb7185" stroke-width="1.2"/>
+    <text x="361" y="788" font-weight="700">🔪 Auto-kill</text>
+    <text x="361" y="812" fill="#94a3b8" font-size="11.5">run ค้าง &gt;35 นาที (IG 120)</text>
+    <text x="361" y="832" fill="#94a3b8" font-size="11.5">task ตาย = run ตายด้วย</text>
+  </g>
+  <g>
+    <rect x="620" y="760" width="255" height="95" rx="6" fill="#0f172a"/>
+    <rect x="620" y="760" width="255" height="95" rx="6" fill="rgba(136,19,55,0.35)" stroke="#fb7185" stroke-width="1.2"/>
+    <text x="636" y="788" font-weight="700">🚨 จบเปล่า detector</text>
+    <text x="636" y="812" fill="#94a3b8" font-size="11.5">run จบแต่ไม่มีผลบนหน้า</text>
+    <text x="636" y="832" fill="#94a3b8" font-size="11.5">= Hermes ตรวจแทน + แจ้ง</text>
+  </g>
+  <g>
+    <rect x="895" y="760" width="255" height="95" rx="6" fill="#0f172a"/>
+    <rect x="895" y="760" width="255" height="95" rx="6" fill="rgba(136,19,55,0.35)" stroke="#fb7185" stroke-width="1.2"/>
+    <text x="911" y="788" font-weight="700">⚖️ Balancer สองทิศ</text>
+    <text x="911" y="812" fill="#94a3b8" font-size="11.5">AW↔AW-2: content &gt;2 / e-book &gt;1</text>
+    <text x="911" y="832" fill="#94a3b8" font-size="11.5">อีกฝั่งว่าง = ย้ายหัวคิว 1 task</text>
+  </g>
+  <g>
+    <rect x="1170" y="760" width="255" height="95" rx="6" fill="#0f172a"/>
+    <rect x="1170" y="760" width="255" height="95" rx="6" fill="rgba(136,19,55,0.35)" stroke="#fb7185" stroke-width="1.2"/>
+    <text x="1186" y="788" font-weight="700">🔒 flock + gates</text>
+    <text x="1186" y="812" fill="#94a3b8" font-size="11.5">กัน watcher ซ้อน · image gate</text>
+    <text x="1186" y="832" fill="#94a3b8" font-size="11.5">copy gate (ตัดจุดบนสุด)</text>
+  </g>
+  <g>
+    <rect x="1445" y="760" width="285" height="95" rx="6" fill="#0f172a"/>
+    <rect x="1445" y="760" width="285" height="95" rx="6" fill="rgba(136,19,55,0.35)" stroke="#fb7185" stroke-width="1.2"/>
+    <text x="1461" y="788" font-weight="700">💤 กลับมา: Benz Critic</text>
+    <text x="1461" y="812" fill="#94a3b8" font-size="11.5">probe เขียนผ่าน 5 ธ.ค. = กลับหน้างาน</text>
+    <text x="1461" y="832" fill="#94a3b8" font-size="11.5">run จบไม่มีผล ×2 ติด = หยุดยิง</text>
+  </g>
+</g>
+
+<!-- ══ MAIN PIPELINE ══ -->
+<!-- Arrows (behind) -->
+<g stroke="#64748b" stroke-width="1.8" fill="none" marker-end="url(#arr)">
+  <line x1="330" y1="205" x2="405" y2="205"/>
+  <line x1="560" y1="205" x2="635" y2="205"/>
+  <path d="M 810 205 L 850 205 Q 865 205 865 225 L 865 255"/>
+  <path d="M 940 255 L 940 235 Q 940 205 965 205 L 1000 205"/>
+  <line x1="1190" y1="205" x2="1265" y2="205"/>
+  <line x1="1450" y1="205" x2="1520" y2="205"/>
+  <line x1="1665" y1="205" x2="1665" y2="270"/>
+</g>
+<g stroke="#34d399" stroke-width="1.8" fill="none" marker-end="url(#arrG)">
+  <path d="M 655 265 L 655 330 Q 655 360 700 360 L 1140 360 Q 1185 360 1185 330 L 1185 245"/>
+</g>
+<g stroke="#fbbf24" stroke-width="1.8" fill="none" marker-end="url(#arrA)" stroke-dasharray="6,4">
+  <path d="M 1620 245 L 1620 330"/>
+  <path d="M 1620 430 L 1620 470"/>
+  <path d="M 1665 520 L 1665 600"/>
+  <line x1="1450" y1="620" x2="1520" y2="620"/>
+  <line x1="1665" y1="660" x2="1665" y2="690"/>
+</g>
+<g stroke="#fb7185" stroke-width="1.6" fill="none" marker-end="url(#arrR)" stroke-dasharray="5,4">
+  <path d="M 1090 245 L 1090 330"/>
+</g>
+
+<!-- Title lane label -->
+<text x="70" y="120" font-size="18" fill="#64748b" font-weight="700">PIPELINE หลัก (flow ใหม่ — หนึ่ง stage = หนึ่ง feeder)</text>
+
+<!-- 1 Chief feeder -->
+<g>
+  <rect x="70" y="160" width="260" height="90" rx="6" fill="#0f172a"/>
+  <rect x="70" y="160" width="260" height="90" rx="6" fill="rgba(251,146,60,0.3)" stroke="#fb923c" stroke-width="1.5"/>
+  <text x="90" y="192" font-size="15" font-weight="700" fill="#fdba74">◔ Chief 09:00</text>
+  <text x="90" y="216" font-size="12" fill="#cbd5e1">Research Topics → เลือกแล้ว</text>
+  <text x="90" y="236" font-size="12" fill="#cbd5e1">→ dispatch AW (feeder เดียว)</text>
+</g>
+<!-- 2 พรเลือก -->
+<g>
+  <rect x="410" y="160" width="150" height="90" rx="6" fill="rgba(120,53,15,0.3)" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="428" y="196" font-size="15" font-weight="700" fill="#fde68a">👤 พรเลือก</text>
+  <text x="428" y="222" font-size="12" fill="#cbd5e1">หัวข้อจากงานวิจัย</text>
+</g>
+<!-- 3 AW -->
+<g>
+  <rect x="640" y="160" width="170" height="90" rx="6" fill="rgba(6,78,59,0.4)" stroke="#34d399" stroke-width="1.5"/>
+  <text x="660" y="192" font-size="15" font-weight="700" fill="#6ee7b7">✍️ AW เขียน</text>
+  <text x="660" y="216" font-size="12" fill="#cbd5e1">TTL 35 นาที · body เท่านั้น</text>
+  <text x="660" y="236" font-size="12" fill="#cbd5e1">AW-2 ช่วยเมื่อคิว &gt;2</text>
+</g>
+<!-- IG ปกขนาน -->
+<g>
+  <rect x="865" y="255" width="150" height="80" rx="6" fill="rgba(30,41,59,0.6)" stroke="#94a3b8" stroke-width="1.3"/>
+  <text x="880" y="285" font-size="13.5" font-weight="700" fill="#e2e8f0">🖼️ IG ปกขนาน</text>
+  <text x="880" y="308" font-size="11" fill="#94a3b8">Z-Image 606x370</text>
+  <text x="880" y="326" font-size="11" fill="#94a3b8">pass 14 · /free VRAM</text>
+</g>
+<!-- 4 ตรวจ -->
+<g>
+  <rect x="1005" y="160" width="185" height="90" rx="6" fill="rgba(8,51,68,0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+  <text x="1025" y="192" font-size="15" font-weight="700" fill="#67e8f9">🔍 ตรวจ 2 สาย</text>
+  <text x="1025" y="216" font-size="12" fill="#cbd5e1">หลัก: Benz Critic</text>
+  <text x="1025" y="236" font-size="12" fill="#cbd5e1">สำรอง: Hermes (จบเปล่า 🚨)</text>
+</g>
+<!-- สายสำรอง node -->
+<g>
+  <rect x="1015" y="330" width="165" height="52" rx="6" fill="rgba(136,19,55,0.4)" stroke="#fb7185" stroke-width="1.3"/>
+  <text x="1030" y="352" font-size="12" fill="#fecdd3">🚨 Hermes ตรวจแทน</text>
+  <text x="1030" y="371" font-size="11" fill="#94a3b8">เมื่อ Critic เขียนไม่ลง</text>
+</g>
+<!-- 5 🟦 พรส่ง -->
+<g>
+  <rect x="1270" y="160" width="180" height="90" rx="6" fill="rgba(120,53,15,0.3)" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="1288" y="192" font-size="15" font-weight="700" fill="#fde68a">👤 พรส่ง Benz DNA</text>
+  <text x="1288" y="216" font-size="12" fill="#cbd5e1">🟦 = จุดส่ง (template)</text>
+  <text x="1288" y="236" font-size="12" fill="#cbd5e1">Benz = สายข้อความล้วน</text>
+</g>
+<!-- 6 Benz -->
+<g>
+  <rect x="1525" y="160" width="180" height="90" rx="6" fill="rgba(251,146,60,0.3)" stroke="#fb923c" stroke-width="1.5"/>
+  <text x="1545" y="192" font-size="15" font-weight="700" fill="#fdba74">🧬 Benz DNA แก้</text>
+  <text x="1545" y="216" font-size="12" fill="#cbd5e1">แก้ในหน้า + 🏁 + Title</text>
+  <text x="1545" y="236" font-size="12" fill="#cbd5e1">สรุปแก้ลง Benz Verdict</text>
+</g>
+
+<!-- Row 3: หลัง 🏁 -->
+<text x="70" y="445" font-size="18" fill="#64748b" font-weight="700">หลัง 🏁 — สายรูป + copy + publish</text>
+<!-- 🏁 -->
+<g>
+  <rect x="1550" y="430" width="200" height="90" rx="6" fill="rgba(6,78,59,0.4)" stroke="#34d399" stroke-width="1.5"/>
+  <text x="1570" y="462" font-size="15" font-weight="700" fill="#6ee7b7">🏁 พร้อมโพสต์</text>
+  <text x="1570" y="486" font-size="12" fill="#cbd5e1">Benz เขียน Benz Verdict</text>
+  <text x="1570" y="506" font-size="12" fill="#cbd5e1">Benz Title บน/ล่าง</text>
+</g>
+<!-- ฝังปก -->
+<g>
+  <rect x="1300" y="540" width="220" height="80" rx="6" fill="rgba(6,78,59,0.4)" stroke="#34d399" stroke-width="1.5"/>
+  <text x="1318" y="570" font-size="14" font-weight="700" fill="#6ee7b7">🖼️ watcher ฝังปก</text>
+  <text x="1318" y="592" font-size="11.5" fill="#cbd5e1">body block 2 + AltText EN</text>
+  <text x="1318" y="610" font-size="11.5" fill="#cbd5e1">ปกมาจากสาย IG ขนาน</text>
+</g>
+<!-- 📥 -->
+<g>
+  <rect x="950" y="540" width="240" height="80" rx="6" fill="rgba(8,51,68,0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+  <text x="968" y="570" font-size="14" font-weight="700" fill="#67e8f9">👤 พร flip 📥</text>
+  <text x="968" y="592" font-size="11.5" fill="#cbd5e1">มีปก + AltText EN ครบ</text>
+  <text x="968" y="610" font-size="11.5" fill="#cbd5e1">→ copy auto (ตัดจุดบนสุด + Platform WP/FB/IG/TH)</text>
+</g>
+<!-- publish -->
+<g>
+  <rect x="600" y="540" width="260" height="80" rx="6" fill="rgba(120,53,15,0.3)" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="618" y="570" font-size="14" font-weight="700" fill="#fde68a">👤 พร publish เว็บ</text>
+  <text x="618" y="592" font-size="11.5" fill="#cbd5e1">Adduckivity = 🟦 Ready รออยู่</text>
+  <text x="618" y="610" font-size="11.5" fill="#cbd5e1">เว็บดึง AltText EN + ปก by slug</text>
+</g>
+<!-- ✅ -->
+<g>
+  <rect x="240" y="540" width="280" height="80" rx="6" fill="rgba(6,78,59,0.5)" stroke="#34d399" stroke-width="2"/>
+  <text x="258" y="570" font-size="15" font-weight="700" fill="#34d399">✅ Published — จบวงจร</text>
+  <text x="258" y="592" font-size="11.5" fill="#94a3b8">เป้าสัปดาห์หน้า: fail rate &lt;15% · บทจบวงจรเอง ≥90%</text>
+  <text x="258" y="610" font-size="11.5" fill="#94a3b8">Critic ต้องแก้ ≤3 จุด/บท (baseline 18/6)</text>
+</g>
+<g stroke="#fbbf24" stroke-width="1.8" fill="none" marker-end="url(#arrA)" stroke-dasharray="6,4">
+  <path d="M 1300 600 L 1195 600"/>
+  <path d="M 950 600 L 865 600"/>
+  <path d="M 600 600 L 525 600"/>
+</g>
+
+<!-- Decision points (พร 3 จุด) -->
+<text x="70" y="720" font-size="14" fill="#fbbf24" font-weight="700">จุดตัดสินของพร 3 จุด: เลือกหัวข้อ → ส่ง Benz DNA → flip 📥 + publish · ส่วนที่เหลืออัตโนมัติทั้งหมด</text>
+
+<!-- Footer -->
+<text x="70" y="990" font-size="12" fill="#475569">จุดตัดสินของพร = 🟡 · บอท = 🟢 · Hermes = 🔵/🚨 · Benz DNA = 🟠 · Guards = 🌹 · ผู้สร้าง: Hermes (5 ธ.ค. 2026 — flow v2 หลังวันระเบิด token)</text>
+</svg>
+
+<div class="hdr" style="margin-top:18px"><div class="dot" style="background:#22d3ee;box-shadow:0 0 12px #22d3ee"></div><h1 style="font-size:20px">สรุปการรั่วของวันที่ 4 ธ.ค. → ตัวดักใหม่</h1></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-left:24px">
+  <div style="background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:14px 18px">
+    <div style="color:#fb7185;font-weight:700;margin-bottom:8px">วันนี้ (4 ธ.ค.)</div>
+    <div style="color:#94a3b8;font-size:13px;line-height:1.7">
+    • Critic จบเปล่า 6+ รอบ (เผาเงียบ)<br>
+    • Zombie งานเดิมวิ่ง 2 รอบขนาน<br>
+    • Retry storm 101 ล้ม (72%)<br>
+    • ปกลืมยิงจนบทไป 🏁 ไม่มีรูป<br>
+    • MiniMax เต็ม 2 รอบ · GLM เต็ม 1 รอบ
+    </div>
+  </div>
+  <div style="background:#0f172a;border:1px solid #34d399;border-radius:8px;padding:14px 18px">
+    <div style="color:#34d399;font-weight:700;margin-bottom:8px">ตัวดักที่ live แล้ว</div>
+    <div style="color:#94a3b8;font-size:13px;line-height:1.7">
+    • health-gate + จบเปล่า detector 🚨<br>
+    • auto-kill 35 นาที + task ตายด้วย<br>
+    • ปกขนานอัตโนมัติ (มาก่อน 🏁 เสมอ)<br>
+    • flock กัน watcher ซ้อน · image/copy gate<br>
+    • balancer สองทิศ · Critic probe ก่อนกลับ
+    </div>
+  </div>
+</div>
+</div></body></html>
