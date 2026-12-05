@@ -268,3 +268,8 @@
 - Hermes `model.default=glm-5.4` (ใช้เฉพาะ Hermes — fleet/bots ยัง MiniMax เดิม)
 - **พฤหัส/จันทร์เช้า: สลับกลับ** `hermes config set model.default glm-5.3-flash` (token ฟรีหมดวันจันทร์ 8 โมง)
 - บริบท: วันเผา token — Benz Critic Notion-write พังทั้งวัน (session clear + ยิงใหม่ไม่หาย) → ผมตรวจแทน 3 บท (loss-framed-hook / one-receipt-per-claim / single-keyword-cta) flip 🟦 รอส่ง Benz DNA 4 ธ.ค. ~23:00
+
+## 🌅 งานเช้า 5 ธ.ค. (จากคืน 4 ธ.ค.)
+1. **อ่าน proposal ให้พร**: `rakazo/shared/FLOW-V2-PROPOSAL.md` (push แล้ว) — 4 รูรั่ว + flow v2 + 3 คำถามให้พรตัดสิน
+2. **ฝังปก 3 บทใหม่ลงหน้า** (ค้างจากคืน — Notion rate limit งดยิงตอนตี 2): ไฟล์ถูกต้องอยู่ `rakazo/shared/generated/20261204-cnt-{loss-framed-hook-thai|one-receipt-per-claim|single-keyword-cta}-cover-606x370.jpeg` → upload file_uploads (version 2022-06-28, ไม่มี caption — caption ใน children พังบนหน้าเหล่านี้) → PATCH children after=<first block> → หน้า = 📥 แล้ว copy แล้ว (AltText EN ตั้งครบที่แถว Adduckivity ✓) · SDXL เก่าผิด spec ถูกลบไปแล้ว
+3. สังเกต: Notion API ตอนดึก = rate limit ถี่ — งานหนักทำเช้า · Benz Critic ยังพัก (รอ reconnect + probe)
