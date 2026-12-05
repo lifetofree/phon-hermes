@@ -271,5 +271,5 @@
 
 ## 🌅 งานเช้า 5 ธ.ค. (จากคืน 4 ธ.ค.)
 1. **อ่าน proposal ให้พร**: `rakazo/shared/FLOW-V2-PROPOSAL.md` (push แล้ว) — 4 รูรั่ว + flow v2 + 3 คำถามให้พรตัดสิน
-2. **ฝังปก 3 บทใหม่ลงหน้า** (ค้างจากคืน — Notion rate limit งดยิงตอนตี 2): ไฟล์ถูกต้องอยู่ `rakazo/shared/generated/20261204-cnt-{loss-framed-hook-thai|one-receipt-per-claim|single-keyword-cta}-cover-606x370.jpeg` → upload file_uploads (version 2022-06-28, ไม่มี caption — caption ใน children พังบนหน้าเหล่านี้) → PATCH children after=<first block> → หน้า = 📥 แล้ว copy แล้ว (AltText EN ตั้งครบที่แถว Adduckivity ✓) · SDXL เก่าผิด spec ถูกลบไปแล้ว
+2. ✅ ฝังปก 3 บทใหม่เสร็จ (เช้า 5 ธ.ค.): เวอร์ชันแว่นดำ (Z-Image Turbo glasses phrasing "big round black sunglasses" นำหน้า) — บทเรียน: SDXL base ทิ้งรายละเอียดเล็ก เช่น แว่น; Z-Image + phrasing เน้นคุณศัพท์นำหน้า = ตรง identity · ไฟล์ spec 606x370 ใน generated/ ครบ 3 (push แล้ว)
 3. สังเกต: Notion API ตอนดึก = rate limit ถี่ — งานหนักทำเช้า · Benz Critic ยังพัก (รอ reconnect + probe)
