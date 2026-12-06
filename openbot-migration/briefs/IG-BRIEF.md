@@ -12,7 +12,13 @@
 4. POST `http://172.18.0.1:8190/prompt` (JSON `{"prompt": <workflow>}`) → ได้ prompt_id
 5. รอ 60-120 วิ poll ทีละ 5 วิ: GET `http://172.18.0.1:8190/history/<prompt_id>` จนมี outputs
 6. ดึงไฟล์: GET `http://172.18.0.1:8190/view?filename=<f>&subfolder=<s>&type=output` → เซฟไป `/data/outbox/covers/<content_id>.png`
-7. เขียน alt text EN ลง `/data/outbox/covers/<content_id>.alt.txt` (1 ประโยค อธิบายภาพ + ใส่บริบทบท)
+6. เขียนไฟล์ประกอบรูปครบ **4 ช่อง (มาตรฐาน SEO ของ WordPress):**
+   - `<content_id>.png` — ไฟล์รูป
+   - `<content_id>.alt.txt` — **Alt text** EN 1 ประโยค (สำหรับ screen reader + SEO)
+   - `<content_id>.title.txt` — **Image title** EN ชื่อรูปสั้น (attribute ไม่แสดงหน้าเว็บ)
+   - `<content_id>.caption.txt` — **Image caption** ภาษาไทย 1 ประโยค (แสดงใต้รูปบนหน้าเว็บ ให้คนไทยอ่าน + SEO ไทย)
+   - `<content_id>.description.txt` — **Image description** EN ย่อหน้าอธิบายรูป + บริบทของบท (backend SEO)
+7. เขียนไฟล์ประกอบครบทั้ง 4 ช่องก่อนรายงาน — **ขาดช่องใดช่องหนึ่ง = ยังไม่จบงาน**
 8. **ปิดงานทุกครั้ง: POST `http://172.18.0.1:8190/free` body `{"unload_models":true,"free_memory":true}`** (กัน VRAM ค้าง — ข้อบังคับ)
 
 ## สูตร prompt ปก (พิสูจน์แล้ว 6 ธ.ค. — ใช้ตามนี้)
