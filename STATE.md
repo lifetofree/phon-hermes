@@ -273,3 +273,14 @@
 1. **อ่าน proposal ให้พร**: `rakazo/shared/FLOW-V2-PROPOSAL.md` (push แล้ว) — 4 รูรั่ว + flow v2 + 3 คำถามให้พรตัดสิน
 2. ✅ ฝังปก 3 บทใหม่เสร็จ (เช้า 5 ธ.ค.): เวอร์ชันแว่นดำ (Z-Image Turbo glasses phrasing "big round black sunglasses" นำหน้า) — บทเรียน: SDXL base ทิ้งรายละเอียดเล็ก เช่น แว่น; Z-Image + phrasing เน้นคุณศัพท์นำหน้า = ตรง identity · ไฟล์ spec 606x370 ใน generated/ ครบ 3 (push แล้ว)
 3. สังเกต: Notion API ตอนดึก = rate limit ถี่ — งานหนักทำเช้า · Benz Critic ยังพัก (รอ reconnect + probe)
+
+## OpenBot content-scout workflow (6 ธ.ค. เย็น — สร้างได้จริงแล้วใน canvas)
+
+- **Workflow "content-scout"** สร้างในแอปโดยพร (canvas): trigger (schedule 09:00 daily, Asia/Bangkok) → Watchdog → Critic — edges 2 เส้น (text port) พรลากเองเรียบร้อย · db: workflows/workflow_nodes/workflow_edges · agent node fields_json = {agentId, model, provider, task} — prompt = key `task`
+- **บทเรียนใหญ่:** card เรียงใน canvas ≠ ลำดับ run — ไม่มี edge = ทุก agent ยิงขนาน (run #1 พิสูจน์: Critic จบ 1 นาที Watchdog 40+ นาที) · run จะ PAUSE เมื่อปิด browser (UI โชว์ Resume) · restart container = เคลียร์ session login openbot.run/app + ตัด run ที่วิ่งอยู่ (run กลายเป็น failed)
+- **task ของ node = ปุ่มคุมความลึก:** เขียน "research" = ขุดลึก 40+ นาที · เขียน "SCOUT แบบสั้น แหล่งเดียวพอ จบใน 5-10 นาที" = จบ 2 นาที (run #2 พิสูจน์) — run #2 ผลจริง: digest อัปเดต + หัวข้อ Viddo AI MCP ลง Research Topics รอเลือก (กันซ้ำ Dots เลือกแล้ว ✓)
+- **Verdict loop (ทาง 1 ตามพรอนุมัติ):** task Critic แก้ให้เขียน 'PASS:/CUT: <เหตุผล>' ลงคอลัมน์ Verdict ของแถว Research Topics (PATCH เอง) — แก้ผ่าน db เรียบร้อย · อ้าง "ที่ scout ลงล่าสุด" แล้ว
+- **Rename → scout:** พรอยากเปลี่ยน Watchdog → scout (พิมพ์ scoult ผิด แล้วให้แก้เป็น scout ทุกที่) — แต่การแก้ในแอปของพรยังไม่ save ลง db (agent ยัง Watchdog + desc rakazo เก่า "เฝ้า releases ของ repo Rakazo") — **ค้าง: พรต้องแก้ Name/Title/Description ใน Mac app แล้วกด save จริง แล้วผม verify จาก db** · ฝั่งผมแก้แล้ว: task Critic ✓ · AGENT_BRIEF ไม่มีการอ้างชื่อ agent (ตรวจแล้ว) · ชื่อโฟลเดอร์ watchdog-inbox = path คงเดิม
+- **Login automation:** Gmail app password + IMAP อ่านโค้ดเอง (ใช้แล้ว 4 ครั้ง: S49SDYWM, K3RQADXK, AYB6Q2JR, 4DA2KNCX, 3QBUDLNY, R52G65Y3) — browser tab ตายบ่อย ต้องทำ login ครบวงจรใน call เดียว
+- **Model limit (พรเห็น):** pool ฟรี big-pickle ช้าแปรผัน 1→40+ นาที · แผน 3 ชั้น: (1) effort Medium→Low ที่ node + จำกัดความถี่ (2) per-node model — Critic = ตัวควรอัปเกรดก่อน (3) ต่อ fleet 9router ภายหลัง
+- Routine 07:00/07:30 ของ Watchdog โดนพร disable แล้ว → workflow = trigger เดียวที่เหลือ
