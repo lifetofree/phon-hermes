@@ -292,3 +292,12 @@
 - บทเรียน automation canvas: card-body drag = ย้าย node (ไม่ใช่ต่อเส้น) · ลากเส้น = ต้องจิ้ม port T จริง (จิ้มยาก ผมพลาด 2 ครั้ง) · SPA crash บ่อย (จอขาว 3 ครั้ง) — สิ่งที่เซฟแล้ว = รอด reload (กราฟ sync server-side ทีหลัง) · node Agent ปุ่มในเมนู = เพิ่มเปล่า default IG ทันที (ดีสำหรับ IG node แต่ CEO/ตัวอื่นต้องเปลี่ยน dropdown)
 - keys: DeepSeek + Google(AIza-style AQ.Ab8) เก็บ ~/.hermes/state/.deepseek-api-key & .google-api-key (chmod 600) — DeepSeek = ไม่มีใน provider catalog ของ OpenBot 0.85 (ใช้ native ไม่ได้ตอนนี้) · Gemini = OAuth-only (Sign in with Google; key ใส่ทาง Environment Variables ได้) · ผู้ใช้เลือก backup = hydrogen (tier ต่ำสุดของ Gemini/Antigravity) — พรเซ็ต backup ทั้ง 5 ตัวใน UI แล้ว (ยังไม่ verify จาก db — field backup ไม่อยู่ใน projection)
 - run #5 (Scout retry ของพร) = วิ่ง 50+ นาทีไม่จบ = **quota ติดจริงตอนนี้** — ยังไม่ Stop (รอพรตัดสิน)
+
+## ทีม OpenBot ครบ 7 ตัว + กลไก sync (6 ธ.ค. ดึก)
+
+- **ทีมเต็ม:** Scout (content-scout) · Research Scout (วิจัยเว็บ→Knowledge Base) · Research Distiller (สรุปคลิป YT→YouTube Library) · Critic · AW · CEO · IG — brief ทั้งสองตัวใหม่ = /data/outbox/RESEARCH_SCOUT_BRIEF.md & RESEARCH_DISTILLER_BRIEF.md (ยกจาก rakazo เดิม)
+- **content-draft workflow = พรวาดเองครบ** (Webhook → AW → Critic → Output) — sync ยืนยันจาก client ผม ✓ รอเพิ่มบรรทัด "เสียงพร ไม่ลุค AI" ใน task AW (prompt ให้พรแล้ว)
+- **บทเรียนเลือดดีด:** หลัง restart server OpenBot → **แอป Mac ต้อง restart ด้วย** ไม่งั้น push ของ Mac = เงียบ (state ค้าง local, server ไม่ได้รับ — เกิดทั้งคืน: Critic swap, research agents หาย) · ตรวจว่า push ตาย = ดู orchestration_events ตัวใหม่หลังเวลาที่พรบอกว่าแก้ (event เงียบ = pipe ตาย) · **db-pour workflow ผ่าน table = ถูกล้างทุกครั้งที่ restart** (app = event-sourced; ตาราง = projection) — ห้ามยุ่ง db ฝั่ง workflow/agent อีก
+- **webhook chain (แบบ 1 — ผม bridge):** content-image webhook = https://signal.openbot.run/v1/webhooks/7da8485b-2a15-4025-8942-0e4fe2b644f0 + secret ใหม่ (regenerate แล้ว — เก็บใน browser session ขณะนั้น, หากใช้จริงต้องเปิด reveal ใหม่) · content-draft = ยังไม่ได้ create webhook address (พรกดแล้วผมอ่านจากหน้าจอได้) · ตาราง = workflow_trigger_webhooks (secret_ciphertext = เข้ารหัส อ่าน plaintext จาก db ไม่ได้)
+- แผน chain: แบบ 1 ผมยิง webhook เมื่อพร flip "เลือกแล้ว" (→ content-draft) และเมื่อ 🏁+ปกพร้อม (→ content-image) · แบบ 2 ภายหลัง = agent node ท้ายสายยิง curl เอง
+- Critic = ผู้ตรวจกลางทั้ง 2 ชุด (draft 7 ข้อ / image 4 ข้อ) — CEO หลุดจากการตรวจแล้ว (ตาม owner: กัน bottleneck) · run #5 Scout = stopped ตามพรสั่ง
