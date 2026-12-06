@@ -16,7 +16,7 @@ name: "Attention"
 - [[tool-change-behavior-persists|ถ้าลบแอปหนึ่ง แล้วมือไปเปิดอีกแอปแทน — เราอาจกำล]] — 2026-09-28
 - [[system-without-dependency-on-readiness|ตราบใดที่ทุกอย่างต้องรอวันที่หัวพร้อม — ชีวิตนี้]] — 2026-09-28
 - [[label-bypass-system-question|มีคำหนึ่งที่มาถึง — ก่อนคำถามจะถูกถามต่อ]] — 2026-10-06
-- [[input-without-acceptance-criteria|อ่านข่าว AI ทั้งเช้า — แต่คำถามเดิมยังอยู่ที่เดิ]] — 2026-10-10
-- [[closed-task-persistent-attention-full|ปิดงานไปแล้วหนึ่งชิ้น — แต่ทำไมพรยังรู้สึกเต็มเห]] — 2026-10-14
-- [[post-completion-action-inertia-view-count|โพสต์งานเสร็จแล้ว — แต่พรยังรู้สึกอยากทำอะไรกับย]] — 2026-10-15
-- [[urgency-feeling-versus-real-necessity|มือหยิบโทรศัพท์ก่อนคิด — แต่สิ่งที่เรียกความสนใจ]] — 2026-10-21
+- [[input-without-acceptance-criteria|อ่านข่าว AI ทั้งเช้า — แต่คำถามเดิมยังอยู่ที่เดิ]] — 2026-10-09
+- [[post-completion-action-inertia-view-count|โพสต์งานเสร็จแล้ว — แต่พรยังรู้สึกอยากทำอะไรกับย]] — 2026-10-12
+- [[closed-task-persistent-attention-full|ปิดงานไปแล้วหนึ่งชิ้น — แต่ทำไมพรยังรู้สึกเต็มเห]] — 2026-10-12
+- [[urgency-feeling-versus-real-necessity|มือหยิบโทรศัพท์ก่อนคิด — แต่สิ่งที่เรียกความสนใจ]] — 2026-10-19

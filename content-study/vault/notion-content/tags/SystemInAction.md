@@ -1,0 +1,19 @@
+---
+type: hub
+hub: tags
+name: "SystemInAction"
+---
+
+# SystemInAction
+
+7 content (7 published, 0 ยังไม่ published)
+
+## ✅ Published
+
+- [[openbot-local-first-doc-review|OpenBot (openbot.run): ทีม AI ประจำเครื่องแบบ Lo]] — 2026-11-26
+- [[openbot-copilotkit-intro|OpenBot by CopilotKit: AI Coworker ระดับองค์กร ต]] — 2026-11-27
+- [[browser-use-agent-secretary|Browser-use ที่พรยังไม่ได้ลอง: เลขา AI เขียนโค้ด]] — 2026-11-29
+- [[ag-ui-1.0-protocol|AG-UI 1.0 ชั้นที่สามของโปรโตคอล agent ที่คนมักลื]] — 2026-11-30
+- [[cloudflare-search-for-agents|Cloudflare เปิดทางให้ agent ค้นเว็บของเราได้ ก่อ]] — 2026-11-30
+- [[google-workspace-mcp-quota-throttle-audit|Google ไม่ได้ห้าม REST แต่ agent จะถูกบีบโควตา 1]] — 2026-11-30
+- [[qwen-audio-3-1|Qwen Audio 3.1 — voice API 5 โมเดล ราคาลดสูงสุด ]] — 2026-12-01

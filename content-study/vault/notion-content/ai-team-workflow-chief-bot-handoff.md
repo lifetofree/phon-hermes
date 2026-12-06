@@ -85,4 +85,4 @@ Trigger ทำหน้าที่เริ่ม Workflow ส่วน Chief �
 .
 #Adduckivity #DuckOS #NeuroDivergent #OPB #AIAutomation #AITeam #Workflow #AgenticAI #OnePersonBusiness
 
-*Synced: 2026-11-22 10:30 +07 · [Notion](https://www.notion.so/41ddf8d88d8c8046a2e3ffde88493709) · ✅ Published*
+*Synced: 2026-12-06 10:31 +07 · [Notion](https://www.notion.so/41ddf8d88d8c8046a2e3ffde88493709) · ✅ Published*

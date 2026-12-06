@@ -38,4 +38,4 @@ Open Weight — เปิดน้ำหนักโมเดลให้เข�
 #Adduckivity #DuckOS #NeuroDivergent #AI #Mistral #OpenWeights
 ===========
 
-*Synced: 2026-11-15 10:30 +07 · [Notion](https://www.notion.so/414df8d88d8c800e9873e661f5bd0c7d) · ✅ Published*
+*Synced: 2026-12-06 10:31 +07 · [Notion](https://www.notion.so/414df8d88d8c800e9873e661f5bd0c7d) · ✅ Published*

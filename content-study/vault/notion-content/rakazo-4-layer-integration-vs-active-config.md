@@ -3,7 +3,7 @@
 **Excerpt:** ต่อแอปกับ Rakazo ระบบรองรับ 4 ชั้น แต่บนเครื่องเราตั้งค่าไว้ 2 Integration ตรวจสถานะจากฐานข้อมูลจริง แยกสิ่งที่ระบบทำได้ออกจากสิ่งที่เราเปิดใช้แล้ว ต่อเฉพาะสิ่งที่งานต้องใช้ ไม่ใช่ต่อทุกอย่างเพราะระบบเปิดช่องไว้
 **Laws:** [[🛡️ Law 3: Protect System]] · [[⚙️ Law 1: System > Emotion]] · [[🛠️ Decision Protocol]]
 **Site Category:** [[🎬 System in Action]]
-**Tags:** [[Adduckivity]] · [[DuckOS]] · [[NeuroDivergent]] · [[SelfHosted]] · [[AIAgent]] · #MCP · [[Rakazo]]
+**Tags:** [[Adduckivity]] · [[DuckOS]] · [[NeuroDivergent]] · [[SelfHosted]] · [[AIAgent]] · [[MCP]] · [[Rakazo]]
 
 ---
 
@@ -75,4 +75,4 @@ Rakazo รองรับการเชื่อมต่อ 4 ชั้น แ
 #Adduckivity #DuckOS #NeuroDivergent #SelfHosted #AIAgent #MCP #Rakazo
 ===========
 
-*Synced: 2026-11-22 10:30 +07 · [Notion](https://www.notion.so/41ddf8d88d8c80aebe51da8c62f7547c) · ✅ Published*
+*Synced: 2026-12-06 10:31 +07 · [Notion](https://www.notion.so/41ddf8d88d8c80aebe51da8c62f7547c) · ✅ Published*

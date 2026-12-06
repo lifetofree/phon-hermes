@@ -6,7 +6,7 @@ name: "🩺 System Awareness"
 
 # 🩺 System Awareness
 
-39 content (35 published, 4 ยังไม่ published)
+50 content (43 published, 7 ยังไม่ published)
 
 ## ✅ Published
 
@@ -29,26 +29,37 @@ name: "🩺 System Awareness"
 - [[system-awareness-visible-architecture|ตื่นรู้ในระบบที่กำลัง "รัน" ชีวิตคุณอยู่โดยที่คุ]] — 2026-04-21
 - [[system-monitoring-aware-03-detecting-burnout|วิธีตรวจจับสัญญาณ 'เครื่องร้อน' ก่อนที่ชีวิตจะ C]] — 2026-05-06
 - [[20260907-cnt-local-llm-speed-of-your-own|กินข้าวให้จบก่อน โลก AI ค่อยหมุน]] — 2026-09-07
-- [[feedback-loop-asymmetry-who-trains-whom|ใครกำลังเทรนใคร? เมื่อเราใช้ AI ทุกวัน การใช้ระบ]] — 2026-10-22
+- [[feedback-loop-asymmetry-who-trains-whom|ใครกำลังเทรนใคร? เมื่อเราใช้ AI ทุกวัน การใช้ระบ]] — 2026-10-20
 - [[unintended-rewards-asset-residue|ทำงานแล้วได้รางวัล — แต่รางวัลอาจไม่ใช่ของที่เรา]] — 2026-10-28
 - [[speaking-anxiety-self-monitoring-overload|พูดไม่เก่ง — ปัญหาไม่ได้อยู่ที่การพูด]] — 2026-10-29
-- [[prevention-vs-firefighting-visibility-bias|เก่งแก้ปัญหา กับ ไม่ให้ปัญหาเกิด — เป็นสองงานที่]] — 2026-11-03
-- [[system-authorization-vs-execution-freezer-case|ตู้แช่ไม่ได้พัง มันทำตามคำสั่งได้สำเร็จ]] — 2026-11-04
-- [[cognitive-dissonance-data-vs-belief|ของที่ถูกแก้ก่อน มักเป็นข้อมูล ไม่ใช่ความเชื่อ]] — 2026-11-05
-- [[zero-click-exploit-targeted-attack-defense|เครื่องที่โดนเลือก ไม่ใช่เครื่องที่พลาด]] — 2026-11-05
+- [[prevention-vs-firefighting-visibility-bias|เก่งแก้ปัญหา กับ ไม่ให้ปัญหาเกิด — เป็นสองงานที่]] — 2026-11-02
+- [[system-authorization-vs-execution-freezer-case|ตู้แช่ไม่ได้พัง มันทำตามคำสั่งได้สำเร็จ]] — 2026-11-03
+- [[social-proof-proselytizing-dissonance|บางครั้งการชวนคนอื่นมาเชื่อ คือวิธีทำให้เราเชื่อ]] — 2026-11-04
+- [[cognitive-dissonance-data-vs-belief|ของที่ถูกแก้ก่อน มักเป็นข้อมูล ไม่ใช่ความเชื่อ]] — 2026-11-04
+- [[zero-click-exploit-targeted-attack-defense|เครื่องที่โดนเลือก ไม่ใช่เครื่องที่พลาด]] — 2026-11-04
 - [[bank-ai-integration-access-retention-deletion|Claude ต่อธนาคารได้แล้ว — แต่ถอนบัญชีแล้ว ข้อมูล]] — 2026-11-06
-- [[social-proof-proselytizing-dissonance|บางครั้งการชวนคนอื่นมาเชื่อ คือวิธีทำให้เราเชื่อ]] — 2026-11-06
 - [[amazon-alexa-text-buying-friction-buffer|สั่งของด้วยข้อความ — เมื่อ AI ลดขั้นตอนซื้อ เราต]] — 2026-11-08
+- [[busy-thinking-stimulus-response-gap|คิดไม่เป็น — หรือไม่ได้คิด เมื่อความยุ่งกินช่องว]] — 2026-11-09
 - [[airline-data-breach-supply-chain-amadeus|รายชื่อสายการบินดังออกมาทีละแห่ง — แต่เราเลือกไม]] — 2026-11-10
-- [[busy-thinking-stimulus-response-gap|คิดไม่เป็น — หรือไม่ได้คิด เมื่อความยุ่งกินช่องว]] — 2026-11-10
 - [[temporal-attention-countdown-presence|เวลาของเรา ก็กำลังนับถอยหลังอยู่เช่นกัน]] — 2026-11-12
 - [[event-vs-story-stop-repeating-pain|ชีวิตมันยาก หรือเรากำลังทำให้มันยากขึ้นด้วยความค]] — 2026-11-14
 - [[wispr-flow-37day-usage|ซื้อมาพิมพ์อีเมลกับข้อความงาน แต่แผงสถิติเขียนว่]] — 2026-11-22
 - [[vivo-x500-battery-size-camera-system|Vivo X500: แบตใหญ่ ตัวเล็ก กล้องเป็นระบบ]] — 2026-11-27
+- [[ag-ui-1.0-protocol|AG-UI 1.0 ชั้นที่สามของโปรโตคอล agent ที่คนมักลื]] — 2026-11-30
+- [[qwen-audio-3-1|Qwen Audio 3.1 — voice API 5 โมเดล ราคาลดสูงสุด ]] — 2026-12-01
+- [[amd-ryzen-ai-max-mini-workstation|AI mini workstation บนชิป AMD Ryzen AI Max: รันโ]] — 2026-12-03
+- [[google-search-console-ai-clicks|Google Search Console รายงานคลิกและ CTR จาก AI S]] — 2026-12-03
+- [[kimi-api-credits|Kimi for Science เครดิต API สูงสุด 20,000 ดอลลาร]] — 2026-12-04
+- [[openai-agent-builder|OpenAI ปิด Agent Builder เมื่อ 30 พ.ย. 2026 ย้าย]] — 2026-12-04
+- [[loss-framed-hook-thai|ห้อคำแบบ 'ทุกคนที่ทำ X กำลังเสีย Y' — loss avers]] — 2026-12-05
+- [[gemini-4-live-translate-thai|Google Translate แปลเสียงสดเร็วขึ้น: Gemini 4 Li]] — 2026-12-05
 
 ## · ยังไม่ published
 
 - [[system-failure-not-lazy|คุณไม่ได้ขี้เกียจ แต่เครื่องมันค้าง]] — 2026-05-11
 - [[4-background-apps-memory-leak-brain-ram|แฉ 4 Background Apps เบื้องหลังที่ทำ Memory Leak]] — 2026-06-03
+- [[android-drop-google-photos-video-maker|Android Drop ธ.ค. 2026: Google Photos video make]] — 2026-12-05
+- [[one-receipt-per-claim|One receipt per claim: ยังไม่มีงานวิจัยที่ทดสอบต]] — 2026-12-06
+- [[rogue-agent-incidents|เมื่อ agent ทำผิดจริง แล้วเราจะออกแบบระบบยังไงให]] — no date
 - [[inner-citadel-protect-system|"ป้อมปราการภายใน" วิธีปกป้องแบตเตอรี่สมองจากดราม]] — no date
 - [[monthly-system-audit-february-2026|Audit กุมภาพันธ์: ระบบ Duck OS ของเรา "ซิ่ง" หรื]] — no date

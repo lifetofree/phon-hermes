@@ -37,4 +37,4 @@ Japan Airlines แจ้งว่ามีข้อมูลที่เกี�
 #Adduckivity #DuckOS #NeuroDivergent #DataPrivacy #CyberSecurity
 ===========
 
-*Synced: 2026-11-15 10:30 +07 · [Notion](https://www.notion.so/414df8d88d8c80ca8350d37d109982c6) · ✅ Published*
+*Synced: 2026-12-06 10:31 +07 · [Notion](https://www.notion.so/414df8d88d8c80ca8350d37d109982c6) · ✅ Published*

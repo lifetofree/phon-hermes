@@ -38,4 +38,4 @@ Lacetera, Pope และ Sydnor (American Economic Review, 2012) วิเคร
 .
 #Adduckivity #DuckOS #PricingPsychology #LeftDigitEffect
 
-*Synced: 2026-11-29 10:30 +07 · [Notion](https://www.notion.so/41fdf8d88d8c803ca02fd55dc43515e9) · ✅ Published*
+*Synced: 2026-12-06 10:31 +07 · [Notion](https://www.notion.so/41fdf8d88d8c803ca02fd55dc43515e9) · ✅ Published*

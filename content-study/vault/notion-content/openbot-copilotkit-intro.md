@@ -3,7 +3,7 @@
 **Excerpt:** OpenBot by CopilotKit: AI Coworker ระดับองค์กร ต้นทุนและความปลอดภัยที่ต้องรู้ก่อน อ่านจากเอกสารทางการ ณ 27 พ.ย. 2026 แยกชัดตั้งแต่ระบบ Fail-Closed และ 2FA Handover ไปจนถึงต้นทุน Kubernetes ค่า Token หน้าจอ และความเสี่ยงของไฟล์ SKILL.md
 **Laws:** [[🛡️ Law 3: Protect System]] · [[⚙️ Law 1: System > Emotion]] · [[🛠️ Decision Protocol]]
 **Site Category:** [[🎬 System in Action]]
-**Tags:** [[Adduckivity]] · [[DuckOS]] · [[NeuroDivergent]] · [[ProductivityHacks]] · #SystemInAction · #OpenBot · #CopilotKit · [[AIAgents]] · #EnterpriseAI
+**Tags:** [[Adduckivity]] · [[DuckOS]] · [[NeuroDivergent]] · [[ProductivityHacks]] · [[SystemInAction]] · #OpenBot · #CopilotKit · [[AIAgents]] · #EnterpriseAI
 
 ---
 
@@ -34,4 +34,4 @@ OpenBot ของ CopilotKit คืออะไร (ตามเอกสาร)
 #Adduckivity #DuckOS #NeuroDivergent #ProductivityHacks #SystemInAction #OpenBot #CopilotKit #AIAgents #EnterpriseAI
 ===========
 
-*Synced: 2026-11-29 10:30 +07 · [Notion](https://www.notion.so/425df8d88d8c80d1b11ae50501082f7d) · ✅ Published*
+*Synced: 2026-12-06 10:31 +07 · [Notion](https://www.notion.so/425df8d88d8c80d1b11ae50501082f7d) · ✅ Published*

@@ -109,4 +109,4 @@ Deletion — การลบ
 #Adduckivity #DuckOS #NeuroDivergent #AI #DataPrivacy #DataRetention
 ===========
 
-*Synced: 2026-11-08 10:30 +07 · [Notion](https://www.notion.so/410df8d88d8c80638f2adfadba20a33c) · ✅ Published*
+*Synced: 2026-12-06 10:31 +07 · [Notion](https://www.notion.so/410df8d88d8c80638f2adfadba20a33c) · ✅ Published*

@@ -37,4 +37,4 @@ Nvidia ส่ง OpenShell ซึ่งเป็นเครื่องมื�
 .
 #Adduckivity #DuckOS #NeuroDivergent #AI #OpenSource #Nvidia #CNCF #Governance
 
-*Synced: 2026-11-15 10:30 +07 · [Notion](https://www.notion.so/415df8d88d8c80dcbc65ef0568010e53) · ✅ Published*
+*Synced: 2026-12-06 10:31 +07 · [Notion](https://www.notion.so/415df8d88d8c80dcbc65ef0568010e53) · ✅ Published*

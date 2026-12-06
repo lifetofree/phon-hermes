@@ -4,13 +4,13 @@ type: moc
 
 # Adduckivity Content — Notion publish master (synced)
 
-293 content · 273 published · synced 2026-11-29 10:30
+308 content · 286 published · synced 2026-12-06 10:32
 
 ## ตามสถานะ
 
-- ✅ Published: 273
+- ✅ Published: 286
 - 🟦 Ready: 11
-- 🟨 Drafting: 5
+- 🟨 Drafting: 7
 - ⬜ Idea: 3
 - ไม่ระบุ: 1
 

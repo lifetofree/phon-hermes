@@ -83,4 +83,4 @@ Agent รับการลงมือ คนยังถือการตั�
 #Adduckivity #DuckOS #NeuroDivergent #AI #GLM #ZCode #DevTools
 ===========
 
-*Synced: 2026-11-08 10:30 +07 · [Notion](https://www.notion.so/410df8d88d8c80fa892aecbe15adc915) · ✅ Published*
+*Synced: 2026-12-06 10:31 +07 · [Notion](https://www.notion.so/410df8d88d8c80fa892aecbe15adc915) · ✅ Published*

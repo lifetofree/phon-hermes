@@ -3,7 +3,7 @@
 **Excerpt:** ตู้เย็นเก็บเลือดที่ถูกสั่งให้ร้อน และคนที่ตื่นอยู่ข้างมัน ระบบที่ทำงานอัตโนมัติได้ไม่ได้แปลว่ามันจะรู้ตัวเองเมื่อมีบางอย่างผิดปกติ การมีคนคอยเฝ้าระวังไม่ใช่ข้อยกเว้น แต่คือส่วนสำคัญในการออกแบบระบบให้อยู่รอด
 **Laws:** [[⚙️ Law 1: System > Emotion]] · [[🛡️ Law 3: Protect System]] · [[🛠️ Decision Protocol]]
 **Site Category:** [[🎬 System in Action]]
-**Tags:** [[Adduckivity]] · [[DuckOS]] · [[NeuroDivergent]] · #CyberSecurity · #Automation · [[SystemThinking]]
+**Tags:** [[Adduckivity]] · [[DuckOS]] · [[NeuroDivergent]] · [[CyberSecurity]] · [[Automation]] · [[SystemThinking]]
 
 ---
 
@@ -30,4 +30,4 @@
 #Adduckivity #DuckOS #NeuroDivergent #CyberSecurity #Automation #SystemThinking
 ===========
 
-*Synced: 2026-11-08 10:30 +07 · [Notion](https://www.notion.so/40edf8d88d8c80119bccc0e1e25d821e) · ✅ Published*
+*Synced: 2026-12-06 10:31 +07 · [Notion](https://www.notion.so/40edf8d88d8c80119bccc0e1e25d821e) · ✅ Published*

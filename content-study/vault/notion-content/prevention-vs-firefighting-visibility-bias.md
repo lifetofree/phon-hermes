@@ -49,4 +49,4 @@
 #Adduckivity #DuckOS #NeuroDivergent #DecisionMaking #MentalModels #SystemThinking
 ===========
 
-*Synced: 2026-11-08 10:30 +07 · [Notion](https://www.notion.so/40cdf8d88d8c808192f8ce4f0bdc88c8) · ✅ Published*
+*Synced: 2026-12-06 10:31 +07 · [Notion](https://www.notion.so/40cdf8d88d8c808192f8ce4f0bdc88c8) · ✅ Published*

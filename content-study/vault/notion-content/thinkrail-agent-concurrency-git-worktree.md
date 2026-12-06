@@ -3,7 +3,7 @@
 **Excerpt:** ThinkRail จัดการงาน Agent หลายชิ้นพร้อมกันโดยไม่ให้ทับซ้อนบน branch เดียวกัน ปัญหาของงานขนานไม่ใช่แค่จำนวนหน้าต่าง แต่คือการแยกพื้นที่ทำงานให้เป็นสัดส่วนด้วย Git Worktree ก่อนรวมเข้าแกนหลัก
 **Laws:** [[⚙️ Law 1: System > Emotion]] · [[🛡️ Law 3: Protect System]] · [[🛠️ Decision Protocol]]
 **Site Category:** [[🎬 System in Action]]
-**Tags:** [[Adduckivity]] · [[DuckOS]] · [[NeuroDivergent]] · #DevTools · #AIAgents · #ThinkRail · #JetBrains
+**Tags:** [[Adduckivity]] · [[DuckOS]] · [[NeuroDivergent]] · #DevTools · [[AIAgents]] · #ThinkRail · #JetBrains
 
 ---
 
@@ -105,4 +105,4 @@ ThinkRail ไม่ได้แก้ปัญหาว่า Agent ทำงา
 #Adduckivity #DuckOS #NeuroDivergent #DevTools #AIAgents #ThinkRail #JetBrains
 ===========
 
-*Synced: 2026-11-08 10:30 +07 · [Notion](https://www.notion.so/410df8d88d8c8065b453e61beb818052) · ✅ Published*
+*Synced: 2026-12-06 10:31 +07 · [Notion](https://www.notion.so/410df8d88d8c8065b453e61beb818052) · ✅ Published*

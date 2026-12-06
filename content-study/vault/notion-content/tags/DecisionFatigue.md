@@ -11,7 +11,7 @@ name: "DecisionFatigue"
 ## ✅ Published
 
 - [[duck-os-decision-fatigue-protocol|ทุบความเหนื่อยล้า (Decision Fatigue) — เลิกสูบแบ]] — 2026-04-01
-- [[decision-fatigue-early-warning|ตอนเย็นถึงรู้สึกเหนื่อย — แต่ระหว่างวันพรเริ่มเล]] — 2026-10-11
+- [[decision-fatigue-early-warning|ตอนเย็นถึงรู้สึกเหนื่อย — แต่ระหว่างวันพรเริ่มเล]] — 2026-10-10
 
 ## · ยังไม่ published
 

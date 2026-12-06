@@ -56,4 +56,4 @@
 .
 #Adduckivity #DuckOS #NeuroDivergent #Mindset #ThinkingBadly #DecisionMaking #Stoicism #ProtectTheSystem
 
-*Synced: 2026-11-15 10:30 +07 · [Notion](https://www.notion.so/413df8d88d8c8046a052f2cba03ab988) · ✅ Published*
+*Synced: 2026-12-06 10:31 +07 · [Notion](https://www.notion.so/413df8d88d8c8046a052f2cba03ab988) · ✅ Published*

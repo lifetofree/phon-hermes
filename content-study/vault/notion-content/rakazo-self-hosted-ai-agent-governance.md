@@ -85,4 +85,4 @@ Token ที่ใช้ควรมีสิทธิ์เท่าที่�
 #Rakazo #Docker #AIAgent #SelfHostedAI #OpenSource #LocalLLM #OPB
 ===========
 
-*Synced: 2026-11-22 10:30 +07 · [Notion](https://www.notion.so/41cdf8d88d8c80eaa010fca220c0fd76) · ✅ Published*
+*Synced: 2026-12-06 10:31 +07 · [Notion](https://www.notion.so/41cdf8d88d8c80eaa010fca220c0fd76) · ✅ Published*

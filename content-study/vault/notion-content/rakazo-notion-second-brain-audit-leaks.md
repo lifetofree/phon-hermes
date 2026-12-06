@@ -40,4 +40,4 @@ second brain ไม่ได้วัดที่จำนวนที่เก�
 .
 #Adduckivity #DuckOS #NeuroDivergent #SecondBrain #Notion #Rakazo #AIAgent
 
-*Synced: 2026-11-29 10:30 +07 · [Notion](https://www.notion.so/41edf8d88d8c8044b100e3a3388060e6) · ✅ Published*
+*Synced: 2026-12-06 10:31 +07 · [Notion](https://www.notion.so/41edf8d88d8c8044b100e3a3388060e6) · ✅ Published*

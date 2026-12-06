@@ -58,43 +58,43 @@ name: "SystemThinking"
 - [[repeat-decision-not-equal-evidence|แผนที่ไม่ได้เกิดจากการเดินผ่านครั้งเดียว]] — 2026-10-02
 - [[metric-to-decision-mapping-gap|ตัวเลขกลับมา — แต่ไม่ใช่ทุกตัวเลขจะตอบ Decision ]] — 2026-10-05
 - [[label-bypass-system-question|มีคำหนึ่งที่มาถึง — ก่อนคำถามจะถูกถามต่อ]] — 2026-10-06
+- [[visual-salience-vs-longterm-resonance|สิ่งที่สะดุดตาตอนอ่าน — กับสิ่งที่พรจำได้ตอนเช้า]] — 2026-10-07
 - [[breath-count-data-versus-unknown|ตอนมองเขาหายใจ — พรเผลอนับสิ่งที่ลมหายใจไม่ได้บอ]] — 2026-10-07
 - [[hardware-constraints-over-ideal-run|32GB ไม่พออยู่หลายคืน — แต่เครื่องนี้กลับรันมาหล]] — 2026-10-08
 - [[decision-works-vs-post-optimization|พรถามว่า “แก้ได้ไหม” — แต่พอแก้ได้ กลับถามว่า “เ]] — 2026-10-08
-- [[visual-salience-vs-longterm-resonance|สิ่งที่สะดุดตาตอนอ่าน — กับสิ่งที่พรจำได้ตอนเช้า]] — 2026-10-09
 - [[archived-versus-reused-asset|ทำซ้ำทุกวัน — แต่รอบถัดไปได้อะไรจากรอบก่อน]] — 2026-10-09
-- [[user-not-machine-ebook-system-manual|Share Duck OS v0.3]] — 2026-10-14
+- [[user-not-machine-ebook-system-manual|Share Duck OS v0.3]] — 2026-10-13
+- [[optimal-stopping-37-percent-rule-reality|เลือกไม่ลง เพราะยังไม่รู้ว่าของที่ดีที่สุดผ่านมา]] — 2026-10-17
+- [[ai-advice-vs-human-agency|AI แนะนำสิ่งที่เหมาะสมได้ — แต่ไม่ได้แปลว่านั่นค]] — 2026-10-18
+- [[learning-cost-versus-redundant-pain|รอบแรกมักมีต้นทุนการเรียนรู้เพิ่ม — ปัญหาคือเราย]] — 2026-10-18
 - [[compiled-philosophy-decision-asset|จดประโยคเด็ดไว้เยอะ — พอตัดสินใจจริง ไม่มีประโยค]] — 2026-10-18
-- [[optimal-stopping-37-percent-rule-reality|เลือกไม่ลง เพราะยังไม่รู้ว่าของที่ดีที่สุดผ่านมา]] — 2026-10-18
-- [[learning-cost-versus-redundant-pain|รอบแรกมักมีต้นทุนการเรียนรู้เพิ่ม — ปัญหาคือเราย]] — 2026-10-19
-- [[ai-advice-vs-human-agency|AI แนะนำสิ่งที่เหมาะสมได้ — แต่ไม่ได้แปลว่านั่นค]] — 2026-10-20
-- [[exploration-residue-prevent-relearning|ลองของใหม่ได้ — แต่อย่าให้สิ่งที่เคยเรียนรู้หายไ]] — 2026-10-21
-- [[urgency-feeling-versus-real-necessity|มือหยิบโทรศัพท์ก่อนคิด — แต่สิ่งที่เรียกความสนใจ]] — 2026-10-21
-- [[feedback-loop-asymmetry-who-trains-whom|ใครกำลังเทรนใคร? เมื่อเราใช้ AI ทุกวัน การใช้ระบ]] — 2026-10-22
-- [[format-reuse-versus-over-editing|ใช้ Format เดิม — แต่ทำไมบางชิ้นยังต้องแก้หลายรอ]] — 2026-10-22
-- [[free-trial-reading-data-vs-runtime-data|ฟรีหนึ่งเดือน — แต่ข้อมูลที่ช่วยตัดสินใจว่าจะจ่า]] — 2026-10-23
-- [[rule-agreement-vs-mechanism-understanding|จำข้อตกลงกับตัวเองได้ขึ้นใจ — แต่มันเงียบพอเจอหน]] — 2026-10-25
+- [[format-reuse-versus-over-editing|ใช้ Format เดิม — แต่ทำไมบางชิ้นยังต้องแก้หลายรอ]] — 2026-10-19
+- [[exploration-residue-prevent-relearning|ลองของใหม่ได้ — แต่อย่าให้สิ่งที่เคยเรียนรู้หายไ]] — 2026-10-19
+- [[urgency-feeling-versus-real-necessity|มือหยิบโทรศัพท์ก่อนคิด — แต่สิ่งที่เรียกความสนใจ]] — 2026-10-19
+- [[feedback-loop-asymmetry-who-trains-whom|ใครกำลังเทรนใคร? เมื่อเราใช้ AI ทุกวัน การใช้ระบ]] — 2026-10-20
+- [[free-trial-reading-data-vs-runtime-data|ฟรีหนึ่งเดือน — แต่ข้อมูลที่ช่วยตัดสินใจว่าจะจ่า]] — 2026-10-21
+- [[rule-agreement-vs-mechanism-understanding|จำข้อตกลงกับตัวเองได้ขึ้นใจ — แต่มันเงียบพอเจอหน]] — 2026-10-22
+- [[stress-deconstruction-dichotomy-of-control|เครียดมาแล้ว — แต่เครียดกับอะไร]] — 2026-10-26
+- [[work-flow-enjoyment-data-vs-asset|ความสนุกที่เกิดกับงาน — ข้อมูลที่ยังอ่านไม่จบ]] — 2026-10-26
 - [[strength-and-fracture-same-chip|จุดแข็งสุดขั้ว กับจุดที่พัง — เป็นชิปเดียวกัน]] — 2026-10-26
-- [[stress-deconstruction-dichotomy-of-control|เครียดมาแล้ว — แต่เครียดกับอะไร]] — 2026-10-27
-- [[work-flow-enjoyment-data-vs-asset|ความสนุกที่เกิดกับงาน — ข้อมูลที่ยังอ่านไม่จบ]] — 2026-10-27
-- [[work-vs-play-intrinsic-process-leverage|หางานที่สนุก — บางคนกำลังทำงาน แต่บางคนกำลังเล่น]] — 2026-10-28
-- [[expectation-vs-overperformance-baseline-creep|มีคู่ที่พูดถึงน้อยกว่า — คาดหวัง กับ เกินความคาด]] — 2026-10-28
+- [[work-vs-play-intrinsic-process-leverage|หางานที่สนุก — บางคนกำลังทำงาน แต่บางคนกำลังเล่น]] — 2026-10-27
+- [[expectation-vs-overperformance-baseline-creep|มีคู่ที่พูดถึงน้อยกว่า — คาดหวัง กับ เกินความคาด]] — 2026-10-27
+- [[hobby-diagnostic-sandbox-for-difficulty|งานอดิเรก — พื้นที่ที่เราเห็นตัวเองตอนเจอความยาก]] — 2026-10-29
 - [[work-love-vs-roi-question-shift|เอาสิ่งที่รักมาทำเป็นงาน — ของที่เปลี่ยนอาจไม่ใช]] — 2026-10-29
 - [[speaking-anxiety-self-monitoring-overload|พูดไม่เก่ง — ปัญหาไม่ได้อยู่ที่การพูด]] — 2026-10-29
 - [[skill-stacking-enough-composition-leverage|เก่งพอตัว — ไม่ต้องเก่งที่สุด ถ้าทักษะหลายอย่างป]] — 2026-10-30
-- [[hobby-diagnostic-sandbox-for-difficulty|งานอดิเรก — พื้นที่ที่เราเห็นตัวเองตอนเจอความยาก]] — 2026-10-30
 - [[open-weights-bargaining-power-ai|Open Weights — เมื่อองค์กรมีทางเลือกมากขึ้น อำนา]] — 2026-10-31
 - [[unasked-questions-workflow-silence-signal|คนรอบข้างเลิกถามงานเรา — สิ่งที่หายไปกำลังบอกอะไ]] — 2026-10-31
+- [[big-tech-battle-ground-level-tools|ปล่อยให้พวกใหญ่สู้กันเอง — สิ่งที่ร่วงลงมาถึงพื้]] — 2026-11-01
+- [[prevention-vs-firefighting-visibility-bias|เก่งแก้ปัญหา กับ ไม่ให้ปัญหาเกิด — เป็นสองงานที่]] — 2026-11-02
+- [[blind-spots-counting-fallacy-margin-of-safety|คนที่ Blind Spot น้อยชนะ — แต่เราอาจนับของตัวเอง]] — 2026-11-02
 - [[system-dependency-fallback-limits|ระบบที่ล็อกไว้แล้ว ก็ยังมีวันพัง — เพราะเราไม่ได]] — 2026-11-02
-- [[big-tech-battle-ground-level-tools|ปล่อยให้พวกใหญ่สู้กันเอง — สิ่งที่ร่วงลงมาถึงพื้]] — 2026-11-02
-- [[prevention-vs-firefighting-visibility-bias|เก่งแก้ปัญหา กับ ไม่ให้ปัญหาเกิด — เป็นสองงานที่]] — 2026-11-03
-- [[blind-spots-counting-fallacy-margin-of-safety|คนที่ Blind Spot น้อยชนะ — แต่เราอาจนับของตัวเอง]] — 2026-11-03
+- [[system-authorization-vs-execution-freezer-case|ตู้แช่ไม่ได้พัง มันทำตามคำสั่งได้สำเร็จ]] — 2026-11-03
+- [[automation-blindspot-blood-fridge-watchdog|ตู้เย็นเก็บเลือดที่ถูกสั่งให้ร้อน และคนที่ตื่นอย]] — 2026-11-04
+- [[social-proof-proselytizing-dissonance|บางครั้งการชวนคนอื่นมาเชื่อ คือวิธีทำให้เราเชื่อ]] — 2026-11-04
+- [[cognitive-dissonance-data-vs-belief|ของที่ถูกแก้ก่อน มักเป็นข้อมูล ไม่ใช่ความเชื่อ]] — 2026-11-04
+- [[zero-click-exploit-targeted-attack-defense|เครื่องที่โดนเลือก ไม่ใช่เครื่องที่พลาด]] — 2026-11-04
 - [[ai-agent-model-vs-harness-body-brain|ถ้า AI เป็นคน โมเดลคือสมอง แล้ว harness คือทุกส่]] — 2026-11-04
-- [[system-authorization-vs-execution-freezer-case|ตู้แช่ไม่ได้พัง มันทำตามคำสั่งได้สำเร็จ]] — 2026-11-04
+- [[map-is-not-territory-real-process|ถามทางสักครั้ง แล้วเจอว่างานที่ลำบากอยู่ทุกวัน ค]] — 2026-11-05
 - [[cognitive-dissonance-double-standard-reality|เมื่อผลลัพธ์ไม่ตรงกับที่เชื่อ — เราเปลี่ยนใจ หรื]] — 2026-11-05
-- [[cognitive-dissonance-data-vs-belief|ของที่ถูกแก้ก่อน มักเป็นข้อมูล ไม่ใช่ความเชื่อ]] — 2026-11-05
-- [[zero-click-exploit-targeted-attack-defense|เครื่องที่โดนเลือก ไม่ใช่เครื่องที่พลาด]] — 2026-11-05
-- [[automation-blindspot-blood-fridge-watchdog|ตู้เย็นเก็บเลือดที่ถูกสั่งให้ร้อน และคนที่ตื่นอย]] — 2026-11-06
-- [[social-proof-proselytizing-dissonance|บางครั้งการชวนคนอื่นมาเชื่อ คือวิธีทำให้เราเชื่อ]] — 2026-11-06
-- [[map-is-not-territory-real-process|ถามทางสักครั้ง แล้วเจอว่างานที่ลำบากอยู่ทุกวัน ค]] — 2026-11-07
-- [[small-models-vs-giant-task-architecture|5 ใน 7 โมเดลเล็กชนะงานของตัวใหญ่ด้วยตัวเลข — อีก]] — 2026-11-08
+- [[small-models-vs-giant-task-architecture|5 ใน 7 โมเดลเล็กชนะงานของตัวใหญ่ด้วยตัวเลข — อีก]] — 2026-11-07

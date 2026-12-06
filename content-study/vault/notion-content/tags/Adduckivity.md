@@ -6,7 +6,7 @@ name: "Adduckivity"
 
 # Adduckivity
 
-231 content (218 published, 13 ยังไม่ published)
+245 content (231 published, 14 ยังไม่ published)
 
 ## ✅ Published
 
@@ -137,97 +137,110 @@ name: "Adduckivity"
 - [[possible-not-equal-capacity|Capability ใหม่ทำให้สิ่งที่เป็นไปได้เพิ่มขึ้นทัน]] — 2026-10-04
 - [[metric-to-decision-mapping-gap|ตัวเลขกลับมา — แต่ไม่ใช่ทุกตัวเลขจะตอบ Decision ]] — 2026-10-05
 - [[label-bypass-system-question|มีคำหนึ่งที่มาถึง — ก่อนคำถามจะถูกถามต่อ]] — 2026-10-06
+- [[visual-salience-vs-longterm-resonance|สิ่งที่สะดุดตาตอนอ่าน — กับสิ่งที่พรจำได้ตอนเช้า]] — 2026-10-07
 - [[breath-count-data-versus-unknown|ตอนมองเขาหายใจ — พรเผลอนับสิ่งที่ลมหายใจไม่ได้บอ]] — 2026-10-07
 - [[agent-runtime-vs-manual-chatbot|พรไม่ได้เปิด AI — แต่งานเกิดไปแล้ว]] — 2026-10-07
 - [[hardware-constraints-over-ideal-run|32GB ไม่พออยู่หลายคืน — แต่เครื่องนี้กลับรันมาหล]] — 2026-10-08
 - [[decision-works-vs-post-optimization|พรถามว่า “แก้ได้ไหม” — แต่พอแก้ได้ กลับถามว่า “เ]] — 2026-10-08
-- [[visual-salience-vs-longterm-resonance|สิ่งที่สะดุดตาตอนอ่าน — กับสิ่งที่พรจำได้ตอนเช้า]] — 2026-10-09
+- [[input-without-acceptance-criteria|อ่านข่าว AI ทั้งเช้า — แต่คำถามเดิมยังอยู่ที่เดิ]] — 2026-10-09
 - [[archived-versus-reused-asset|ทำซ้ำทุกวัน — แต่รอบถัดไปได้อะไรจากรอบก่อน]] — 2026-10-09
+- [[decision-fatigue-early-warning|ตอนเย็นถึงรู้สึกเหนื่อย — แต่ระหว่างวันพรเริ่มเล]] — 2026-10-10
 - [[partial-data-discipline-trap|เห็นเขาทำทุกวัน — แล้วพรเอาอะไรมาตัดสินว่าตัวเอง]] — 2026-10-10
-- [[input-without-acceptance-criteria|อ่านข่าว AI ทั้งเช้า — แต่คำถามเดิมยังอยู่ที่เดิ]] — 2026-10-10
-- [[decision-fatigue-early-warning|ตอนเย็นถึงรู้สึกเหนื่อย — แต่ระหว่างวันพรเริ่มเล]] — 2026-10-11
+- [[post-completion-action-inertia-view-count|โพสต์งานเสร็จแล้ว — แต่พรยังรู้สึกอยากทำอะไรกับย]] — 2026-10-12
+- [[closed-task-persistent-attention-full|ปิดงานไปแล้วหนึ่งชิ้น — แต่ทำไมพรยังรู้สึกเต็มเห]] — 2026-10-12
 - [[screenshot-workflow-cost-snapzy-vs-cleanshot|Snapzy — แอป Screenshot ฟรีบน Mac ที่ทำให้พรกลับ]] — 2026-10-12
-- [[user-not-machine-ebook-system-manual|Share Duck OS v0.3]] — 2026-10-14
-- [[closed-task-persistent-attention-full|ปิดงานไปแล้วหนึ่งชิ้น — แต่ทำไมพรยังรู้สึกเต็มเห]] — 2026-10-14
-- [[post-completion-action-inertia-view-count|โพสต์งานเสร็จแล้ว — แต่พรยังรู้สึกอยากทำอะไรกับย]] — 2026-10-15
-- [[water-shape-vs-direction-niten-ichi-ryu|น้ำเปลี่ยนรูปตามภาชนะ — แต่พรกำลังไหลไปทางไหน]] — 2026-10-16
+- [[user-not-machine-ebook-system-manual|Share Duck OS v0.3]] — 2026-10-13
+- [[water-shape-vs-direction-niten-ichi-ryu|น้ำเปลี่ยนรูปตามภาชนะ — แต่พรกำลังไหลไปทางไหน]] — 2026-10-15
+- [[optimal-stopping-37-percent-rule-reality|เลือกไม่ลง เพราะยังไม่รู้ว่าของที่ดีที่สุดผ่านมา]] — 2026-10-17
 - [[voice-input-flow-effort-vs-editing-cost|พิมพ์ด้วยเสียงแล้วต้องกลับมาแก้ทุกครั้ง — เราประ]] — 2026-10-17
+- [[ai-advice-vs-human-agency|AI แนะนำสิ่งที่เหมาะสมได้ — แต่ไม่ได้แปลว่านั่นค]] — 2026-10-18
+- [[learning-cost-versus-redundant-pain|รอบแรกมักมีต้นทุนการเรียนรู้เพิ่ม — ปัญหาคือเราย]] — 2026-10-18
 - [[compiled-philosophy-decision-asset|จดประโยคเด็ดไว้เยอะ — พอตัดสินใจจริง ไม่มีประโยค]] — 2026-10-18
-- [[optimal-stopping-37-percent-rule-reality|เลือกไม่ลง เพราะยังไม่รู้ว่าของที่ดีที่สุดผ่านมา]] — 2026-10-18
-- [[learning-cost-versus-redundant-pain|รอบแรกมักมีต้นทุนการเรียนรู้เพิ่ม — ปัญหาคือเราย]] — 2026-10-19
-- [[ai-advice-vs-human-agency|AI แนะนำสิ่งที่เหมาะสมได้ — แต่ไม่ได้แปลว่านั่นค]] — 2026-10-20
-- [[exploration-residue-prevent-relearning|ลองของใหม่ได้ — แต่อย่าให้สิ่งที่เคยเรียนรู้หายไ]] — 2026-10-21
-- [[urgency-feeling-versus-real-necessity|มือหยิบโทรศัพท์ก่อนคิด — แต่สิ่งที่เรียกความสนใจ]] — 2026-10-21
-- [[feedback-loop-asymmetry-who-trains-whom|ใครกำลังเทรนใคร? เมื่อเราใช้ AI ทุกวัน การใช้ระบ]] — 2026-10-22
-- [[format-reuse-versus-over-editing|ใช้ Format เดิม — แต่ทำไมบางชิ้นยังต้องแก้หลายรอ]] — 2026-10-22
-- [[feedback-chunk-blocking-vs-in-flight|คอมเมนต์ยาวทั้งก้อน — ไม่ใช่ทุกบรรทัดคืองานที่ต้]] — 2026-10-23
-- [[free-trial-reading-data-vs-runtime-data|ฟรีหนึ่งเดือน — แต่ข้อมูลที่ช่วยตัดสินใจว่าจะจ่า]] — 2026-10-23
-- [[wispr-notetaker-meeting-afterwork-cost|งานประชุมจบแล้ว แต่ทำไมงานยังไม่จบ? ลองดูว่า Wis]] — 2026-10-24
-- [[read-what-you-love-action-precedes-motivation|อ่านสิ่งที่รัก จนกว่าจะรักการอ่าน]] — 2026-10-24
+- [[format-reuse-versus-over-editing|ใช้ Format เดิม — แต่ทำไมบางชิ้นยังต้องแก้หลายรอ]] — 2026-10-19
+- [[exploration-residue-prevent-relearning|ลองของใหม่ได้ — แต่อย่าให้สิ่งที่เคยเรียนรู้หายไ]] — 2026-10-19
+- [[urgency-feeling-versus-real-necessity|มือหยิบโทรศัพท์ก่อนคิด — แต่สิ่งที่เรียกความสนใจ]] — 2026-10-19
+- [[feedback-loop-asymmetry-who-trains-whom|ใครกำลังเทรนใคร? เมื่อเราใช้ AI ทุกวัน การใช้ระบ]] — 2026-10-20
+- [[free-trial-reading-data-vs-runtime-data|ฟรีหนึ่งเดือน — แต่ข้อมูลที่ช่วยตัดสินใจว่าจะจ่า]] — 2026-10-21
+- [[rule-agreement-vs-mechanism-understanding|จำข้อตกลงกับตัวเองได้ขึ้นใจ — แต่มันเงียบพอเจอหน]] — 2026-10-22
+- [[wispr-notetaker-meeting-afterwork-cost|งานประชุมจบแล้ว แต่ทำไมงานยังไม่จบ? ลองดูว่า Wis]] — 2026-10-22
+- [[read-what-you-love-action-precedes-motivation|อ่านสิ่งที่รัก จนกว่าจะรักการอ่าน]] — 2026-10-22
+- [[feedback-chunk-blocking-vs-in-flight|คอมเมนต์ยาวทั้งก้อน — ไม่ใช่ทุกบรรทัดคืองานที่ต้]] — 2026-10-22
+- [[notetaker-seminar-signal-vs-redundant-noise|สัมมนาหนึ่งชั่วโมงที่พูดวนซ้ำ — สรุปที่ได้กลับเห]] — 2026-10-24
+- [[ai-first-step-cognitive-drift-jedi-sith|เจไดไม่ได้กลายเป็นซิธในวันเดียว]] — 2026-10-25
 - [[reliable-system-over-fallible-memory|เรื่องเล่าจากหมาแก่]] — 2026-10-25
-- [[notetaker-seminar-signal-vs-redundant-noise|สัมมนาหนึ่งชั่วโมงที่พูดวนซ้ำ — สรุปที่ได้กลับเห]] — 2026-10-25
-- [[rule-agreement-vs-mechanism-understanding|จำข้อตกลงกับตัวเองได้ขึ้นใจ — แต่มันเงียบพอเจอหน]] — 2026-10-25
+- [[stress-deconstruction-dichotomy-of-control|เครียดมาแล้ว — แต่เครียดกับอะไร]] — 2026-10-26
+- [[work-flow-enjoyment-data-vs-asset|ความสนุกที่เกิดกับงาน — ข้อมูลที่ยังอ่านไม่จบ]] — 2026-10-26
 - [[strength-and-fracture-same-chip|จุดแข็งสุดขั้ว กับจุดที่พัง — เป็นชิปเดียวกัน]] — 2026-10-26
-- [[ai-first-step-cognitive-drift-jedi-sith|เจไดไม่ได้กลายเป็นซิธในวันเดียว]] — 2026-10-26
-- [[stress-deconstruction-dichotomy-of-control|เครียดมาแล้ว — แต่เครียดกับอะไร]] — 2026-10-27
-- [[work-flow-enjoyment-data-vs-asset|ความสนุกที่เกิดกับงาน — ข้อมูลที่ยังอ่านไม่จบ]] — 2026-10-27
+- [[work-vs-play-intrinsic-process-leverage|หางานที่สนุก — บางคนกำลังทำงาน แต่บางคนกำลังเล่น]] — 2026-10-27
+- [[expectation-vs-overperformance-baseline-creep|มีคู่ที่พูดถึงน้อยกว่า — คาดหวัง กับ เกินความคาด]] — 2026-10-27
 - [[unintended-rewards-asset-residue|ทำงานแล้วได้รางวัล — แต่รางวัลอาจไม่ใช่ของที่เรา]] — 2026-10-28
-- [[work-vs-play-intrinsic-process-leverage|หางานที่สนุก — บางคนกำลังทำงาน แต่บางคนกำลังเล่น]] — 2026-10-28
-- [[expectation-vs-overperformance-baseline-creep|มีคู่ที่พูดถึงน้อยกว่า — คาดหวัง กับ เกินความคาด]] — 2026-10-28
+- [[hobby-diagnostic-sandbox-for-difficulty|งานอดิเรก — พื้นที่ที่เราเห็นตัวเองตอนเจอความยาก]] — 2026-10-29
 - [[work-love-vs-roi-question-shift|เอาสิ่งที่รักมาทำเป็นงาน — ของที่เปลี่ยนอาจไม่ใช]] — 2026-10-29
 - [[speaking-anxiety-self-monitoring-overload|พูดไม่เก่ง — ปัญหาไม่ได้อยู่ที่การพูด]] — 2026-10-29
 - [[skill-stacking-enough-composition-leverage|เก่งพอตัว — ไม่ต้องเก่งที่สุด ถ้าทักษะหลายอย่างป]] — 2026-10-30
-- [[hobby-diagnostic-sandbox-for-difficulty|งานอดิเรก — พื้นที่ที่เราเห็นตัวเองตอนเจอความยาก]] — 2026-10-30
+- [[ai-harness-over-model-lesson-residue|AI ทำงานผิด — อย่าแก้แค่คำตอบ แต่เก็บบทเรียนไว้ใ]] — 2026-10-31
 - [[open-weights-bargaining-power-ai|Open Weights — เมื่อองค์กรมีทางเลือกมากขึ้น อำนา]] — 2026-10-31
 - [[unasked-questions-workflow-silence-signal|คนรอบข้างเลิกถามงานเรา — สิ่งที่หายไปกำลังบอกอะไ]] — 2026-10-31
+- [[big-tech-battle-ground-level-tools|ปล่อยให้พวกใหญ่สู้กันเอง — สิ่งที่ร่วงลงมาถึงพื้]] — 2026-11-01
 - [[one-year-360-posts-system-over-inspiration|หนึ่งปี 360 โพสต์ — ตัวเลขที่บอกว่าเดินมาได้เพรา]] — 2026-11-01
-- [[ai-harness-over-model-lesson-residue|AI ทำงานผิด — อย่าแก้แค่คำตอบ แต่เก็บบทเรียนไว้ใ]] — 2026-11-01
+- [[prevention-vs-firefighting-visibility-bias|เก่งแก้ปัญหา กับ ไม่ให้ปัญหาเกิด — เป็นสองงานที่]] — 2026-11-02
+- [[blind-spots-counting-fallacy-margin-of-safety|คนที่ Blind Spot น้อยชนะ — แต่เราอาจนับของตัวเอง]] — 2026-11-02
 - [[system-dependency-fallback-limits|ระบบที่ล็อกไว้แล้ว ก็ยังมีวันพัง — เพราะเราไม่ได]] — 2026-11-02
-- [[big-tech-battle-ground-level-tools|ปล่อยให้พวกใหญ่สู้กันเอง — สิ่งที่ร่วงลงมาถึงพื้]] — 2026-11-02
-- [[prevention-vs-firefighting-visibility-bias|เก่งแก้ปัญหา กับ ไม่ให้ปัญหาเกิด — เป็นสองงานที่]] — 2026-11-03
-- [[blind-spots-counting-fallacy-margin-of-safety|คนที่ Blind Spot น้อยชนะ — แต่เราอาจนับของตัวเอง]] — 2026-11-03
+- [[system-authorization-vs-execution-freezer-case|ตู้แช่ไม่ได้พัง มันทำตามคำสั่งได้สำเร็จ]] — 2026-11-03
+- [[automation-blindspot-blood-fridge-watchdog|ตู้เย็นเก็บเลือดที่ถูกสั่งให้ร้อน และคนที่ตื่นอย]] — 2026-11-04
+- [[social-proof-proselytizing-dissonance|บางครั้งการชวนคนอื่นมาเชื่อ คือวิธีทำให้เราเชื่อ]] — 2026-11-04
+- [[cognitive-dissonance-data-vs-belief|ของที่ถูกแก้ก่อน มักเป็นข้อมูล ไม่ใช่ความเชื่อ]] — 2026-11-04
+- [[zero-click-exploit-targeted-attack-defense|เครื่องที่โดนเลือก ไม่ใช่เครื่องที่พลาด]] — 2026-11-04
 - [[ai-agent-model-vs-harness-body-brain|ถ้า AI เป็นคน โมเดลคือสมอง แล้ว harness คือทุกส่]] — 2026-11-04
-- [[system-authorization-vs-execution-freezer-case|ตู้แช่ไม่ได้พัง มันทำตามคำสั่งได้สำเร็จ]] — 2026-11-04
+- [[map-is-not-territory-real-process|ถามทางสักครั้ง แล้วเจอว่างานที่ลำบากอยู่ทุกวัน ค]] — 2026-11-05
 - [[cognitive-dissonance-double-standard-reality|เมื่อผลลัพธ์ไม่ตรงกับที่เชื่อ — เราเปลี่ยนใจ หรื]] — 2026-11-05
-- [[cognitive-dissonance-data-vs-belief|ของที่ถูกแก้ก่อน มักเป็นข้อมูล ไม่ใช่ความเชื่อ]] — 2026-11-05
-- [[zero-click-exploit-targeted-attack-defense|เครื่องที่โดนเลือก ไม่ใช่เครื่องที่พลาด]] — 2026-11-05
 - [[zcode-125-days-execution-vs-judgment|ZCode ผ่านมือ 125 วัน — คนตัดสินยังเป็นคนเดิม แต]] — 2026-11-06
 - [[bank-ai-integration-access-retention-deletion|Claude ต่อธนาคารได้แล้ว — แต่ถอนบัญชีแล้ว ข้อมูล]] — 2026-11-06
-- [[automation-blindspot-blood-fridge-watchdog|ตู้เย็นเก็บเลือดที่ถูกสั่งให้ร้อน และคนที่ตื่นอย]] — 2026-11-06
-- [[social-proof-proselytizing-dissonance|บางครั้งการชวนคนอื่นมาเชื่อ คือวิธีทำให้เราเชื่อ]] — 2026-11-06
-- [[thinkrail-agent-concurrency-git-worktree|ThinkRail — จัดการงาน Agent หลายชิ้นพร้อมกัน โดย]] — 2026-11-07
-- [[map-is-not-territory-real-process|ถามทางสักครั้ง แล้วเจอว่างานที่ลำบากอยู่ทุกวัน ค]] — 2026-11-07
+- [[thinkrail-agent-concurrency-git-worktree|ThinkRail — จัดการงาน Agent หลายชิ้นพร้อมกัน โดย]] — 2026-11-06
+- [[small-models-vs-giant-task-architecture|5 ใน 7 โมเดลเล็กชนะงานของตัวใหญ่ด้วยตัวเลข — อีก]] — 2026-11-07
 - [[amazon-alexa-text-buying-friction-buffer|สั่งของด้วยข้อความ — เมื่อ AI ลดขั้นตอนซื้อ เราต]] — 2026-11-08
-- [[small-models-vs-giant-task-architecture|5 ใน 7 โมเดลเล็กชนะงานของตัวใหญ่ด้วยตัวเลข — อีก]] — 2026-11-08
+- [[gpt6-cyber-discovery-bottleneck-triage|GPT-6 Cyber — โมเดลที่ค้นพบช่องโหว่ได้เป็นชุด แล]] — 2026-11-08
+- [[busy-thinking-stimulus-response-gap|คิดไม่เป็น — หรือไม่ได้คิด เมื่อความยุ่งกินช่องว]] — 2026-11-09
 - [[ai-agent-delegation-approval-gates|มอบงานทั้งวันให้ AI — จุดอนุมัติที่ดี ต้องทำให้เ]] — 2026-11-09
-- [[gpt6-cyber-discovery-bottleneck-triage|GPT-6 Cyber — โมเดลที่ค้นพบช่องโหว่ได้เป็นชุด แล]] — 2026-11-09
 - [[airline-data-breach-supply-chain-amadeus|รายชื่อสายการบินดังออกมาทีละแห่ง — แต่เราเลือกไม]] — 2026-11-10
-- [[busy-thinking-stimulus-response-gap|คิดไม่เป็น — หรือไม่ได้คิด เมื่อความยุ่งกินช่องว]] — 2026-11-10
+- [[mistral-trillion-open-weights-access-vs-verification|Mistral เปิด Open Weight โมเดลล้านล้านพารามิเตอร]] — 2026-11-10
 - [[nvidia-openshell-cncf-open-source-governance|Nvidia ส่ง OpenShell ให้ CNCF ดูแลแล้ว — แต่อยู่]] — 2026-11-11
-- [[mistral-trillion-open-weights-access-vs-verification|Mistral เปิด Open Weight โมเดลล้านล้านพารามิเตอร]] — 2026-11-11
+- [[big-five-ocean-spectrum-over-labels|Big Five — แบบจำลองบุคลิกภาพที่วัดคนเป็นมาตราส่ว]] — 2026-11-12
 - [[temporal-attention-countdown-presence|เวลาของเรา ก็กำลังนับถอยหลังอยู่เช่นกัน]] — 2026-11-12
-- [[big-five-ocean-spectrum-over-labels|Big Five — แบบจำลองบุคลิกภาพที่วัดคนเป็นมาตราส่ว]] — 2026-11-13
 - [[kintsugi|รอยทองไม่ได้ทำให้ความเสียหายกลายเป็นเรื่องดี]] — 2026-11-14
+- [[federer-on-equity-ownership-over-fees|Federer เลือกถือหุ้นใน On — จากค่าตัวนักกีฬา สู่]] — 2026-11-14
+- [[focus-sprint-bounded-output-definition-of-done|ทำงานทั้งวัน แต่ทำไมยังรู้สึกว่าไม่มีอะไรเสร็จ?]] — 2026-11-14
 - [[event-vs-story-stop-repeating-pain|ชีวิตมันยาก หรือเรากำลังทำให้มันยากขึ้นด้วยความค]] — 2026-11-14
+- [[cognitive-reserve-brain-network-redundancy|สมองมีร่องรอยอัลไซเมอร์ แต่ทำไมบางคนยังไม่มีอากา]] — 2026-11-15
 - [[feedback-loop-closed-system-telemetry-ai|ปล่อยยานขึ้นไปได้ แล้วเราเรียนรู้อะไรจากการเดินท]] — 2026-11-15
 - [[sian-mi-12-parts-life-investing-opb-gang4|สรุป 12 PARTS การใช้ชีวิต และการลงทุน ที่ได้จากเ]] — 2026-11-15
-- [[focus-sprint-bounded-output-definition-of-done|ทำงานทั้งวัน แต่ทำไมยังรู้สึกว่าไม่มีอะไรเสร็จ?]] — 2026-11-15
-- [[federer-on-equity-ownership-over-fees|Federer เลือกถือหุ้นใน On — จากค่าตัวนักกีฬา สู่]] — 2026-11-16
-- [[cognitive-reserve-brain-network-redundancy|สมองมีร่องรอยอัลไซเมอร์ แต่ทำไมบางคนยังไม่มีอากา]] — 2026-11-17
+- [[observational-learning-reproduction-gap|ดูเป็น ไม่ได้แปลว่าทำได้]] — 2026-11-17
 - [[contrast-bath-baseline-comparison-recovery|Contrast Bath — ชนะการพักเฉย ๆ แต่ยังไม่ชนะวิธีฟ]] — 2026-11-18
+- [[ai-team-workflow-chief-bot-handoff|คนสั่งงานครั้งเดียว — แล้ว AI ทั้งทีมทำงานต่อกัน]] — 2026-11-19
 - [[rakazo-4-layer-integration-vs-active-config|ต่อแอปกับ Rakazo — ระบบรองรับ 4 ชั้น แต่บนเครื่อ]] — 2026-11-19
+- [[rakazo-notion-second-brain-audit-leaks|Rakazo ต่อ Notion เป็น second brain: 4 วันแรกได้]] — 2026-11-20
 - [[grok-bot-vs-rakazo-cloud-vs-self-hosted|Grok Bot กับ Rakazo — AI Teammates แนวคิดใกล้กัน]] — 2026-11-20
-- [[ai-team-workflow-chief-bot-handoff|คนสั่งงานครั้งเดียว — แล้ว AI ทั้งทีมทำงานต่อกัน]] — 2026-11-20
-- [[rakazo-notion-second-brain-audit-leaks|Rakazo ต่อ Notion เป็น second brain: 4 วันแรกได้]] — 2026-11-21
+- [[left-digit-effect-perception-step|ราคาต่างกัน 1 เซนต์ แต่สมองรู้สึกต่างเป็นขั้น: L]] — 2026-11-21
 - [[wispr-flow-37day-usage|ซื้อมาพิมพ์อีเมลกับข้อความงาน แต่แผงสถิติเขียนว่]] — 2026-11-22
-- [[left-digit-effect-perception-step|ราคาต่างกัน 1 เซนต์ แต่สมองรู้สึกต่างเป็นขั้น: L]] — 2026-11-22
 - [[rakazo-9router-model-fallback|ตั้งโมเดลสำรองใน Rakazo แล้ว งานก็ยังพัง 5-6 งาน]] — 2026-11-23
 - [[nvidia-bus-factor-single-point-of-failure|Nvidia ดีดราวหนึ่งในสามในวันเดียว หลังข่าวว่าคนเ]] — 2026-11-24
 - [[ai-team-3-options-rakazo-vs-openbot|ทีม AI ทำงานแทนคุณ มี 3 ตัวเลือกที่พรดูอยู่ แล้ว]] — 2026-11-25
 - [[openbot-local-first-doc-review|OpenBot (openbot.run): ทีม AI ประจำเครื่องแบบ Lo]] — 2026-11-26
-- [[observational-learning-reproduction-gap|ดูเป็น ไม่ได้แปลว่าทำได้]] — 2026-11-26
 - [[vivo-x500-battery-size-camera-system|Vivo X500: แบตใหญ่ ตัวเล็ก กล้องเป็นระบบ]] — 2026-11-27
 - [[openbot-copilotkit-intro|OpenBot by CopilotKit: AI Coworker ระดับองค์กร ต]] — 2026-11-27
+- [[composio-rakazo-agent-runtime|Rakazo x Composio: การแยกสมองออกจากมือเท้าของ AI]] — 2026-11-28
+- [[browser-use-agent-secretary|Browser-use ที่พรยังไม่ได้ลอง: เลขา AI เขียนโค้ด]] — 2026-11-29
+- [[ag-ui-1.0-protocol|AG-UI 1.0 ชั้นที่สามของโปรโตคอล agent ที่คนมักลื]] — 2026-11-30
+- [[cloudflare-search-for-agents|Cloudflare เปิดทางให้ agent ค้นเว็บของเราได้ ก่อ]] — 2026-11-30
+- [[google-workspace-mcp-quota-throttle-audit|Google ไม่ได้ห้าม REST แต่ agent จะถูกบีบโควตา 1]] — 2026-11-30
+- [[qwen-audio-3-1|Qwen Audio 3.1 — voice API 5 โมเดล ราคาลดสูงสุด ]] — 2026-12-01
+- [[amd-ryzen-ai-max-mini-workstation|AI mini workstation บนชิป AMD Ryzen AI Max: รันโ]] — 2026-12-03
+- [[google-search-console-ai-clicks|Google Search Console รายงานคลิกและ CTR จาก AI S]] — 2026-12-03
+- [[kimi-api-credits|Kimi for Science เครดิต API สูงสุด 20,000 ดอลลาร]] — 2026-12-04
+- [[openai-agent-builder|OpenAI ปิด Agent Builder เมื่อ 30 พ.ย. 2026 ย้าย]] — 2026-12-04
+- [[single-keyword-cta|Single keyword CTA ปิดท้ายคลิป: คอมเมนต์ 4.5 ต่อ]] — 2026-12-05
+- [[loss-framed-hook-thai|ห้อคำแบบ 'ทุกคนที่ทำ X กำลังเสีย Y' — loss avers]] — 2026-12-05
+- [[gemini-4-live-translate-thai|Google Translate แปลเสียงสดเร็วขึ้น: Gemini 4 Li]] — 2026-12-05
 
 ## · ยังไม่ published
 
@@ -237,7 +250,8 @@ name: "Adduckivity"
 - [[4-background-apps-memory-leak-brain-ram|แฉ 4 Background Apps เบื้องหลังที่ทำ Memory Leak]] — 2026-06-03
 - [[github-dependabot-fix-dependencies-deploy-crash|🛠️ GitHub Dependabot ตัวช่วยดูแล Dependencies เว]] — 2026-06-18
 - [[git-worktree-guide|วิธีจัดการงานแทรกใน 5 วิไม่ให้ระบบพังและข้อมูลหา]] — 2026-06-30
-- [[composio-rakazo-agent-runtime|Rakazo x Composio: การแยกสมองออกจากมือเท้าของ AI]] — 2026-11-28
+- [[android-drop-google-photos-video-maker|Android Drop ธ.ค. 2026: Google Photos video make]] — 2026-12-05
+- [[one-receipt-per-claim|One receipt per claim: ยังไม่มีงานวิจัยที่ทดสอบต]] — 2026-12-06
 - [[myth-of-motivation-automate-the-trivial|อยากพังให้พึ่ง "แรงฮึด" อยากรอดให้สร้าง "ระบบ" (]] — no date
 - [[decision-fatigue-brain-battery-drain|"Decision Fatigue" ภัยเงียบที่สูบแบตเตอรี่สมองคุ]] — no date
 - [[inner-citadel-protect-system|"ป้อมปราการภายใน" วิธีปกป้องแบตเตอรี่สมองจากดราม]] — no date

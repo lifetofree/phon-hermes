@@ -43,4 +43,4 @@
 #Adduckivity #DuckOS #NeuroDivergent #Mindset #CognitiveDissonance #SystemThinking #MentalModels
 ===========
 
-*Synced: 2026-11-08 10:30 +07 · [Notion](https://www.notion.so/40edf8d88d8c80a0b3cef4238d4a7d73) · ✅ Published*
+*Synced: 2026-12-06 10:31 +07 · [Notion](https://www.notion.so/40edf8d88d8c80a0b3cef4238d4a7d73) · ✅ Published*

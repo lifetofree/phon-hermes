@@ -6,7 +6,7 @@ name: "🔥 Law 2: Action > Motivation"
 
 # 🔥 Law 2: Action > Motivation
 
-35 content (33 published, 2 ยังไม่ published)
+40 content (37 published, 3 ยังไม่ published)
 
 ## ✅ Published
 
@@ -38,13 +38,18 @@ name: "🔥 Law 2: Action > Motivation"
 - [[system-without-dependency-on-readiness|ตราบใดที่ทุกอย่างต้องรอวันที่หัวพร้อม — ชีวิตนี้]] — 2026-09-28
 - [[choice-overload-constraints-filter|ยิ่งทำอะไรก็ได้ ยิ่งเลือกยากว่าจะเริ่มอะไร]] — 2026-09-30
 - [[hardware-constraints-over-ideal-run|32GB ไม่พออยู่หลายคืน — แต่เครื่องนี้กลับรันมาหล]] — 2026-10-08
-- [[closed-task-persistent-attention-full|ปิดงานไปแล้วหนึ่งชิ้น — แต่ทำไมพรยังรู้สึกเต็มเห]] — 2026-10-14
-- [[read-what-you-love-action-precedes-motivation|อ่านสิ่งที่รัก จนกว่าจะรักการอ่าน]] — 2026-10-24
+- [[closed-task-persistent-attention-full|ปิดงานไปแล้วหนึ่งชิ้น — แต่ทำไมพรยังรู้สึกเต็มเห]] — 2026-10-12
+- [[read-what-you-love-action-precedes-motivation|อ่านสิ่งที่รัก จนกว่าจะรักการอ่าน]] — 2026-10-22
 - [[one-year-360-posts-system-over-inspiration|หนึ่งปี 360 โพสต์ — ตัวเลขที่บอกว่าเดินมาได้เพรา]] — 2026-11-01
-- [[focus-sprint-bounded-output-definition-of-done|ทำงานทั้งวัน แต่ทำไมยังรู้สึกว่าไม่มีอะไรเสร็จ?]] — 2026-11-15
-- [[observational-learning-reproduction-gap|ดูเป็น ไม่ได้แปลว่าทำได้]] — 2026-11-26
+- [[focus-sprint-bounded-output-definition-of-done|ทำงานทั้งวัน แต่ทำไมยังรู้สึกว่าไม่มีอะไรเสร็จ?]] — 2026-11-14
+- [[observational-learning-reproduction-gap|ดูเป็น ไม่ได้แปลว่าทำได้]] — 2026-11-17
+- [[google-search-console-ai-clicks|Google Search Console รายงานคลิกและ CTR จาก AI S]] — 2026-12-03
+- [[single-keyword-cta|Single keyword CTA ปิดท้ายคลิป: คอมเมนต์ 4.5 ต่อ]] — 2026-12-05
+- [[loss-framed-hook-thai|ห้อคำแบบ 'ทุกคนที่ทำ X กำลังเสีย Y' — loss avers]] — 2026-12-05
+- [[gemini-4-live-translate-thai|Google Translate แปลเสียงสดเร็วขึ้น: Gemini 4 Li]] — 2026-12-05
 
 ## · ยังไม่ published
 
+- [[android-drop-google-photos-video-maker|Android Drop ธ.ค. 2026: Google Photos video make]] — 2026-12-05
 - [[myth-of-motivation-automate-the-trivial|อยากพังให้พึ่ง "แรงฮึด" อยากรอดให้สร้าง "ระบบ" (]] — no date
 - [[decision-fatigue-brain-battery-drain|"Decision Fatigue" ภัยเงียบที่สูบแบตเตอรี่สมองคุ]] — no date

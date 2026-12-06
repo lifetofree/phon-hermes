@@ -44,4 +44,4 @@ Agent ไม่ได้เกิดจากสมองที่เก่ง�
 #Adduckivity #DuckOS #NeuroDivergent #AI #AIAgent #SystemThinking #TechOps #AssetFirst
 ===========
 
-*Synced: 2026-11-08 10:30 +07 · [Notion](https://www.notion.so/40edf8d88d8c80239ec9e78540e36f22) · ✅ Published*
+*Synced: 2026-12-06 10:31 +07 · [Notion](https://www.notion.so/40edf8d88d8c80239ec9e78540e36f22) · ✅ Published*

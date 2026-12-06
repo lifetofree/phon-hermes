@@ -3,7 +3,7 @@
 **Excerpt:** OpenBot (openbot.run) ทีม AI ประจำเครื่องแบบ Local-first อ่านจากเอกสารทางการ ณ 26 พ.ย. 2026 แยกชัดสองชั้นระหว่างข้อมูลงานที่เก็บบนเครื่องกับสมองที่ยังวิ่งบนคลาวด์ พร้อมข้อควรระวังเรื่องสิทธิ์ PolyForm Noncommercial และความปลอดภัยของโฟลเดอร์
 **Laws:** [[🛡️ Law 3: Protect System]] · [[⚙️ Law 1: System > Emotion]] · [[🛠️ Decision Protocol]]
 **Site Category:** [[🎬 System in Action]]
-**Tags:** [[Adduckivity]] · [[DuckOS]] · [[NeuroDivergent]] · [[ProductivityHacks]] · #SystemInAction · #OpenBot · #LocalFirst · [[AIAgents]]
+**Tags:** [[Adduckivity]] · [[DuckOS]] · [[NeuroDivergent]] · [[ProductivityHacks]] · [[SystemInAction]] · #OpenBot · #LocalFirst · [[AIAgents]]
 
 ---
 
@@ -42,4 +42,4 @@ OpenBot พัฒนาโดย Synthetify Labs แจกจ่ายภาย�
 .
 #Adduckivity #DuckOS #NeuroDivergent #ProductivityHacks #SystemInAction #OpenBot #LocalFirst #AIAgents
 
-*Synced: 2026-11-29 10:30 +07 · [Notion](https://www.notion.so/424df8d88d8c80988916f84b76f0916e) · ✅ Published*
+*Synced: 2026-12-06 10:31 +07 · [Notion](https://www.notion.so/424df8d88d8c80988916f84b76f0916e) · ✅ Published*

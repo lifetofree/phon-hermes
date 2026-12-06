@@ -6,7 +6,7 @@ name: "🛠️ Productivity Hacks"
 
 # 🛠️ Productivity Hacks
 
-30 content (28 published, 2 ยังไม่ published)
+32 content (31 published, 1 ยังไม่ published)
 
 ## ✅ Published
 
@@ -32,14 +32,16 @@ name: "🛠️ Productivity Hacks"
 - [[automation-time-saved-landing-state|ประหยัดได้ 20 นาที — ไม่ได้แปลว่าเรารู้ว่า 20 นา]] — 2026-10-03
 - [[screenshot-workflow-cost-snapzy-vs-cleanshot|Snapzy — แอป Screenshot ฟรีบน Mac ที่ทำให้พรกลับ]] — 2026-10-12
 - [[voice-input-flow-effort-vs-editing-cost|พิมพ์ด้วยเสียงแล้วต้องกลับมาแก้ทุกครั้ง — เราประ]] — 2026-10-17
-- [[exploration-residue-prevent-relearning|ลองของใหม่ได้ — แต่อย่าให้สิ่งที่เคยเรียนรู้หายไ]] — 2026-10-21
-- [[format-reuse-versus-over-editing|ใช้ Format เดิม — แต่ทำไมบางชิ้นยังต้องแก้หลายรอ]] — 2026-10-22
-- [[wispr-notetaker-meeting-afterwork-cost|งานประชุมจบแล้ว แต่ทำไมงานยังไม่จบ? ลองดูว่า Wis]] — 2026-10-24
-- [[read-what-you-love-action-precedes-motivation|อ่านสิ่งที่รัก จนกว่าจะรักการอ่าน]] — 2026-10-24
-- [[notetaker-seminar-signal-vs-redundant-noise|สัมมนาหนึ่งชั่วโมงที่พูดวนซ้ำ — สรุปที่ได้กลับเห]] — 2026-10-25
-- [[observational-learning-reproduction-gap|ดูเป็น ไม่ได้แปลว่าทำได้]] — 2026-11-26
+- [[format-reuse-versus-over-editing|ใช้ Format เดิม — แต่ทำไมบางชิ้นยังต้องแก้หลายรอ]] — 2026-10-19
+- [[exploration-residue-prevent-relearning|ลองของใหม่ได้ — แต่อย่าให้สิ่งที่เคยเรียนรู้หายไ]] — 2026-10-19
+- [[wispr-notetaker-meeting-afterwork-cost|งานประชุมจบแล้ว แต่ทำไมงานยังไม่จบ? ลองดูว่า Wis]] — 2026-10-22
+- [[read-what-you-love-action-precedes-motivation|อ่านสิ่งที่รัก จนกว่าจะรักการอ่าน]] — 2026-10-22
+- [[notetaker-seminar-signal-vs-redundant-noise|สัมมนาหนึ่งชั่วโมงที่พูดวนซ้ำ — สรุปที่ได้กลับเห]] — 2026-10-24
+- [[observational-learning-reproduction-gap|ดูเป็น ไม่ได้แปลว่าทำได้]] — 2026-11-17
+- [[composio-rakazo-agent-runtime|Rakazo x Composio: การแยกสมองออกจากมือเท้าของ AI]] — 2026-11-28
+- [[browser-use-agent-secretary|Browser-use ที่พรยังไม่ได้ลอง: เลขา AI เขียนโค้ด]] — 2026-11-29
+- [[single-keyword-cta|Single keyword CTA ปิดท้ายคลิป: คอมเมนต์ 4.5 ต่อ]] — 2026-12-05
 
 ## · ยังไม่ published
 
 - [[context-switching-hidden-cost|ต้นทุนที่มองไม่เห็นของการ 'โดนทัก': ทำไมคำว่า "ข]] — 2026-05-14
-- [[composio-rakazo-agent-runtime|Rakazo x Composio: การแยกสมองออกจากมือเท้าของ AI]] — 2026-11-28

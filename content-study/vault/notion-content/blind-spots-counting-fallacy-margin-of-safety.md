@@ -38,4 +38,4 @@
 #Adduckivity #DuckOS #NeuroDivergent #BlindSpot #DecisionMaking #MentalModels #SystemThinking
 ===========
 
-*Synced: 2026-11-08 10:30 +07 · [Notion](https://www.notion.so/40cdf8d88d8c80b78470c6ee8a2ad31d) · ✅ Published*
+*Synced: 2026-12-06 10:31 +07 · [Notion](https://www.notion.so/40cdf8d88d8c80b78470c6ee8a2ad31d) · ✅ Published*

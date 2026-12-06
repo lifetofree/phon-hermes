@@ -90,4 +90,4 @@ Rakazo Self-hosted ให้เราเลือกและจัดการ�
 .
 #Adduckivity #DuckOS #NeuroDivergent #SelfHosted #AIAgent #AIComparison
 
-*Synced: 2026-11-22 10:30 +07 · [Notion](https://www.notion.so/41edf8d88d8c809c8471d5957a890b30) · ✅ Published*
+*Synced: 2026-12-06 10:31 +07 · [Notion](https://www.notion.so/41edf8d88d8c809c8471d5957a890b30) · ✅ Published*

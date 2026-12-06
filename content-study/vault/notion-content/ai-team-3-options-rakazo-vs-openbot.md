@@ -34,4 +34,4 @@ OpenBot ของ CopilotKit ตรงโจทย์ที่สุด ค่�
 ที่มา: openbot.run · open.bot/pricing · การใช้งาน Rakazo จริงของพรเอง · ตรวจข้อมูล 25 พ.ย. 2026
 ===========
 
-*Synced: 2026-11-29 10:30 +07 · [Notion](https://www.notion.so/423df8d88d8c80e38629ebfda0e2692c) · ✅ Published*
+*Synced: 2026-12-06 10:31 +07 · [Notion](https://www.notion.so/423df8d88d8c80e38629ebfda0e2692c) · ✅ Published*

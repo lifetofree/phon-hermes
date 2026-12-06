@@ -58,4 +58,4 @@
 #Adduckivity #DuckOS #NeuroDivergent  #Kintsugi #คินสึงิ #การยอมรับตัวเอง #การเยียวยา
 ===========
 
-*Synced: 2026-11-15 10:30 +07 · [Notion](https://www.notion.so/418df8d88d8c80d1838aec6463f40759) · ✅ Published*
+*Synced: 2026-12-06 10:31 +07 · [Notion](https://www.notion.so/418df8d88d8c80d1838aec6463f40759) · ✅ Published*

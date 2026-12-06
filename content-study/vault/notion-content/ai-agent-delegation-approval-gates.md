@@ -62,4 +62,4 @@ AI ควรรับงานไปทำ ไม่ใช่รับสิท�
 .
 #Adduckivity #DuckOS #NeuroDivergent #Mindset #Meta #Muse #AITools
 
-*Synced: 2026-11-15 10:30 +07 · [Notion](https://www.notion.so/413df8d88d8c803f9791f1f68ca2a34f) · ✅ Published*
+*Synced: 2026-12-06 10:31 +07 · [Notion](https://www.notion.so/413df8d88d8c803f9791f1f68ca2a34f) · ✅ Published*

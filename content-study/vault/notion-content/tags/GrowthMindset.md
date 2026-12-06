@@ -12,4 +12,4 @@ name: "GrowthMindset"
 
 - [[valley-of-disappointment-latency-period|📉 System Alert: ทำแทบตายแต่ไม่มีผลลัพธ์ คุณไม่ได]] — 2026-02-18
 - [[changing-mind-software-update-sahil-bloom|Social Media only]] — 2026-03-20
-- [[learning-cost-versus-redundant-pain|รอบแรกมักมีต้นทุนการเรียนรู้เพิ่ม — ปัญหาคือเราย]] — 2026-10-19
+- [[learning-cost-versus-redundant-pain|รอบแรกมักมีต้นทุนการเรียนรู้เพิ่ม — ปัญหาคือเราย]] — 2026-10-18

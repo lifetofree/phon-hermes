@@ -2,7 +2,7 @@
 
 **Excerpt:** ระบบที่ล็อกไว้แล้ว ก็ยังมีวันพัง เพราะเราไม่ได้ควบคุมทุกสิ่งที่ระบบพึ่งพา การล็อกกฎครอบคลุมได้แค่สิ่งที่เราเคยคิดไว้ แต่ไม่ได้ครอบคลุมความพร้อมของเครื่องมือรอบข้าง ระบบที่ดีจึงไม่ใช่แค่ล็อกให้แน่น แต่ต้องมีทางรอดเมื่อสิ่งที่พึ่งพาใช้ไม่ได้
 **Site Category:** [[⚙️ System Core]]
-**Tags:** [[Adduckivity]] · [[DuckOS]] · [[NeuroDivergent]] · #Systems · [[SystemThinking]] · #TechOps · [[ProtectTheSystem]] · [[RealityOverAssumption]]
+**Tags:** [[Adduckivity]] · [[DuckOS]] · [[NeuroDivergent]] · #Systems · [[SystemThinking]] · [[TechOps]] · [[ProtectTheSystem]] · [[RealityOverAssumption]]
 
 ---
 
@@ -52,4 +52,4 @@
 #Adduckivity #DuckOS #NeuroDivergent #Systems #SystemThinking #TechOps #ProtectTheSystem #RealityOverAssumption
 ===========
 
-*Synced: 2026-11-02 19:53 +07 · [Notion](https://www.notion.so/40cdf8d88d8c80478df0eeff8916191e) · ✅ Published*
+*Synced: 2026-12-06 10:31 +07 · [Notion](https://www.notion.so/40cdf8d88d8c80478df0eeff8916191e) · ✅ Published*

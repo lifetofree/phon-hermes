@@ -23,12 +23,12 @@ name: "Mindset"
 - [[restart|🔴 ระบบล่มไม่ใช่จุดจบ: เมื่อ "ระบบเดิม" พัง สมองค]] — 2026-03-23
 - [[the-unbreakable-kernel-3-laws-integration|The Unbreakable Kernel: ผสานกฎเหล็ก 3 ข้อ ให้กลา]] — 2026-04-27
 - [[unfair-game-protocol|โลกไม่แฟร์ แล้วเราจะชนะได้อย่างไร — The Unfair G]] — 2026-09-09
-- [[expectation-vs-overperformance-baseline-creep|มีคู่ที่พูดถึงน้อยกว่า — คาดหวัง กับ เกินความคาด]] — 2026-10-28
+- [[expectation-vs-overperformance-baseline-creep|มีคู่ที่พูดถึงน้อยกว่า — คาดหวัง กับ เกินความคาด]] — 2026-10-27
 - [[work-love-vs-roi-question-shift|เอาสิ่งที่รักมาทำเป็นงาน — ของที่เปลี่ยนอาจไม่ใช]] — 2026-10-29
+- [[social-proof-proselytizing-dissonance|บางครั้งการชวนคนอื่นมาเชื่อ คือวิธีทำให้เราเชื่อ]] — 2026-11-04
+- [[cognitive-dissonance-data-vs-belief|ของที่ถูกแก้ก่อน มักเป็นข้อมูล ไม่ใช่ความเชื่อ]] — 2026-11-04
 - [[cognitive-dissonance-double-standard-reality|เมื่อผลลัพธ์ไม่ตรงกับที่เชื่อ — เราเปลี่ยนใจ หรื]] — 2026-11-05
-- [[cognitive-dissonance-data-vs-belief|ของที่ถูกแก้ก่อน มักเป็นข้อมูล ไม่ใช่ความเชื่อ]] — 2026-11-05
-- [[social-proof-proselytizing-dissonance|บางครั้งการชวนคนอื่นมาเชื่อ คือวิธีทำให้เราเชื่อ]] — 2026-11-06
 - [[amazon-alexa-text-buying-friction-buffer|สั่งของด้วยข้อความ — เมื่อ AI ลดขั้นตอนซื้อ เราต]] — 2026-11-08
+- [[busy-thinking-stimulus-response-gap|คิดไม่เป็น — หรือไม่ได้คิด เมื่อความยุ่งกินช่องว]] — 2026-11-09
 - [[ai-agent-delegation-approval-gates|มอบงานทั้งวันให้ AI — จุดอนุมัติที่ดี ต้องทำให้เ]] — 2026-11-09
-- [[busy-thinking-stimulus-response-gap|คิดไม่เป็น — หรือไม่ได้คิด เมื่อความยุ่งกินช่องว]] — 2026-11-10
 - [[event-vs-story-stop-repeating-pain|ชีวิตมันยาก หรือเรากำลังทำให้มันยากขึ้นด้วยความค]] — 2026-11-14

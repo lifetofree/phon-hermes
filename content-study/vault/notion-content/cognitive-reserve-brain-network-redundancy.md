@@ -56,4 +56,4 @@ Cognitive Reserve ช่วยให้เราเข้าใจว่า ป�
 #Adduckivity #DuckOS #NeuroDivergent #CognitiveReserve #BrainHealth
 ===========
 
-*Synced: 2026-11-22 10:30 +07 · [Notion](https://www.notion.so/419df8d88d8c80948d7bd079126ccdb4) · ✅ Published*
+*Synced: 2026-12-06 10:31 +07 · [Notion](https://www.notion.so/419df8d88d8c80948d7bd079126ccdb4) · ✅ Published*

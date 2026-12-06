@@ -40,4 +40,4 @@ Huang ลาออกเมื่อ 12 พ.ย. หลังข่าวเร�
 .
 #Adduckivity #DuckOS #NeuroDivergent #AI
 
-*Synced: 2026-11-29 10:30 +07 · [Notion](https://www.notion.so/422df8d88d8c8057929df12b6f15a889) · ✅ Published*
+*Synced: 2026-12-06 10:31 +07 · [Notion](https://www.notion.so/422df8d88d8c8057929df12b6f15a889) · ✅ Published*

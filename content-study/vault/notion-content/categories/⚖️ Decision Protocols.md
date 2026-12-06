@@ -6,7 +6,7 @@ name: "⚖️ Decision Protocols"
 
 # ⚖️ Decision Protocols
 
-25 content (25 published, 0 ยังไม่ published)
+26 content (26 published, 0 ยังไม่ published)
 
 ## ✅ Published
 
@@ -24,14 +24,15 @@ name: "⚖️ Decision Protocols"
 - [[capacity-uncommitted-margin|ระบบที่ใช้ Capacity เต็มทุกช่อง ไม่มีที่ให้ Real]] — 2026-09-26
 - [[feedback-types-indicator-boundary|คำชมที่พรได้รับ — จริง ๆ แล้วมันกำลังบอกอะไรเรา?]] — 2026-10-02
 - [[repeat-decision-not-equal-evidence|แผนที่ไม่ได้เกิดจากการเดินผ่านครั้งเดียว]] — 2026-10-02
-- [[urgency-feeling-versus-real-necessity|มือหยิบโทรศัพท์ก่อนคิด — แต่สิ่งที่เรียกความสนใจ]] — 2026-10-21
-- [[feedback-chunk-blocking-vs-in-flight|คอมเมนต์ยาวทั้งก้อน — ไม่ใช่ทุกบรรทัดคืองานที่ต้]] — 2026-10-23
-- [[free-trial-reading-data-vs-runtime-data|ฟรีหนึ่งเดือน — แต่ข้อมูลที่ช่วยตัดสินใจว่าจะจ่า]] — 2026-10-23
-- [[rule-agreement-vs-mechanism-understanding|จำข้อตกลงกับตัวเองได้ขึ้นใจ — แต่มันเงียบพอเจอหน]] — 2026-10-25
+- [[urgency-feeling-versus-real-necessity|มือหยิบโทรศัพท์ก่อนคิด — แต่สิ่งที่เรียกความสนใจ]] — 2026-10-19
+- [[free-trial-reading-data-vs-runtime-data|ฟรีหนึ่งเดือน — แต่ข้อมูลที่ช่วยตัดสินใจว่าจะจ่า]] — 2026-10-21
+- [[rule-agreement-vs-mechanism-understanding|จำข้อตกลงกับตัวเองได้ขึ้นใจ — แต่มันเงียบพอเจอหน]] — 2026-10-22
+- [[feedback-chunk-blocking-vs-in-flight|คอมเมนต์ยาวทั้งก้อน — ไม่ใช่ทุกบรรทัดคืองานที่ต้]] — 2026-10-22
+- [[ai-first-step-cognitive-drift-jedi-sith|เจไดไม่ได้กลายเป็นซิธในวันเดียว]] — 2026-10-25
+- [[stress-deconstruction-dichotomy-of-control|เครียดมาแล้ว — แต่เครียดกับอะไร]] — 2026-10-26
 - [[strength-and-fracture-same-chip|จุดแข็งสุดขั้ว กับจุดที่พัง — เป็นชิปเดียวกัน]] — 2026-10-26
-- [[ai-first-step-cognitive-drift-jedi-sith|เจไดไม่ได้กลายเป็นซิธในวันเดียว]] — 2026-10-26
-- [[stress-deconstruction-dichotomy-of-control|เครียดมาแล้ว — แต่เครียดกับอะไร]] — 2026-10-27
-- [[blind-spots-counting-fallacy-margin-of-safety|คนที่ Blind Spot น้อยชนะ — แต่เราอาจนับของตัวเอง]] — 2026-11-03
+- [[blind-spots-counting-fallacy-margin-of-safety|คนที่ Blind Spot น้อยชนะ — แต่เราอาจนับของตัวเอง]] — 2026-11-02
 - [[grok-bot-vs-rakazo-cloud-vs-self-hosted|Grok Bot กับ Rakazo — AI Teammates แนวคิดใกล้กัน]] — 2026-11-20
-- [[left-digit-effect-perception-step|ราคาต่างกัน 1 เซนต์ แต่สมองรู้สึกต่างเป็นขั้น: L]] — 2026-11-22
+- [[left-digit-effect-perception-step|ราคาต่างกัน 1 เซนต์ แต่สมองรู้สึกต่างเป็นขั้น: L]] — 2026-11-21
 - [[ai-team-3-options-rakazo-vs-openbot|ทีม AI ทำงานแทนคุณ มี 3 ตัวเลือกที่พรดูอยู่ แล้ว]] — 2026-11-25
+- [[cloudflare-search-for-agents|Cloudflare เปิดทางให้ agent ค้นเว็บของเราได้ ก่อ]] — 2026-11-30

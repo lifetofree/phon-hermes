@@ -11,5 +11,5 @@ name: "Automation"
 ## ✅ Published
 
 - [[agent-runtime-vs-manual-chatbot|พรไม่ได้เปิด AI — แต่งานเกิดไปแล้ว]] — 2026-10-07
-- [[automation-blindspot-blood-fridge-watchdog|ตู้เย็นเก็บเลือดที่ถูกสั่งให้ร้อน และคนที่ตื่นอย]] — 2026-11-06
+- [[automation-blindspot-blood-fridge-watchdog|ตู้เย็นเก็บเลือดที่ถูกสั่งให้ร้อน และคนที่ตื่นอย]] — 2026-11-04
 - [[feedback-loop-closed-system-telemetry-ai|ปล่อยยานขึ้นไปได้ แล้วเราเรียนรู้อะไรจากการเดินท]] — 2026-11-15

@@ -69,4 +69,4 @@ Bandura อธิบายกระบวนการนี้ผ่านอง
 #Adduckivity #DuckOS #NeuroDivergent #ObservationalLearning #SocialLearningTheory #Bandura
 ===========
 
-*Synced: 2026-11-29 10:30 +07 · [Notion](https://www.notion.so/41bdf8d88d8c806ea3e0ed4bb7d2538d) · ✅ Published*
+*Synced: 2026-12-06 10:31 +07 · [Notion](https://www.notion.so/41bdf8d88d8c806ea3e0ed4bb7d2538d) · ✅ Published*

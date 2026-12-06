@@ -325,4 +325,4 @@ AI Agent ต้องสามารถสร้าง Outcome หรือท�
 #Adduckivity #DuckOS #NeuroDivergent #OnePersonBusiness #Investing
 ===========
 
-*Synced: 2026-11-22 10:30 +07 · [Notion](https://www.notion.so/419df8d88d8c80ac8b96d514a0f71e5b) · ✅ Published*
+*Synced: 2026-12-06 10:31 +07 · [Notion](https://www.notion.so/419df8d88d8c80ac8b96d514a0f71e5b) · ✅ Published*

@@ -78,41 +78,41 @@ name: "⚙️ System Core"
 - [[possible-not-equal-capacity|Capability ใหม่ทำให้สิ่งที่เป็นไปได้เพิ่มขึ้นทัน]] — 2026-10-04
 - [[metric-to-decision-mapping-gap|ตัวเลขกลับมา — แต่ไม่ใช่ทุกตัวเลขจะตอบ Decision ]] — 2026-10-05
 - [[label-bypass-system-question|มีคำหนึ่งที่มาถึง — ก่อนคำถามจะถูกถามต่อ]] — 2026-10-06
+- [[visual-salience-vs-longterm-resonance|สิ่งที่สะดุดตาตอนอ่าน — กับสิ่งที่พรจำได้ตอนเช้า]] — 2026-10-07
 - [[agent-runtime-vs-manual-chatbot|พรไม่ได้เปิด AI — แต่งานเกิดไปแล้ว]] — 2026-10-07
 - [[hardware-constraints-over-ideal-run|32GB ไม่พออยู่หลายคืน — แต่เครื่องนี้กลับรันมาหล]] — 2026-10-08
 - [[decision-works-vs-post-optimization|พรถามว่า “แก้ได้ไหม” — แต่พอแก้ได้ กลับถามว่า “เ]] — 2026-10-08
-- [[visual-salience-vs-longterm-resonance|สิ่งที่สะดุดตาตอนอ่าน — กับสิ่งที่พรจำได้ตอนเช้า]] — 2026-10-09
+- [[input-without-acceptance-criteria|อ่านข่าว AI ทั้งเช้า — แต่คำถามเดิมยังอยู่ที่เดิ]] — 2026-10-09
 - [[archived-versus-reused-asset|ทำซ้ำทุกวัน — แต่รอบถัดไปได้อะไรจากรอบก่อน]] — 2026-10-09
+- [[decision-fatigue-early-warning|ตอนเย็นถึงรู้สึกเหนื่อย — แต่ระหว่างวันพรเริ่มเล]] — 2026-10-10
 - [[partial-data-discipline-trap|เห็นเขาทำทุกวัน — แล้วพรเอาอะไรมาตัดสินว่าตัวเอง]] — 2026-10-10
-- [[input-without-acceptance-criteria|อ่านข่าว AI ทั้งเช้า — แต่คำถามเดิมยังอยู่ที่เดิ]] — 2026-10-10
-- [[decision-fatigue-early-warning|ตอนเย็นถึงรู้สึกเหนื่อย — แต่ระหว่างวันพรเริ่มเล]] — 2026-10-11
-- [[user-not-machine-ebook-system-manual|Share Duck OS v0.3]] — 2026-10-14
-- [[closed-task-persistent-attention-full|ปิดงานไปแล้วหนึ่งชิ้น — แต่ทำไมพรยังรู้สึกเต็มเห]] — 2026-10-14
-- [[post-completion-action-inertia-view-count|โพสต์งานเสร็จแล้ว — แต่พรยังรู้สึกอยากทำอะไรกับย]] — 2026-10-15
-- [[water-shape-vs-direction-niten-ichi-ryu|น้ำเปลี่ยนรูปตามภาชนะ — แต่พรกำลังไหลไปทางไหน]] — 2026-10-16
+- [[post-completion-action-inertia-view-count|โพสต์งานเสร็จแล้ว — แต่พรยังรู้สึกอยากทำอะไรกับย]] — 2026-10-12
+- [[closed-task-persistent-attention-full|ปิดงานไปแล้วหนึ่งชิ้น — แต่ทำไมพรยังรู้สึกเต็มเห]] — 2026-10-12
+- [[user-not-machine-ebook-system-manual|Share Duck OS v0.3]] — 2026-10-13
+- [[water-shape-vs-direction-niten-ichi-ryu|น้ำเปลี่ยนรูปตามภาชนะ — แต่พรกำลังไหลไปทางไหน]] — 2026-10-15
+- [[optimal-stopping-37-percent-rule-reality|เลือกไม่ลง เพราะยังไม่รู้ว่าของที่ดีที่สุดผ่านมา]] — 2026-10-17
+- [[ai-advice-vs-human-agency|AI แนะนำสิ่งที่เหมาะสมได้ — แต่ไม่ได้แปลว่านั่นค]] — 2026-10-18
+- [[learning-cost-versus-redundant-pain|รอบแรกมักมีต้นทุนการเรียนรู้เพิ่ม — ปัญหาคือเราย]] — 2026-10-18
 - [[compiled-philosophy-decision-asset|จดประโยคเด็ดไว้เยอะ — พอตัดสินใจจริง ไม่มีประโยค]] — 2026-10-18
-- [[optimal-stopping-37-percent-rule-reality|เลือกไม่ลง เพราะยังไม่รู้ว่าของที่ดีที่สุดผ่านมา]] — 2026-10-18
-- [[learning-cost-versus-redundant-pain|รอบแรกมักมีต้นทุนการเรียนรู้เพิ่ม — ปัญหาคือเราย]] — 2026-10-19
-- [[ai-advice-vs-human-agency|AI แนะนำสิ่งที่เหมาะสมได้ — แต่ไม่ได้แปลว่านั่นค]] — 2026-10-20
-- [[work-flow-enjoyment-data-vs-asset|ความสนุกที่เกิดกับงาน — ข้อมูลที่ยังอ่านไม่จบ]] — 2026-10-27
-- [[work-vs-play-intrinsic-process-leverage|หางานที่สนุก — บางคนกำลังทำงาน แต่บางคนกำลังเล่น]] — 2026-10-28
-- [[expectation-vs-overperformance-baseline-creep|มีคู่ที่พูดถึงน้อยกว่า — คาดหวัง กับ เกินความคาด]] — 2026-10-28
+- [[work-flow-enjoyment-data-vs-asset|ความสนุกที่เกิดกับงาน — ข้อมูลที่ยังอ่านไม่จบ]] — 2026-10-26
+- [[work-vs-play-intrinsic-process-leverage|หางานที่สนุก — บางคนกำลังทำงาน แต่บางคนกำลังเล่น]] — 2026-10-27
+- [[expectation-vs-overperformance-baseline-creep|มีคู่ที่พูดถึงน้อยกว่า — คาดหวัง กับ เกินความคาด]] — 2026-10-27
+- [[hobby-diagnostic-sandbox-for-difficulty|งานอดิเรก — พื้นที่ที่เราเห็นตัวเองตอนเจอความยาก]] — 2026-10-29
 - [[work-love-vs-roi-question-shift|เอาสิ่งที่รักมาทำเป็นงาน — ของที่เปลี่ยนอาจไม่ใช]] — 2026-10-29
 - [[skill-stacking-enough-composition-leverage|เก่งพอตัว — ไม่ต้องเก่งที่สุด ถ้าทักษะหลายอย่างป]] — 2026-10-30
-- [[hobby-diagnostic-sandbox-for-difficulty|งานอดิเรก — พื้นที่ที่เราเห็นตัวเองตอนเจอความยาก]] — 2026-10-30
+- [[ai-harness-over-model-lesson-residue|AI ทำงานผิด — อย่าแก้แค่คำตอบ แต่เก็บบทเรียนไว้ใ]] — 2026-10-31
 - [[open-weights-bargaining-power-ai|Open Weights — เมื่อองค์กรมีทางเลือกมากขึ้น อำนา]] — 2026-10-31
 - [[unasked-questions-workflow-silence-signal|คนรอบข้างเลิกถามงานเรา — สิ่งที่หายไปกำลังบอกอะไ]] — 2026-10-31
-- [[ai-harness-over-model-lesson-residue|AI ทำงานผิด — อย่าแก้แค่คำตอบ แต่เก็บบทเรียนไว้ใ]] — 2026-11-01
+- [[big-tech-battle-ground-level-tools|ปล่อยให้พวกใหญ่สู้กันเอง — สิ่งที่ร่วงลงมาถึงพื้]] — 2026-11-01
 - [[system-dependency-fallback-limits|ระบบที่ล็อกไว้แล้ว ก็ยังมีวันพัง — เพราะเราไม่ได]] — 2026-11-02
-- [[big-tech-battle-ground-level-tools|ปล่อยให้พวกใหญ่สู้กันเอง — สิ่งที่ร่วงลงมาถึงพื้]] — 2026-11-02
+- [[map-is-not-territory-real-process|ถามทางสักครั้ง แล้วเจอว่างานที่ลำบากอยู่ทุกวัน ค]] — 2026-11-05
 - [[cognitive-dissonance-double-standard-reality|เมื่อผลลัพธ์ไม่ตรงกับที่เชื่อ — เราเปลี่ยนใจ หรื]] — 2026-11-05
-- [[map-is-not-territory-real-process|ถามทางสักครั้ง แล้วเจอว่างานที่ลำบากอยู่ทุกวัน ค]] — 2026-11-07
+- [[mistral-trillion-open-weights-access-vs-verification|Mistral เปิด Open Weight โมเดลล้านล้านพารามิเตอร]] — 2026-11-10
 - [[nvidia-openshell-cncf-open-source-governance|Nvidia ส่ง OpenShell ให้ CNCF ดูแลแล้ว — แต่อยู่]] — 2026-11-11
-- [[mistral-trillion-open-weights-access-vs-verification|Mistral เปิด Open Weight โมเดลล้านล้านพารามิเตอร]] — 2026-11-11
-- [[big-five-ocean-spectrum-over-labels|Big Five — แบบจำลองบุคลิกภาพที่วัดคนเป็นมาตราส่ว]] — 2026-11-13
+- [[big-five-ocean-spectrum-over-labels|Big Five — แบบจำลองบุคลิกภาพที่วัดคนเป็นมาตราส่ว]] — 2026-11-12
+- [[focus-sprint-bounded-output-definition-of-done|ทำงานทั้งวัน แต่ทำไมยังรู้สึกว่าไม่มีอะไรเสร็จ?]] — 2026-11-14
+- [[cognitive-reserve-brain-network-redundancy|สมองมีร่องรอยอัลไซเมอร์ แต่ทำไมบางคนยังไม่มีอากา]] — 2026-11-15
 - [[feedback-loop-closed-system-telemetry-ai|ปล่อยยานขึ้นไปได้ แล้วเราเรียนรู้อะไรจากการเดินท]] — 2026-11-15
-- [[focus-sprint-bounded-output-definition-of-done|ทำงานทั้งวัน แต่ทำไมยังรู้สึกว่าไม่มีอะไรเสร็จ?]] — 2026-11-15
-- [[cognitive-reserve-brain-network-redundancy|สมองมีร่องรอยอัลไซเมอร์ แต่ทำไมบางคนยังไม่มีอากา]] — 2026-11-17
 - [[nvidia-bus-factor-single-point-of-failure|Nvidia ดีดราวหนึ่งในสามในวันเดียว หลังข่าวว่าคนเ]] — 2026-11-24
 
 ## · ยังไม่ published
