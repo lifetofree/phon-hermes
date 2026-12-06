@@ -284,3 +284,11 @@
 - **Login automation:** Gmail app password + IMAP อ่านโค้ดเอง (ใช้แล้ว 4 ครั้ง: S49SDYWM, K3RQADXK, AYB6Q2JR, 4DA2KNCX, 3QBUDLNY, R52G65Y3) — browser tab ตายบ่อย ต้องทำ login ครบวงจรใน call เดียว
 - **Model limit (พรเห็น):** pool ฟรี big-pickle ช้าแปรผัน 1→40+ นาที · แผน 3 ชั้น: (1) effort Medium→Low ที่ node + จำกัดความถี่ (2) per-node model — Critic = ตัวควรอัปเกรดก่อน (3) ต่อ fleet 9router ภายหลัง
 - Routine 07:00/07:30 ของ Watchdog โดนพร disable แล้ว → workflow = trigger เดียวที่เหลือ
+
+## content-image workflow (6 ธ.ค. ค่ำ — ชุด 2 ของทีม)
+
+- **content-image** (พรสร้างชื่อไว้ ผมวาด/แก้ให้จบ): trigger **Webhook** (address https://signal.openbot.run/v1/webhooks/7da8485b-2a15-4025-8942-0e4fe2b644f0 + whsec — ผ่าน server สร้างเอง) → IG (ทำปก: หยิบหน้า 🏁 ไม่มีปก → ใบสั่ง tasks/image → ComfyUI 8190 → 4 ไฟล์ SEO → POST /free) → CEO (ตรวจรูปจริง 4 ข้อ: identity/ไม่มี text/คมชัด/sidecar ครบ → PASS หรือจุดแก้) → Output (Notification)
+- แก้ด้วย db สำเร็จ: ลบ CEO dup + เส้น CEO→CEO ผิด เพิ่ม IG→CEO→Output — **edge_id ของแอป = format composite "from_node_id>to_node_id:port_type"** (ใส่ uuid เปล่า = พัง ต้องแก้ตาม format) · 4 nodes + 3 edges · integrity ok
+- บทเรียน automation canvas: card-body drag = ย้าย node (ไม่ใช่ต่อเส้น) · ลากเส้น = ต้องจิ้ม port T จริง (จิ้มยาก ผมพลาด 2 ครั้ง) · SPA crash บ่อย (จอขาว 3 ครั้ง) — สิ่งที่เซฟแล้ว = รอด reload (กราฟ sync server-side ทีหลัง) · node Agent ปุ่มในเมนู = เพิ่มเปล่า default IG ทันที (ดีสำหรับ IG node แต่ CEO/ตัวอื่นต้องเปลี่ยน dropdown)
+- keys: DeepSeek + Google(AIza-style AQ.Ab8) เก็บ ~/.hermes/state/.deepseek-api-key & .google-api-key (chmod 600) — DeepSeek = ไม่มีใน provider catalog ของ OpenBot 0.85 (ใช้ native ไม่ได้ตอนนี้) · Gemini = OAuth-only (Sign in with Google; key ใส่ทาง Environment Variables ได้) · ผู้ใช้เลือก backup = hydrogen (tier ต่ำสุดของ Gemini/Antigravity) — พรเซ็ต backup ทั้ง 5 ตัวใน UI แล้ว (ยังไม่ verify จาก db — field backup ไม่อยู่ใน projection)
+- run #5 (Scout retry ของพร) = วิ่ง 50+ นาทีไม่จบ = **quota ติดจริงตอนนี้** — ยังไม่ Stop (รอพรตัดสิน)
