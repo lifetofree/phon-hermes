@@ -1,0 +1,222 @@
+[
+ {
+  "id": "428df8d8-8d8c-817f-a60c-d493f7896604",
+  "type": "heading_1",
+  "text": "Cloudflare Search for Agents: เปิด endpoint ให้ AI ค้นเว็บแบบ structured"
+ },
+ {
+  "id": "428df8d8-8d8c-8146-a50b-c3ae613d601b",
+  "type": "heading_2",
+  "text": "Stat line: จากบอทไล่เปิดหน้าเว็บ สู่ endpoint ที่ค้นเจอได้เอง"
+ },
+ {
+  "id": "428df8d8-8d8c-8105-b698-dc75b2e775b9",
+  "type": "paragraph",
+  "text": "Cloudflare เปิดตัว Search for Agents เป็น beta ที่ช่วยให้เจ้าของเว็บเปิดทางให้ AI ค้นเนื้อหาบนโดเมนผ่าน endpoint ที่ระบบ"
+ },
+ {
+  "id": "428df8d8-8d8c-81aa-a2f3-ede747783041",
+  "type": "paragraph",
+  "text": "Cloudflare ระบุในบล็อกทางการว่า เมื่อเปิดใช้งาน ระบบจะสร้าง AI Search instance เริ่ม crawl และ index เนื้อหาใน zone แล้ว"
+ },
+ {
+  "id": "428df8d8-8d8c-811b-86f0-dcd6feba3725",
+  "type": "paragraph",
+  "text": "จุดแข็งของไอเดียนี้คือการลดงานเชื่อมต่อซ้ำ แต่ endpoint ไม่ได้ทำให้ข้อมูลถูกต้องหรือปลอดภัยเอง ตัว endpoint เป็นประตูค้น"
+ },
+ {
+  "id": "428df8d8-8d8c-8160-9a59-ec013b343b46",
+  "type": "heading_2",
+  "text": "มันทำงานอย่างไรในสนามจริง"
+ },
+ {
+  "id": "428df8d8-8d8c-8194-8265-f1d35eeae4ee",
+  "type": "paragraph",
+  "text": "เมื่อเปิด Search for Agents จากหน้า Overview ของ zone หรือผ่าน API Cloudflare จะสร้าง AI Search instance ให้กับโดเมน จาก"
+ },
+ {
+  "id": "428df8d8-8d8c-8160-aaef-f73fd9c62a2d",
+  "type": "paragraph",
+  "text": "Cloudflare จะเติม metadata ในส่วน head ของหน้า HTML เช่น endpoint, method และคำแนะนำให้ agent ใช้ search API แทนการ craw"
+ },
+ {
+  "id": "428df8d8-8d8c-81a1-a4d2-de7012a88258",
+  "type": "paragraph",
+  "text": "คำค้นส่งด้วย `q` ผ่าน GET ได้ เช่น `https://example.com/.well-known/search?q=webhook` ส่วน HTTP QUERY ส่งข้อความค้นใน bo"
+ },
+ {
+  "id": "428df8d8-8d8c-81df-8d1a-c73dcb71906e",
+  "type": "paragraph",
+  "text": "ในเอกสาร Search for Agents ค่าเริ่มต้นใช้ hybrid search ผสม keyword กับ vector, คืนผลสูงสุด 10 chunks, ใช้ match thresho"
+ },
+ {
+  "id": "428df8d8-8d8c-81ea-8964-c678fc700373",
+  "type": "heading_2",
+  "text": "เทียบกับการให้ agent scrape หน้าเว็บ"
+ },
+ {
+  "id": "428df8d8-8d8c-81c6-b4e5-de2e2a44c529",
+  "type": "paragraph",
+  "text": "เทียบ 3 วิธีให้ AI agent ค้นเว็บของเรา"
+ },
+ {
+  "id": "428df8d8-8d8c-818d-8cdc-f50c08a1a4e0",
+  "type": "paragraph",
+  "text": "1) เปิดหน้าแล้ว scrape\n• agent ทำ: ขอหน้า HTML ทีละ URL แล้วตีความเอง\n• ภาระเว็บ: คุมโครงสร้างและพฤติกรรม bot ยากกว่า\n• "
+ },
+ {
+  "id": "428df8d8-8d8c-8189-bb16-ddd523b29df3",
+  "type": "paragraph",
+  "text": "2) Search for Agents (Cloudflare)\n• agent ทำ: ค้นผ่าน /.well-known/search แล้วอ่าน Markdown ที่ดึงจากดัชนี\n• ภาระเว็บ: ต"
+ },
+ {
+  "id": "428df8d8-8d8c-816d-8963-c14c6eb368bf",
+  "type": "paragraph",
+  "text": "3) Search ภายในที่ทำเอง\n• agent ทำ: ออกแบบ crawler, index, API และ discovery เอง\n• ภาระเว็บ: ภาระพัฒนาและดูแลสูง\n• จุดเส"
+ },
+ {
+  "id": "428df8d8-8d8c-8149-9396-f50318a7da6a",
+  "type": "paragraph",
+  "text": "ตารางนี้เป็นการเทียบจากเอกสารผลิตภัณฑ์และลักษณะสถาปัตยกรรม ยังไม่มีผลทดสอบจากระบบ production ของทีมเราเอง จึงใช้เป็นกรอบ"
+ },
+ {
+  "id": "428df8d8-8d8c-81f8-b4aa-d85c7d0ecf68",
+  "type": "paragraph",
+  "text": "ถ้าเว็บมีเอกสารสาธารณะจำนวนมาก Search for Agents อาจลดการส่ง HTML ที่ไม่เกี่ยวข้องเข้า context ได้ agent ขอคำค้นก่อน แล้"
+ },
+ {
+  "id": "428df8d8-8d8c-8197-880e-ccefc40be1e2",
+  "type": "heading_2",
+  "text": "เคสทดสอบ: ให้ agent หาค่าบริการจากเอกสารจริง"
+ },
+ {
+  "id": "428df8d8-8d8c-8131-bfea-f7e2c5304bf6",
+  "type": "paragraph",
+  "text": "ลองตั้งโจทย์ว่า “แพ็กเกจเริ่มต้นมีข้อจำกัดอะไร และคิดค่าบริการส่วนไหนบ้าง” ทีมไม่ควรปล่อย agent ไปค้นแบบลอย ๆ ตั้งแต่แรก"
+ },
+ {
+  "id": "428df8d8-8d8c-81df-bf44-c062b00e59af",
+  "type": "paragraph",
+  "text": "รอบต่อไปให้เทียบคำตอบกับหน้าเว็บจริงสามจุด: ราคาที่แสดง, เงื่อนไขการใช้งาน และวันที่อัปเดต ถ้าผลจาก index ไม่ตรงกับหน้าเ"
+ },
+ {
+  "id": "428df8d8-8d8c-81cc-b3d0-c61baef958a8",
+  "type": "paragraph",
+  "text": "วิธีเดียวกันใช้กับเอกสารประกาศจัดซื้อจัดจ้างหรือคู่มือภายในที่ตั้งใจเปิดสู่สาธารณะได้ แต่หน้า private ต้องถูกแยกออกจาก d"
+ },
+ {
+  "id": "428df8d8-8d8c-8134-9dcc-ee87e7221ebe",
+  "type": "heading_2",
+  "text": "จุดที่ต้องเช็กก่อนเปิดให้ agent ภายนอกเข้าถึง"
+ },
+ {
+  "id": "428df8d8-8d8c-816b-85bd-e622254e2bec",
+  "type": "paragraph",
+  "text": "คำว่า available on all plans ไม่ได้แปลว่าไม่มีค่าใช้จ่ายหรือไม่มีเพดาน การใช้งานผูกกับราคา AI Search รวมการ ingest, การเ"
+ },
+ {
+  "id": "428df8d8-8d8c-8120-985e-c8398ae6fc84",
+  "type": "paragraph",
+  "text": "เรื่อง freshness ก็ต้องตั้งคำถามให้ตรงระบบ ค่า crawl cache age และ sync interval ที่เอกสารระบุเป็น 24 ชั่วโมงหมายความว่า"
+ },
+ {
+  "id": "428df8d8-8d8c-8136-ac9e-cb647cdd3534",
+  "type": "paragraph",
+  "text": "เรื่อง private-content exposure ต้องเริ่มจากรายการ allowlist ไม่ใช่เปิดทั้ง zone แล้วค่อยไล่ปิดทีหลัง ตรวจ sitemap, ลิงก"
+ },
+ {
+  "id": "428df8d8-8d8c-81ad-92c2-d6f9ef33b0c9",
+  "type": "paragraph",
+  "text": "สุดท้ายคือความหมายของคำตอบ ผลลัพธ์เป็น retrieved content ไม่ใช่คำตอบสำเร็จรูป Agent ยังอาจเลือก chunk ผิด ตีความเงื่อนไข"
+ },
+ {
+  "id": "428df8d8-8d8c-8115-a676-f2c2dd37aceb",
+  "type": "heading_2",
+  "text": "#สรุปแบบวิศวกรเป็ด"
+ },
+ {
+  "id": "428df8d8-8d8c-813d-84b9-c868f08513f6",
+  "type": "paragraph",
+  "text": "[สาระ] Search for Agents คือ search layer ที่เปิดให้ agent ค้นเนื้อหาสาธารณะผ่าน endpoint ของโดเมน โดยไม่ต้องเริ่มจากการ"
+ },
+ {
+  "id": "428df8d8-8d8c-81e0-bd45-d57a12dde283",
+  "type": "paragraph",
+  "text": "[เงื่อนไข] ก่อนใช้ต้องรู้ว่า crawl page limit เริ่มต้นอยู่ที่ 100,000 หน้า มี crawl cache และ sync interval ที่ทำให้ข้อม"
+ },
+ {
+  "id": "428df8d8-8d8c-81c7-b743-f493ec6cbc22",
+  "type": "paragraph",
+  "text": "[มุมสังเกต] พร มองว่า Search for Agents ควรเป็น search layer ไม่ใช่ผู้ตัดสินความจริง ผลลัพธ์ที่ได้ยังต้องดูแหล่งที่มา คว"
+ },
+ {
+  "id": "428df8d8-8d8c-81b2-acfe-cd87d79d28e1",
+  "type": "paragraph",
+  "text": "."
+ },
+ {
+  "id": "428df8d8-8d8c-81f1-8db3-effc74f803a6",
+  "type": "paragraph",
+  "text": "#Adduckivity #DuckOS #NeuroDivergent #ProductivityHacks #SystemInAction #AIAgents #Cloudflare #SearchForAgents"
+ },
+ {
+  "id": "428df8d8-8d8c-81bb-84f1-df71a7c27e49",
+  "type": "heading_2",
+  "text": "Metadata PART 5 (ฉบับเตรียมก่อน DNA — จะ merge กับรอบแก้ของ DNA)"
+ },
+ {
+  "id": "428df8d8-8d8c-8191-a3ce-d23dea07af41",
+  "type": "bulleted_list_item",
+  "text": "Meta Description (TH): Cloudflare เปิด Search for Agents beta ให้เว็บประกาศ endpoint /.well-known/search ให้ AI ค้นเนื้อ"
+ },
+ {
+  "id": "428df8d8-8d8c-81b0-be48-ee7e1d527540",
+  "type": "bulleted_list_item",
+  "text": "Meta Description (EN): Cloudflare's Search for Agents beta lets websites publish a /.well-known/search endpoint so AI ag"
+ },
+ {
+  "id": "428df8d8-8d8c-8198-8297-e41da883801b",
+  "type": "bulleted_list_item",
+  "text": "Alt Text (EN): A laptop screen showing a JSON search response from a Cloudflare /.well-known/search endpoint, with the o"
+ },
+ {
+  "id": "428df8d8-8d8c-8118-8c69-ffab3a757d1c",
+  "type": "bulleted_list_item",
+  "text": "Slug: cloudflare-search-for-agents (บนบอร์ด = CLOUDFLARE-SEARCH-FOR-AGENTS)"
+ },
+ {
+  "id": "428df8d8-8d8c-817d-ba12-f51b514e611f",
+  "type": "bulleted_list_item",
+  "text": "Key point 1: ตัวจริงคือ endpoint /.well-known/search บนโดเมนของเว็บเอง รองรับ GET และ HTTP QUERY ผลเป็น Markdown ที่ดึงจ"
+ },
+ {
+  "id": "428df8d8-8d8c-8179-8e67-f3e71096487b",
+  "type": "bulleted_list_item",
+  "text": "Key point 2: ค่าเริ่มต้น crawl 100,000 หน้า ลึก 5 ลิงก์ hybrid search คืน 10 chunks threshold 0.4 cache 48 ชั่วโมง — เป็"
+ },
+ {
+  "id": "428df8d8-8d8c-81eb-b1b7-cb947103b486",
+  "type": "bulleted_list_item",
+  "text": "Key point 3: ประโยชน์จริงคือลดงาน scrape ซ้ำ แต่ endpoint ไม่ได้ทำให้ข้อมูลถูกต้องเอง เจ้าของเว็บยังต้องคุมว่าเปิดให้ ag"
+ },
+ {
+  "id": "428df8d8-8d8c-8140-97cf-d3c5995dde5b",
+  "type": "bulleted_list_item",
+  "text": "Hashtag: #Adduckivity #DuckOS #NeuroDivergent #Cloudflare #AIAgents #SearchAPI"
+ },
+ {
+  "id": "428df8d8-8d8c-8135-a733-e8e234649438",
+  "type": "bulleted_list_item",
+  "text": "Image Brief: ปก subject-led (บท Cloudflare = ใช้โลโก้ Cloudflare จริงได้ตามนโยบาย) พื้นหลังเทคนิคเข้ม มีโทนส้ม Cloudflar"
+ },
+ {
+  "id": "428df8d8-8d8c-8170-a175-d1b2775f8d16",
+  "type": "bulleted_list_item",
+  "text": "Hero element: โลโก้ Cloudflare + โหนด /.well-known/search เป็นตัวนำหน้า"
+ },
+ {
+  "id": "428df8d8-8d8c-8117-8a28-de34f4a3462a",
+  "type": "bulleted_list_item",
+  "text": "ห้าม: text/letters ในภาพ, mascot (บทนี้ไม่ใช้เป็ด)"
+ }
+]

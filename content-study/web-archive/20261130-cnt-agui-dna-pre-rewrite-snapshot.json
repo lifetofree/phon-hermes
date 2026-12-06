@@ -1,0 +1,117 @@
+[
+ {
+  "id": "428df8d8-8d8c-8091-ab21-f056e0e30c64",
+  "type": "heading_1",
+  "text": "AG-UI 1.0 — โปรโตคอลเปิดเชื่อม AI agent กับแอป"
+ },
+ {
+  "id": "428df8d8-8d8c-81ac-bba2-e3b441e861b4",
+  "type": "heading_2",
+  "text": "ทำงานยังไง"
+ },
+ {
+  "id": "428df8d8-8d8c-8133-8aa5-d65f06ecf29e",
+  "type": "paragraph",
+  "text": "AG-UI ระบุตัวเองว่าเป็น open, lightweight, event-based protocol ที่มาตรฐานวิธีเชื่อม AI agent เข้ากั"
+ },
+ {
+  "id": "428df8d8-8d8c-81ef-a96a-e2009b6ba843",
+  "type": "paragraph",
+  "text": "GitHub ระบุว่า AG-UI 1.0 มี stable, frozen specification พร้อม JSON Schema และ SDK TypeScript, Pytho"
+ },
+ {
+  "id": "428df8d8-8d8c-8169-8d4d-d664de2f67fd",
+  "type": "paragraph",
+  "text": "1.0 รองรับแบบ backward compatible ทั้งสองทางกับ 0.x"
+ },
+ {
+  "id": "428df8d8-8d8c-8183-87a6-d274ed121451",
+  "type": "paragraph",
+  "text": "โปรโตคอลแยกบทบาทจาก MCP และ A2A"
+ },
+ {
+  "id": "428df8d8-8d8c-81de-8e8e-d2989c2724ec",
+  "type": "bulleted_list_item",
+  "text": "MCP: agent ต่อเครื่องมือและข้อมูล"
+ },
+ {
+  "id": "428df8d8-8d8c-8165-acba-d456e8949e4c",
+  "type": "bulleted_list_item",
+  "text": "A2A: agent ต่อ agent"
+ },
+ {
+  "id": "428df8d8-8d8c-81a3-9e12-db288fecc4cc",
+  "type": "bulleted_list_item",
+  "text": "AG-UI: agent ต่อผู้ใช้และแอป"
+ },
+ {
+  "id": "428df8d8-8d8c-81c5-820e-dfdd6a7945cc",
+  "type": "paragraph",
+  "text": "quickstart ใช้คำสั่ง npx create-ag-ui-app@latest หรือเขียน agent server + client จริงราว 30 บรรทัด"
+ },
+ {
+  "id": "428df8d8-8d8c-81fa-b0d1-ef726d81ead3",
+  "type": "paragraph",
+  "text": "Python 3.9+ และ Node 20+"
+ },
+ {
+  "id": "428df8d8-8d8c-81ef-a73a-f7ecfef9b064",
+  "type": "paragraph",
+  "text": "agent คือ HTTP endpoint ที่รับ RunAgentInput แล้ว stream typed events กลับ"
+ },
+ {
+  "id": "428df8d8-8d8c-81da-8101-c4febdb7d396",
+  "type": "paragraph",
+  "text": "building blocks: streaming chat (token-by-token, cancel/resume), generative UI, shared state (snapsh"
+ },
+ {
+  "id": "428df8d8-8d8c-8169-a0ac-d79fde8bf322",
+  "type": "paragraph",
+  "text": "integration list: Google ADK, Microsoft Agent Framework, AWS Strands, LangChain, CrewAI, LlamaIndex,"
+ },
+ {
+  "id": "428df8d8-8d8c-81ee-b539-e1ab294a1240",
+  "type": "paragraph",
+  "text": "GitHub ระบุว่า AG-UI ถูก adopted by Google, Microsoft, Amazon, Oracle"
+ },
+ {
+  "id": "428df8d8-8d8c-8197-9484-f62a239e13c6",
+  "type": "heading_2",
+  "text": "ตารางเทียบ"
+ },
+ {
+  "id": "428df8d8-8d8c-819e-a9ee-ce10e3cc545d",
+  "type": "table",
+  "text": ""
+ },
+ {
+  "id": "428df8d8-8d8c-8193-acec-d0bc7082b703",
+  "type": "heading_2",
+  "text": "สรุปแบบวิศวกรเป็ด"
+ },
+ {
+  "id": "428df8d8-8d8c-81df-97ed-faee2b97890a",
+  "type": "paragraph",
+  "text": "[สาระ] AG-UI 1.0 มี stable frozen spec พร้อม JSON Schema และ SDK 3 ภาษา generate จากสเปกเดียวกัน"
+ },
+ {
+  "id": "428df8d8-8d8c-81ac-82ec-dc3f863e62e5",
+  "type": "paragraph",
+  "text": "[เงื่อนไข] ตัวเลข 30 บรรทัดและ 1.0 เป็นข้ออ้างจาก GitHub ตรวจ 30 พ.ย. 2026"
+ },
+ {
+  "id": "428df8d8-8d8c-813d-8608-fd6151af2982",
+  "type": "paragraph",
+  "text": "[มุมสังเกต] พร มองว่า ปัญหาไม่ใช่โมเดล แต่เป็นสัญญาระหว่าง agent กับ UI ที่แต่ละเฟรมเวิร์กทำคนละแบบ"
+ },
+ {
+  "id": "428df8d8-8d8c-810f-920c-dfbfea4f395a",
+  "type": "paragraph",
+  "text": "แหล่งอ้างอิง (เปิดตรวจ 30 พ.ย. 2026): https://github.com/ag-ui-protocol/ag-ui , https://docs.ag-ui.c"
+ },
+ {
+  "id": "428df8d8-8d8c-816b-8f39-e3826ced5dee",
+  "type": "paragraph",
+  "text": "#Adduckivity #DuckOS #NeuroDivergent #ProductivityHacks #SystemInAction #AIAgents #GoogleWorkspace #"
+ }
+]

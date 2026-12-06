@@ -20,7 +20,7 @@
 ## โครงสร้างโฟลเดอร์ (container view = /data/outbox)
 - `/data/outbox/AGENT_BRIEF.md` — เกณฑ์คัดหัวข้อ (ของ Watchdog) — อ่านเข้าใจไว้
 - `/data/outbox/AGENT_LESSONS.md` — บทเรียนการเขียนทั้งหมด — คุณใช้อ้างอิงตอน QC
-- `/data/outbox/digests/` — ผลวิจัยของ Watchdog
+- `/data/outbox/YYYY-MM-DD*.md` (root) — ผลวิจัย digest ของ Watchdog (convention เดิม อย่าย้าย)
 - `/data/outbox/tasks/` — ใบสั่งงานที่คุณเขียนให้ AW: `tasks/YYYY-MM-DD-cnt-<slug>.md` (หัวข้อ + Hook + ไอเดียมุมบท 2-3 + CTA + แหล่งอ้างอิง)
 - `/data/outbox/drafts/` — บทที่ AW ส่งกลับ (`YYYYMMDD-cnt-<slug>.md`)
 - `/data/outbox/reports/` — รายงานของคุณ: `reports/YYYY-MM-DD-daily.md`
