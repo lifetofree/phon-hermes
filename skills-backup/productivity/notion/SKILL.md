@@ -306,6 +306,8 @@ curl -s -X POST "{upload_url}" \
 # 3. Reference {file_upload_id} in a page/block payload
 ```
 
+As a page COVER the reference shape is NOT the generic file shape — `PATCH /v1/pages/{id}` with `{"cover": {"type": "file_upload", "file_upload": {"id": "..."}}}` (header `Notion-Version: 2025-09-03`). The generic `{"cover": {"type": "file", "file": {"upload_id": ...}}}` shape 400s with `cover.file_upload should be defined`.
+
 ## Property Types
 
 Common property formats for database items:
@@ -448,6 +450,15 @@ Headings 5/6 collapse to H4. Multiple `>` lines render as separate quote blocks 
 | Upload a file | `ntn files create < file` | 3-step HTTP flow |
 | One-off API exploration | `ntn api ...` | curl |
 | Build a sync / webhook / agent tool hosted by Notion | `ntn workers ...` | WSL2 + `ntn workers ...` |
+
+## Long-running scripts & structural rewrites (hard-won shapes)
+- **Identical query bodies from a scheduled poller get STALE cached snapshots** — a timer re-sending the same JSON every tick can miss rows created mid-window (the cache serves a minutes-old result set). Vary the request body per tick (rotate `page_size`, alternate a sort direction) on any Notion polling loop, and verify a suspicious empty result with a differently-shaped query before concluding the row does not exist.
+- **Structural rewrite of a DB-backed page: create a NEW page with the full `children` array inside `POST /v1/pages`, copy over Status/Date properties, then archive the old page.** Sequential per-block DELETEs on a DB-backed page can 400 on the very first call (page left untouched) — the identical content inserts cleanly as one new page, so the new-page route is zero-risk; snapshot the old block list first either way.
+- **`after=` anchors in `PATCH /blocks/{id}/children` must be block ids captured from a LIVE `GET /blocks/{id}/children` query** — a recalled-from-memory id 404s even though the page exists.
+- **`table_row.cells` parses as a list of cell-lists, each cell a list of rich_text objects:** `' | '.join(' '.join(x['plain_text'] for x in cell) for cell in row['table_row']['cells'])` — treating a cell as one rich_text object crashes with AttributeError.
+- **Filter condition keys are the equals-style set (`equals`, `does_not_equal`, `is_empty`, `is_not_empty`), NOT the write-style `name` key** — a query filter written as `{"select": {"name": "X"}}` (the shape that works when SETTING a property) 400s with `body.filter.select.equals should be defined`. Rewrite to `{"select": {"equals": "X"}}` first; only fall back to code-side filtering after that also fails.
+- **When a select filter 400s with a misleading validation error, fall back to querying ALL pages (paginated) and filtering in code** — page values can be perfectly present while the filter shape is rejected; verify what is actually in the rows before concluding the data is missing.
+- **Select options auto-mint on write:** writing a property value with a select `name` that does not exist yet creates the option — pipeline stages can be introduced by flipping statuses, no schema PATCH needed (but note: PATCHing a database's `options` array with a partial list REPLACES the whole list — never add options that way; write via a page instead).
 
 ## Notes
 

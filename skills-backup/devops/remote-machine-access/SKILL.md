@@ -38,6 +38,7 @@ Reach files and run commands on another machine (Mac, PC) in the tailnet through
 - Bound every remote `find` with `-maxdepth`/`-type d` and pipe through `head` — an unbounded name search over a media tree dumps hundreds of thousands of chars and floods the terminal-output window.
 - Never hand-count a long file listing; exact counts and sizes come from `ls <pattern> | wc -l` and `du -sh` on the remote.
 - Tailscale is only the network path: ping succeeding ≠ folder access. Folder access needs a service on the target (SSH/SMB) plus credentials.
+- Non-interactive SSH (`ssh host 'command'`) does NOT source interactive rc files — a CLI the automation shells out to must resolve on THAT session's PATH, and it differs per direction/side. Verify with `command -v <cli>` from the machine that shells out BEFORE building on it; the fix is `export PATH="$HOME/.local/bin:$PATH"` in `~/.zshenv` (zsh reads it on every invocation incl. non-interactive — macOS default shell) or prepended above the interactive-guard at the top of `~/.bashrc` (bash's sshd non-interactive case still reads it); a `/usr/local/bin` symlink works everywhere but needs sudo.
 
 ### macOS targets
 - `base64` is the BSD build: decode with `-D` (`-d` means something else) and use `-i <in> -o <out>` for files — GNU `-d` habits produce "invalid argument" or silently empty output; if a transferred payload comes up missing, suspect an earlier failed decode + `rm` chain and re-copy it.

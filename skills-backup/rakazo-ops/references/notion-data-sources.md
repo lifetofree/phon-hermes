@@ -1,0 +1,5 @@
+# Notion data sources — schema 2025-09-03 quirks
+
+Moved here from SKILL.md (verbatim recipe):
+
+- เพิ่ม/แก้ property บน data source (schema 2025-09-03): ใช้ `PATCH /v1/data_sources/{data_source_id}` พร้อม body `{"properties": {…}}` + header `Notion-Version: 2025-09-03` (ยิงครั้งเดียวได้หลาย property) — `POST /v1/data_sources/{id}/properties` และ version 2022-06-28 จะตอบ `invalid_request_url` ทั้งคู่; relation ใช้ `{"data_source_id": …, "type": "single_property", "single_property": {}}` (ทางเดียว — ไม่เพิ่ม property กลับในฐานปลายทาง ปลอดภัยกับฐานของบอทอื่น); access_token จาก MCP OAuth (mcp.notion.com) ใช้กับ api.notion.com REST ไม่ได้ — คนละระบบ ถ้า integration ไม่มีสิทธิ์ฐานปลายทาง ให้ owner share ฐานนั้นกับ integration ก่อนสร้าง relation · ต่างกันที่ต้นเหตุ: DB ที่ owner สร้างเองใน UI (เห็นเป็น child_database block ผ่าน parent page ที่แชร์อยู่) แต่ `GET /databases/{id}` ตอบ 400 "does not contain any data sources accessible by this API bot" = ฐานนั้นยังไม่เคย Connect กับ integration โดยตรง — สิทธิ์ parent page ไม่ไหลลงมา ให้ owner กด ⋯ → Connections เพิ่มใน DB นั้นก่อน แล้วค่อย query

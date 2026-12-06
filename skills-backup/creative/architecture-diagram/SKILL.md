@@ -60,6 +60,9 @@ open ./my-architecture.html
 xdg-open ./my-architecture.html
 ```
 
+### PNG deliverables (Telegram photos, repo image assets)
+If the user needs an image file rather than HTML, render with Pillow — see `references/png-rendering-thai-text.md` (Loma font for Thai+Latin, NotoColorEmoji segmentation; headless Chrome hangs on this host).
+
 ## Design System & Visual Language
 
 ### Color Palette (Semantic Mapping)
