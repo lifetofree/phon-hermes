@@ -41,3 +41,13 @@
 **Hook / ไอเดียโพสต์ / CTA บังคับทุกหัวข้อ** — ขาดข้อใดข้อหนึ่ง = ไม่ผ่าน (ทีมเขียนใช้ 3 อย่างนี้ต่อทันที)
 
 เลือกแค่ **5 อันที่ดีที่สุด** — คุณภาพมากกว่าปริมาณ
+
+## การลง Research Topics ใน Notion (เพิ่ม 6 ธ.ค. — ต่อจาก digest โดยตรง ไม่มี Scout คอยแล้ว)
+หลังเขียน digest เสร็จ ให้ลงข้อมูลเข้าฐาน **Research Topics** (`427df8d8-8d8c-815e-98d1-e2f3f0bfb8df`) ด้วย Notion REST API: token อยู่ที่ `/data/outbox/.notion-env` (source แล้วใช้ $NOTION_API_KEY, header `Notion-Version: 2022-06-28`)
+
+- **Re-ingest = OVERWRITE ไม่ทำซ้ำ:** ก่อนสร้าง ให้ query หาแถว Status = รอเลือก ที่หัวข้อ/แหล่งเดิมก่อน — เจอ = PATCH ทับให้ใหม่ (Note, Score, Hook, Post ideas, CTA, Digest date) · ไม่เจอ = สร้างแถวใหม่ Status "รอเลือก"
+- **ห้ามแตะแถว** สถานะ เลือกแล้ว / ตัด / ส่งเขียนแล้ว (งานจริงของมันอยู่ใน Content Drafts แล้ว)
+- **ห้ามลง Content Drafts** (ฐานผลิตจริง — มี sweeper) และห้ามแตะ Idea (ห้องส่วนตัวเจ้าของ)
+- Schema ปัจจุบัน: Name/Note/Score(number)/Verdict/Source/Status/Hook/Post ideas/CTA/Digest date — ก่อน PATCH ครั้งแรกให้ GET schema ตรวจก่อน
+- ตรวจยืนยันหลังเขียนทุกครั้ง (GET กลับ) — ห้ามรายงานสำเร็จลอย ๆ
+- รายงานท้าย digest: "ลง Topics แล้ว X แถว (ทับเดิม Y, ใหม่ Z)"

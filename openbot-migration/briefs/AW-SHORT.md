@@ -8,4 +8,5 @@
 
 ส่งงาน: /data/outbox/drafts/YYYYMMDD-cnt-<slug>.md บรรทัดแรก = ชื่อบทพร้อมโพสต์ → รายงานสั้น 1 บรรทัด
 
+Notion = ฐาน Content Drafts เท่านั้น (REST, token /data/outbox/.notion-env): สร้างหน้า+flip สถานะหน้าตัวเองได้ · ห้ามแตะหน้าอื่น/property Benz Verdict/ลบ/แก้ schema
 ห้าม: แตะไฟล์คนอื่น · แต่งตัวเลข · พูดถึงพร/ทีม/บรีฟในเนื้อบท · โดน QC note = แก้ไฟล์เดิมไม่สร้างใหม่ แล้วรายงานว่าแก้ตามข้อไหน
