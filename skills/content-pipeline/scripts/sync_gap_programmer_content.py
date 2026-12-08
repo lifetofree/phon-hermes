@@ -354,5 +354,46 @@ def main():
     print(f"written {written} (stale-removed {removed}) | skipped {skipped} | errors {errors}")
     print(f"paired (match กลับ vault/posts): {paired}/{len(rows_with_meta)}")
 
+def flip_published_sources():
+    """publish-sync flip (decree 6 ธ.ค.): source page ใน Content Drafts ที่ 📥 รอ copy
+    เมื่อคู่ฝั่ง site (FileName ตรงกัน) = ✅ Published แล้ว → PATCH source เป็น ✅ Published"""
+    DRAFTS_DB = "3ccdf8d8-8d8c-81ae-bdf8-cb9eb1821520"
+    site_ok = {}
+    cursor = None
+    while True:
+        body = {"page_size": 100}
+        if cursor: body["start_cursor"] = cursor
+        d = api("POST", f"databases/{DB_ID}/query", body)
+        for r in d.get("results", []):
+            p = r["properties"]
+            st = prop_sel(p.get("Status", {}))
+            fn = prop_txt(p.get("FileName", {})).strip().lower()
+            if st == "✅ Published" and fn:
+                site_ok[fn] = r["id"]
+        if not d.get("has_more"): break
+        cursor = d.get("next_cursor")
+    flipped = 0
+    cursor = None
+    while True:
+        body = {"page_size": 100}
+        if cursor: body["start_cursor"] = cursor
+        d = api("POST", f"databases/{DRAFTS_DB}/query", body)
+        for r in d.get("results", []):
+            p = r["properties"]
+            st = prop_sel(p.get("Status", {}))
+            fn = prop_txt(p.get("Filename", {})).strip().lower()
+            if st == "📥 รอ copy" and fn and fn in site_ok:
+                api("PATCH", f"pages/{r['id']}",
+                    {"properties": {"Status": {"select": {"name": "✅ Published"}}}})
+                print(f"  flip source → ✅: {fn}")
+                flipped += 1
+        if not d.get("has_more"): break
+        cursor = d.get("next_cursor")
+    print(f"publish-sync flip: {flipped} source page(s) → ✅")
+
 if __name__ == "__main__":
+    try:
+        flip_published_sources()
+    except Exception as e:
+        print(f"publish-sync flip skip: {e}")
     main()

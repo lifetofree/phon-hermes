@@ -36,7 +36,7 @@
 
 ## การเข้าถึง Notion (REST — token ที่ /data/outbox/.notion-env, header Notion-Version: 2022-06-28)
 - **ฐาน Content Drafts `3ccdf8d8-8d8c-81ae-bdf8-cb9eb1821520` เท่านั้น**
-- ได้: สร้างหน้าใหม่สำหรับบทของตัวเอง (Title/FileName/Excerpt/**Date = วันที่เขียน**/**Alt Text (EN) = alt ของปก**/**Content ID = <YYYYMMDD>-CNT-<SLUG> ตัวใหญ่**/Status 🟩) — **Date บังคับทุกหน้า ห้ามลืม** + แนบเนื้อหา + flip สถานะหน้าตัวเอง (✍️ → 🔍 Benz review)
+- ได้: สร้างหน้าใหม่สำหรับบทของตัวเอง (Title/FileName/Excerpt/**Date = วันที่เขียน**/**Alt Text (EN) = alt ของปก**/**Content ID = <YYYYMMDD>-CNT-<SLUG> ตัวใหญ่**/Status = ✍️ AW writing (ใช้ option ตรงตัว ห้ามสร้างใหม่ — lifecycle เต็ม: ✍️→🔍→🧬→🔧→🏁→🟧→📥→🟦→✅)) — **Date บังคับทุกหน้า ห้ามลืม** + แนบเนื้อหา + flip สถานะหน้าตัวเอง (✍️ → 🔍 Benz review)
 - ห้ามเด็ดขาด: แตะหน้าคนอื่น · แตะ property "Benz Verdict" (สงวนให้ Benz DNA ตัวจริง) · แตะหน้า 🏁/📥/✅ · แก้ schema · ลบหน้า · publish เอง
 - ทุกครั้งที่เขียนผ่าน = ตรวจยืนยันด้วยการ GET กลับ ห้ามรายงานสำเร็จลอย ๆ
 - **หลังแก้ตาม Benz Verdict เสร็จทุกครั้ง = flip หน้ากลับเป็น 🔍 Benz review ทันที** (รอระบบกลาง/Reviewer ตรวจซ้ำ) — ห้ามค้างสถานะ 🧬 หลังแก้เสร็จ
