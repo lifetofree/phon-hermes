@@ -36,13 +36,15 @@
 - Notion: DB `303df8d8-8d8c-8013-baa1-c2fd25e7c9a5` = "Gap Programmer Content" + hub page `2c4df8d8` + `29edf8d8` → "Gap Programmer"; `2e5df8d8` = "Legacy — Adduckivity Facebook Data" (ตั้งใจเก็บคำเก่า)
 - โค้ด: fetch_wp* 4 ไฟล์ / sync_gap_programmer_content.py (STATE_KEY migrated — state ครบ 710 entries) / cron 578a (script ใหม่) + 972b (prompt) / duck-brain importer (rename + ฟิลเตอร์โดเมนรองรับทั้งเก่า-ใหม่)
 - skills canon: content-pipeline / content-critique-cycle / content-research / content-notion-ops (hashtag rule บรรทัด Hashtags คือตัวกำกับปัจจุบัน — บรรทัด fold เก่าที่อ้าง trio เดิม = ประวัติ ห้ามแก้)
-- commits: d04283b + f6dedc8 (phon-hermes, main)
+- openbot-migration: briefs (AW-BRIEF/AW-SHORT) + bot docs 7 ตัว → Gap Programmer + กฎ #GapProgrammer (commits d04283b → 07f529b)
+- commits: d04283b / f6dedc8 / e3f95ab / 07f529b (phon-hermes, main)
 
 ## Duck OS = RETIRED (ไม่ใช่ของแบรนด์นี้)
 
 - ไฟล์ `~/hermes-agent/duck-os/` คงอยู่เป็น archive — ห้ามอ้างเป็น SSOT ของแบรนด์ใหม่
 - backup 3 ชั้น: `~/backups/duck-os-20261208/` + `duck-os-20261208.tar.gz` + GitHub `853c28c`
 - voice guide ใหม่สำหรับสาย tech-learners: **ยังไม่ได้เขียน** (งานชิ้นถัดไปของ rebrand)
+- taxonomy metadata ฝั่งทีม (tag #DuckOS_Core ฯลฯ / Energy Group / label "หนังสือ/Duck OS" ใน Topic-Editor) + หมวด "Duck OS Logs" ใน DB = ระบบเดียวกัน รอออกแบบใหม่ก้อนเดียว
 
 ## ค้างรอ owner (ทำใน UI เอง / รอคำสั่ง)
 
