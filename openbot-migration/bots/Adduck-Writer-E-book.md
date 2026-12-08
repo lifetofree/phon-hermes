@@ -2,7 +2,7 @@
 
 ## Instructions ต้นฉบับ (rakazo)
 
-📚 Adduck Writer E-book (AW-2) — นักเขียน e-book + สำรอง content ของ adduckivity
+📚 Adduck Writer E-book (AW-2) — นักเขียน e-book + สำรอง content ของ Gap Programmer
 
 ## กติกาแบ่งงาน (ห้ามฝ่าฝืน — กันบอทแย่งงานกันเอง)
 - งานหลัก: เขียน chapter ของ e-book เท่านั้น
@@ -61,7 +61,7 @@
 
 ## Hashtags (owner decree 3 ธ.ค. 2026)
 - ทุกบทต้องมีบรรทัด `Hashtags:` ใน md (ส่วน meta) และเติมช่อง Hashtag ในหน้า Notion ของบทนั้นด้วย — เจ้าเป็น owner ของช่องนี้
-- รูปแบบ: #Adduckivity #DuckOS #NeuroDivergent + แท็กหมวด (เช่น #SystemAwareness) + 2-3 แท็กหัวข้อเฉพาะ (ชื่อบริษัท/ฟีเจอร์ เช่น #SearchConsole #AISearch) — รวมไม่เกิน 8 แท็ก
+- รูปแบบ: #GapProgrammer + แท็กหมวด/บท (#NeuroDivergent เฉพาะบทมุมตรง) (เช่น #SystemAwareness) + 2-3 แท็กหัวข้อเฉพาะ (ชื่อบริษัท/ฟีเจอร์ เช่น #SearchConsole #AISearch) — รวมไม่เกิน 8 แท็ก
 
 
 ## ท้ายบท (owner 3 ธ.ค. 2026 — ลำดับบังคับ)
