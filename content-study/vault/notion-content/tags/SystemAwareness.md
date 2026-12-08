@@ -6,7 +6,7 @@ name: "SystemAwareness"
 
 # SystemAwareness
 
-19 content (16 published, 3 ยังไม่ published)
+20 content (19 published, 1 ยังไม่ published)
 
 ## ✅ Published
 
@@ -26,9 +26,10 @@ name: "SystemAwareness"
 - [[single-keyword-cta|Single keyword CTA ปิดท้ายคลิป: คอมเมนต์ 4.5 ต่อ]] — 2026-12-05
 - [[loss-framed-hook-thai|ห้อคำแบบ 'ทุกคนที่ทำ X กำลังเสีย Y' — loss avers]] — 2026-12-05
 - [[gemini-4-live-translate-thai|Google Translate แปลเสียงสดเร็วขึ้น: Gemini 4 Li]] — 2026-12-05
+- [[android-drop-google-photos-video-maker|Android Drop ธ.ค. 2026: Google Photos video make]] — 2026-12-06
+- [[one-receipt-per-claim|One receipt per claim: ยังไม่มีงานวิจัยที่ทดสอบต]] — 2026-12-06
+- [[viddo-ai-remote-mcp|Viddo AI เปิดตัวเชื่อมกลางให้ Claude, Gemini, Cu]] — 2026-12-07
 
 ## · ยังไม่ published
 
-- [[android-drop-google-photos-video-maker|Android Drop ธ.ค. 2026: Google Photos video make]] — 2026-12-05
-- [[one-receipt-per-claim|One receipt per claim: ยังไม่มีงานวิจัยที่ทดสอบต]] — 2026-12-06
 - [[monthly-system-audit-february-2026|Audit กุมภาพันธ์: ระบบ Duck OS ของเรา "ซิ่ง" หรื]] — no date

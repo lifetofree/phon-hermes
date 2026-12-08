@@ -6,7 +6,7 @@ name: "🔥 Law 2: Action > Motivation"
 
 # 🔥 Law 2: Action > Motivation
 
-40 content (37 published, 3 ยังไม่ published)
+40 content (38 published, 2 ยังไม่ published)
 
 ## ✅ Published
 
@@ -47,9 +47,9 @@ name: "🔥 Law 2: Action > Motivation"
 - [[single-keyword-cta|Single keyword CTA ปิดท้ายคลิป: คอมเมนต์ 4.5 ต่อ]] — 2026-12-05
 - [[loss-framed-hook-thai|ห้อคำแบบ 'ทุกคนที่ทำ X กำลังเสีย Y' — loss avers]] — 2026-12-05
 - [[gemini-4-live-translate-thai|Google Translate แปลเสียงสดเร็วขึ้น: Gemini 4 Li]] — 2026-12-05
+- [[android-drop-google-photos-video-maker|Android Drop ธ.ค. 2026: Google Photos video make]] — 2026-12-06
 
 ## · ยังไม่ published
 
-- [[android-drop-google-photos-video-maker|Android Drop ธ.ค. 2026: Google Photos video make]] — 2026-12-05
 - [[myth-of-motivation-automate-the-trivial|อยากพังให้พึ่ง "แรงฮึด" อยากรอดให้สร้าง "ระบบ" (]] — no date
 - [[decision-fatigue-brain-battery-drain|"Decision Fatigue" ภัยเงียบที่สูบแบตเตอรี่สมองคุ]] — no date

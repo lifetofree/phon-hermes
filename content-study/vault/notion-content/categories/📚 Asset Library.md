@@ -6,7 +6,7 @@ name: "📚 Asset Library"
 
 # 📚 Asset Library
 
-17 content (17 published, 0 ยังไม่ published)
+18 content (18 published, 0 ยังไม่ published)
 
 ## ✅ Published
 
@@ -27,3 +27,4 @@ name: "📚 Asset Library"
 - [[recompilable-asset-library|เว็บของพรไม่ได้มีไว้เก็บ 284 โพสต์ — มันมีไว้ทำใ]] — 2026-09-24
 - [[federer-on-equity-ownership-over-fees|Federer เลือกถือหุ้นใน On — จากค่าตัวนักกีฬา สู่]] — 2026-11-14
 - [[sian-mi-12-parts-life-investing-opb-gang4|สรุป 12 PARTS การใช้ชีวิต และการลงทุน ที่ได้จากเ]] — 2026-11-15
+- [[one-receipt-per-claim|One receipt per claim: ยังไม่มีงานวิจัยที่ทดสอบต]] — 2026-12-06

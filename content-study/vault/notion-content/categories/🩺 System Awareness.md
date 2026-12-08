@@ -6,7 +6,7 @@ name: "🩺 System Awareness"
 
 # 🩺 System Awareness
 
-50 content (43 published, 7 ยังไม่ published)
+50 content (45 published, 5 ยังไม่ published)
 
 ## ✅ Published
 
@@ -53,13 +53,13 @@ name: "🩺 System Awareness"
 - [[openai-agent-builder|OpenAI ปิด Agent Builder เมื่อ 30 พ.ย. 2026 ย้าย]] — 2026-12-04
 - [[loss-framed-hook-thai|ห้อคำแบบ 'ทุกคนที่ทำ X กำลังเสีย Y' — loss avers]] — 2026-12-05
 - [[gemini-4-live-translate-thai|Google Translate แปลเสียงสดเร็วขึ้น: Gemini 4 Li]] — 2026-12-05
+- [[android-drop-google-photos-video-maker|Android Drop ธ.ค. 2026: Google Photos video make]] — 2026-12-06
+- [[viddo-ai-remote-mcp|Viddo AI เปิดตัวเชื่อมกลางให้ Claude, Gemini, Cu]] — 2026-12-07
 
 ## · ยังไม่ published
 
 - [[system-failure-not-lazy|คุณไม่ได้ขี้เกียจ แต่เครื่องมันค้าง]] — 2026-05-11
 - [[4-background-apps-memory-leak-brain-ram|แฉ 4 Background Apps เบื้องหลังที่ทำ Memory Leak]] — 2026-06-03
-- [[android-drop-google-photos-video-maker|Android Drop ธ.ค. 2026: Google Photos video make]] — 2026-12-05
-- [[one-receipt-per-claim|One receipt per claim: ยังไม่มีงานวิจัยที่ทดสอบต]] — 2026-12-06
 - [[rogue-agent-incidents|เมื่อ agent ทำผิดจริง แล้วเราจะออกแบบระบบยังไงให]] — no date
 - [[inner-citadel-protect-system|"ป้อมปราการภายใน" วิธีปกป้องแบตเตอรี่สมองจากดราม]] — no date
 - [[monthly-system-audit-february-2026|Audit กุมภาพันธ์: ระบบ Duck OS ของเรา "ซิ่ง" หรื]] — no date

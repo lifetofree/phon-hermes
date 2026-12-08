@@ -2,15 +2,15 @@
 type: moc
 ---
 
-# Adduckivity Content — Notion publish master (synced)
+# Gap Programmer Content — Notion publish master (synced)
 
-308 content · 286 published · synced 2026-12-06 10:32
+310 content · 290 published · synced 2026-12-08 11:32
 
 ## ตามสถานะ
 
-- ✅ Published: 286
-- 🟦 Ready: 11
-- 🟨 Drafting: 7
+- ✅ Published: 290
+- 🟦 Ready: 10
+- 🟨 Drafting: 6
 - ⬜ Idea: 3
 - ไม่ระบุ: 1
 
@@ -18,7 +18,7 @@ type: moc
 
 - Laws → `laws/` (5 hubs)
 - Categories → `categories/` (8 hubs)
-- Tags → `tags/` (รวม #Adduckivity #DuckOS ฯลฯ)
+- Tags → `tags/` (รวม #GapProgrammer ฯลฯ)
 
 ## Published ล่าสุด
 

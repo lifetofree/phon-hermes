@@ -6,7 +6,7 @@ name: "🛡️ Law 3: Protect System"
 
 # 🛡️ Law 3: Protect System
 
-193 content (184 published, 9 ยังไม่ published)
+194 content (187 published, 7 ยังไม่ published)
 
 ## ✅ Published
 
@@ -194,6 +194,9 @@ name: "🛡️ Law 3: Protect System"
 - [[amd-ryzen-ai-max-mini-workstation|AI mini workstation บนชิป AMD Ryzen AI Max: รันโ]] — 2026-12-03
 - [[kimi-api-credits|Kimi for Science เครดิต API สูงสุด 20,000 ดอลลาร]] — 2026-12-04
 - [[openai-agent-builder|OpenAI ปิด Agent Builder เมื่อ 30 พ.ย. 2026 ย้าย]] — 2026-12-04
+- [[android-drop-google-photos-video-maker|Android Drop ธ.ค. 2026: Google Photos video make]] — 2026-12-06
+- [[one-receipt-per-claim|One receipt per claim: ยังไม่มีงานวิจัยที่ทดสอบต]] — 2026-12-06
+- [[openai-dots-chatgpt-plus-global|OpenAI เปิด Dots ให้คนใช้ ChatGPT Plus ทั่วโลก ผ]] — 2026-12-07
 
 ## · ยังไม่ published
 
@@ -201,8 +204,6 @@ name: "🛡️ Law 3: Protect System"
 - [[context-switching-hidden-cost|ต้นทุนที่มองไม่เห็นของการ 'โดนทัก': ทำไมคำว่า "ข]] — 2026-05-14
 - [[4-background-apps-memory-leak-brain-ram|แฉ 4 Background Apps เบื้องหลังที่ทำ Memory Leak]] — 2026-06-03
 - [[github-dependabot-fix-dependencies-deploy-crash|🛠️ GitHub Dependabot ตัวช่วยดูแล Dependencies เว]] — 2026-06-18
-- [[android-drop-google-photos-video-maker|Android Drop ธ.ค. 2026: Google Photos video make]] — 2026-12-05
-- [[one-receipt-per-claim|One receipt per claim: ยังไม่มีงานวิจัยที่ทดสอบต]] — 2026-12-06
 - [[rogue-agent-incidents|เมื่อ agent ทำผิดจริง แล้วเราจะออกแบบระบบยังไงให]] — no date
 - [[inner-citadel-protect-system|"ป้อมปราการภายใน" วิธีปกป้องแบตเตอรี่สมองจากดราม]] — no date
 - [[golden-window-dopamine-protection|ตื่นมาไถมือถือ = ทำลายแบตเตอรี่สมอง ทำไมคุณถึงเส]] — no date
