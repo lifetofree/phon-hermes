@@ -18,6 +18,7 @@
 - options ล้างขยะ: Status 16→12 (ตัด ⬜ Idea/🟨 Drafting/📝 Metadata ที่ไม่มีหน้าใช้; คง Research+Phon picked ตาม flow) · Energy Level 4 ตัว (migrate 5 หน้าที่ใช้ "🟡 G.2" ย่อ)
 - ต้นเหตุ hashtag เก่าในบท = **AGENT_LESSONS #42 ยังสอนสูตรเดิม** → แก้เป็น #GapProgrammer rule + ตัด 📝 จากสาย · AW-BRIEF "Status 🟩" (option ไม่มีจริง) → ✍️ + pin ห้ามสร้าง option ใหม่ (repo + outbox sync แล้ว)
 - node ตรวจ content-draft (e5967e35 / agent-1ce6d378): task ใหม่ **หยิบ 🔍 ล่าสุดเองได้** (ไม่ต้องรอ page_id จาก AW) + เขียน Review Note + ผ่าน ≥6/7 → 🧬 (db edit ยืนยันแล้ว; backup ~/backups/openbot-db-20261208.db 26M sha 9aa633ab — พร reload tab workflow ครั้งหน้าจะเห็น task ใหม่)
+- รูปปก + metadata template ใหม่ของบท ai-chatbot: ใบสั่งภาพ tasks/image/2026-12-05-cnt-ai-chatbot-relationship-sycophancy.md (identity formula เป็ด+แว่นดำ+หมวกแดง, scene คู่รัก+แชต AI เรืองแสง+กล่องเครื่องมือแดง, 1152x704) · sidecar 4 ไฟล์เตรียมใน covers/ (.alt/.title/.caption/.description — EN alt+title+desc, TH caption) · หน้า Notion: Alt Text (EN) + Image Brief + Cover Image File เติมแล้ว — PNG รอ Image-Gen bot (เข้าคิวเมื่อหน้าถึง 🏁 หรือ trigger content-image เอง; ตามกติกา 30 พ.ย. Hermes ไม่ gen เอง)
 - flow จะหยิบ Research Topics "เลือกแล้วล่าสุด" = **เรื่อง vibe-coding "Anything"** (เรื่องใหม่ — กด trigger ได้เมื่อพรพร้อมให้เริ่มบทใหม่) · กฎใหม่: context >80% = เก็บ STATE + เริ่ม session ใหม่ (บันทึกใน memory แล้ว)
 
 ## Content Vault (ระบบจัดเก็บใหม่ 2026-11-02)
