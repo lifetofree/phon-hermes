@@ -363,7 +363,7 @@ def flip_published_sources():
     while True:
         body = {"page_size": 100}
         if cursor: body["start_cursor"] = cursor
-        d = api("POST", f"databases/{DB_ID}/query", body)
+        d = api("POST", f"/databases/{DB_ID}/query", body)
         for r in d.get("results", []):
             p = r["properties"]
             st = prop_sel(p.get("Status", {}))
@@ -377,7 +377,7 @@ def flip_published_sources():
     while True:
         body = {"page_size": 100}
         if cursor: body["start_cursor"] = cursor
-        d = api("POST", f"databases/{DRAFTS_DB}/query", body)
+        d = api("POST", f"/databases/{DRAFTS_DB}/query", body)
         for r in d.get("results", []):
             p = r["properties"]
             st = prop_sel(p.get("Status", {}))
