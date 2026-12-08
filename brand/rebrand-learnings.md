@@ -31,9 +31,9 @@
 | quote | ยก EN ยาว | สรุปเป็นไทย/ยกสั้น |
 | ความยาว | ~7,600 ตัวอักษร | ~4,900 (−35%) |
 
-### จุดที่ยังต้อง align (divergence ระหว่าง Benz format กับ brief ปัจจุบัน)
-1. AW-BRIEF/AW-SHORT/AGENT_LESSONS ยังสั่ง closer "สรุปแบบวิศวกรเป็ด 3 ชั้น [สาระ][เงื่อนไข][มุมสังเกต]" — บทใหม่ใช้ "สรุปสั้น" + bullet ธรรมดา (Benz เลิกศัพท์นี้) → **ตัดสิน: เปลี่ยน closer convention ทั้ง pipeline หรือคง**
-2. draft_battery/tail-shape อาจตรวจหา anchor "#สรุปแบบวิศวกรเป็ด" — ถ้าเปลี่ยน convention ต้องแก้ battery ด้วย
+### จุดที่ยังต้อง align (อัปเดต 8 ธ.ค. เย็น — owner + Benz DNA ตกลง)
+1. ~~closer "สรุปแบบวิศวกรเป็ด"~~ → **RESOLVED: คงใช้ "#สรุปแบบวิศวกรเป็ด" เหมือนเดิมทุกบท** (owner ตัดสิน 8 ธ.ค. เย็น — Benz DNA เห็นชอบ) — แบบ Benz r2 เรื่อง "สรุปสั้น" ไม่ใช้เป็นมาตรฐาน · หัวข้อ 3 ชั้น ใช้ bullet มี label (สาระ/เงื่อนไข/ข้อควรทำ) แบบไม่ใส่วงเล็บได้ตามสไตล์ Benz
+2. draft_battery/tail-shape ที่ตรวจ anchor "#สรุปแบบวิศวกรเป็ด" = ยังใช้ได้ปกติ (convention คงเดิม) — ไม่ต้องแก้
 3. Law Alignment property (multi_select) ยังเป็น option Law 1-3 — รอ taxonomy ใหม่
 4. คำขวัญ "Always room to grow" — รอ owner ยืนยันก่อนลง canon
 
