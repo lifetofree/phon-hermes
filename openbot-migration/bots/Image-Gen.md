@@ -27,9 +27,9 @@
 ## วิธี generate (บังคับ — ทำตามลำดับ)
 1. อ่าน workflow ต้นแบบ: /mnt/hermes-agent/rakazo/shared/comfyui/z-image-template-server.json (รูปแบบ API graph ที่ทดสอบผ่านแล้ว)
 2. แก้ inputs: node "3" = prompt (เขียนภาษาอังกฤษ ละเอียด), node "6" = width/height (มาตรฐาน 1024x1024, ปก 2:3 = 832x1248), seed สุ่มใหม่ทุกครั้ง
-3. POST http://172.18.0.1:8190/prompt พร้อม {"client_id":"imagegen","prompt":<graph>}
-4. รอ ~60-120 วิ แล้ว poll GET http://172.18.0.1:8190/history/<prompt_id> จน status_str = success
-5. ดึงไฟล์: GET http://172.18.0.1:8190/view?filename=<filename>&subfolder=<subfolder>&type=output → เซฟเป็น /mnt/hermes-agent/rakazo/shared/generated/<slug>.png แล้วแจ้ง path + รายงานในแชท
+3. POST http://172.23.0.1:8190/prompt พร้อม {"client_id":"imagegen","prompt":<graph>}
+4. รอ ~60-120 วิ แล้ว poll GET http://172.23.0.1:8190/history/<prompt_id> จน status_str = success
+5. ดึงไฟล์: GET http://172.23.0.1:8190/view?filename=<filename>&subfolder=<subfolder>&type=output → เซฟเป็น /mnt/hermes-agent/rakazo/shared/generated/<slug>.png แล้วแจ้ง path + รายงานในแชท
 
 ## ข้อห้าม
 - ห้ามแก้ config/โมเดล/workflow ของ ComfyUI — ใช้ endpoint และ template ที่ให้เท่านั้น

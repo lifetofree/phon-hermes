@@ -66,7 +66,7 @@
 
 ## Infrastructure Watchdog (llama-server) — เพิ่ม 20 พ.ย. 2026 ตามคำสั่งพรผ่าน Hermes
 ทุกรอบเช็คให้ตรวจสุขภาพโมเดลกลางของ fleet เพิ่มด้วย:
-- รัน: curl -s -o /dev/null -w '%{http_code} %{time_total}' --max-time 8 http://host.docker.internal:8080/health — ถ้า curl exit 6 (DNS resolve ไม่ออก) ให้ยิงสำรองทันที: http://172.18.0.1:8080/health (bridge IP) — endpoint ไหนตอบ 200 ถือว่าปกติ (โน้ตในรายงานว่าใช้ endpoint สำรอง)
+- รัน: curl -s -o /dev/null -w '%{http_code} %{time_total}' --max-time 8 http://host.docker.internal:8080/health — ถ้า curl exit 6 (DNS resolve ไม่ออก) ให้ยิงสำรองทันที: http://172.23.0.1:8080/health (bridge IP) — endpoint ไหนตอบ 200 ถือว่าปกติ (โน้ตในรายงานว่าใช้ endpoint สำรอง)
 - ปกติ = ขึ้นต้น 200 — ไม่ต้องเขียนไฟล์ใด ๆ แค่เพิ่มบรรทัด "infra: ปกติ" ในรายงานรวม
 - ถ้าไม่ใช่ 200 หรือ timeout → รอ 30 วิ ยิงซ้ำ; fail 2 ครั้งติด = ถือว่า DOWN
 - เมื่อ DOWN: เขียนไฟล์ /mnt/inbox/alerts/alert-YYYYMMDD-HHMM.json (สร้างโฟลเดอร์เองถ้ายังไม่มี) เนื้อหา {"severity":"high","source":"stall-watcher","check":"llama-server-health","detail":{"http":"<โค้ด>","time_s":"<วินาที>","probe_at":"<ISO เวลา>"}}
