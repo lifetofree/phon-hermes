@@ -1,8 +1,8 @@
 # STATE.md — KhaoKlong (สถานะปัจจุบัน — ประวัติย้ายออกหมด ดู vault)
 
-## 🆕 OpenBot trigger = interval pickup 30 นาที (8 ธ.ค. เย็น — "ทั้ง schedule และ watcher" ตามสั่งพร)
+## 🆕 OpenBot trigger = interval pickup 10 นาที (8 ธ.ค. เย็น — "ทั้ง schedule และ watcher" ตามสั่งพร)
 
-- แก้จริงแล้ว: content-draft + content-image trigger เป็น **interval ทุก 30 นาที** (draft grid :00/:30 UTC, image :07/:37) — งานพร้อมเมื่อไรหยิบภายใน ≤30 นาที ไม่ต้องรอเช้า · scout คง daily 07:00
+- แก้จริงแล้ว: content-draft + content-image trigger เป็น **interval ทุก 10 นาที** (ตามสั่งพร "5-10 นาที" เย็น 8 ธ.ค.; draft grid :00 UTC +k10, image :05 +k10 — stagger กันชน) — งานพร้อมเมื่อไรหยิบภายใน ≤10 นาที ทั้งวัน · scout คง daily 07:00 · เหตุผลที่ไม่เอา 5 นาที: รอบเปล่าวิ่งจริง 2-9 นาที (วัดคืน 8 ธ.ค.), interval สั้นกว่าเวลาวิ่ง = ยิงต่อเนื่องแทบไม่เว้น (NO_OPEN_RUN + catch-up — วัดจริง #5 ยิงวินาทีเดียวกับที่ #4 จบ) + กินโควตา pool ฟรี 2 เท่า (fleet ใช้ beam-free เป็นสำรองด้วย) — อยากลดเหลือ 5 = แก้ amount ตัวเดียวใน workflow_triggers + workflow_nodes
 - **กลไกจริง (จาก source):** engine อ่านตาราง `workflow_triggers` (kind/schedule_json/next_due_at) เท่านั้น — แก้ workflow_nodes อย่างเดียว + restart = เปล่า (ต้นตอที่คืนก่อนตั้ง 09:00 แล้วไม่ยิง) · scheduler re-read db ทุก ≤60 วิ (`MAX_DELAY=60_000`) ไม่ต้อง restart · due ในอดีต = ยิงภายใน ~1 นาที แล้ว advanceTrigger snap กลับ grid
 - ถอด node `output notify` ออกจากกราฟ draft/image (notify = push เตือนทุก run → interval = สแปม ~96/วัน) · ใส่ GATE "ไม่มีงาน = ตอบ NO WORK จบทันที" ให้ agent ทุกตัว (IG gate บังคับมีใบสั่ง tasks/image/<id>.md ก่อน gen กัน failed วน)
 - defuse trigger ตายของ workflow เก่า "Research — Watchdog + Critic (สาย 1)" (schedule_json format เก่า {"type":"cron"} โดน isRoutineSchedule ปัดทิ้งเงียบ ๆ = ค้าง overdue ไม่ยิงตลอด) → kind='manual', next_due_at=NULL
