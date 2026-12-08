@@ -1,5 +1,15 @@
 # STATE.md — KhaoKlong (สถานะปัจจุบัน — ประวัติย้ายออกหมด ดู vault)
 
+## 🆕 OpenBot trigger = interval pickup 30 นาที (8 ธ.ค. เย็น — "ทั้ง schedule และ watcher" ตามสั่งพร)
+
+- แก้จริงแล้ว: content-draft + content-image trigger เป็น **interval ทุก 30 นาที** (draft grid :00/:30 UTC, image :07/:37) — งานพร้อมเมื่อไรหยิบภายใน ≤30 นาที ไม่ต้องรอเช้า · scout คง daily 07:00
+- **กลไกจริง (จาก source):** engine อ่านตาราง `workflow_triggers` (kind/schedule_json/next_due_at) เท่านั้น — แก้ workflow_nodes อย่างเดียว + restart = เปล่า (ต้นตอที่คืนก่อนตั้ง 09:00 แล้วไม่ยิง) · scheduler re-read db ทุก ≤60 วิ (`MAX_DELAY=60_000`) ไม่ต้อง restart · due ในอดีต = ยิงภายใน ~1 นาที แล้ว advanceTrigger snap กลับ grid
+- ถอด node `output notify` ออกจากกราฟ draft/image (notify = push เตือนทุก run → interval = สแปม ~96/วัน) · ใส่ GATE "ไม่มีงาน = ตอบ NO WORK จบทันที" ให้ agent ทุกตัว (IG gate บังคับมีใบสั่ง tasks/image/<id>.md ก่อน gen กัน failed วน)
+- defuse trigger ตายของ workflow เก่า "Research — Watchdog + Critic (สาย 1)" (schedule_json format เก่า {"type":"cron"} โดน isRoutineSchedule ปัดทิ้งเงียบ ๆ = ค้าง overdue ไม่ยิงตลอด) → kind='manual', next_due_at=NULL
+- backup db ใน volume = `/data/openbot.db.bak-20261208-interval-pickup` · graph_revision bump (draft=73, image=42) · ⚠️ ห้ามปิด tab canvas เก่าในแอปทับ (ถ้าเปิดค้าง ให้ Cmd+Q แล้วเปิดใหม่จะดึงกราฟใหม่)
+- รอบแรกยิงทันทีคืนนี้ (due อยู่ในอดีตตอนแก้): draft ควรหยิบ vibe-coding "Anything" (เลือกแล้ว) เขียนคืนนี้ · ผู้เฝ้า proc_795cdda51bc5 รายงานผล (ยืนยัน source='schedule' + done แล้วอัปเดตหัวข้อนี้)
+- webhook ยิงจากภายนอกยัง 401 (open issue ฝั่ง relay signal.openbot.run) — ถ้าวันหน้า relay แก้ อาจเลื่อนเป็น event จริงระดับวินาที
+
 ## 🆕 REBRAND 2026-12-08: Adduckivity → Gap Programmer (เสร็จรอบใน)
 
 - สะกดมาตรฐาน **"Gap Programmer"** (เว้นวรรค) / โดเมน gap-programmer.com / hashtag หลัก `#GapProgrammer` (งด Adduckivity+DuckOS; NeuroDivergent = ad-hoc รายบท) / มาสคอต **แก๊ป** (เป็ด+แว่นดำ+แก๊ปแดงกลับหลัง คงเดิม) / meaning "always ready to bridge the gap" / เป้าหมาย = คนมีพื้นฐาน tech อยากเรียนรู้ต่อ
@@ -325,3 +335,21 @@
 - **webhook chain (แบบ 1 — ผม bridge):** content-image webhook = https://signal.openbot.run/v1/webhooks/7da8485b-2a15-4025-8942-0e4fe2b644f0 + secret ใหม่ (regenerate แล้ว — เก็บใน browser session ขณะนั้น, หากใช้จริงต้องเปิด reveal ใหม่) · content-draft = ยังไม่ได้ create webhook address (พรกดแล้วผมอ่านจากหน้าจอได้) · ตาราง = workflow_trigger_webhooks (secret_ciphertext = เข้ารหัส อ่าน plaintext จาก db ไม่ได้)
 - แผน chain: แบบ 1 ผมยิง webhook เมื่อพร flip "เลือกแล้ว" (→ content-draft) และเมื่อ 🏁+ปกพร้อม (→ content-image) · แบบ 2 ภายหลัง = agent node ท้ายสายยิง curl เอง
 - Critic = ผู้ตรวจกลางทั้ง 2 ชุด (draft 7 ข้อ / image 4 ข้อ) — CEO หลุดจากการตรวจแล้ว (ตาม owner: กัน bottleneck) · run #5 Scout = stopped ตามพรสั่ง
+
+## 2026-12-08: คีย์ OpenCode Zen (backup model)
+- key oc_sk_2ea6… (พรให้) อยู่ ~/.hermes/.env OPENCODE_ZEN_API_KEY — auth ผ่าน, list models ได้
+- แต่ใช้เป็น API backup ไม่ได้: free-model API quota ของ key หมด (FreeUsageLimitError ทุกตัวฟรี), balance $0, endpoint zen/go ต้องใช้ใน app opencode (ต้องการ x-opencode-session)
+- ตัวฟรีที่น่าสนใจเมื่อ quota รีเซ็ต: deepseek-v4.1-flash-free, mimo-v2.6-flash-free
+- fallback ปัจจุบัน: GLM → fleet-9router → local gemma (ยังครอบ)
+- 2026-12-08 (ต่อ): เพิ่ม OpenRouter เป็น fallback #1 = nvidia/nemotron-3-ultra-550b-a55b:free (เทสแล้วตอบไทยถูก 3.6s · key sk-or-v1-…45b6 ใน .env · เครดิตคงเหลือ ~$3.6 · free ~50 req/day/model · backup config.yaml.bak-20261208 · chain ใหม่: GLM→OpenRouter→fleet→local · มีผล session ใหม่)
+
+## 2026-12-08 (ต่อ): OpenBot schedule ทำงานอัตโนมัติ
+- เปลี่ยน trigger content-draft + content-image จาก webhook → schedule (เหมือน content-scout)
+- graph_revision bump (draft: 71→72, image: 40→41) + restart → graph ใหม่โหลดถูกต้อง (trigger=schedule)
+- เวลาถาวร:
+  - content-draft: daily 09:00 ICT
+  - content-image: daily 09:30 ICT
+- scheduler evaluate รอบถัดไป ~07:00 ICT พรุ่งนี้ (midnight UTC) → run อัตโนมัติครั้งแรก
+- Rakazo dispatch ปิดทั้งหมดใน verdict-arrival-watch.sh (DRAFTS path, AW fix, cover parallel) — OpenBot จัดการล้วน
+- Topic vibe-coding "Anything" อยู่ Research Topics status "เลือกแล้ว" รอรอบ 09:00 draft หยิบเขียน
+- Flow สมบูรณ์: scout(07:00) → draft(09:00) → image(09:30) → watcher(5นาที) copy/embed/publish-sync
