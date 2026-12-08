@@ -6,7 +6,9 @@
 - **SSOT แบรนด์ = `brand/gap-programmer-brand.md`** (รายการระบบที่ย้ายครบ + ค้างรอ owner อยู่ในนั้น)
 - ย้ายแล้ว: Notion 4 ชื่อ (DB+hub+"Gap Programmer"+Legacy FB), โค้ด 45+4 จุด, rename sync_gap_programmer_content.py (STATE_KEY migrated 710 entries, smoke test ผ่าน 0 error), cron 578a script + 972b prompt, duck-brain importer, skills canon 4 ตัว — commits d04283b/f6dedc8
 - Duck OS = **RETIRED** (backup 3 ชั้น: ~/backups/duck-os-20261208 + tar + GitHub 853c28c) — ไฟล์ duck-os/ เก็บเป็น archive ห้ามอ้างเป็น SSOT
-- ค้างรอ owner: IG/Discord/Telegram/Notion-workspace names (UI), profiles ตัวอื่นมีชื่อเก่า (รอคำสั่ง), หมวด "Duck OS Logs" (รอออกแบบหมวดใหม่), voice guide ใหม่ยังไม่เขียน
+- เสียงเขียน (directive 8 ธ.ค.): ใช้ **voice พรเดิมทั้งหมด ลงชื่อ พร** — ไม่ใช่ persona แก๊ป, **ไม่ต้องเขียน voice guide ใหม่** (แก๊ป = มาสคอตภาพ/ดีไซน์เท่านั้น)
+- email (directive 8 ธ.ค.): อีเมลแบรนด์ = **phon@gap-programmer.com** — โดเมนใหม่ยังไม่มี MX รอพรตั้ง domain alias ใน Google Workspace เดิม (เมลเข้ากล่องเดิม ปฏิทิน/Composio/ICS ไม่ต้องยุ่ง); ระบบภายใน (GMAIL_USER/ICS/Chief Composio) คงผูก phon@adduckivity.com
+- ค้างรอ owner: alias อีเมลใน Workspace, IG/Discord/Telegram/Notion-workspace names (UI), profiles ตัวอื่นมีชื่อเก่า (รอคำสั่ง), หมวด "Duck OS Logs" + taxonomy ทีม (รอออกแบบหมวดใหม่)
 
 ## Content Vault (ระบบจัดเก็บใหม่ 2026-11-02)
 

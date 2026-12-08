@@ -43,12 +43,17 @@
 
 - ไฟล์ `~/hermes-agent/duck-os/` คงอยู่เป็น archive — ห้ามอ้างเป็น SSOT ของแบรนด์ใหม่
 - backup 3 ชั้น: `~/backups/duck-os-20261208/` + `duck-os-20261208.tar.gz` + GitHub `853c28c`
-- voice guide ใหม่สำหรับสาย tech-learners: **ยังไม่ได้เขียน** (งานชิ้นถัดไปของ rebrand)
 - taxonomy metadata ฝั่งทีม (tag #DuckOS_Core ฯลฯ / Energy Group / label "หนังสือ/Duck OS" ใน Topic-Editor) + หมวด "Duck OS Logs" ใน DB = ระบบเดียวกัน รอออกแบบใหม่ก้อนเดียว
+
+## เสียงเขียน (owner directive 8 ธ.ค.)
+
+- **voice = เดิมทั้งหมดของพร** — ระบบเสียงเดิมใช้ต่อ (WRITING_STYLE_GUIDE + STYLE_CORPUS + กฎ content-pipeline) **ไม่ต้องเขียน voice guide ใหม่**
+- **เจ้าของเสียงในบท = พร** (first-person พร register ตามเดิม) — **ไม่ใช้ persona แก๊ป** ในการเขียนบท
+- แก๊ป = มาสคอตด้านภาพ/ดีไซน์ (Design-Keeper, ปก) เท่านั้น — ไม่แทรกเป็นผู้พูดในเนื้อบท
 
 ## ค้างรอ owner (ทำใน UI เอง / รอคำสั่ง)
 
 - IG username + display name, Discord server name (AdduckivityHQ), Telegram group name, Notion workspace name
 - profiles อื่น (adduck/scout/sales/vault) ยังมีชื่อแบรนด์เก่าใน memories/SOUL — รอคำสั่งก่อนยุ่ง (อีก session)
 - หมวด "Duck OS Logs" ใน 2 DB ยังไม่เปลี่ยน — ทำตอนออกแบบหมวดใหม่ (PATCH options = replace-all pitfall)
-- email phon@adduckivity.com = คงไว้เป็นอีเมลภายใน (ย้าย = ยุ่ง Google/ปฏิทิน/Composio)
+- email (owner directive 8 ธ.ค.): อีเมลแบรนด์ = **phon@gap-programmer.com** — ⚠️ ยังไม่มี MX บนโดเมนใหม่ รอพรเพิ่ม **domain alias ใน Google Workspace เดิม** (admin.google.com → Account → Domains → ยืนยัน gap-programmer.com ด้วย TXT → ตั้งเป็น alias) แล้วเมลจะเข้ากล่องเดิม phon@adduckivity.com ทันที โดยปฏิทิน/Composio/ICS/App-Password ไม่ต้องยุ่ง · ระบบภายในที่ผูกบัญชีจริง (GMAIL_USER, ICS, Chief Composio account) **คงผูก phon@adduckivity.com** จนกว่า alias ใช้ได้จริง (และจะยังใช้ได้อยู่เพราะเป็นกล่องเดียวกัน)
