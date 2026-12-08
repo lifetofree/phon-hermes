@@ -8,6 +8,7 @@
 - defuse trigger ตายของ workflow เก่า "Research — Watchdog + Critic (สาย 1)" (schedule_json format เก่า {"type":"cron"} โดน isRoutineSchedule ปัดทิ้งเงียบ ๆ = ค้าง overdue ไม่ยิงตลอด) → kind='manual', next_due_at=NULL
 - backup db ใน volume = `/data/openbot.db.bak-20261208-interval-pickup` · graph_revision bump (draft=73, image=42) · ⚠️ ห้ามปิด tab canvas เก่าในแอปทับ (ถ้าเปิดค้าง ให้ Cmd+Q แล้วเปิดใหม่จะดึงกราฟใหม่)
 - รอบแรกยิงทันทีคืนนี้ (due อยู่ในอดีตตอนแก้): draft ควรหยิบ vibe-coding "Anything" (เลือกแล้ว) เขียนคืนนี้ · ผู้เฝ้า proc_795cdda51bc5 รายงานผล (ยืนยัน source='schedule' + done แล้วอัปเดตหัวข้อนี้)
+- 🐛→✅ **GATE รอบแรกเจาะรู (จับได้คืน 8 ธ.ค. 21:3x):** AW เห็น "หน้ามีอยู่แล้ว" แล้วตอบ NO WORK ทุกรอบ → บท vibe-coding ติดค้าง ✍️ (edited 21:09) โดยรอบวนมาแต่ไม่มีใครเขียนต่อ — แก้ GATE AW เป็น 3 ทาง: (a) topic ใหม่ไม่มีหน้า = ทำปกติ (b) หน้าค้าง ✍️ = กลับเข้าไปเขียนให้ครบแล้ว flip 🔍 (c) ไม่มีอะไร = NO WORK + กติกาบังคับ "เนื้อครบโครง → PATCH 🔍 Benz review ก่อนจบรอบเสมอ" (task เดิมไม่เคยสั่ง flip หลังเขียนใหม่ชัด ๆ — บทเรียน: gate ต้องครอบ case "งานค้างครึ่งทาง" ไม่ใช่แค่ "งานใหม่/ไม่มีงาน") · revision=75 · ผลรอบ 14:40Z ต้องกลับเข้าหน้าค้าง
 - webhook ยิงจากภายนอกยัง 401 (open issue ฝั่ง relay signal.openbot.run) — ถ้าวันหน้า relay แก้ อาจเลื่อนเป็น event จริงระดับวินาที
 
 ## 🆕 REBRAND 2026-12-08: Adduckivity → Gap Programmer (เสร็จรอบใน)
