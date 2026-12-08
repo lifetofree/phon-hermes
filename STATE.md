@@ -1,5 +1,13 @@
 # STATE.md — KhaoKlong (สถานะปัจจุบัน — ประวัติย้ายออกหมด ดู vault)
 
+## 🆕 REBRAND 2026-12-08: Adduckivity → Gap Programmer (เสร็จรอบใน)
+
+- สะกดมาตรฐาน **"Gap Programmer"** (เว้นวรรค) / โดเมน gap-programmer.com / hashtag หลัก `#GapProgrammer` (งด Adduckivity+DuckOS; NeuroDivergent = ad-hoc รายบท) / มาสคอต **แก๊ป** (เป็ด+แว่นดำ+แก๊ปแดงกลับหลัง คงเดิม) / meaning "always ready to bridge the gap" / เป้าหมาย = คนมีพื้นฐาน tech อยากเรียนรู้ต่อ
+- **SSOT แบรนด์ = `brand/gap-programmer-brand.md`** (รายการระบบที่ย้ายครบ + ค้างรอ owner อยู่ในนั้น)
+- ย้ายแล้ว: Notion 4 ชื่อ (DB+hub+"Gap Programmer"+Legacy FB), โค้ด 45+4 จุด, rename sync_gap_programmer_content.py (STATE_KEY migrated 710 entries, smoke test ผ่าน 0 error), cron 578a script + 972b prompt, duck-brain importer, skills canon 4 ตัว — commits d04283b/f6dedc8
+- Duck OS = **RETIRED** (backup 3 ชั้น: ~/backups/duck-os-20261208 + tar + GitHub 853c28c) — ไฟล์ duck-os/ เก็บเป็น archive ห้ามอ้างเป็น SSOT
+- ค้างรอ owner: IG/Discord/Telegram/Notion-workspace names (UI), profiles ตัวอื่นมีชื่อเก่า (รอคำสั่ง), หมวด "Duck OS Logs" (รอออกแบบหมวดใหม่), voice guide ใหม่ยังไม่เขียน
+
 ## Content Vault (ระบบจัดเก็บใหม่ 2026-11-02)
 
 - **ประวัติ pair ทั้งหมดย้ายไป `content-study/vault/`** — markdown + wiki-link (เปิดใน Obsidian ได้):
