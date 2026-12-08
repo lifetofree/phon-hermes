@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Fetch 10 latest posts from wp.adduckivity.com via WP REST API."""
+"""Fetch 10 latest posts from gap-programmer.com via WP REST API."""
 import json, re, html, time, urllib.request, pathlib
 
-API = "https://wp.adduckivity.com/wp-json/wp/v2/posts"
+API = "https://gap-programmer.com/wp-json/wp/v2/posts"
 OUT = pathlib.Path.home() / "hermes-agent" / "content-study" / "posts"
 OUT.mkdir(parents=True, exist_ok=True)
 

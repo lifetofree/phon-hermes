@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sync Notion DB "Adduckivity Content" (publish master) -> content-study/vault/notion-content/.
+"""Sync Notion DB "Gap Programmer Content" (publish master) -> content-study/vault/notion-content/.
 
 ฝั่ง publish เป็นหลัก (owner): แถว ✅ Published = body เต็มจาก Notion (จะทับไฟล์เก่าทุกรอบ)
 แถวอื่น (Idea/Drafting/Ready/ไม่ระบุ) = ไฟล์ index-only สั้น ไม่แตะ body (เจ้าทาง body คือ content-study loop)
@@ -14,7 +14,7 @@ REPO = "/home/lifetofree/hermes-agent"
 OUT = os.path.join(REPO, "content-study", "vault", "notion-content")
 PAIRS_DIR = os.path.join(REPO, "content-study", "vault", "pairs")
 STATE = os.path.join(REPO, "content-study", "vault", "notion-content", ".sync-state.json")
-STATE_KEY = "adduckivity-content"
+STATE_KEY = "gap-programmer-content"
 
 def token():
     for line in open(os.path.expanduser("~/.hermes/.env")):
@@ -334,7 +334,7 @@ def main():
     if any_changed or need_hubs or not os.path.exists(os.path.join(OUT, "index.md")):
         pub = [r for r in rows_with_meta if r["status"] == "✅ Published"]
         idx = ["---", "type: moc", "---", "",
-               "# Adduckivity Content — Notion publish master (synced)",
+               "# Gap Programmer Content — Notion publish master (synced)",
                "",
                f"{len(rows_with_meta)} content · {len(pub)} published · synced {datetime.now(timezone.utc).astimezone().strftime('%Y-%m-%d %H:%M')}",
                "",
@@ -344,7 +344,7 @@ def main():
         for st, n in Counter(r["status"] or "ไม่ระบุ" for r in rows_with_meta).most_common():
             idx.append(f'- {st}: {n}')
         idx += ["", "## Hub", "",
-                "- Laws → `laws/` (5 hubs)", "- Categories → `categories/` (8 hubs)", "- Tags → `tags/` (รวม #Adduckivity #DuckOS ฯลฯ)", "",
+                "- Laws → `laws/` (5 hubs)", "- Categories → `categories/` (8 hubs)", "- Tags → `tags/` (รวม #GapProgrammer ฯลฯ)", "",
                 "## Published ล่าสุด", ""]
         for r in sorted(pub, key=lambda x: x["date"] or "9999")[:12]:
             idx.append(f'- [[{r["fname_stem"]}|{r["headline"][:56]}]] — {r["date"] or "?"}')

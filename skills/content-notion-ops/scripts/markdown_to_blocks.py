@@ -4,7 +4,7 @@
 Battle-tested through pair #100-#103 (2026-11): whole-line bold parsers leak raw
 `**` (6-7 spots on the ZCode page); this segment-level version is the fix.
 
-Conventions (the adduckivity markdown dialect):
+Conventions (the Gap Programmer markdown dialect):
 - `# H1`      -> page title (returned separately, NOT a block)
 - `## H2`     -> heading_2
 - `### H3`    -> heading_3

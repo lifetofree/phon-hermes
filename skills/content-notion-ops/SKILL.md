@@ -5,20 +5,20 @@ author: KhaoKlong (Hermes)
 license: internal
 metadata:
   hermes:
-    tags: [adduckivity, notion, publish, api]
+    tags: [gap-programmer, notion, publish, api]
     related_skills: [content-pipeline, content-critique-cycle]
-description: "Use when shipping adduckivity pages into Notion: create, patch, verify."
+description: "Use when shipping Gap Programmer pages into Notion: create, patch, verify."
 ---
 
-# Content Notion Ops (adduckivity)
+# Content Notion Ops (gap-programmer)
 
 ## When to Use
 
-Load this when the job is the Notion leg of an adduckivity pair: creating draft pages, patching/rewriting existing ones, full-body rebuilds, read-back verification, or debugging a Notion API error. Drafting rules belong to `content-pipeline`; critique rounds belong to `content-critique-cycle`. This skill owns the transport layer and its verification contract.
+Load this when the job is the Notion leg of a Gap Programmer pair: creating draft pages, patching/rewriting existing ones, full-body rebuilds, read-back verification, or debugging a Notion API error. Drafting rules belong to `content-pipeline`; critique rounds belong to `content-critique-cycle`. This skill owns the transport layer and its verification contract.
 
 ## Canonical tooling
 
-- `scripts/markdown_to_blocks.py` — the markdown → blocks converter (segment-level inline bold; whole-line parsers leak raw `**` — never hand-roll a parser per session again). `markdown_to_blocks(raw)` returns `(name, blocks, leaks)`; `leaks` MUST be 0 before shipping. Handles the full adduckivity dialect: H1→title, `##`/`###`→headings, `>`→quote, `-`→bullets, fences→code, `.` beat paragraphs, `---`→divider (dropped if it would precede the first block).
+- `scripts/markdown_to_blocks.py` — the markdown → blocks converter (segment-level inline bold; whole-line parsers leak raw `**` — never hand-roll a parser per session again). `markdown_to_blocks(raw)` returns `(name, blocks, leaks)`; `leaks` MUST be 0 before shipping. Handles the full Gap Programmer markdown dialect: H1→title, `##`/`###`→headings, `>`→quote, `-`→bullets, fences→code, `.` beat paragraphs, `---`→divider (dropped if it would precede the first block).
 - `scripts/rebuild_page.py <md> <page_id> --forbidden w1,w2 --marker "keep line" --suffix " — pair #N"` — the standard rebuild loop: title PATCH → delete-all → insert (≤100/request) → read-back verify (blocks / empty 0 / raw `**` 0 / forbidden 0 / markers PASS) → title read-back. Use it instead of ad-hoc curl chains.
 - Legacy per-pair scripts in `content-pipeline/scripts/` still work, but new rounds should call these two.
 
@@ -27,7 +27,7 @@ Load this when the job is the Notion leg of an adduckivity pair: creating draft 
 - Token: `NOTION_API_KEY` in `~/.hermes/.env` (Hermes home env — NOT the repo .env, which is often absent). In `execute_code` the kernel does NOT inherit shell-sourced env vars: read the env file inside the process and pass the token explicitly to each `curl`. Never print it.
 - Payloads: write JSON to a temp file and `curl -d @file` — never shell-quote a large Thai/English body. ALWAYS pass `-H 'Content-Type: application/json'` (without it, curl form-encodes and Notion returns a misleading 400 about `parent`), and ALWAYS pass `-X PATCH` explicitly (`-d` alone defaults to POST → 400 `invalid_request_url` that reads like a bad page ID).
 
-## Databases (workspace: adduckivity)
+## Databases (Notion workspace)
 
 - Content Drafts DB: `3ccdf8d8-8d8c-81ae-bdf8-cb9eb1821520` — props Name (title), Topic (rich), Status (select: `draft`/`rewritten`/`sent-khao-klong`/`published`), Date, Platform (multi_select: FB, IG, Threads, X, WordPress, Shopee affiliate, general), Source (rich). Select/multi_select values must match exactly — unknown option names return 200 but silently pollute the option list.
 - Content DB (published CNT): `303df8d8-8d8c-8013-baa1-c2fd25e7c9a5` — props incl. ContentID, Slug, FileName, Headline, Status.
@@ -48,11 +48,11 @@ A Notion write is NOT done when the API returns 200 — it is done when the read
 1. `GET /v1/pages/{id}` → Name/Status/Topic read from PROPERTIES (a missing title is a property miss, not a body miss).
 2. `GET /v1/blocks/{id}/children` (paginate) → block count, empty paragraphs 0, raw `**` 0, forbidden words 0 (CUT list, secrets, prices), keep-markers PASS, heading TYPES verified (markdown replace does not guarantee heading types).
    - **Declared-FP terms break substring verify — fix the verifier list, never the text.** Forbidden counts are plain substrings, so a CUT term surviving only inside a declared false-positive compound (`พร` inside `พร้อมกัน` — FP declarations are never "fixed") reports VERIFY: FAIL on a compliant draft. When VERIFY fails but every printed check shows 0, re-run the report once filtered to non-zero forbidden rows (`| grep forbidden | grep -v ": 0 "`) to get the real offender, confirm it matches the draft header's declared FP, re-run with that term dropped from `--forbidden`, and log the exclusion. Grep before re-running, not after — each full rebuild re-deletes and re-inserts the whole page.
-3. Tail shape: `[..., '.', '#Adduckivity ...']` (beat dot before hashtags).
+3. Tail shape: `[..., '.', '#GapProgrammer ...']` (beat dot before hashtags).
 
 Never reconstruct page IDs from truncated prints (a shortened ID 404s on PATCH and sends you debugging the wrong thing) — carry the full `id` from the JSON response. Write the page URL into index.json FROM the API response (`entry['link'] = resp['url']`), never hand-typed.
 
-## Shipping to the Adduckivity Content DB (published CNT, `303df8d8-8d8c-8013-baa1-c2fd25e7c9a5`)
+## Shipping to the Gap Programmer Content DB (published CNT, `303df8d8-8d8c-8013-baa1-c2fd25e7c9a5`)
 
 **Division of labor (owner ruling 1 ธ.ค. 2026 — Hermes ยิงเกินโปรแกรมมาแล้ว 1 ครั้ง):**
 - **Owner creates the row himself** (Headline ตรงกับหัวข้อใน Content Draft) — Hermes ห้ามสร้าง row และห้ามกรอก properties อื่น

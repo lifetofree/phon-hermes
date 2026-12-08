@@ -286,7 +286,7 @@ def main():
     M += ["", "## สายเรื่อง (families)", ""]
     for name, desc in FAMILIES:
         M.append(f"- [[{name}]] — {desc}")
-    M += ["", "## Notion publish master (synced — ห้ามแก้มือ, รัน sync_adduckivity_content.py)", ""]
+    M += ["", "## Notion publish master (synced — ห้ามแก้มือ, รัน sync_gap_programmer_content.py)", ""]
     NC = os.path.join(VAULT, "notion-content")
     if os.path.isdir(NC):
         laws = sorted(f[:-3] for f in os.listdir(os.path.join(NC, "laws")) if f.endswith(".md")) if os.path.isdir(os.path.join(NC, "laws")) else []

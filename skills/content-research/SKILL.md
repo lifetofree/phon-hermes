@@ -5,16 +5,16 @@ author: KhaoKlong (Hermes)
 license: internal
 metadata:
   hermes:
-    tags: [adduckivity, research, sources, books]
+    tags: [gap-programmer, research, sources, books]
     related_skills: [content-pipeline, content-critique-cycle, content-notion-ops]
-description: "Use when researching topics or sources for adduckivity content drafts."
+description: "Use when researching topics or sources for Gap Programmer content drafts."
 ---
 
-# Content Research (adduckivity)
+# Content Research (gap-programmer)
 
 ## When to Use
 
-Load this when the job is the INPUT leg of an adduckivity pair: researching a topic/product/book before drafting, filing research notes, managing the research vault + books library, or mining YouTube transcripts as sources. Drafting belongs to `content-pipeline`; shipping pages belongs to `content-notion-ops`.
+Load this when the job is the INPUT leg of a Gap Programmer pair: researching a topic/product/book before drafting, filing research notes, managing the research vault + books library, or mining YouTube transcripts as sources. Drafting belongs to `content-pipeline`; shipping pages belongs to `content-notion-ops`.
 
 ## Where research lives
 

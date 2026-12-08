@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draft-time battery for adduckivity CURRENT FORM / TECH drafts.
+"""Draft-time battery for Gap Programmer CURRENT FORM / TECH drafts.
 
 Strips the HTML comment header, then grades the BODY (plus hashtags tail):
   wc-w, H1/H2/H3 counts, beat dots, blockquotes, pronouns (พร/เรา/คุณ/คับ/ผม

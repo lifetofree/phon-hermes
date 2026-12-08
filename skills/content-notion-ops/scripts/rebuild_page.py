@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild an adduckivity Notion page from a markdown draft — the standard
+"""Rebuild a Gap Programmer Notion page from a markdown draft — the standard
 publish/patch loop (delete-all + insert + read-back verify).
 
 Battle-tested pairs #100-#103. Rules encoded here:

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Fetch ALL remaining posts (41-254) from wp.adduckivity.com."""
+"""Fetch ALL remaining posts (41-254) from gap-programmer.com."""
 import json, re, html, time, urllib.request, pathlib
 
-API = "https://wp.adduckivity.com/wp-json/wp/v2/posts"
+API = "https://gap-programmer.com/wp-json/wp/v2/posts"
 OUT = pathlib.Path.home() / "hermes-agent" / "content-study" / "posts"
 OUT.mkdir(parents=True, exist_ok=True)
 IDXP = OUT.parent / "index.json"

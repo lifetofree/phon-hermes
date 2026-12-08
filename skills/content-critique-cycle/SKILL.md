@@ -5,18 +5,18 @@ author: KhaoKlong (Hermes)
 license: internal
 metadata:
   hermes:
-    tags: [adduckivity, content, critique, benz-dna, notion]
+    tags: [gap-programmer, content, critique, benz-dna, notion]
     related_skills: [content-pipeline, content-pipeline-sessions]
-description: "Use when a Benz-DNA critique lands on an adduckivity draft."
+description: "Use when a Benz-DNA critique lands on a Gap Programmer draft."
 ---
 
 # Content Critique Cycle (Benz-DNA track)
 
 ## When to Use
 
-Load this when a Benz-DNA comment (real, pasted from the owner) or a simulated Benz critique is being implemented on an adduckivity draft — intake, gate, publish-keys, pair closure, and the fold-learning step. Do NOT load for pure drafting (that is `content-pipeline`).
+Load this when a Benz-DNA comment (real, pasted from the owner) or a simulated Benz critique is being implemented on a Gap Programmer draft — intake, gate, publish-keys, pair closure, and the fold-learning step. Do NOT load for pure drafting (that is `content-pipeline`).
 
-Overview: use when a real or simulated Benz-DNA critique arrives on an adduckivity draft — implementing it is a DIFFERENT job from writing the draft. This skill owns that job end-to-end: intake → verify → implement → gate → publish-keys → close. Writing/rewriting rules live in `content-pipeline`; that SKILL.md keeps only a pointer here plus its critic-side patterns (r2-cycle, r3-shape, §12 rule).
+Overview: use when a real or simulated Benz-DNA critique arrives on a Gap Programmer draft — implementing it is a DIFFERENT job from writing the draft. This skill owns that job end-to-end: intake → verify → implement → gate → publish-keys → close. Writing/rewriting rules live in `content-pipeline`; that SKILL.md keeps only a pointer here plus its critic-side patterns (r2-cycle, r3-shape, §12 rule).
 
 ## Round type selector (read first — fold 359 two-round contract)
 
