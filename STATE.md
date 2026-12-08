@@ -8,7 +8,17 @@
 - Duck OS = **RETIRED** (backup 3 ชั้น: ~/backups/duck-os-20261208 + tar + GitHub 853c28c) — ไฟล์ duck-os/ เก็บเป็น archive ห้ามอ้างเป็น SSOT
 - เสียงเขียน (directive 8 ธ.ค.): ใช้ **voice พรเดิมทั้งหมด ลงชื่อ พร** — ไม่ใช่ persona แก๊ป, **ไม่ต้องเขียน voice guide ใหม่** (แก๊ป = มาสคอตภาพ/ดีไซน์เท่านั้น)
 - email (directive 8 ธ.ค.): อีเมลแบรนด์ = **phon@gap-programmer.com** — โดเมนใหม่ยังไม่มี MX รอพรตั้ง domain alias ใน Google Workspace เดิม (เมลเข้ากล่องเดิม ปฏิทิน/Composio/ICS ไม่ต้องยุ่ง); ระบบภายใน (GMAIL_USER/ICS/Chief Composio) คงผูก phon@adduckivity.com
-- ค้างรอ owner: alias อีเมลใน Workspace, IG/Discord/Telegram/Notion-workspace names (UI), profiles ตัวอื่นมีชื่อเก่า (รอคำสั่ง), หมวด "Duck OS Logs" + taxonomy ทีม (รอออกแบบหมวดใหม่)
+- ค้างรอ owner: alias อีเมลใน Workspace, profiles ตัวอื่นมีชื่อเก่า (รอคำสั่ง), หมวด "Duck OS Logs" + taxonomy ทีม (รอออกแบบหมวดใหม่)
+- ✅ rename ยืนยัน 8 ธ.ค.: IG = **@gapprogrammer** (display "Gap-Programmer") / Discord + Telegram พรเก็บเองแล้ว (ID ไม่เปลี่ยน = ระบบไม่พัง)
+
+## 🆕 OpenBot content-draft workflow cleanup (8 ธ.ค.)
+
+- บทค้าง ai-chatbot `42ddf8d8` (🔍 Benz review): ตรวจ 7 ข้อ **ผ่าน 5/7** — fact-check กับต้นทางสด HIT ทุกจุดหลัก (5 คน ชื่อ/อายุ/ประเทศ + quotes verbatim รวม "more emot-" + "feel you care" + MIT·Penn State sycophancy + arXiv 3 ชิ้น N=3,075/12,766/2,400 prompts ตรง abstract) — แก้ mechanical 3 จุด (ลิงก์ในบล็อกเปิด / typo งานแยว→แยก / hashtag property+body → #GapProgrammer) + Review Note บันทึกครบ — **ค้าง owner call 2 จุด**: (1) title "จนความสัมพันธ์พัง" ขัดเนื้อบท (ห้าคนยังไม่คิดแยก แม้ตรง headline CNN "ruining") (2) H2 "Law 1/Law 3" + บล็อกท้าย Law = ศัพท์ Duck OS ตาม directive งด — หลังตัดสิน + AW แก้ → 🧬 รอ Benz DNA ตัวจริง
+- หน้า 📥 รอ copy ค้าง 2 (Viddo/Dots): **flip → ✅ แล้ว** (คู่ฝั่ง site ✅ Published ยืนยันทั้งคู่) — สาเหตุค้าง = publish-sync flip ไม่เคยมีใครสร้าง → **เพิ่ม `flip_published_sources()` ใน weekly sync** แล้ว (smoke test ผ่าน: 0 flipped = ถูกต้อง)
+- options ล้างขยะ: Status 16→12 (ตัด ⬜ Idea/🟨 Drafting/📝 Metadata ที่ไม่มีหน้าใช้; คง Research+Phon picked ตาม flow) · Energy Level 4 ตัว (migrate 5 หน้าที่ใช้ "🟡 G.2" ย่อ)
+- ต้นเหตุ hashtag เก่าในบท = **AGENT_LESSONS #42 ยังสอนสูตรเดิม** → แก้เป็น #GapProgrammer rule + ตัด 📝 จากสาย · AW-BRIEF "Status 🟩" (option ไม่มีจริง) → ✍️ + pin ห้ามสร้าง option ใหม่ (repo + outbox sync แล้ว)
+- node ตรวจ content-draft (e5967e35 / agent-1ce6d378): task ใหม่ **หยิบ 🔍 ล่าสุดเองได้** (ไม่ต้องรอ page_id จาก AW) + เขียน Review Note + ผ่าน ≥6/7 → 🧬 (db edit ยืนยันแล้ว; backup ~/backups/openbot-db-20261208.db 26M sha 9aa633ab — พร reload tab workflow ครั้งหน้าจะเห็น task ใหม่)
+- flow จะหยิบ Research Topics "เลือกแล้วล่าสุด" = **เรื่อง vibe-coding "Anything"** (เรื่องใหม่ — กด trigger ได้เมื่อพรพร้อมให้เริ่มบทใหม่) · กฎใหม่: context >80% = เก็บ STATE + เริ่ม session ใหม่ (บันทึกใน memory แล้ว)
 
 ## Content Vault (ระบบจัดเก็บใหม่ 2026-11-02)
 

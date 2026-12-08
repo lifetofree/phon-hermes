@@ -53,7 +53,7 @@
 
 ## ค้างรอ owner (ทำใน UI เอง / รอคำสั่ง)
 
-- IG username + display name, Discord server name (AdduckivityHQ), Telegram group name, Notion workspace name
+- ✅ 8 ธ.ค.: IG = **@gapprogrammer** (display "Gap-Programmer"), Discord + Telegram พรเปลี่ยนเองเรียบร้อย (ID ไม่เปลี่ยน) — เหลือ: Notion workspace name (UI)
 - profiles อื่น (adduck/scout/sales/vault) ยังมีชื่อแบรนด์เก่าใน memories/SOUL — รอคำสั่งก่อนยุ่ง (อีก session)
 - หมวด "Duck OS Logs" ใน 2 DB ยังไม่เปลี่ยน — ทำตอนออกแบบหมวดใหม่ (PATCH options = replace-all pitfall)
 - email (owner directive 8 ธ.ค.): อีเมลแบรนด์ = **phon@gap-programmer.com** — ⚠️ ยังไม่มี MX บนโดเมนใหม่ รอพรเพิ่ม **domain alias ใน Google Workspace เดิม** (admin.google.com → Account → Domains → ยืนยัน gap-programmer.com ด้วย TXT → ตั้งเป็น alias) แล้วเมลจะเข้ากล่องเดิม phon@adduckivity.com ทันที โดยปฏิทิน/Composio/ICS/App-Password ไม่ต้องยุ่ง · ระบบภายในที่ผูกบัญชีจริง (GMAIL_USER, ICS, Chief Composio account) **คงผูก phon@adduckivity.com** จนกว่า alias ใช้ได้จริง (และจะยังใช้ได้อยู่เพราะเป็นกล่องเดียวกัน)
