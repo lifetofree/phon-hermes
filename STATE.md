@@ -398,3 +398,13 @@
 - **Scout 3 รอบ/วัน:** cron `0 7,13,19 * * *` (Asia/Bangkok) · เช้า+บ่าย = โซน tech หลัก, เย็น (>=18:00) = tech เล่าง่ายสำหรับ non-tech · กติกาอยู่ใน task ของ workflow + AGENT_BRIEF.md (pushed 035c9ec/a4dcdd3, parent 4d2dd67/758725f)
 - **บทเรียน:** โมเดลเล็ก (2.5-flash-lite) เข้าใจ task ยาวผิด → แก้ด้วยการเขียนคำเตือนชัด ๆ หัว task ("Research Topics = NOTION DATABASE id ... query ผ่าน API ไม่ใช่ไฟล์/sqlite") · งานเขียนใช้ Sonnet งานตรวจใช้ DeepSeek/lite
 - git: STATE อัปเดตรอบนี้
+
+### ต่อ 10 ธ.ค. (ค่ำ) — แผน Go สมบูรณ์
+- **OpenCode Go $10/เดือน สมัครอยู่แล้ว** — key = OPENCODE_ZEN_API_KEY ใน ~/.hermes/.env L554 (oc_sk_...) · endpoint Go: https://opencode.ai/zen/go/v1 · **ต้องมี header x-opencode-session** ไม่งั้น 403 MissingSessionID (pi models.json รับ headers ✓)
+- **pi provider `opencode-go`** (5 โมเดล: gpt-6-luna, claude-haiku-5-5, glm-5.3, deepseek-v4.1-flash, grok-4.7) — pi เห็น 37 โมเดล · **Go มี vision 30/37** (gemini-4-argon มี video/audio ด้วย) — ตัวที่ไม่มี: glm-5.3, deepseek-v4-pro
+- **ตารางโมเดลสุดท้าย:** AW=GPT-6 Luna · Distiller/Critic=Haiku 5.5 · Copy/IG/Scout=DeepSeek V4.1 Flash · QC Vision(บอทใหม่ agent-de2a1c23 แยกจาก Critic แล้ว)=Gemini 4 Argon · Scout Critic=Haiku 5.5 — ทั้งหมด Go · Backup: 2.5-flash-lite (OpenRouter) → Acct1 → OpenCode
+- **เงิน:** key limit $20 + เติมเพิ่ม → บัญชี $35 คงเหลือ ~$29.9 · เดือนหน้า = Go $10 อย่างเดียว ✓ · cron เฝ้า 2 ตัว: orb7al2ncwat (<$2) + usg4d1y8rpt2 (สรุป token รายวัน 08:00)
+- **Schedules ทั้ง 3 สายยัง PAUSED** (next_due 2099 — หยุดเผา token/โควตา Notion ค้างคืน) · copy webhook ยังรับงานได้ · กลับมา: ตั้ง */30-*/20 ตามที่ backup ไว้ (ค่าถูก print ใน log 13:54) · ก่อนเปิดต้องกด Run ทดสอบ 1 รอบยืนยัน Go models ยิงจริง (ยังไม่ได้ยืนยัน — usage ล่าสุดยังเป็นรอบเก่า)
+- **ค้างคืน:** Opera → 🔍 Benz review เสร็จแล้ว (AW Sonnet เขียน 49 blocks QC ผ่าน จุดคั่น/bullet/เสียงพร ถูกต้อง) · Pillowfort 🔧 + Dotmail 🔍 ยังรอ — กด Run draft อีกครั้งเพื่อไหลต่อ · Notion quota workspace reset ~11-12 นาที — วันนี้โดนจนแห้งจาก poll ทั้งวัน
+- **บทเรียนวันนี้ (ยืนยันแล้ว):** polling = ต้นทุนทั้ง token ทั้ง Notion quota → event-driven ตามหลักพรคือทาง · ตัวเลขเมื่อวาน: Hydrogen 2.8M tokens/810 calls
+- git: STATE ต่อท้ายรอบนี้
