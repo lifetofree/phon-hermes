@@ -389,3 +389,12 @@
 - Rakazo dispatch ปิดทั้งหมดใน verdict-arrival-watch.sh (DRAFTS path, AW fix, cover parallel) — OpenBot จัดการล้วน
 - Topic vibe-coding "Anything" อยู่ Research Topics status "เลือกแล้ว" รอรอบ 09:00 draft หยิบเขียน
 - Flow สมบูรณ์: scout(07:00) → draft(09:00) → image(09:30) → watcher(5นาที) copy/embed/publish-sync
+
+## 10 ธ.ค. 2026 (สาย production กลับมาวิ่ง)
+
+- **โมเดลชุดใหม่ (จบปัญหา 400 thought_signature):** AW = anthropic/claude-sonnet-4.6 (OpenRouter) · Distiller/Critic/Copywriter/IG = deepseek/deepseek-chat-v3.1 (OpenRouter) · QC = google/gemini-2.5-flash-lite (OpenRouter — ต้อง vision) · Backup ทุกตัว: 2.5-flash-lite → Acct1 flash-lite → OpenCode · Gemini 3.x ทุกตัว (native + pi) มีบั๊ก thought_signature ใน tool-loop — ยิง bug report แล้ว nightly-labs/openbot#27939
+- **OpenRouter:** provider `openrouter-lite` ใน /data/.pi/agent/models.json (3 โมเดล: 2.5-flash-lite, deepseek-chat-v3.1, claude-sonnet-4.6) · key ถูก cap $2 หมดทาง → พรเพิ่มเป็น $5 (10 ธ.ค.) · cron `orb7al2ncwat` เฝ้ายอด เตือน TG เมื่อ < $2 (12 ชม./รอบ, state ที่ ~/.hermes/scripts/openrouter_balance.state.json)
+- **OpenBot อัปเดต 0.85.0 → 0.87.0** (10 ธ.ค.) — compose.yaml แก้ tag แล้ว, backup db ที่ ~/backups/openbot-db-pre-0.87.0-20261210-1535.db · schema: workflows.archived → paused · restart ต้องระวังชน tick */10 (run #277 ล้มจาก restart 13:20 ไม่ใช่บั๊ก)
+- **Scout 3 รอบ/วัน:** cron `0 7,13,19 * * *` (Asia/Bangkok) · เช้า+บ่าย = โซน tech หลัก, เย็น (>=18:00) = tech เล่าง่ายสำหรับ non-tech · กติกาอยู่ใน task ของ workflow + AGENT_BRIEF.md (pushed 035c9ec/a4dcdd3, parent 4d2dd67/758725f)
+- **บทเรียน:** โมเดลเล็ก (2.5-flash-lite) เข้าใจ task ยาวผิด → แก้ด้วยการเขียนคำเตือนชัด ๆ หัว task ("Research Topics = NOTION DATABASE id ... query ผ่าน API ไม่ใช่ไฟล์/sqlite") · งานเขียนใช้ Sonnet งานตรวจใช้ DeepSeek/lite
+- git: STATE อัปเดตรอบนี้
