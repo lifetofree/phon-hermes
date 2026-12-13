@@ -290,12 +290,12 @@ curl -s -X PATCH "https://api.notion.com/v1/blocks/{page_id}/children" \
 
 ### File uploads (3-step flow)
 ```bash
-# 1. Create upload
+# 1. Create upload — the endpoint is exactly `/v1/file_uploads` (plural, underscore); variants like `/v1/file/uploads`, `/v1/file/create`, `/v1/files` all return `invalid_request_url` 400 regardless of Notion-Version, so do not probe around the name
 curl -s -X POST "https://api.notion.com/v1/file_uploads" \
   -H "Authorization: Bearer $NOTION_API_KEY" \
   -H "Notion-Version: 2025-09-03" \
   -H "Content-Type: application/json" \
-  -d '{"filename": "photo.png", "content_type": "image/png"}'
+  -d '{"mode": "single_part", "filename": "photo.png", "content_type": "image/png"}'   # mode enum: single_part | multi_part | external_url; any other value 400s 'body.mode should be …'
 
 # 2. Send bytes — the upload_url is an API endpoint (/v1/file_uploads/{id}/send), NOT a pre-signed URL. POST multipart form-data field `file` WITH the same auth headers (a plain PUT/POST body fails: 'body.file should be defined' or 'Invalid request URL'):
 curl -s -X POST "{upload_url}" \
@@ -303,10 +303,13 @@ curl -s -X POST "{upload_url}" \
   -F "file=@photo.png;type=image/png"
 # Verify with GET /v1/file_uploads/{id} → status: uploaded
 
-# 3. Reference {file_upload_id} in a page/block payload
+# 3. Reference {file_upload_id} in a payload — page COVER: PATCH /v1/pages with {"cover":{"type":"file_upload","file_upload":{"id":…}}}; image BLOCK: PATCH /v1/blocks/{page_id}/children with {"children":[{"object":"block","type":"image","image":{"type":"file_upload","file_upload":{"id":…}}}],"after":"<prev block id>"} — both need the 2025-09-03 header; in one script you can keep plain reads/queries on 2022-06-28 and send only the upload/attach calls with 2025-09-03 (per-request header; under 2025-09-03 /v1/databases/{id}/query is invalid). To replace a broken image in place: capture the previous block id from a live GET children, DELETE the dead block, then append the new image with "after"= that id.
+# Verify AFTER attaching: GET the block back, fetch its file url with a real HTTP GET — a 403 means the file was purged/expired (attachments not attached within their expiry window die) and the block renders broken forever; re-upload + re-attach in place instead of leaving it.
 ```
 
 As a page COVER the reference shape is NOT the generic file shape — `PATCH /v1/pages/{id}` with `{"cover": {"type": "file_upload", "file_upload": {"id": "..."}}}` (header `Notion-Version: 2025-09-03`). The generic `{"cover": {"type": "file", "file": {"upload_id": ...}}}` shape 400s with `cover.file_upload should be defined`.
+
+When an integration can't upload files at all, host the image externally and reference the URL: commit it to a PUBLIC GitHub repo and use the `raw.githubusercontent.com` URL — Notion renders page covers and `external` image blocks from it reliably (verified end-to-end). Ephemeral hosts break silently later (tmpfiles.org expires ~1h, leaving a permanently-broken image block; 0x0.st is closed; catbox.moe can be unreachable from the owner's region) — verify what the reader will see days later, not just that the POST returned 200.
 
 ## Property Types
 
@@ -454,11 +457,19 @@ Headings 5/6 collapse to H4. Multiple `>` lines render as separate quote blocks 
 ## Long-running scripts & structural rewrites (hard-won shapes)
 - **Identical query bodies from a scheduled poller get STALE cached snapshots** — a timer re-sending the same JSON every tick can miss rows created mid-window (the cache serves a minutes-old result set). Vary the request body per tick (rotate `page_size`, alternate a sort direction) on any Notion polling loop, and verify a suspicious empty result with a differently-shaped query before concluding the row does not exist.
 - **Structural rewrite of a DB-backed page: create a NEW page with the full `children` array inside `POST /v1/pages`, copy over Status/Date properties, then archive the old page.** Sequential per-block DELETEs on a DB-backed page can 400 on the very first call (page left untouched) — the identical content inserts cleanly as one new page, so the new-page route is zero-risk; snapshot the old block list first either way.
-- **`after=` anchors in `PATCH /blocks/{id}/children` must be block ids captured from a LIVE `GET /blocks/{id}/children` query** — a recalled-from-memory id 404s even though the page exists.
+- **`after=` anchors in `PATCH /blocks/{id}/children` must be block ids captured from a LIVE `GET /blocks/{id}/children` query** — a recalled-from-memory id 404s even though the page exists. Pass `after` inside the PATCH **body** (`{"children": [...], "after": "<id>"}`), never the query string — the query-string form 400s even with a valid id.
 - **`table_row.cells` parses as a list of cell-lists, each cell a list of rich_text objects:** `' | '.join(' '.join(x['plain_text'] for x in cell) for cell in row['table_row']['cells'])` — treating a cell as one rich_text object crashes with AttributeError.
 - **Filter condition keys are the equals-style set (`equals`, `does_not_equal`, `is_empty`, `is_not_empty`), NOT the write-style `name` key** — a query filter written as `{"select": {"name": "X"}}` (the shape that works when SETTING a property) 400s with `body.filter.select.equals should be defined`. Rewrite to `{"select": {"equals": "X"}}` first; only fall back to code-side filtering after that also fails.
 - **When a select filter 400s with a misleading validation error, fall back to querying ALL pages (paginated) and filtering in code** — page values can be perfectly present while the filter shape is rejected; verify what is actually in the rows before concluding the data is missing.
 - **Select options auto-mint on write:** writing a property value with a select `name` that does not exist yet creates the option — pipeline stages can be introduced by flipping statuses, no schema PATCH needed (but note: PATCHing a database's `options` array with a partial list REPLACES the whole list — never add options that way; write via a page instead).
+- **Re-appending blocks copied from `GET /blocks/{id}/children` voids the whole batch on `icon: null`** — typed blocks come back with `"icon": null` and the append endpoint rejects the batch with `paragraph.icon should be an object or undefined` (batch failure = nothing lands). Strip every None-valued key plus `children` from each type payload and skip non-appendable types (image, divider, table, link_to_page) before PATCHing; send per-block or small cleaned batches so one bad block cannot void the rest.
+- **Repair a half-appended page by DELETEing ALL its child blocks first, then re-appending the cleaned set in one ordered pass** — appending repair blocks on top of partial results leaves the body scrambled (tail headings sitting above body paragraphs), and delete-then-reappend in source order is the only clean restore.
+- **PATCH `/v1/blocks/{non-page-block}/children` NESTS the payload under that block (indent) — page-level inserts go to PATCH /v1/blocks/{page_id}/children**; but the body `after` param can be SILENTLY IGNORED there (verified: block landed at page end despite a live `after` id on a 2022-06-28 page) — verify placement after every ordered append, and when order matters fall back to delete-all + re-append in the wanted order (or move the OTHER blocks instead of the new one).
+- **Every children payload needs its type key wrapper (`"paragraph": {"rich_text": ...}`)** — `{"object":"block","type":"paragraph","rich_text":...}` without the `"paragraph"` key 400s with a giant misleading list (`embed should be defined / bookmark should be defined …`) that names every OTHER block type first.
+- **Page ids are timestamp-based: ids minted the same day share the same leading hex chars** — dedupe checks, state files, and display keys must use the full id (or a content property like ContentID), never `id[:8]`; two genuinely different rows can look identical under an 8-char prefix.
+- **In long sync/watcher scripts, a gate whose `except` only logs and falls through still performs the action it was guarding** — structure `try: gate-check; <skip-action>; continue / except: note` with the action BELOW means a gate-side error (e.g. undefined name) lands in `except`, then execution continues into the action anyway, producing duplicate rows with divergent statuses. Every gate's `except` must `continue`/`return` past the action, and helpers referenced by multiple sections (dedupe sets, path constants) must be defined right after the imports — a bottom-of-file definition makes the first section crash every run and feeds that crash into the gate's `except`.
+- **When an automation-created row collides with a pre-created one (same ContentID/unique key), keep the row with the richer property set, append the missing body from the other, archive the duplicate soft, then close only after a fresh query by the unique key returns exactly 1 row with block/word counts matching the source** — and remember ids minted the same day share an 8-char prefix (bullet above), so the count check must query by content property, not id prefix.
+- **Persist every (page_id, block_id, type) to a state file BEFORE running a bulk DELETE loop over blocks** — soft-deleted blocks are restorable via API only by their block id (`PATCH /v1/blocks/{id}` `archived:false`; 30-day window), and `GET /blocks/{id}/children` never returns archived blocks, so an unlogged mass deletion has no API recovery path — the app's Page history (manual, per page) is the only fallback. Bound the loop's scope by an explicit rule, never by a heuristic match (e.g. fix the 4 rows the owner named, not 'every row matching a pattern'), and re-run the deletion-idempotently with a has-block check so an interrupted or repeated run can't double-apply.
 
 ## Notes
 

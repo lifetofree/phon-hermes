@@ -72,3 +72,11 @@ Built-in aliases (catalog-resolved against the active provider): `sonnet`,
 `opus`, `haiku`, `claude`, `gpt5`, `gpt`, `codex`, `o3`, `o4`, `gemini`,
 `deepseek`, `grok`, `llama`, `qwen`, `minimax`, `nemotron`, `kimi`, `glm`,
 `step`, `mimo`, `trinity`.
+
+### Fallback chain wiring (field-tested)
+
+- Prefer the `hermes fallback` CLI (`add`/`remove`/`list`) over hand-editing `config.yaml`'s `fallback_providers` list — the `patch` tool refuses `~/.hermes/config.yaml` as security-sensitive, and a stray indent breaks the live gateway.
+- Validate with `hermes fallback list` or `hermes config get fallback_providers` — never `import yaml`: neither the system python nor the bundled toolchain python ships PyYAML here.
+- When re-reading a stored value from an env-style file, anchor the lookup to the line start (`^NAME=`) and take the LAST match — commented template lines carrying the same name (`# NAME=…`) make a substring match return the wrong line.
+- Config changes take effect on the NEXT session — tell the owner to start a fresh session after wiring a new provider.
+- Free-tier quirks: **OpenCode Zen** (`opencode-zen`, base `https://opencode.ai/zen/v1`) lists models publicly but gates raw-API free models by a KEY-LEVEL quota that is typically already spent — every free model then returns `FreeUsageLimitError` ("free models work in OpenCode" = the app, not the API) and paid models demand balance or the app-only Go endpoint (`x-opencode-session` header required). **OpenRouter**: `GET /api/v1/models` is public (filter `pricing.prompt=='0'` for free); the `openrouter/free` router can route to a 1.7B toy model that answers EMPTY — pin a specific strong free model and test it with a small Thai+reasoning prompt before wiring it in; free models cap ~50 req/day per model under $10 credit; `GET /api/v1/key` shows balance. Choose a backup by TEST OUTPUT, not by name.

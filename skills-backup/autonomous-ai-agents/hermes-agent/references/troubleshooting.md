@@ -74,6 +74,25 @@ Diagnose by sending a short-timeout `getUpdates` request yourself — identical 
 
 Treat "I removed/disconnected the bot" claims as unverified until probed from the bot's own side: Telegram `getMe` (still reachable?), `getChatMember` (still in the group?), Discord `GET /users/@me/guilds` (still in the server?), plus each integration's own health check. When the user says "check again" about a vague removal, sweep every connected surface and report what is STILL connected — grounded findings beat a chain of clarifying questions.
 
+### Messaging platform "silent" — pair inbound with "response ready"
+When the user reports "it doesn't reply", do not touch providers first. Pair two lines in gateway.log:
+- `inbound message: platform=<p> ... msg_len=N` — message arrived
+- `response ready: platform=<p> ...` — a completed answer went out
+
+An inbound with NO later `response ready` means the agent run never finished — the problem is the run, not the platform. Read that session's turn in agent.log (grep the session id) and check the end reason:
+- `Turn ended: reason=interrupted_during_api_call` → a `/stop` killed it mid-call; `Discarding stale agent result ... generation N is no longer current` in gateway.log is the signature of a FINISHED answer thrown away because the stop landed first. A burst of `/stop`s is a latency complaint, not a connectivity problem — diagnose why replies are slow before restarting anything.
+- No `API call #N ... latency=` line for minutes after the inbound → the call is still in flight; wait and re-check instead of concluding failure.
+
+### Bloated messaging session — the interrupted-turn loop
+Long-lived platform sessions accumulate context; read `history=N` from `agent.turn_context` lines and `context=~N tokens` from stream_diag lines. Past ~100k tokens every reply takes minutes and streams mostly un-displayed reasoning, the user reads silence and /stops — and the trap closes: **auto-compression only runs when a turn completes normally, so a session whose every turn ends `interrupted_during_api_call` never compresses and grows unbounded.** While that loop is live, provider/token changes fix nothing. Fix with `/new` on the chat (old history stays reachable via `/resume`); prevent by enabling idle compaction (e.g. `compression.idle_compact_after_seconds`) so compaction happens while the chat is quiet.
+
+### Fallback pinned to a small local model — silence, not error
+After a mid-stream failure or stop, a retry/fallback can move the session onto a local model and leave it there (user-visible as "it switched to the free one and never switched back"). Detect the session's LIVE model from the note prepended to the next inbound message in agent.log — `msg='[Note: model was just switched from X to Y]'` — because config `model.default` is not what the session is actually using.
+A local llama.cpp fallback that receives a prompt larger than its per-slot window does NOT return an error: it serves `bytes=0 chunks=0` until the stale-stream kill (900s default) — pure silence. `stream_diag ... bytes=0 chunks=0 elapsed=900s upstream=[server=llama.cpp]` means context overflow at the fallback, not a network failure.
+
+### Auditing which bot token each profile actually uses
+Each profile has its own `<profile>/.env` — a token being present proves nothing; it can be long-revoked while the file still looks configured. Compare profiles by sha256 prefix of each token (never print tokens or paste them into output), then live-check each with that platform's identity endpoint (`getMe` for Telegram) — 401 = revoked, rotate in that profile's `.env`. One bot token must map to exactly one running poller (see the 409 conflict section above).
+
 ### Gateway stop/restart from inside a gateway-hosted session
 The runtime guard blocks gateway lifecycle commands (stop/restart of the gateway service) run from inside a session — and it matches by command TEXT, so it also false-positives on commands targeting a DIFFERENT machine over SSH. Comply by genuinely running outside the gateway's process tree (which is also what the guard's error message asks for):
 - **Remote machine:** base64-encode the stop script, `scp` it over, execute via `ssh` — the sshd child is outside your gateway and the encoded text passes the scan. (macOS `base64` decodes with `-D`, not `-d`.)

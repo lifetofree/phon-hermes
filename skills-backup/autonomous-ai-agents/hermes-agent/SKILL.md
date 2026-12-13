@@ -229,3 +229,7 @@ terminal(command="tmux new-session -d -s resumed 'hermes --resume 20260225_14305
 - **Secrets in `.env`, settings in `config.yaml`** — never tell a user to put a non-credential setting in `.env`.
 - **Profile-safe paths** — `get_hermes_home()` in code, `$HERMES_HOME` when resolving paths in a session.
 - **Never hand-edit `config.yaml` for the user** — use `hermes config set KEY VAL`; a stray indent can corrupt the file and break the live gateway.
+
+## Session context discipline (owner rule)
+
+- When the conversation context passes ~80%, finish the in-flight step, save STATE.md in the work repo, and tell the owner to start a fresh session (`/new`) — long Telegram sessions have produced mis-targeted writes and state confusion. STATE.md is the handoff carrier; the fresh session reads it before anything else.

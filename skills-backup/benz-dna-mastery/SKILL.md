@@ -34,6 +34,11 @@ metadata:
 4. **Commit + push** repo (LESSONS.md อยู่ใน repo) เพื่อ backup
 5. **วัดผล**: นับ first-pass rate (บทที่ Benz DNA ผ่านรอบแรก / บททั้งหมด) — เป้า: ลดลงจนไม่ต้องส่ง Benz รอบสอง
 
+## การแบ่งงาน Benz (owner ruling 11 ธ.ค. 2026)
+- **Benz RE = Hermes เท่านั้น บน GLM** — cron ทุก 6 ชม. (อ่านคลัง verdict สะสม → สกัด pattern → เสนอ playbook ให้ owner อนุมัติ) — เขียนเฉพาะความรู้ principle ที่ยังไม่มีในฐาน (ค้นก่อนเขียน ห้ามสร้างซ้ำ) — งานนี้ไม่กินโควตา OpenCode
+- **Benz verdict ทุกอัน (ตรวจบทรอบเขียน) = OpenBot Critic บน OpenCode** — ไม่ย้ายไป Hermes
+- playbook อัปเดต = Hermes เสนอ → owner อนุมัติ → แก้กฎ Critic (instruction) ครั้งเดียว — จุดเชื่อมสองฝั่งคือ playbook: Hermes เรียนจาก verdict ที่ Critic สร้าง → Critic ใช้กฎที่อัปเดต แต่ละฝั่งจ่ายโควตาตัวเอง
+
 ## กติกาวงจร fix (legacy path — AUTOFIX ปิดอยู่, เปิดได้ถ้า owner สั่ง)
 - watcher (`~/.hermes/scripts/verdict-arrival-watch.sh`) เดิมยิง AW แก้ตาม verdict อัตโนมัติเมื่อ 🧬/🔧 + hash เปลี่ยน — **ตอนนี้ `AUTOFIX=False`: verdict ใหม่ = ⚠️ แจ้งให้ owner ส่งบทให้ Benz DNA แก้เองเท่านั้น ห้ามยิง AW แก้** · ถ้า owner สั่งเปิด auto กลับ: cap 3 รอบต่อบท (FIXCAP) ครบแล้ว = ⛔ ให้ owner ตัดสิน
 - ถ้า owner อนุมัติให้แก้รอบถัดไปทะลุ cap → reset counter ใน `~/.hermes/state/verdict-fix-count.tsv` (ไม่ใช่แก้ cap)
