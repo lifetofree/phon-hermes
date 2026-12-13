@@ -6,7 +6,7 @@ name: "SystemOverEmotion"
 
 # SystemOverEmotion
 
-14 content (12 published, 2 ยังไม่ published)
+12 content (12 published, 0 ยังไม่ published)
 
 ## ✅ Published
 
@@ -22,8 +22,3 @@ name: "SystemOverEmotion"
 - [[law3-protect-the-system-unbreakable|เลิกรีดพลังจนหมดตัว: ทำไมการหยุดทำงาน ถึงสำคัญกว]] — 2026-04-04
 - [[the-human-stack-3-layer-brain-protocol|แกะรหัส The Human Stack: เข้าใจโครงสร้าง 3 ชั้นข]] — 2026-04-05
 - [[weekly-calibration-monday-frictionless|ออกแบบสถาปัตยกรรม "วันจันทร์" ให้ไร้แรงเสียดทานฉ]] — 2026-04-06
-
-## · ยังไม่ published
-
-- [[law1-system-over-emotion|Law #1: System > Emotion ทำไมคนที่รอด ถึงไม่ใช้ ]] — no date
-- [[monthly-system-audit-february-2026|Audit กุมภาพันธ์: ระบบ Duck OS ของเรา "ซิ่ง" หรื]] — no date

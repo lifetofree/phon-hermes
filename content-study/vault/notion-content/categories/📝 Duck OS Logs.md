@@ -6,7 +6,7 @@ name: "📝 Duck OS Logs"
 
 # 📝 Duck OS Logs
 
-11 content (8 published, 3 ยังไม่ published)
+10 content (8 published, 2 ยังไม่ published)
 
 ## ✅ Published
 
@@ -21,6 +21,5 @@ name: "📝 Duck OS Logs"
 
 ## · ยังไม่ published
 
-- [[monday-audit-logs-03-data-over-emotion-zeigarnik|Monday Audit: เปลี่ยน "ความล้มเหลว" ให้เป็น "ข้อ]] — 2026-04-06
 - [[github-dependabot-fix-dependencies-deploy-crash|🛠️ GitHub Dependabot ตัวช่วยดูแล Dependencies เว]] — 2026-06-18
 - [[git-worktree-guide|วิธีจัดการงานแทรกใน 5 วิไม่ให้ระบบพังและข้อมูลหา]] — 2026-06-30

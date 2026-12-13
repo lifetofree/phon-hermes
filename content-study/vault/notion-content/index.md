@@ -4,11 +4,11 @@ type: moc
 
 # Gap Programmer Content — Notion publish master (synced)
 
-310 content · 290 published · synced 2026-12-08 11:32
+323 content · 303 published · synced 2026-12-13 10:31
 
 ## ตามสถานะ
 
-- ✅ Published: 290
+- ✅ Published: 303
 - 🟦 Ready: 10
 - 🟨 Drafting: 6
 - ⬜ Idea: 3

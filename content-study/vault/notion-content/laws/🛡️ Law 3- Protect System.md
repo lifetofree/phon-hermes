@@ -6,7 +6,7 @@ name: "🛡️ Law 3: Protect System"
 
 # 🛡️ Law 3: Protect System
 
-194 content (187 published, 7 ยังไม่ published)
+198 content (190 published, 8 ยังไม่ published)
 
 ## ✅ Published
 
@@ -197,13 +197,17 @@ name: "🛡️ Law 3: Protect System"
 - [[android-drop-google-photos-video-maker|Android Drop ธ.ค. 2026: Google Photos video make]] — 2026-12-06
 - [[one-receipt-per-claim|One receipt per claim: ยังไม่มีงานวิจัยที่ทดสอบต]] — 2026-12-06
 - [[openai-dots-chatgpt-plus-global|OpenAI เปิด Dots ให้คนใช้ ChatGPT Plus ทั่วโลก ผ]] — 2026-12-07
+- [[anything-shutdown-vibe-coding|Anything ปิดตัว AI app builder เมื่อ 6 ธ.ค. 2026]] — 2026-12-09
+- [[meta-ai-content-label|Meta กำหนดให้ติดป้ายภาพ AI สมจริง บน Facebook แล]] — 2026-12-10
+- [[google-mozilla-ditch-p256|Google และ Mozilla ขยับเลิกเชื่อถือกุญแจ P-256 ห]] — 2026-12-12
 
 ## · ยังไม่ published
 
-- [[monday-audit-logs-03-data-over-emotion-zeigarnik|Monday Audit: เปลี่ยน "ความล้มเหลว" ให้เป็น "ข้อ]] — 2026-04-06
-- [[context-switching-hidden-cost|ต้นทุนที่มองไม่เห็นของการ 'โดนทัก': ทำไมคำว่า "ข]] — 2026-05-14
 - [[4-background-apps-memory-leak-brain-ram|แฉ 4 Background Apps เบื้องหลังที่ทำ Memory Leak]] — 2026-06-03
 - [[github-dependabot-fix-dependencies-deploy-crash|🛠️ GitHub Dependabot ตัวช่วยดูแล Dependencies เว]] — 2026-06-18
+- [[os-omni-benchmark|OS-Omni benchmark กับ computer-using agent ที่ต่]] — 2026-12-12
+- [[anthropic-delays-next-model-safety|Anthropic เลื่อนโมเดลถัดไป 6 สัปดาห์ และย้ายพนัก]] — 2026-12-12
+- [[agent-governance-preflight|ก่อนให้ agent แตะบัญชีจริง : 3 คำถามที่ต้องตอบได]] — 2026-12-12
+- [[amazon-ai-toys-delist|Amazon ถอดของเล่น AI สำหรับเด็กส่วนใหญ่ออกจากร้า]] — 2026-12-13
+- [[ai-shopping-agent-black-friday|ทดสอบ AI shopping agent ช่วง Black Friday: ยอด S]] — 2026-12-13
 - [[rogue-agent-incidents|เมื่อ agent ทำผิดจริง แล้วเราจะออกแบบระบบยังไงให]] — no date
-- [[inner-citadel-protect-system|"ป้อมปราการภายใน" วิธีปกป้องแบตเตอรี่สมองจากดราม]] — no date
-- [[golden-window-dopamine-protection|ตื่นมาไถมือถือ = ทำลายแบตเตอรี่สมอง ทำไมคุณถึงเส]] — no date

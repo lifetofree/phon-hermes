@@ -6,7 +6,7 @@ name: "DopamineNation"
 
 # DopamineNation
 
-11 content (10 published, 1 ยังไม่ published)
+10 content (10 published, 0 ยังไม่ published)
 
 ## ✅ Published
 
@@ -20,7 +20,3 @@ name: "DopamineNation"
 - [[radical-honesty-patch|⚠️ [System Warning] การ "สร้างภาพ" กำลังกิน RAM ]] — 2026-03-07
 - [[dopamine-system-diagnostic-protocol|สมองไม่ได้ขี้เกียจ แค่เซนเซอร์ไหม้ — Dopamine + ]] — 2026-09-10
 - [[error-log-audit08|ทำไมคำว่า “ยังไหว” บางครั้งคือสัญญาณว่าต้องเปิด ]] — 2026-09-24
-
-## · ยังไม่ published
-
-- [[golden-window-dopamine-protection|ตื่นมาไถมือถือ = ทำลายแบตเตอรี่สมอง ทำไมคุณถึงเส]] — no date

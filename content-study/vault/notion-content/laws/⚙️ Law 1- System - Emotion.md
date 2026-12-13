@@ -6,7 +6,7 @@ name: "⚙️ Law 1: System > Emotion"
 
 # ⚙️ Law 1: System > Emotion
 
-187 content (180 published, 7 ยังไม่ published)
+188 content (182 published, 6 ยังไม่ published)
 
 ## ✅ Published
 
@@ -190,13 +190,14 @@ name: "⚙️ Law 1: System > Emotion"
 - [[loss-framed-hook-thai|ห้อคำแบบ 'ทุกคนที่ทำ X กำลังเสีย Y' — loss avers]] — 2026-12-05
 - [[one-receipt-per-claim|One receipt per claim: ยังไม่มีงานวิจัยที่ทดสอบต]] — 2026-12-06
 - [[openai-dots-chatgpt-plus-global|OpenAI เปิด Dots ให้คนใช้ ChatGPT Plus ทั่วโลก ผ]] — 2026-12-07
+- [[cohere-transcribe-2-nano|Cohere เปิด Transcribe 2 + Nano โมเดลถอดเสียงโอเ]] — 2026-12-09
+- [[krea-bots-ai-teammate|Krea เปิดตัว Krea Bots ผู้ช่วย AI มีหน้า มีงานปร]] — 2026-12-10
 
 ## · ยังไม่ published
 
-- [[system-failure-not-lazy|คุณไม่ได้ขี้เกียจ แต่เครื่องมันค้าง]] — 2026-05-11
-- [[brain-runtime-error-404-cache-cleaner|ทำไมตอนบ่ายถึงชอบขึ้น Error 404 (หาไม่เจอ) และวิ]] — 2026-05-25
 - [[4-background-apps-memory-leak-brain-ram|แฉ 4 Background Apps เบื้องหลังที่ทำ Memory Leak]] — 2026-06-03
+- [[os-omni-benchmark|OS-Omni benchmark กับ computer-using agent ที่ต่]] — 2026-12-12
+- [[anthropic-delays-next-model-safety|Anthropic เลื่อนโมเดลถัดไป 6 สัปดาห์ และย้ายพนัก]] — 2026-12-12
+- [[agent-governance-preflight|ก่อนให้ agent แตะบัญชีจริง : 3 คำถามที่ต้องตอบได]] — 2026-12-12
+- [[meta-muse-uk-new-customers|Meta Muse ในอังกฤษ: THG รายงานว่า 53% ของคำสั่งซ]] — 2026-12-12
 - [[rogue-agent-incidents|เมื่อ agent ทำผิดจริง แล้วเราจะออกแบบระบบยังไงให]] — no date
-- [[golden-window-dopamine-protection|ตื่นมาไถมือถือ = ทำลายแบตเตอรี่สมอง ทำไมคุณถึงเส]] — no date
-- [[law1-system-over-emotion|Law #1: System > Emotion ทำไมคนที่รอด ถึงไม่ใช้ ]] — no date
-- [[monthly-system-audit-february-2026|Audit กุมภาพันธ์: ระบบ Duck OS ของเรา "ซิ่ง" หรื]] — no date

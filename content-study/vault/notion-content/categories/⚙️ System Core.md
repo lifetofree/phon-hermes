@@ -6,7 +6,7 @@ name: "⚙️ System Core"
 
 # ⚙️ System Core
 
-108 content (104 published, 4 ยังไม่ published)
+104 content (104 published, 0 ยังไม่ published)
 
 ## ✅ Published
 
@@ -114,10 +114,3 @@ name: "⚙️ System Core"
 - [[cognitive-reserve-brain-network-redundancy|สมองมีร่องรอยอัลไซเมอร์ แต่ทำไมบางคนยังไม่มีอากา]] — 2026-11-15
 - [[feedback-loop-closed-system-telemetry-ai|ปล่อยยานขึ้นไปได้ แล้วเราเรียนรู้อะไรจากการเดินท]] — 2026-11-15
 - [[nvidia-bus-factor-single-point-of-failure|Nvidia ดีดราวหนึ่งในสามในวันเดียว หลังข่าวว่าคนเ]] — 2026-11-24
-
-## · ยังไม่ published
-
-- [[brain-runtime-error-404-cache-cleaner|ทำไมตอนบ่ายถึงชอบขึ้น Error 404 (หาไม่เจอ) และวิ]] — 2026-05-25
-- [[myth-of-motivation-automate-the-trivial|อยากพังให้พึ่ง "แรงฮึด" อยากรอดให้สร้าง "ระบบ" (]] — no date
-- [[decision-fatigue-brain-battery-drain|"Decision Fatigue" ภัยเงียบที่สูบแบตเตอรี่สมองคุ]] — no date
-- [[law1-system-over-emotion|Law #1: System > Emotion ทำไมคนที่รอด ถึงไม่ใช้ ]] — no date

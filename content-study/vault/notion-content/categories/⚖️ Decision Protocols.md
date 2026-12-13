@@ -6,7 +6,7 @@ name: "⚖️ Decision Protocols"
 
 # ⚖️ Decision Protocols
 
-26 content (26 published, 0 ยังไม่ published)
+27 content (26 published, 1 ยังไม่ published)
 
 ## ✅ Published
 
@@ -36,3 +36,7 @@ name: "⚖️ Decision Protocols"
 - [[left-digit-effect-perception-step|ราคาต่างกัน 1 เซนต์ แต่สมองรู้สึกต่างเป็นขั้น: L]] — 2026-11-21
 - [[ai-team-3-options-rakazo-vs-openbot|ทีม AI ทำงานแทนคุณ มี 3 ตัวเลือกที่พรดูอยู่ แล้ว]] — 2026-11-25
 - [[cloudflare-search-for-agents|Cloudflare เปิดทางให้ agent ค้นเว็บของเราได้ ก่อ]] — 2026-11-30
+
+## · ยังไม่ published
+
+- [[agent-governance-preflight|ก่อนให้ agent แตะบัญชีจริง : 3 คำถามที่ต้องตอบได]] — 2026-12-12

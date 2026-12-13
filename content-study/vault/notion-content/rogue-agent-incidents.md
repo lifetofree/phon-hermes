@@ -6,4 +6,4 @@
 
 > สถานะ: **🟨 Drafting** — ยังไม่ Published → เก็บเฉพาะ index (body อยู่ฝั่ง content-study loop / จะดึงเมื่อ Published)
 
-*Synced: 2026-12-06 10:31 +07 · [Notion](https://www.notion.so/42bdf8d88d8c81bfbaede169e05bbf4e) · 🟨 Drafting*
+*Synced: 2026-12-13 10:31 +07 · [Notion](https://www.notion.so/42bdf8d88d8c81bfbaede169e05bbf4e) · 🟨 Drafting*

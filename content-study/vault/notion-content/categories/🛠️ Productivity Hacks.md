@@ -6,7 +6,7 @@ name: "🛠️ Productivity Hacks"
 
 # 🛠️ Productivity Hacks
 
-33 content (32 published, 1 ยังไม่ published)
+40 content (40 published, 0 ยังไม่ published)
 
 ## ✅ Published
 
@@ -42,7 +42,11 @@ name: "🛠️ Productivity Hacks"
 - [[browser-use-agent-secretary|Browser-use ที่พรยังไม่ได้ลอง: เลขา AI เขียนโค้ด]] — 2026-11-29
 - [[single-keyword-cta|Single keyword CTA ปิดท้ายคลิป: คอมเมนต์ 4.5 ต่อ]] — 2026-12-05
 - [[openai-dots-chatgpt-plus-global|OpenAI เปิด Dots ให้คนใช้ ChatGPT Plus ทั่วโลก ผ]] — 2026-12-07
-
-## · ยังไม่ published
-
-- [[context-switching-hidden-cost|ต้นทุนที่มองไม่เห็นของการ 'โดนทัก': ทำไมคำว่า "ข]] — 2026-05-14
+- [[cohere-transcribe-2-nano|Cohere เปิด Transcribe 2 + Nano โมเดลถอดเสียงโอเ]] — 2026-12-09
+- [[codync-mobile-ai-agent|Codync สั่งผู้ช่วย AI บนคอมจากมือถือ ฟรี โอเพนซอ]] — 2026-12-09
+- [[canva-cora-ai-creative-partner|Canva เปิดตัว Cora เอเจนต์ AI ตัวเดียวสร้างงานแก]] — 2026-12-09
+- [[krea-bots-ai-teammate|Krea เปิดตัว Krea Bots ผู้ช่วย AI มีหน้า มีงานปร]] — 2026-12-10
+- [[claude-duet-proactive-agent|Claude Duet ส่งสรุปก่อน และทำงานต่อเมื่อเราไม่อย]] — 2026-12-11
+- [[opera-browser-connector|Opera เชื่อม ChatGPT และ Claude เข้าเบราว์เซอร์โ]] — 2026-12-11
+- [[dotmail-dots-email|Dotmail: ให้ AI มีอีเมลของตัวเอง โดยไม่ต้องยกทั้]] — 2026-12-12
+- [[pillowfort-game-builder|Google Labs เปิด Pillowfort: สร้างและแก้เกมบนเบร]] — 2026-12-12

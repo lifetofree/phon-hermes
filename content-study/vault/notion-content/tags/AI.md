@@ -6,7 +6,7 @@ name: "AI"
 
 # AI
 
-23 content (23 published, 0 ยังไม่ published)
+27 content (24 published, 3 ยังไม่ published)
 
 ## ✅ Published
 
@@ -33,3 +33,10 @@ name: "AI"
 - [[nvidia-bus-factor-single-point-of-failure|Nvidia ดีดราวหนึ่งในสามในวันเดียว หลังข่าวว่าคนเ]] — 2026-11-24
 - [[viddo-ai-remote-mcp|Viddo AI เปิดตัวเชื่อมกลางให้ Claude, Gemini, Cu]] — 2026-12-07
 - [[openai-dots-chatgpt-plus-global|OpenAI เปิด Dots ให้คนใช้ ChatGPT Plus ทั่วโลก ผ]] — 2026-12-07
+- [[claude-duet-proactive-agent|Claude Duet ส่งสรุปก่อน และทำงานต่อเมื่อเราไม่อย]] — 2026-12-11
+
+## · ยังไม่ published
+
+- [[zapier-agent-built-zaps|Zapier เปิด Agent-built Zaps: ให้ AI agent สร้าง]] — 2026-12-12
+- [[meta-muse-uk-new-customers|Meta Muse ในอังกฤษ: THG รายงานว่า 53% ของคำสั่งซ]] — 2026-12-12
+- [[apple-homeview-27-3-ai-apps|Apple HomeView 27.3 เพิ่มทางเข้าแอป ChatGPT, Cla]] — 2026-12-12

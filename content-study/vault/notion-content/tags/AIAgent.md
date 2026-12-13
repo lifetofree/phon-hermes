@@ -6,7 +6,7 @@ name: "AIAgent"
 
 # AIAgent
 
-10 content (10 published, 0 ยังไม่ published)
+14 content (13 published, 1 ยังไม่ published)
 
 ## ✅ Published
 
@@ -20,3 +20,10 @@ name: "AIAgent"
 - [[rakazo-notion-second-brain-audit-leaks|Rakazo ต่อ Notion เป็น second brain: 4 วันแรกได้]] — 2026-11-20
 - [[grok-bot-vs-rakazo-cloud-vs-self-hosted|Grok Bot กับ Rakazo — AI Teammates แนวคิดใกล้กัน]] — 2026-11-20
 - [[ai-team-3-options-rakazo-vs-openbot|ทีม AI ทำงานแทนคุณ มี 3 ตัวเลือกที่พรดูอยู่ แล้ว]] — 2026-11-25
+- [[codync-mobile-ai-agent|Codync สั่งผู้ช่วย AI บนคอมจากมือถือ ฟรี โอเพนซอ]] — 2026-12-09
+- [[canva-cora-ai-creative-partner|Canva เปิดตัว Cora เอเจนต์ AI ตัวเดียวสร้างงานแก]] — 2026-12-09
+- [[dotmail-dots-email|Dotmail: ให้ AI มีอีเมลของตัวเอง โดยไม่ต้องยกทั้]] — 2026-12-12
+
+## · ยังไม่ published
+
+- [[ai-shopping-agent-black-friday|ทดสอบ AI shopping agent ช่วง Black Friday: ยอด S]] — 2026-12-13

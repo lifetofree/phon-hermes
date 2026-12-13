@@ -6,7 +6,7 @@ name: "🎬 System in Action"
 
 # 🎬 System in Action
 
-22 content (22 published, 0 ยังไม่ published)
+27 content (23 published, 4 ยังไม่ published)
 
 ## ✅ Published
 
@@ -32,3 +32,11 @@ name: "🎬 System in Action"
 - [[openbot-local-first-doc-review|OpenBot (openbot.run): ทีม AI ประจำเครื่องแบบ Lo]] — 2026-11-26
 - [[openbot-copilotkit-intro|OpenBot by CopilotKit: AI Coworker ระดับองค์กร ต]] — 2026-11-27
 - [[google-workspace-mcp-quota-throttle-audit|Google ไม่ได้ห้าม REST แต่ agent จะถูกบีบโควตา 1]] — 2026-11-30
+- [[openbot-webhook-bug-story|อัปเดตซอฟต์แวร์คลิกเดียว ระบบอัตโนมัติเงียบทั้งบ]] — 2026-12-11
+
+## · ยังไม่ published
+
+- [[zapier-agent-built-zaps|Zapier เปิด Agent-built Zaps: ให้ AI agent สร้าง]] — 2026-12-12
+- [[ai-song-inkigayo|เพลง AI ขึ้นอันดับ 1 Inkigayo 4,997 คะแนน ทั้งที]] — 2026-12-12
+- [[on-screen-hook-text-3s|คลิปที่เปิดดูแบบปิดเสียงแล้วไม่รู้เรื่อง: ทำไมข้]] — 2026-12-12
+- [[meta-muse-uk-new-customers|Meta Muse ในอังกฤษ: THG รายงานว่า 53% ของคำสั่งซ]] — 2026-12-12

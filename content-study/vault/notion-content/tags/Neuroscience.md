@@ -6,7 +6,7 @@ name: "Neuroscience"
 
 # Neuroscience
 
-17 content (15 published, 2 ยังไม่ published)
+15 content (15 published, 0 ยังไม่ published)
 
 ## ✅ Published
 
@@ -25,8 +25,3 @@ name: "Neuroscience"
 - [[environment-architecture-vs-willpower|เลิกใช้ใจ แล้วแฮ็กสิ่งแวดล้อมให้ทำงานแทนคุณ: ถอด]] — 2026-04-03
 - [[real-time-logs-system-monitor-protocol|เลิกเดาว่าแบตเหลือเท่าไหร่: ติดตั้งโพรโทคอล "Sys]] — 2026-04-04
 - [[action-over-motivation-engine-protocol|เลิกรอแรงบันดาลใจแบบไร้จุดหมาย: ทำไม "Action > M]] — 2026-04-05
-
-## · ยังไม่ published
-
-- [[decision-fatigue-brain-battery-drain|"Decision Fatigue" ภัยเงียบที่สูบแบตเตอรี่สมองคุ]] — no date
-- [[golden-window-dopamine-protection|ตื่นมาไถมือถือ = ทำลายแบตเตอรี่สมอง ทำไมคุณถึงเส]] — no date

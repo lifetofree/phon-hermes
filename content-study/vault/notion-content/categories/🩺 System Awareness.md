@@ -6,7 +6,7 @@ name: "🩺 System Awareness"
 
 # 🩺 System Awareness
 
-50 content (45 published, 5 ยังไม่ published)
+52 content (47 published, 5 ยังไม่ published)
 
 ## ✅ Published
 
@@ -55,11 +55,13 @@ name: "🩺 System Awareness"
 - [[gemini-4-live-translate-thai|Google Translate แปลเสียงสดเร็วขึ้น: Gemini 4 Li]] — 2026-12-05
 - [[android-drop-google-photos-video-maker|Android Drop ธ.ค. 2026: Google Photos video make]] — 2026-12-06
 - [[viddo-ai-remote-mcp|Viddo AI เปิดตัวเชื่อมกลางให้ Claude, Gemini, Cu]] — 2026-12-07
+- [[ai-chatbot-relationship-sycophancy|แฟนถาม AI แทนถามเธอ: CNN สัมภาษณ์ 5 คน กับงานวิจ]] — 2026-12-08
+- [[anything-shutdown-vibe-coding|Anything ปิดตัว AI app builder เมื่อ 6 ธ.ค. 2026]] — 2026-12-09
 
 ## · ยังไม่ published
 
-- [[system-failure-not-lazy|คุณไม่ได้ขี้เกียจ แต่เครื่องมันค้าง]] — 2026-05-11
 - [[4-background-apps-memory-leak-brain-ram|แฉ 4 Background Apps เบื้องหลังที่ทำ Memory Leak]] — 2026-06-03
+- [[os-omni-benchmark|OS-Omni benchmark กับ computer-using agent ที่ต่]] — 2026-12-12
+- [[anthropic-delays-next-model-safety|Anthropic เลื่อนโมเดลถัดไป 6 สัปดาห์ และย้ายพนัก]] — 2026-12-12
+- [[apple-homeview-27-3-ai-apps|Apple HomeView 27.3 เพิ่มทางเข้าแอป ChatGPT, Cla]] — 2026-12-12
 - [[rogue-agent-incidents|เมื่อ agent ทำผิดจริง แล้วเราจะออกแบบระบบยังไงให]] — no date
-- [[inner-citadel-protect-system|"ป้อมปราการภายใน" วิธีปกป้องแบตเตอรี่สมองจากดราม]] — no date
-- [[monthly-system-audit-february-2026|Audit กุมภาพันธ์: ระบบ Duck OS ของเรา "ซิ่ง" หรื]] — no date

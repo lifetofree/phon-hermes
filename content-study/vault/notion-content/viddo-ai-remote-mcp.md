@@ -3,7 +3,7 @@
 **Excerpt:** Viddo AI เปิด remote MCP server ให้ ChatGPT, Claude, Gemini, Cursor และ Grok สั่งสร้างวิดีโอ ภาพ และเสียงจากในแชตได้โดยใช้ OAuth ไม่ต้องใช้ API key พร้อมระบบประเมินเครดิตก่อนผลิต
 **Laws:** [[⚙️ Law 1 System > Emotion]] · [[🛡️ Law 3 Protect System]]
 **Site Category:** [[🩺 System Awareness]]
-**Tags:** #GapProgrammer · [[SystemAwareness]] · #ViddoAI · [[AI]] · #สรุปแบบวิศวกรเป็ด
+**Tags:** [[GapProgrammer]] · [[SystemAwareness]] · #ViddoAI · [[AI]] · #สรุปแบบวิศวกรเป็ด
 
 ---
 
@@ -36,4 +36,4 @@
 .
 #GapProgrammer #SystemAwareness #ViddoAI #AI #สรุปแบบวิศวกรเป็ด
 
-*Synced: 2026-12-08 11:32 +07 · [Notion](https://www.notion.so/42edf8d88d8c81feaf54df2a131a57d7) · ✅ Published*
+*Synced: 2026-12-13 10:31 +07 · [Notion](https://www.notion.so/42edf8d88d8c81feaf54df2a131a57d7) · ✅ Published*

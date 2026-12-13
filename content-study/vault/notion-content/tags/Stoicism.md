@@ -6,7 +6,7 @@ name: "Stoicism"
 
 # Stoicism
 
-18 content (17 published, 1 ยังไม่ published)
+17 content (17 published, 0 ยังไม่ published)
 
 ## ✅ Published
 
@@ -27,7 +27,3 @@ name: "Stoicism"
 - [[stress-deconstruction-dichotomy-of-control|เครียดมาแล้ว — แต่เครียดกับอะไร]] — 2026-10-26
 - [[busy-thinking-stimulus-response-gap|คิดไม่เป็น — หรือไม่ได้คิด เมื่อความยุ่งกินช่องว]] — 2026-11-09
 - [[temporal-attention-countdown-presence|เวลาของเรา ก็กำลังนับถอยหลังอยู่เช่นกัน]] — 2026-11-12
-
-## · ยังไม่ published
-
-- [[inner-citadel-protect-system|"ป้อมปราการภายใน" วิธีปกป้องแบตเตอรี่สมองจากดราม]] — no date

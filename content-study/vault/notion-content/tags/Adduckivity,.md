@@ -6,7 +6,7 @@ name: "Adduckivity,"
 
 # Adduckivity,
 
-32 content (31 published, 1 ยังไม่ published)
+31 content (31 published, 0 ยังไม่ published)
 
 ## ✅ Published
 
@@ -41,7 +41,3 @@ name: "Adduckivity,"
 - [[the-atomizer-protocol-act-05|ศาสตร์แห่งการย่อยงานให้เหลือระดับอะตอม เพื่อดับเ]] — 2026-05-08
 - [[the-black-box-protocol-logs-05|เรื่องดีๆ ไม่ค่อยจำ เรื่องห่วยแตกซ้ำๆ กลับจำได้น]] — 2026-05-09
 - [[one-person-business-os-ai|One Person Business OS: สถาปัตยกรรม ‘ตัวคนเดียวแ]] — 2026-05-10
-
-## · ยังไม่ published
-
-- [[monday-audit-logs-03-data-over-emotion-zeigarnik|Monday Audit: เปลี่ยน "ความล้มเหลว" ให้เป็น "ข้อ]] — 2026-04-06

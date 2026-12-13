@@ -6,7 +6,7 @@ name: "DuckOS,"
 
 # DuckOS,
 
-29 content (28 published, 1 ยังไม่ published)
+28 content (28 published, 0 ยังไม่ published)
 
 ## ✅ Published
 
@@ -38,7 +38,3 @@ name: "DuckOS,"
 - [[dopamine-driven-design-core-08|เมื่อการทำงานไม่ใช่การ 'ฝืน' แต่คือการ 'รัน' ตาม]] — 2026-05-07
 - [[the-black-box-protocol-logs-05|เรื่องดีๆ ไม่ค่อยจำ เรื่องห่วยแตกซ้ำๆ กลับจำได้น]] — 2026-05-09
 - [[one-person-business-os-ai|One Person Business OS: สถาปัตยกรรม ‘ตัวคนเดียวแ]] — 2026-05-10
-
-## · ยังไม่ published
-
-- [[monday-audit-logs-03-data-over-emotion-zeigarnik|Monday Audit: เปลี่ยน "ความล้มเหลว" ให้เป็น "ข้อ]] — 2026-04-06

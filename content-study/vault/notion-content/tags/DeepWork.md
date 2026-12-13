@@ -6,7 +6,7 @@ name: "DeepWork"
 
 # DeepWork
 
-8 content (7 published, 1 ยังไม่ published)
+7 content (7 published, 0 ยังไม่ published)
 
 ## ✅ Published
 
@@ -17,7 +17,3 @@ name: "DeepWork"
 - [[rework-reasons-to-quit-quit-50|เริ่มไว้แล้วไม่ได้แปลว่าต้องจบ — Sunk Cost Trap ]] — 2026-09-16
 - [[rework-meetings-are-toxic|Meetings Are Toxic — การขอประชุม 1 ชั่วโมง คือกา]] — 2026-09-17
 - [[rework-quick-wins|แรงจูงใจไม่ใช่ตัวจุดระบบ แต่เป็น ผลพลอยได้ของงาน]] — 2026-09-18
-
-## · ยังไม่ published
-
-- [[context-switching-hidden-cost|ต้นทุนที่มองไม่เห็นของการ 'โดนทัก': ทำไมคำว่า "ข]] — 2026-05-14

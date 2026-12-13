@@ -6,7 +6,7 @@ name: "OpenSource"
 
 # OpenSource
 
-6 content (6 published, 0 ยังไม่ published)
+8 content (8 published, 0 ยังไม่ published)
 
 ## ✅ Published
 
@@ -16,3 +16,5 @@ name: "OpenSource"
 - [[screenshot-workflow-cost-snapzy-vs-cleanshot|Snapzy — แอป Screenshot ฟรีบน Mac ที่ทำให้พรกลับ]] — 2026-10-12
 - [[nvidia-openshell-cncf-open-source-governance|Nvidia ส่ง OpenShell ให้ CNCF ดูแลแล้ว — แต่อยู่]] — 2026-11-11
 - [[rakazo-self-hosted-ai-agent-governance|Rakazo บนเครื่องเราเอง — ติดตั้ง AI Agent ได้แล้]] — 2026-11-18
+- [[codync-mobile-ai-agent|Codync สั่งผู้ช่วย AI บนคอมจากมือถือ ฟรี โอเพนซอ]] — 2026-12-09
+- [[openbot-webhook-bug-story|อัปเดตซอฟต์แวร์คลิกเดียว ระบบอัตโนมัติเงียบทั้งบ]] — 2026-12-11
