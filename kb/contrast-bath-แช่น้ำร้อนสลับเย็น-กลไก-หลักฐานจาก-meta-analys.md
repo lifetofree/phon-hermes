@@ -5,7 +5,7 @@ category: life
 tags: reference, health
 source: https://doi.org/10.1371/journal.pone.0062356
 created: 2026-11-18
-updated: 2026-12-09
+updated: 2026-12-13
 ---
 
 # Contrast Bath — แช่น้ำร้อนสลับเย็น: กลไก, หลักฐานจาก meta-analysis, โปรโตคอลที่ศึกษา

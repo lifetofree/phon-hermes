@@ -5,7 +5,7 @@ category: life
 tags: psychology, reference, business
 source: https://doi.org/10.1086/429600
 created: 2026-11-21
-updated: 2026-12-09
+updated: 2026-12-13
 ---
 
 # Left Digit Effect — ที่มาจริง (Thomas & Morwitz 2005, ไม่ใช่ Mussweiler & Strack), เงื่อนไขที่เกิด + ใช้ใน pricing อย่างไร

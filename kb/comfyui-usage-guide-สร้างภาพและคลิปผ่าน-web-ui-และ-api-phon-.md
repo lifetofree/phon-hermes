@@ -5,7 +5,7 @@ category: tech
 tags: comfyui, image-generation, ai, self-hosted
 source: https://docs.comfy.org/development/rest_api
 created: 2026-08-28
-updated: 2026-12-09
+updated: 2026-12-13
 ---
 
 # ComfyUI Usage Guide — สร้างภาพและคลิปผ่าน Web UI และ API (phon-server)

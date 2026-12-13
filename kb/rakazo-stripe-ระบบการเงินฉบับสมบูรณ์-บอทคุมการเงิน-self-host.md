@@ -5,7 +5,7 @@ category: tech
 tags: rakazo, reference, tech
 source: https://rakazo.com/docs/self-host-billing.md
 created: 2026-11-24
-updated: 2026-12-09
+updated: 2026-12-13
 ---
 
 # Rakazo × Stripe — ระบบการเงินฉบับสมบูรณ์: บอทคุมการเงิน & Self-Host Billing

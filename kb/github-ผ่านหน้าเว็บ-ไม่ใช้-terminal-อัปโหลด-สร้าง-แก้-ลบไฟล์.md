@@ -5,7 +5,7 @@ category: tech
 tags: reference, tech
 source: https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository
 created: 2026-11-24
-updated: 2026-12-09
+updated: 2026-12-13
 ---
 
 # GitHub ผ่านหน้าเว็บ ไม่ใช้ terminal — อัปโหลด/สร้าง/แก้/ลบไฟล์, branch + Pull Request, ข้อจำกัดขนาดไฟล์

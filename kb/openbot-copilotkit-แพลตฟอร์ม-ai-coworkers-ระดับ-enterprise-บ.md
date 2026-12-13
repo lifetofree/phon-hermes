@@ -5,7 +5,7 @@ category: tech
 tags: tech, agents, ai, self-hosted, reference
 source: https://open.bot/
 created: 2026-11-26
-updated: 2026-12-09
+updated: 2026-12-13
 ---
 
 # OpenBot (CopilotKit) — แพลตฟอร์ม AI Coworkers ระดับ Enterprise บน AG-UI และ MCP

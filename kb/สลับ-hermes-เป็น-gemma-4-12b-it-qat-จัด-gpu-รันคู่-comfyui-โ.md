@@ -5,7 +5,7 @@ category: tech
 tags: llm, llama-cpp, gemma, comfyui, gpu, vram, hermes
 source: local: STATE.md 2026-08-28/30
 created: 2026-08-30
-updated: 2026-12-09
+updated: 2026-12-13
 ---
 
 # สลับ Hermes เป็น Gemma-4-12B-it-qat + จัด GPU — รันคู่ ComfyUI โดยไม่แย่ง VRAM

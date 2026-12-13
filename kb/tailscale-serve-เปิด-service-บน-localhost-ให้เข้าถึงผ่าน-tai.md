@@ -5,7 +5,7 @@ category: tech
 tags: networking, comfyui, self-hosted, ai
 source: https://tailscale.com/kb/1247
 created: 2026-08-28
-updated: 2026-12-09
+updated: 2026-12-13
 ---
 
 # Tailscale Serve — เปิด service บน localhost ให้เข้าถึงผ่าน tailnet (ComfyUI, Unsloth)

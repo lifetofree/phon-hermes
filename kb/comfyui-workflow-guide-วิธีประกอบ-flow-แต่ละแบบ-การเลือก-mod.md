@@ -5,7 +5,7 @@ category: tech
 tags: comfyui, workflow, stable-diffusion, sdxl, video-generation, ipadapter, controlnet
 source: 
 created: 2026-08-29
-updated: 2026-12-09
+updated: 2026-12-13
 ---
 
 # ComfyUI Workflow Guide — วิธีประกอบ flow แต่ละแบบ + การเลือก model

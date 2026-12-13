@@ -5,7 +5,7 @@ category: tech
 tags: comfyui, diffusion, text-to-image, video-generation, ipadapter, workflow
 source: https://docs.comfy.org/
 created: 2026-08-29
-updated: 2026-12-09
+updated: 2026-12-13
 ---
 
 # ComfyUI — คู่มือสร้าง flow แต่ละแบบ (node + สายต่อ)

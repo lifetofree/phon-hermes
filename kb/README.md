@@ -1,7 +1,16 @@
 # Knowledge Base — Gap Programmer
 
-สแนปชอต: 2026-12-09 · จำนวนแถว: 29
+สแนปชอต: 2026-12-13 · จำนวนแถว: 38
 
+- [Amazon ถอดของเล่น AI สำหรับเด็กส่วนใหญ่ออกจากร้าน หลังการทดสอบเจอคำตอบเรื่องมีดและเพศ](./amazon-ถอดของเล่น-ai-สำหรับเด็กส่วนใหญ่ออกจากร้าน-หลังการทดส.md) — tech · GapProgrammer, AIToys, ChildSafety, Amazon, AIPolicy
+- [Zapier เปิด Agent-built Zaps: ให้ AI agent สร้าง automation ที่รันต่อเองหลังปิดแชต](./zapier-เปิด-agent-built-zaps-ให้-ai-agent-สร้าง-automation-ท.md) — tech · GapProgrammer, ai, Automation
+- [OS-Omni benchmark กับ computer-using agent ที่ต่างกันมากตาม OS](./os-omni-benchmark-กับ-computer-using-agent-ที่ต่างกันมากตาม-.md) — tech · Adduckivity, DuckOS, NeuroDivergent, SystemAwareness, OSOmni, Benchmark
+- [Anthropic เลื่อนโมเดลถัดไป 6 สัปดาห์ และย้ายพนักงานเทคนิค 100+ คนไปทำ safety](./anthropic-เลื่อนโมเดลถัดไป-6-สัปดาห์-และย้ายพนักงานเทคนิค-10.md) — tech · Adduckivity, DuckOS, NeuroDivergent, SystemAwareness, Anthropic, AISafety
+- [ก่อนให้ agent แตะบัญชีจริง : 3 คำถามที่ต้องตอบได้ และ 78% ของผู้ร่วม tabletop (n=59) ที่ยังไม่มี runbook ที่ทดสอบใน 6 เดือนล่าสุด](./ก่อนให้-agent-แตะบัญชีจริง-3-คำถามที่ต้องตอบได้-และ-78-ของผู.md) — tech · Adduckivity, DuckOS, NeuroDivergent, SystemAwareness, AIAgents, AIGovernance
+- [เพลง AI ขึ้นอันดับ 1 Inkigayo 4,997 คะแนน ทั้งที่คะแนนโหวตสดเป็นศูนย์](./เพลง-ai-ขึ้นอันดับ-1-inkigayo-4-997-คะแนน-ทั้งที่คะแนนโหวตสด.md) — tech · GapProgrammer, AIMusic, Inkigayo, Copyright
+- [คลิปที่เปิดดูแบบปิดเสียงแล้วไม่รู้เรื่อง: ทำไมข้อความบนจอ 3 วินาทีแรกถึงต่างกันชัด](./คลิปที่เปิดดูแบบปิดเสียงแล้วไม่รู้เรื่อง-ทำไมข้อความบนจอ-3-ว.md) — tech · GapProgrammer, ShortVideo, VideoHook, ContentCreator, TikTok, Reels
+- [Meta Muse ในอังกฤษ: THG รายงานว่า 53% ของคำสั่งซื้อเป็นลูกค้าใหม่](./meta-muse-ในอังกฤษ-thg-รายงานว่า-53-ของคำสั่งซื้อเป็นลูกค้าใ.md) — tech · GapProgrammer, ai, Ecommerce
+- [Apple HomeView 27.3 เพิ่มทางเข้าแอป ChatGPT, Claude และ Gemini](./apple-homeview-27-3-เพิ่มทางเข้าแอป-chatgpt-claude-และ-gemin.md) — tech · GapProgrammer, ai, AppleHomeView
 - [Hermes Agent — คู่มือติดตั้งครบทุก OS (macOS, Linux, Windows) ตั้งแต่ต้นจนจบ](./hermes-agent-คู่มือติดตั้งครบทุก-os-macos-linux-windows-ตั้ง.md) — tech · hermes, agents, ai, reference, self-hosted
 - [Composio × Rakazo — สถาปัตยกรรมเชื่อมต่อ 500+ SaaS ให้ AI Agent ทำงานจริง](./composio-rakazo-สถาปัตยกรรมเชื่อมต่อ-500-saas-ให้-ai-agent-ท.md) — tech · ai, agents, rakazo, mcp, reference
 - [Vivo X500 Series — เปิดตัว 3 รุ่นเรือธงในอินเดีย ชิป Dimensity 9600 Series, กล้อง ZEISS Extender และแบตเตอรี่สูงสุด 7,800mAh](./vivo-x500-series-เปิดตัว-3-รุ่นเรือธงในอินเดีย-ชิป-dimensity.md) — tech · tech, news

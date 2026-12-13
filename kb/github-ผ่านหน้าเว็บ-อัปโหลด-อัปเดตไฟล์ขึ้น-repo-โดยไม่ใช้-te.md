@@ -5,7 +5,7 @@ category: tech
 tags: github, reference, workflow
 source: https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository
 created: 2026-11-24
-updated: 2026-12-09
+updated: 2026-12-13
 ---
 
 # GitHub ผ่านหน้าเว็บ — อัปโหลด/อัปเดตไฟล์ขึ้น repo โดยไม่ใช้ terminal

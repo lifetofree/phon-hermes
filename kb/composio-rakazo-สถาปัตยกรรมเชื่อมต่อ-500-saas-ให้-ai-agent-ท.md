@@ -5,7 +5,7 @@ category: tech
 tags: ai, agents, rakazo, mcp, reference
 source: https://docs.composio.dev
 created: 2026-11-27
-updated: 2026-12-09
+updated: 2026-12-13
 ---
 
 # Composio × Rakazo — สถาปัตยกรรมเชื่อมต่อ 500+ SaaS ให้ AI Agent ทำงานจริง

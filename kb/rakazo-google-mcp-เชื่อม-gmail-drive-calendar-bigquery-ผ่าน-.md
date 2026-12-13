@@ -5,7 +5,7 @@ category: tech
 tags: reference, ai, agents, rakazo, mcp
 source: https://developers.google.com/workspace/guides/configure-mcp-servers
 created: 2026-11-22
-updated: 2026-12-09
+updated: 2026-12-13
 ---
 
 # Rakazo × Google MCP — เชื่อม Gmail/Drive/Calendar/BigQuery ผ่าน MCP: server ทางการตัวไหนมีจริง, วิธีเชื่อม, ข้อควรระวัง
