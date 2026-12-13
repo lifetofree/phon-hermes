@@ -408,3 +408,25 @@
 - **ค้างคืน:** Opera → 🔍 Benz review เสร็จแล้ว (AW Sonnet เขียน 49 blocks QC ผ่าน จุดคั่น/bullet/เสียงพร ถูกต้อง) · Pillowfort 🔧 + Dotmail 🔍 ยังรอ — กด Run draft อีกครั้งเพื่อไหลต่อ · Notion quota workspace reset ~11-12 นาที — วันนี้โดนจนแห้งจาก poll ทั้งวัน
 - **บทเรียนวันนี้ (ยืนยันแล้ว):** polling = ต้นทุนทั้ง token ทั้ง Notion quota → event-driven ตามหลักพรคือทาง · ตัวเลขเมื่อวาน: Hydrogen 2.8M tokens/810 calls
 - git: STATE ต่อท้ายรอบนี้
+
+## Webhook 400 debug (ค้าง 11 ธ.ค. 04:50 UTC)
+- อาการ: POST webhook ทุก route (draft 8092043a · image 388e64e7 · copy 1234d51b) = 400 empty body เมื่อ sign แบบ Svix มาตรฐาน; POST ว่างไม่มี header = 401; GET = 404
+- ผ่านการทดสอบแล้ว (ทั้งหมดยัง 400 ยกเว้นที่ระบุ): svix-* และ webhook-* header prefix · key = base64decode(ตัด whsec_) / raw ทั้ง string / remainder · content id.ts.payload (=400 เสมอ = รู้จักรูปแบบ) vs ts.payload / id.payload (=401) · id แบบ msg_uuid และ pure uuid · ts วินาที (ms → 401) · curl UA และ python UA
+- ข้อสรุปชั่วคราว: gateway ฝั่ง 0.87 ตรวจ signature ด้วย scheme มาตรฐานแต่ secret ที่ถือไม่ตรงกับที่ UI แสดง — สงสัย secret rotate ตอน migrate 0.87 หรือตอนพรสร้าง node ใหม่ (04:23/04:25) — นาฬิกาเครื่องตรงเป๊ะ (เทียบ google Date header แล้ว)
+- Webhook เคยผ่านล่าสุด: เมษายนวาน 13:20 ICT ก่อนอัปเดต 0.87 — copy รอบ 03:39/03:42 อาจมาจาก schedule ที่ยังไม่ pause จริง (ต้องเช็ค)
+- ก้าวต่อไป: (1) ให้พรเปิด webhook node ใน UI แล้ว copy secret สดใหม่ 3 ตัว (draft/image/copy) — ถ้าต่างจากเดิม = rotate ยืนยัน ทดสอบทันที (2) ถ้าเหมือนเดิมและยัง 400 = ส่ง bug report OpenBot พร้อม evidence grid (3) ระหว่างนี้ระบบเดิน daily ticks ปกติ (draft 09:00 / copy 08:30 / image hourly)
+- Benz RE: cron bnzrev001 */10 ช่วง 09:00-17:50 ไทย (มีกฎ NO NEW VERDICT ประหยัด) · CEO routine f414a05a ปิดแล้ว (active=0) · verdicts_raw.json = 34 แถว 67K chars ที่ content-study/benz-re/
+
+## สถานะ 11 ธ.ค. (บ่าย) — bug reports + สายผลิต
+- **Bug reports ไป OpenBot (nightly-labs/openbot):** #28606 webhook signature 400 (gateway ไม่รับ Svix มาตรฐานหลัง 0.87 — secret ที่ UI โชว์กับ gateway ไม่ตรง) · #28624 pi/opencode-go ปฏิเสธ image attachment ทั้งที่ catalog modalities ประกาศ image input — ทั้งคู่ OPEN รอเขา
+- **CEO dispatcher script (ceodisp01):** PAUSED ตามสั่ง — พรสั่ง CEO ในแชทแทนช่วง bug (ข้อความสำเร็จรูป: "รัน workflow content-draft และ content-copy ตอนนี้") — script เก็บ config ครบ (secret สด draft nxIO…/image e2tx…/copy nCD9…) เปิดคืน toggle เดียวพอ webhook หาย
+- **QC vision:** gpt-6-luna อ่านรูปไม่ได้ผ่าน pi (bug #28624) — พรจะเปลี่ยนใน UI → openrouter/google/gemini-2.5-flash-lite (พิสูจน์แล้ว image #279) — luna เองอ่านรูปได้จริงผ่าน API ตรง (ทดสอบ "แดง" ✓) ข้อมูลเดิม "Go text-only ทั้งชุด" = ผิด ถอนแล้ว
+- **Claude Duet (hot topic พรต้องการโพสต์วันนี้):** อยู่ Content Drafts สถานะ 🔍 Benz review — Critic รอบ 1 ผ่าน 5/7 ติดบล็อก: บท 369 คำ < MEDIUM 800-1,200 — AW ขยายอยู่ (run 05:03 UTC ยังวิ่ง) — พอถึง 📥 พรสั่ง CEO "รัน workflow content-copy ตอนนี้" = ขึ้น GP ทันที (copy daily 08:30 ไม่ทันวันนี้)
+- **Benz RE cron bnzrev001:** วิ่งปกติ */10 หน้าต่าง 09:00-18:50 เวลาไทย (แก้ TZ แล้ว — cron ใช้เวลาไทยเป็นหลัก ไม่ใช่ UTC) — รอบแรก 12:30 ไทย
+- **ที่ค้างรอ:** ปก Opera สไตล์แบรนด์ (IG ทำใหม่ + อัปเดต sidecar/properties — พรยังไม่สั่ง) · routine ข่าวเช้า 2 ตัวปิดค้าง · newsletter brief รอ App Password
+
+## Voice note transcription (ตั้งไว้ 12 ธ.ค.)
+- voice note ของพร (ogg จาก Telegram) ถอดเองได้: ffmpeg แปลง → wav 16k mono → faster-whisper **medium** (ติดตั้งแล้วบน /usr/bin/python3 --break-system-packages)
+- **av พังบน python3.14** — อย่าให้ faster-whisper อ่าน path เอง: ป้อน numpy array ตรง (wave → np.frombuffer int16 → float32/32768)
+- small model ถอดไทยสั้นไม่ดี — ใช้ medium เสมอ
+- Hermes model fleet: primary=glm-5.3-flash (zai) → fb=nemotron free OR (rate-limited, สำรองเท่านั้น — สั่ง 11 ธ.ค.)
