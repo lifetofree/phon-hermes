@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Morning Brief — ปฏิทินวันนี้+พรุ่งนี้ (เวลาไทย) + ส่วน newsletter (รอ App Password)
+"""Morning Brief — ปฏิทินวันนี้+พรุ่งนี้ (เวลาไทย)
 เส้นทาง: ดึง ICS ลับของ phon@adduckivity.com → กรอง event วันนี้+พรุ่งนี้ (ICT) → รวมรายงาน
+(newsletter section ตัดออกถาวร 12 ธ.ค. 2026 — ไม่ได้ใช้ สั่งโดยเจ้าของ)
 """
-import os, urllib.request, datetime, json, sys, subprocess, imaplib, email, re
+import os, urllib.request, datetime, json, sys, subprocess, re
 
 ENV = os.path.expanduser("~/hermes-agent/secrets/morning-brief.env")
 ICT = datetime.timezone(datetime.timedelta(hours=7))
@@ -85,30 +86,6 @@ def calendar_today_tomorrow(urls):
     out.sort(key=lambda x: (x["when"] == "error", x["day"], x["when"]))
     return out, today_d, tomorrow_d
 
-def newsletter_items():
-    """จดหมาย 24 ชม.ล่าสุดจาก newsletter (มี List-Unsubscribe) — คืน [(sender, subject)]"""
-    try:
-        env = load_env()
-        M = imaplib.IMAP4_SSL("imap.gmail.com", 993)
-        M.login(env["GMAIL_USER"], env["GMAIL_APP_PASSWORD"])
-        M.select("INBOX", readonly=True)
-        since = (datetime.date.today() - datetime.timedelta(days=1)).strftime("%d-%b-%Y")
-        typ, data = M.search(None, f"(SINCE {since})")
-        out = []
-        for i in data[0].split():
-            typ, md = M.fetch(i, "(BODY.PEEK[HEADER])")
-            msg = email.message_from_bytes(md[0][1])
-            if not msg.get("List-Unsubscribe"):
-                continue
-            frm = msg.get("From", "")
-            m = re.search(r"<(.+?)>", frm) or re.search(r"([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+)", frm)
-            sender = m.group(1) if m else frm[:30]
-            out.append((sender, (msg.get("Subject", "(ไม่มีหัวข้อ)"))[:70]))
-        M.logout()
-        return out
-    except Exception as e:
-        return [("error", str(e)[:60])]
-
 def main():
     env = load_env()
     urls = [v for k, v in sorted(env.items()) if k.startswith("ICAL_URL") and v]
@@ -155,15 +132,6 @@ def main():
     except Exception as e:
         lines.append("")
         lines.append("✅ Tasks: (อ่านไฟล์ล้มเหลว " + str(e)[:40] + ")")
-    if env.get("NEWSLETTER_ENABLED", "0") == "1":
-        nl = newsletter_items()
-        lines.append("")
-        lines.append("📰 Newsletter (24 ชม.ล่าสุด)")
-        if nl:
-            for sender, subj in nl:
-                lines.append("• " + subj + "  — " + sender)
-        else:
-            lines.append("• ไม่มี")
     report = "\n".join(lines)
     import re as _re
     report = _re.sub(r"(https?://[^\s<]+)", r"<\1>", report)  # กัน Discord unfurl รูป/พรีวิว
