@@ -85,3 +85,24 @@ try:
         print(f"publish-sync flip {len(sync_lines)} แถว")
 except urllib.error.HTTPError as e:
     print(f"publish-sync error: {e.code}", file=sys.stderr)
+
+# ---- งานที่ 3: Research Topics — สถานะ 'ตัด' → archive (สั่ง owner 15 ธ.ค.) ----
+RT = "427df8d8-8d8c-815e-98d1-e2f3f0bfb8df"
+try:
+    rts = rq("POST", f"https://api.notion.com/v1/databases/{RT}/query",
+             {"filter": {"property": "Status", "select": {"equals": "ตัด"}}, "page_size": 100})
+    rt_lines = []
+    for r in rts.get("results", []):
+        rtitle = ""
+        for k, v in r.get("properties", {}).items():
+            if v.get("type") == "title":
+                rtitle = "".join(t.get("plain_text", "") for t in v.get("title", []))
+                break
+        rq("PATCH", f"https://api.notion.com/v1/pages/{r['id']}", {"archived": True})
+        rt_lines.append(f"{now}  archived RT (ตัด): {rtitle or '(ไม่มีชื่อ)'}  ({r['id']})")
+    if rt_lines:
+        with open(LOG, "a", encoding="utf-8") as f:
+            f.write("\n".join(rt_lines) + "\n")
+        print(f"research-ตัด archived {len(rt_lines)} แถว")
+except urllib.error.HTTPError as e:
+    print(f"research sweep error: {e.code}", file=sys.stderr)
