@@ -58,3 +58,30 @@ if lines:
     with open(LOG, "a", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
     print(f"archived {len(lines)} รายการ (CD + GP cascade)")
+
+# ---- งานที่ 2: publish-sync — CD 📥 ที่ GP คู่ขึ้น ✅ Published แล้ว → flip CD เป็น ✅ Published (สั่ง owner 15 ธ.ค.) ----
+try:
+    gps = rq("POST", f"https://api.notion.com/v1/databases/{GP}/query", {"page_size": 100})
+    pub_keys = set()
+    for g in gps.get("results", []):
+        st = (g.get("properties", {}).get("Status", {}) or {}).get("select") or {}
+        if st.get("name") == "✅ Published":
+            dl = ((g.get("properties", {}).get("Draft Link", {}) or {}).get("url") or "").replace("-", "")
+            if dl:
+                pub_keys.add(dl)
+    cds = rq("POST", f"https://api.notion.com/v1/databases/{CD}/query",
+             {"filter": {"property": "Status", "select": {"equals": "📥 รอ copy"}}, "page_size": 100})
+    sync_lines = []
+    for p in cds.get("results", []):
+        key = p["id"].replace("-", "")
+        if any(key in k for k in pub_keys):
+            t = "".join(t.get("plain_text", "") for t in p.get("properties", {}).get("Name", {}).get("title", [])) or "(ไม่มีชื่อ)"
+            rq("PATCH", f"https://api.notion.com/v1/pages/{p['id']}",
+               {"properties": {"Status": {"select": {"name": "✅ Published"}}}})
+            sync_lines.append(f"{now}  publish-sync flip CD → ✅ Published: {t}  ({p['id']})")
+    if sync_lines:
+        with open(LOG, "a", encoding="utf-8") as f:
+            f.write("\n".join(sync_lines) + "\n")
+        print(f"publish-sync flip {len(sync_lines)} แถว")
+except urllib.error.HTTPError as e:
+    print(f"publish-sync error: {e.code}", file=sys.stderr)
