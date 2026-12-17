@@ -430,3 +430,86 @@
 - **av พังบน python3.14** — อย่าให้ faster-whisper อ่าน path เอง: ป้อน numpy array ตรง (wave → np.frombuffer int16 → float32/32768)
 - small model ถอดไทยสั้นไม่ดี — ใช้ medium เสมอ
 - Hermes model fleet: primary=glm-5.3-flash (zai) → fb=nemotron free OR (rate-limited, สำรองเท่านั้น — สั่ง 11 ธ.ค.)
+
+## อัปเดต OpenBot 0.89.0 (12 ธ.ค. 2026)
+- ✅ 0.87.0 → **0.89.0** (backup db → ~/backups/openbot-db-pre-0.89.0-20261214-1437.db; compose → pull → recreate; rollback path: image 0.87.0 ยังอยู่ในเครื่อง)
+- 0.89 = cloud sync ประหยัด, routine reports สั้นลง, dashboard memory/CPU — **ไม่มี PR แก้ #28606/#28624** (webhook ยัง 400 โพรบยืนยันหลังอัป)
+- errors 16 หลังบูต = ของเก่า (legacy agent dirs + codex/claude ไม่ติดตั้ง) — ไม่ใช่ของ 0.89
+- pi catalog โตขึ้น: 52 models · ผลทดสอบ vision จริง (12 ธ.ค.): **minimax-m4/glm-5.3-flash/gpt-5.6-luna/gemini-4-argon อ่านรูปได้** · glm-5.4/kimi-k3.1-pro/hy4/m3.1-flash/mimo-pro = 200 แต่เนื้อว่าง ❌
+## Content Drafts 3 บทใหม่ (เขียนเอง 12 ธ.ค.)
+- OpenRouter experience (🔍) · 6 วัน OpenBot (🧬 DNA review — verdict รอบ 4 แก้ครบ: คาดการณ์รวมสามวันแรก 38.4M ใกล้เพดาน · ตัดฮุกสำรองตาย · 4 วันหมด 10 ธ.ค. · Sources •+ลิงก์) · Rakazo vs OpenBot (🔍 MEDIUM ~750 คำ — Review Note ระบุโหมดให้ Critic)
+## Scout: สด 24 ชม. + ต่างประเทศเท่านั้น (AGENT_BRIEF แก้ 12 ธ.ค. — submodule f2c7c75/30a2596 parent d9c981e/1f8b585)
+- เกณฑ์: ประกาศภายใน 24 ชม. · แหล่งต่างประเทศเท่านั้น (ข่าวไทยไม่รับ) · คงโซน tech รอบกลางวัน/เล่าง่ายรอบเย็น · **Form = SHORT ทุกแถวที่ scout สร้าง** (brief + node task ครบ)
+- Scout schedule กลับมา 3 รอบ `0 7,13,19` (เดิมค้าง `0 6 * * *` วันละครั้ง — rev 50)
+## Watchdog run ค้าง (ใหม่ 12 ธ.ค.)
+- cron `runwatch01` ทุก 5 นาที no_agent: ตัด run ค้าง >45 นาที → stopped · เงียบเมื่อปกติ · log ~/hermes-agent/watchdog-kills.log · สรุปในรายงาน 08:00 · กำเนิดจาก zombie content-draft 4.5 ชม. บล็อก provider model list
+
+## อัปเดต OpenBot 0.90.0 (16 ธ.ค. 2026)
+- ✅ 0.89.0 → **0.90.0** (backup ~/backups/openbot-db-pre-0.90.0-20261216-1049.db; rollback: image 0.89.0 คงอยู่)
+- ไฮไลต์: **email triggers + outputs ใน workflows** (#30331 — ทางเลือกแทน webhook พัง 400 ยังไม่ได้ลอง) · ลด zombie agent work · publish fail มีเหตุผลรายงาน · provider setup ใหม่
+- ❌ webhook signature ยังไม่ถูกแก้ (โพรบยืนยันหลังอัป — #28606 ค้างต่อ)
+- errors dbus/Electron = noise งาน headless ไม่มีผล
+- **ระบบ sweeper v4 (ฝั่ง Hermes, cron ทุกชม. 259c73afd508 + ~/.hermes/scripts/drop_sweeper.py, git cc60df3→9bf1e06):** 1) drop cascade CD+GP (จับคู่ Draft Link) 2) publish-sync flip CD 📥→✅ เมื่อ GP ✅ 3) Research Topics ตัด→archive — ทดสอบ E2E ผ่านทั้งหมด
+- งานค้าง รอ copy เคลียร์ครบ 6/6 แล้ว (Copy ทำครบ รอ flip เท่านั้น) · GP Adobe แก้ Drafting→Ready + ล็อกกติกา Drafting ใน Copy task (rev 61) · GP title property = "Headline"
+
+## ทดลอง Qwen4-35B-A3B local (16 ธ.ค. 2026) — ROLLED BACK
+- ดาวน์โหลด UD-Q3_K_XL 30 GB → ~/models/qwen4-35b/ (เก็บไว้ retry ภายหลัง ไม่ต้องโหลดใหม่)
+- hybrid วิ่งได้จริง: attention+KV GPU0 (~5 GB) + experts RAM (~29 GB) — prompt เล็ก = **27 tok/s** ตรงประมาณการ
+- ❌ งานจริง (prompt ยาว fact-pack) = **CUDA invalid argument → SIGABRT ทุกครั้ง** · vision พังทุก mmproj (F16/BF16) ทุก path (GPU/CPU) ทุกขนาด ≥512px
+- สาเหตุเชื่อมั่น: llama.cpp ยังไม่ mature กับ Qwen4 (แม้อัป v1.1.1-dev build 13362 แล้ว) — retry เมื่อ upstream fix (watch release notes)
+- llama-server rollback กลับ gemma-4-12B เสถียร ✓ (unit comment มี retry recipe) · llama.cpp อัปเป็น v1.1.1-dev ติดตัว (ดีต่ออนาคต)
+- OpenBot: Fact-pack node พร set local-qwen ไว้ → **ต้องเปลี่ยนกลับ big-pickle** (UI) · QC Vision = gemini-4-hydrogen ตามสั่ง ✓
+- ประเด็นเฝ้าดู: crash-loop ทำ run content-draft 9d5e25c1 ล้ม — runwatch/flow fallback จัดการ
+
+## Qwen4 fact-pack ผลจริง (16 ธ.ค. ต่อจาก rollback)
+- Run 9d5e25c1: Fact-pack (local-qwen) crash 1 ครั้ง → server restart (Restart=on-failure) → step retry **สำเร็จ** → ไฟล์ 20261130-CNT-AGENT-STAGED-FILESYSTEM.md (5.4 KB)
+- คุณภาพสูง: โครงครบ + **ตรวจแหล่งเอง** (arXiv abstracts, GitHub HTTP 200) + จับข้อขัดแย้ง (เลข arXiv กับวันที่, peer-review status, ลิงก์ digest 404) + แยก "ยังไม่ fact-check" ชัด
+- คำแนะนำปัจจุบัน: **Fact-pack คง local-qwen ไว้ได้** (งานนี้ทดแทนได้ + ฟรี) — รับความเสี่ยง crash-รอบแรก-แล้ว-retry (แทน big-pickle) · AW/Critic ยังคง big-pickle · QC = hydrogen
+- GP drop cascade ตรวจซ้ำด้วย regex ท้าย URL: GP สะอาด 0 ค้าง (404 รอบก่อนเป็น false positive ของ regex กลาง slug)
+
+## Qwen4 ครั้งที่ 2 (16 ธ.ค.) — ยืนยันบั๊ก llama.cpp แล้ว rollback ถาวรชั่วคราว
+- ครั้ง 2: llama.cpp v1.2.0-dev b13368 + --parallel 1 (slot เดียวเต็ม 64K) — prompt 37K ยัง crash ใน 2.2s (CUDA invalid argument) → ตัดสมมติฐาน per-slot overflow ทิ้ง → **บั๊กตัว Qwen4 support ของ llama.cpp เอง (text ยาว + vision)**
+- Rollback verified: unit ExecStart → gemma (แทนบรรทัดทั้งบรรทัดด้วย python — sed แบบ pattern เดิม no-op), /v1/models = gemma path, ตอบถูก, GPU0 10.4 GB ✓
+- เก็บไว้: ไฟล์ ~/models/qwen4-35b/ (30 GB) + retry recipe ใน unit comment + llama.cpp v1.2.0-dev (ผลพลอยได้)
+- **พรต้องทำใน UI:** node "Fact-pack สร้าง fact" (content-draft) เปลี่ยนกลับ big-pickle (local-qwen ใช้จริงไม่ได้) · QC = gemini-4-hydrogen คงไว้
+- เฝ้า: llama.cpp release notes จนกว่ามี Qwen4 fix → แจ้งพรทดลองรอบ 3 (ไม่ต้องโหลดโมเดลใหม่)
+- node "Fact-pack" ผูกกับ agent entity Research Distiller (agent-7649d72a) — **model ที่รันจริงมาจาก agent entity ไม่ใช่ node fields** (node field แค่ display) — แก้ model ต้องแก้ที่ agent entity (ทำแล้วครั้ง kilo-auto/efficient ก่อน rollback)
+
+## Unsloth Studio + Qwen4 ผ่าน! (16 ธ.ค. เย็น) — Qwen4 ฟื้นครบทุกงาน
+- ติดตั้ง Unsloth Studio (~/.unsloth/studio, engine ของ unslothai เอง) — systemd unit `unsloth-studio` port 8081, **CUDA_VISIBLE_DEVICES=0 เท่านั้น** (รอบแรกยึด GPU1 14.7GB แทบ OOM ComfyUI — แก้แล้ว)
+- ทดสอบผ่านหมด: ยาว 37K tok ✅ 11.9s (llama.cpp crash 2.2s) · gen ~50 tok/s (llama.cpp 27) · **vision ปกจริง 1.1MB ✅** (llama.cpp ล้ม)
+- ctx 137K (native 1M) — วิ่งขนานกับ gemma บน GPU0 ได้ (GPU0 15.4/16.3 GB)
+- auth: user `unsloth` (reset-password 16 ธ.ค.), API key `~/.unsloth/studio/auth/hermes_api_key` (prefix 762bb788, full access, ไม่มีวันหมดอายุ)
+- endpoint OpenAI-compatible: http://127.0.0.1:8081/v1 (container → http://172.17.0.1:8081/v1) · model id `UD-Q3_K_XL`
+- **โหลดโมเดลหลัง reboot ต้องสั่งเอง:** POST /api/inference/load {"model_path":"/home/lifetofree/models/qwen4-35b/UD-Q3_K_XL","max_seq_length":65536}
+- ยังไม่ได้ผูกกับ OpenBot agent ใด (รอพรตัดสินใจ — ผูกผ่าน custom provider UI ได้)
+
+## Qwen4 เขียนบทจริงสำเร็จ (16 ธ.ค. ค่ำ) — AW บน local ถาวรได้
+- Run bc1a43b7 (content-draft, CEO dispatch backlog): done 24.7 นาที — AW = local-unsloth/UD-Q3_K_XL (48.2K out tok, ฟรี) · Critic = deepseek (7.2K) · Fact-pack = kilo-efficient
+- ผล Critic: NVIDIA Nemotron → 🏁 พร้อมโพสต์ (ผ่านตรง) · Google Favorites → 🔧 แก้ตาม verdict · Google Lyria → 🧬 DNA review
+- ผู้ใช้สร้าง provider **local-unsloth** เองผ่าน UI (key เข้ารหัสถูกต้อง) — ตัว local-qwen ที่ผมแก้มือ plaintext = 401 "Invalid token payload" (OpenBot ต้องการ secret แบบ blob) — ควรลบทิ้ง
+- Studio bind แก้เป็น 0.0.0.0 (container ยิงถึงผ่าน 172.17.0.1:8081) · provider local-qwen secret = plaintext จึงต้องให้ UI จัดการ
+- บทเรียน: แก้ provider secret ด้วยมือไม่ได้ — ต้องผ่าน UI เท่านั้น (เข้ารหัส 136ch blob)
+- หลังรีบูต: auto-load unit ทำงาน (unsloth-qwen4-load) ✓ · ufw+tailscaled ต้อง restart หลัง kernel update (แก้ 2 ข้อแล้วเข้าได้) — เก็บใน skill phon-server-ops แล้ว
+
+## ตัดสินใจงบ LLM (16 ธ.ค. ค่ำ) — ใช้ OpenCode จนครบรอบ แล้วสลับ OpenRouter
+- พรตัดสินใจ: ใช้ OpenCode (Go $40 ที่จ่ายไปแล้ว, รอบเริ่ม 10 ธ.ค.) ต่อจนครบรอบ ~9-10 ม.ค. 2027 แล้วเปลี่ยน
+- แผนสลับที่ตกลง: OpenRouter $10 prepaid แทน (deepseek-v4.1-flash บน OR = $0.05/M in · $0.48/M out — ต้นทุนจริง ~$2-3/เดือน) · Scout/IG/Clip → Gemini 2 accounts · AW+QC = local-unsloth Qwen4 (ทำแล้ว) · Hermes หลัก GLM/zai + backup OpenRouter
+- cron เตือน: ae421af35079 (6 ม.ค. 09:00) + 111e6383f072 (8 ม.ค. 09:00) → telegram DM
+- whale luna วันนี้ (47.6M in) = AW entity เดิมก่อนสลับ Qwen4 — หมดไปแล้วหลังสลับ; deepseek 77 calls วันนี้ = วัน backlog ผิดปกติ
+- ที่จะทำตอนสลับ: รัน 1 บททดสอบเทียบ verdict Critic (OR-deepseek vs Go) ก่อนยกเลิก OpenCode
+
+## แผนพรุ่งนี้ (17 ธ.ค.): test flow เต็มรอบ พิสูจน์ลด quota จริง
+- Baseline วันนี้ (16 ธ.ค. วัน backlog): Go out 2.05M (296 calls) · Gemini(QC) out 87.7K (37 calls) · local Qwen4 out 110K (10 calls) · Kilo out 894K
+- งานที่พรต้องทำก่อนเทสต์: QC Vision → hydrogen (1 คลิก) · (ออปชัน) ลบ provider local-qwen ตัวเก่า
+- วิธีวัด: รัน flow เต็มรอบ 1 วัน → quota-watch 08:10 เทียบ baseline — คาด Go ลดเหลือแค่ Critic+Copy (~50-150K out/วัน ปกติ)
+- สถานะ setup ครบ: Qwen4 ctx 117K · AW=local-unsloth · IG-BRIEF แก้แล้ว (a0795b4) · HF_HUB_OFFLINE=1 · quota-watch cron eaf4dca698bb
+
+## vision-proxy + กฎ identity ปก (17 ธ.ค. เช้า)
+- ต้นตอ QC "อ่านรูปไม่ได้": OpenBot (pi) ส่งรูปเป็น **file:///data/outbox/...** ไม่ใช่ base64 → llama-server ดึงเองไม่ได้ → รูปหลุด → โมเดลตอบตามที่เห็น (ไม่ได้หลอก) · hydrogen ผ่านเพราะ antigravity อ่าน file:// ได้
+- แก้ด้วย **vision-proxy** (unit vision-proxy.service, port 8082): แปลง file://→base64 + ฉีด key → ส่งต่อ studio 8081 · ทดสอบ end-to-end ผ่าน (รูปปก 1.6MB, Qwen4 อธิบายถูก)
+- provider local-unsloth baseUrl → http://172.17.0.1:8082/v1 ✓ · QC Vision ใช้ Qwen4 อ่านรูปได้แล้ว (ไม่ต้องสลับ hydrogen ก็ได้ — เหลือทางเลือกสำรอง)
+- ปก Google Favorites ไม่ตรง spec: ใบสั่ง brief บอก "white duck reader โทน muted" (ไม่มี identity) — IG ทำตาม brief → ไม่มีแว่น-หมวก → QC ชนกับ checklist mascot — **ต้นตอ: AW-BRIEF ไม่มีกฎ Image Brief เลย**
+- แก้ 2 ไฟล์ (commit watchdog-inbox): AW-BRIEF เพิ่มหัว "Image Brief บังคับ" (identity block ตายตัวนำหน้า ห้ามตัดแว่น-หมวก) · IG-BRIEF เสริม "identity นำหน้าแม้ brief บรรยาย duck อื่น"
+- ใบสั่ง regen: tasks/image/20261216-cnt-google-favorites.md (identity + โทน muted เดิม ทับไฟล์ 5 ไฟล์) — รอ IG หยิบรอบ content-image ถัดไป
+- ปิดตอนเช้า: กัน VLM ขยะด้วย HF_HUB_OFFLINE=1 ใน compose (IG เคยพยายามโหลด Qwen2.5-VL-3B เอง — ฆ่า+ลบ 1.2GB แล้ว) · quota-watch cron eaf4dca698bb (08:10 รายวัน)

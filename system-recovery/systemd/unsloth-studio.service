@@ -1,0 +1,22 @@
+[Unit]
+Description=Unsloth Studio (Qwen4-35B-A3B GGUF via unsloth engine — GPU0 ONLY, port 8081)
+After=network.target
+
+[Service]
+Type=simple
+# GPU0 only: GPU1 belongs to ComfyUI (Z-Image Turbo). Studio with both GPUs visible
+# grabbed 14.7 GB on GPU1 and nearly OOM'd ComfyUI (2026-12-16).
+# Auth: admin user 'unsloth', password rotated 2026-12-16 via `unsloth studio
+# reset-password` (bootstrap from installer was lost). API key for OpenAI-compatible
+# /v1 endpoint: ~/.unsloth/studio/auth/hermes_api_key (prefix 762bb788, full access).
+# Load Qwen4 after boot: POST /api/inference/load
+# {"model_path":"/home/lifetofree/models/qwen4-35b/UD-Q3_K_XL","max_seq_length":65536}
+ExecStartPre=/home/lifetofree/.hermes/scripts/wait-for-cuda.sh
+Environment=CUDA_VISIBLE_DEVICES=0
+ExecStart=/home/lifetofree/.unsloth/studio/unsloth_studio/bin/unsloth studio -p 8081 -H 0.0.0.0
+Restart=on-failure
+RestartSec=10
+Nice=5
+
+[Install]
+WantedBy=default.target

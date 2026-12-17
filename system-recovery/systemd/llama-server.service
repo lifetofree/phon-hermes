@@ -1,0 +1,32 @@
+[Unit]
+Description=llama-server (Qwen4-35B-A3B UD-Q3_K_XL hybrid — GPU0 attention+KV, MoE experts RAM, --parallel 1, port 8080)
+After=network.target
+
+[Service]
+Type=simple
+# Boot-race fix (2026-09-25): driver init finished after unit start once and
+# llama-server fell back to CPU-only (11 tok/s). Wait for real CUDA readiness.
+# Reboot fix (2026-11-18): /tmp is tmpfs — slot dir vanishes on every boot and
+# llama-server dies at arg parsing ("not a directory"). Recreate before start.
+# 2026-11-21 (Phon approved): swap fallback to gemma-4-12B on GPU0 only, ctx 64k,
+# so GPU1 runs ComfyUI Z-Image Turbo full-time.
+# 2026-12-16: Qwen4-35B-A3B UD-Q3_K_XL hybrid attempt 1 ROLLED BACK — small prompts
+# OK (27 tok/s) but long prompts crash: "CUDA error: invalid argument" (vision
+# crashes too). Attempt 2 (2026-12-16): llama.cpp v1.2.0-dev b13368 + --parallel 1
+# hypothesis: crash = long prompt (49K tok) > per-slot ctx (65536/4 slots = 16K)
+# on Qwen4 hybrid graph. --parallel 1 gives the full 64K ctx to one slot.
+# If attempt 2 also crashes on long prompts -> revert to gemma (config below) and
+# wait for upstream Qwen4 fixes. Files: /home/lifetofree/models/qwen4-35b/ (30 GB).
+# REVERT to gemma: -m /home/lifetofree/models/gemma-4-12B-it-qat-UD-Q4_K_XL.gguf
+# -ngl 99 -c 262144 -fa on (keep KV q8_0, split-mode none) and drop --parallel 1
+# + --n-cpu-moe + --mmproj lines.
+ExecStartPre=/usr/bin/mkdir -p /tmp/llama-slots
+ExecStartPre=/home/lifetofree/.hermes/scripts/wait-for-cuda.sh
+Environment=CUDA_VISIBLE_DEVICES=0
+ExecStart=/home/lifetofree/llama.cpp/build/bin/llama-server -m /home/lifetofree/models/gemma-4-12B-it-qat-UD-Q4_K_XL.gguf -ngl 99 -t 12 -c 262144 --cache-type-k q8_0 --cache-type-v q8_0 -fa on --split-mode none --port 8080 --host 0.0.0.0 --slot-save-path /tmp/llama-slots --jinja
+Restart=on-failure
+RestartSec=10
+Nice=5
+
+[Install]
+WantedBy=default.target

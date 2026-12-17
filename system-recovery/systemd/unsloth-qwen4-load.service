@@ -1,0 +1,11 @@
+[Unit]
+Description=Load Qwen4-35B into Unsloth Studio after boot (oneshot)
+After=unsloth-studio.service
+Wants=unsloth-studio.service
+
+[Service]
+Type=oneshot
+ExecStart=/home/lifetofree/.hermes/scripts/unsloth-qwen4-load.sh
+
+[Install]
+WantedBy=default.target

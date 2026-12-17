@@ -1,0 +1,12 @@
+[Unit]
+Description=vision-proxy (file:// image inliner + auth injector → Unsloth Studio 8081)
+After=unsloth-studio.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /home/lifetofree/.hermes/scripts/vision_proxy.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
