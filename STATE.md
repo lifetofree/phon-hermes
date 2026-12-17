@@ -513,3 +513,29 @@
 - แก้ 2 ไฟล์ (commit watchdog-inbox): AW-BRIEF เพิ่มหัว "Image Brief บังคับ" (identity block ตายตัวนำหน้า ห้ามตัดแว่น-หมวก) · IG-BRIEF เสริม "identity นำหน้าแม้ brief บรรยาย duck อื่น"
 - ใบสั่ง regen: tasks/image/20261216-cnt-google-favorites.md (identity + โทน muted เดิม ทับไฟล์ 5 ไฟล์) — รอ IG หยิบรอบ content-image ถัดไป
 - ปิดตอนเช้า: กัน VLM ขยะด้วย HF_HUB_OFFLINE=1 ใน compose (IG เคยพยายามโหลด Qwen2.5-VL-3B เอง — ฆ่า+ลบ 1.2GB แล้ว) · quota-watch cron eaf4dca698bb (08:10 รายวัน)
+
+## อัปเดต OpenBot 0.90.0 → 0.91.1 (17 ธ.ค. 15:44 ไทย)
+- backup: ~/backups/openbot-db-pre-0.91.1-20261217-1544.db (640MB) + /data/openbot.db.backup-pre-0.91.1 · rollback = sed compose กลับ 0.90.0
+- verify: appVersion 0.91.1 running ✓ · agents 13 · workflows 6 · providers kilo+local-unsloth(8082 proxy) ✓ · AW/QC = local-unsloth ✓ · HF_HUB_OFFLINE=1 ✓
+- error ใน log = benign: skill-sync ENOENT agent legacy (1bb0e83e/f84ca0d2 big-pickle) + codex/claude not downloaded (ไม่ใช้)
+- ฟีเจอร์ 0.91 ที่ช่วยเรา: webhook routine รับ non-signature (แก้ปัญหา webhook 400) · backup model ขยับอัตโนมัติ · concurrent workflow runs + queue + Runs drawer · automatic retries (channel settings — ต้องเปิดเอง) · usage ring ต่อ provider · schedule page โชว์ next runs (0.91.1) · OR Fast/Ultrafast DeepSeek
+- ค้าง: พรเปิด Automatic retries ใน UI (channel settings) · ทดสอบ webhook ใหม่ต้องมี URL จริงจาก พร (port ใน container เป็น dynamic — จุด probe เดิมไม่ใช่ container นี้)
+- repo ย้าย openbot-hub — compose เรา (nightly-labs) ยังได้ update ต่อ ไม่รีบย้าย
+- system-recovery/ ลง git แล้ว: systemd units + compose + scripts + README restore guide (push GitHub ✓)
+- session-rotator: cron edd32cea9061 (watch */10) + 060d8f6ea583 (daily 03:00) — ทดสอบผ่าน: archive IG 115 · Critic 166 · AW 155 · QC 52 ไฟล์ → /data/archive/sessions/ · session active truncate 0 byte ✓
+- QC-BRIEF.md สร้างใหม่ (QC ไม่เคยมี brief เอง) + hygiene box ลง AW/IG BRIEF + AGENT-CREATION-CHECKLIST.md (7 ข้อ) — push ✓
+
+## ลบสถานะตายใน Content Drafts (17 ธ.ค.)
+- Status options 13 → 10: ลบ 🟦 รอส่ง Benz DNA / Research / Phon picked (ไม่มีแถวใช้, ไม่อยู่ lifecycle)
+- เหลือ: 9 lifecycle (✍️🔍🧬🔧🏁🟧📥🟦✅) + drop
+- วัดการใช้จริง ณ วันนั้น: ✅ Published 196 · 📥 4 · 🏁 2 · ไม่มีสถานะ 1 (รวม 203 หน้า) — สถานะชั่วคราว (🔍🧬🔧🟧) นับ 0 เพราะ transient ไม่มีแถวค้าง — ห้ามลบ
+
+## WEBHOOK ผ่าน! (17 ธ.ค. ค่ำ) — ปิดตำนาน 400 ที่ค้างตั้งแต่ 0.87
+- พรสร้าง webhook trigger ใหม่บน content-draft (ลบตัวเก่า 1234d51b ที่ legacy ตาย)
+- URL: https://signal.openbot.run/v1/webhooks/f627d42a... (ผ่าน cloud relay — เข้าถึงได้จากทุกที่ ไม่ต้อง Funnel)
+- ทดสอบ 4 กรณี: bare=401 ปฏิเสธ ✓ · URL-with-secret=200 ✓ · Bearer(token ตัวยาวจาก URL path ไม่ใช่ whsec_)=200 ✓ · dedup eventId ไม่ยิงซ้ำ ✓
+- **หลักฐาน: run 073673ea (content-draft) running โดย webhook trigger** — สายท่อ webhook→workflow ทำงานจริง
+- ผลลัพธ์: **Hermes สั่ง OpenBot รัน workflow ผ่าน webhook ได้** — ไม่ต้อง CEO dispatch ไม่ต้อง ceodisp01
+- ceodisp01 = ปล่อย paused ต่อ (webhook แทนที่มัน) · secret อยู่ในแชต (พรวางเอง) + ใช้ได้จาก ~/.hermes/scripts ตอนต้องยิง
+- Bearer ที่ถูก = token ตัวยาวใน URL path (ไม่ใช่ whsec_ signing secret)
+- (เครดิตหายเรื่อง: พรให้ช่างก่อน — ยังไม่ได้ไล่, ตัวอ่านรูป download ใช้ HF ฟรี ไม่น่าจะเกี่ยวเครดิต OpenBot)

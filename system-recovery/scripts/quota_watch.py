@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # quota-watch v2: สรุปการใช้ quota 24 ชม. (กระชับ ≤ 12 บรรทัด) — no_agent cron
 # หมายเหตุ: input ของ pi harness = สะสม session ต่อ record จึงใช้ "output" เป็นตัววัดโควตาหลัก
-import subprocess, json, datetime
+import subprocess, json, datetime, os, re, urllib.request
 
 def q(sql):
     r = subprocess.run(["docker","exec","openbot-real-openbot-1","python3","-c",sql],
@@ -50,6 +50,22 @@ if ki[0]: lines.append(f"✅ Kilo: {ki[0]} calls · out {fmt(ki[2])}")
 if rows:
     top = max(rows, key=lambda r: r[1])
     lines.append(f"🔎 call ใหญ่สุดวันนี้: {top[3]} · in {fmt(top[1])}")
+# balances (OpenRouter — API สาธารณะที่มี key; Kilo/OpenBot credits ไม่มี API สาธารณะ ดูใน UI)
+try:
+    m = re.search(r'OPENROUTER_API_KEY\s*=\s*["\']?(sk-or-[^\s"\']+)', open(os.path.expanduser("~/.hermes/.env"), encoding="utf-8", errors="ignore").read())
+    if m:
+        req = urllib.request.Request("https://openrouter.ai/api/v1/credits", headers={"Authorization": "Bearer " + m.group(1)})
+        d = json.loads(urllib.request.urlopen(req, timeout=20).read()).get("data", {})
+        bal = round(d.get("total_credits", 0) - d.get("total_usage", 0), 2)
+        ok = "✅" if bal >= 5 else "⚠️"
+        lines.append(f"{ok} แต้ม: OpenRouter เหลือ ${bal} (Kilo/OpenBot credits ดูใน UI)")
+        if bal < 5:
+            alerts.append(f"OpenRouter เหลือ ${bal} — เติมเงิน")
+    else:
+        lines.append("ℹ️ balances: ไม่เจอ OPENROUTER_API_KEY ใน env")
+except Exception as e:
+    lines.append(f"ℹ️ balances: fetch fail ({str(e)[:40]})")
+
 if alerts:
     lines.insert(1, "🚨 " + " · ".join(alerts))
 print("\n".join(lines))
