@@ -546,3 +546,7 @@
 - ยืนยันจาก webhook test: ยิงผ่าน cloud relay → trigger workflow ใน server เราได้ (server ต่อออกเอง)
 - CarPlay (iOS 26.4): third-party AI เข้า CarPlay ได้แต่ ไม่มี wake word + ต้องเปิดแอปเองก่อน แล้วคุย voice ต่อได้ · OpenBot iOS app ยังไม่ยืนยันรองรับ — เช็คไอคอนบนจอ CarPlay วันที่ออกบ้าน
 - แก้ไขคำทักกลางคืน: ใช้ "ราตรีสวัสดิ์" (ไม่ใช่ ราตรีสบาย)
+
+### Watch list (รอโอกาส)
+- tela (sfumato-ai) — C++ engine gen video/audio (MiniMax-H3) + แก้รูป Ideogram 4.6 (multi-ref+snapback ตรงงานเป็ดแก๊ป) — beta, รอ v1.0 → ทดลอง ComfyUI nodes บน GPU1 · weights 50GB · BUSL ฟรี · ตัดคลิปไม่ได้ (ffmpeg ตามเดิม)
+- centillex/Qwen4-35B-A3B-TH-GGUF — แก้จีนหลุด+ภาษีไทย แต่ quant Q4_K_M แพ้ UD + ไม่มี benchmark general — จับตาเมื่อออก UD quant
