@@ -539,3 +539,10 @@
 - ceodisp01 = ปล่อย paused ต่อ (webhook แทนที่มัน) · secret อยู่ในแชต (พรวางเอง) + ใช้ได้จาก ~/.hermes/scripts ตอนต้องยิง
 - Bearer ที่ถูก = token ตัวยาวใน URL path (ไม่ใช่ whsec_ signing secret)
 - (เครดิตหายเรื่อง: พรให้ช่างก่อน — ยังไม่ได้ไล่, ตัวอ่านรูป download ใช้ HF ฟรี ไม่น่าจะเกี่ยวเครดิต OpenBot)
+
+## สถาปัตยกรรม notification มือถือ (อธิบายพร 17 ธ.ค. — เข้าใจแล้ว)
+- Push notification/แจ้งเตือน = ผ่าน OpenBot cloud relay (signal.openbot.run) + Apple Push — **ไม่ผ่าน Tailscale** → มือถือไม่ต่อ TS ก็ได้แจ้งเตือน
+- Tailscale จำเป็นเฉพาะ: เปิด UI เต็ม/แดชบอร์ด/ไฟล์/จัดการ server โดยตรง (ต่อตรง local server)
+- ยืนยันจาก webhook test: ยิงผ่าน cloud relay → trigger workflow ใน server เราได้ (server ต่อออกเอง)
+- CarPlay (iOS 26.4): third-party AI เข้า CarPlay ได้แต่ ไม่มี wake word + ต้องเปิดแอปเองก่อน แล้วคุย voice ต่อได้ · OpenBot iOS app ยังไม่ยืนยันรองรับ — เช็คไอคอนบนจอ CarPlay วันที่ออกบ้าน
+- แก้ไขคำทักกลางคืน: ใช้ "ราตรีสวัสดิ์" (ไม่ใช่ ราตรีสบาย)
