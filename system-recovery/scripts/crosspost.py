@@ -221,8 +221,10 @@ def run_crosspost(page_id, name, st, log, sys_token, nt_token, edited=None):
                     log(f"CP {name[:30]}: WP featured ERR {str(e)[:60]}")
             patch = {"Site URL": {"url": wl}}
             # แก้ publish date = วันที่ยิงจริง (ครั้งเดียวต่อแถว — กันวันเด้งทุกรอบ)
+            # ⚠️ WP_DATE_ENABLED=False ชั่วคราว (18 ธ.ค.): flag ไม่ persist แน่ ๆ ทำวันที่บทเก่าโดนดัน — ปิดจนกว่าจะทดสอบจริงจัง
+            WP_DATE_ENABLED = False
             date_str = None
-            if not cp.get("wp_date_patched"):
+            if WP_DATE_ENABLED and not cp.get("wp_date_patched"):
                 from datetime import datetime as _dt
                 date_str = _dt.now().strftime("%Y-%m-%dT%H:%M:%S")
                 cp["wp_date_patched"] = True

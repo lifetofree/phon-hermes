@@ -259,6 +259,8 @@ def _main_body():
         if not (need_fb or need_ig):
             continue
         fires += 1
+        # seed record ที่ persist ไว้เข้า st (ไม่งั้น run_crosspost เห็น record เปล่า → flag หาย → วันที่โดนดันซ้ำ)
+        st.setdefault("crosspost", {}).setdefault(gpid, rec)
         res = cpmod.run_crosspost(gpid, gname, st, log, posting_token, notion_token(), edited=gedit)
         log(f"GP crosspost {gname[:30]}: {res}"); did.append(gname[:30])
         cps = load_cp()
