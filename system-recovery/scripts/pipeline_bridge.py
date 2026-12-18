@@ -249,12 +249,11 @@ def _main_body():
             continue
         fb_on = getattr(cpmod, "FB_ENABLED", False)
         ig_on = getattr(cpmod, "IG_ENABLED", False)
-        # แถวถูกแก้/flip ใหม่ (edited เปลี่ยน) = เริ่มวงจรสด — ล้าง flag one-time ให้ขา WP รี-รัน (สร้างโพสต์ใหม่ถ้าโพสต์โดนลบ)
-        if rec and gedit and rec.get("edited") != gedit:
-            for k in ("site_url_seen", "attempted", "fb", "fb_post_id", "ig", "ig_attempts", "wp_date_patched"):
-                rec.pop(k, None)
-        # need_wp = ขา WP (สร้างโพสต์/featured/SiteURL) — เฉพาะแถวใหม่ ≤7 วันเท่านั้น (บทเก่าห้ามแตะ!)
-        need_wp = ((not rec.get("site_url_seen")) or (rec.get("edited") != gedit)) and gedit >= seven_days
+        # ⚠️ ไม่มี clearing ตาม last_edited อีกแล้ว (SiteURL write-back เองก็แก้ edited → วนลูปไม่จบ!)
+        # site_url_seen = ถาวรต่อแถว: flip ครั้งเดียว = จบ WP leg ตลอดชีพ
+        # ถ้าต้องการ re-run แถวไหน (โพสต์โดนลบ/แก้ครั้งใหญ่) = รีเซ็ต record เฉพาะแถวด้วยมือ (ปลอดภัยตาม brand-safety)
+        # need_wp = ขา WP (สร้างโพสต์/featured/SiteURL) — เฉพาะแถวใหม่ ≤7 วัน + ยังไม่เคยผูก (ผูกแล้ว = จบตลอดชีพ)
+        need_wp = (not rec.get("site_url_seen")) and gedit >= seven_days
         need_fb = getattr(cpmod, "FB_ENABLED", False) and rec.get("fb") != "ok"
         need_ig = getattr(cpmod, "IG_ENABLED", False) and (rec.get("fb") == "ok") and rec.get("ig") != "ok" and (rec.get("ig_attempts") or 0) < 12
         if rec.get("attempted") and rec.get("edited") == gedit and not (need_fb or need_ig or need_wp):
