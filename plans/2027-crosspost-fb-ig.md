@@ -13,19 +13,22 @@ CD ✅ (WP ลงแล้วโดย copy flow)
        → เขียนลิงก์โพสต์กลับ GP (ช่อง Facebook URL / Note)
 ```
 
-## Template Facebook (spec สุดท้าย — พรยืนยัน 18 ธ.ค.)
+## Template Facebook (spec สุดท้าย — อัปเดต 18 ธ.ค. v2: ที่มา = GP row เท่านั้น)
 ```
-{Title จาก WordPress}
+{Headline จาก GP}
 .
-{เนื้อหาจาก WordPress — hashtag มาในเนื้อหาอยู่แล้ว ห้ามเติมซ้ำ}
+{GP body blocks ก่อน divider =11 — hook/เนื้อหา/จุดคั่น/heading/hashtag ตามที่พรเรียบเรียง ไม่แตะง้องับ}
 ```
 - ❌ ห้ามใส่ลิงก์ WP ในโพสต์ FB — FB จำกัดจำนวนลิงก์ต่อเดือน (โดนลิมิตอยู่แล้ว)
+- ❌ **ห้ามดึงจาก Content Drafts** — ที่มา = GP row เท่านั้น (Headline + body + รูป)
+- GP body มีโครงสร้างของพรอยู่แล้ว (hook → เนื้อหา → `.` คั่น → heading → hashtag ท้าย) — ยึดตามนั้นหมด
 - จุดลอย = แยกบรรทัดตาม spec นี้ (surface FB ไม่ผูกกฎ Benz DNA จุดลอยของบท)
-- รูป = ไฟล์ใต้เส้น ============ ในแถว GP — **พรใส่เป็น png (master)** แล้วแต่ละช่องรับตามที่ตัวเองชอบ:
-  - Facebook = **png ส่งตรง ไม่แปลง** (คมสุด ไม่ผ่าน re-encode)
-  - Instagram = **แปลง png→JPEG** อัตโนมัติ (IG API รับ JPEG เท่านั้น — เหมือนที่ JetPack ทำให้เอง)
-  - WordPress = แปลง png→webp ตอนอัปบท (มาตรฐานเว็บ — copy flow จัดการ)
-- alt text = ยิงช่อง alt_text ของ FB API ตรง
+- รูป = **ไฟล์ใต้ divider ============ ใน GP body — พรใส่เป็น png (master)**:
+  - Facebook = **png ส่งตรง ไม่แปลง**
+  - Instagram = **แปลง png→JPEG** อัตโนมัติ (IG API รับ JPEG เท่านั้น)
+  - WordPress = แปลง png→webp ตอนอัปบท (copy flow จัดการ)
+- **Gate: ถ้าไม่มี divider =11 / ไม่มีรูป = flow รอ (ไม่โพสต์)**
+- alt text = ยิงช่อง AltText ของ GP ตรง
 
 ## Template Instagram (default — พรยังไม่แก้)
 - caption = รูปแบบเดียวกับ FB (title + จุดลอย + เนื้อหา) — ลิงก์ไม่ใส่อยู่แล้ว (IG กดลิงก์ไม่ได้)
