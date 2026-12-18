@@ -144,9 +144,13 @@ def _wp_create_post(headline, body_text, slug, category, excerpt):
 
 
 def _wp_link_by_slug(slug):
+    """ค้นหาโพสต์ด้วย slug — ต้อง auth + cache-buster เสมอ (public query โดน cache คืนของเก่า = สร้างซ้ำทั้งคืน!)"""
     try:
-        u = f"https://gap-programmer.com/wp-json/wp/v2/posts?slug={urllib.parse.quote(slug)}&_fields=id,link"
-        req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0) Chrome/126"})
+        import time as _t
+        auth, UA = _wp_state_auth()
+        u = (f"https://gap-programmer.com/wp-json/wp/v2/posts?slug={urllib.parse.quote(slug)}"
+             f"&_fields=id,link&_t={int(_t.time() * 1000)}")
+        req = urllib.request.Request(u, headers={"Authorization": auth, "User-Agent": UA})
         d = json.loads(urllib.request.urlopen(req, timeout=30).read())
         if d:
             return d[0].get("link")
@@ -241,9 +245,9 @@ def run_crosspost(page_id, name, st, log, sys_token, nt_token, edited=None):
     except Exception as e:
         log(f"CP {name[:30]}: fetch ERR {str(e)[:80]}")
         return "fetch-err"
-    # --- WordPress leg (ทำก่อน gate — ไม่ผูกกับ divider/รูป) ---
+    # --- WordPress leg (ทำก่อน gate — ไม่ผูกกับ divider/รูป) — ทำครั้งเดียวต่อแถว (site_url_seen) ---
     wp_status = ""
-    if slug:
+    if slug and not cp.get("site_url_seen"):
         wl = _wp_link_by_slug(slug)
         if not wl:
             # ยังไม่มีโพสต์ → สร้างจากของใน GP โดยตรง (flip ✅ = พร้อมเผยแพร่แล้ว)
@@ -280,6 +284,7 @@ def run_crosspost(page_id, name, st, log, sys_token, nt_token, edited=None):
                 urllib.request.urlopen(urllib.request.Request(
                     f"https://api.notion.com/v1/pages/{page_id}",
                     data=json.dumps({"properties": patch}).encode(), headers=H, method="PATCH"), timeout=30)
+                cp["site_url_seen"] = True  # ผูกสำเร็จ = จบ WP leg ของแถวนี้ตลอด (กัน cache-lookup พลาดสร้างซ้ำ)
                 wp_status = f"SiteURL ✓ {wl[:60]}" + (" +date" if date_str else "")
                 log(f"CP {name[:30]}: WP {wp_status}")
                 # แก้วันที่ฝั่ง WP ด้วย (โพสต์ที่ draft ค้างไว้นานจะได้วัน = วันยิงจริง)
