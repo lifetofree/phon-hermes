@@ -574,3 +574,8 @@
 - archive กองเก่า (ก.ย. 17-24) = ยังนอนถัง Notion (restore ทีหลังเมื่อจะ rerun — API มองไม่เห็น ต้อง UI หรือรู้ id)
 - โพสต์ WP ซ้ำ 10 ตัว = นอนถัง (คืน 1826 เมื่อไหร่ก็ได้ด้วยมือ)
 - พรุ่งนี้: FB token (dialog gap-poster) → app Live → IG propagate → ขยาย webhook ครบสาย
+
+## 18 ธ.ค. คืนประวัติศาสตร์ — Pipeline เต็มระบบ (commits ถึง cb6f3e8)
+- flip→webhook→WP(เนื้อหา+ปก+วันที่)→FB สาธารณะ→เขียนกลับ GP (Site URL+Publish Date+Facebook URL) — พิสูจน์จริงบท Tailscale (โพสต์ WP + FB 122149933605106626)
+- FB: dev mode โพสต์สาธารณะ (incognito+ป้าย🌐) — ไม่ต้อง verification/Live; Page token ไม่มีวันหมดอายุ (แลกจาก LLT 60 วันของพร) — bridge อ่านจาก AUTH_STATE เสมอ
+- Business verification ตีกลับ = ไม่ต้องสน (ไม่จำเป็นแล้ว); IG = ถอด JetPack → Meta API รอ propagate; แก้บั๊กคืนนี้: token file ผิด / skip 2 ชั้นตีกัน / Publish Date dict ตาย
