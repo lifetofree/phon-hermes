@@ -290,6 +290,7 @@ def run_crosspost(page_id, name, st, log, sys_token, nt_token, edited=None, allo
                 from datetime import datetime as _dt
                 date_str = _dt.now().strftime("%Y-%m-%dT%H:%M:%S")
                 cp["wp_date_patched"] = True
+            patch = {"Site URL": {"url": wl}}  # ขา WP เขียนเอง (site_url_seen กันสร้างซ้ำ) — Publish Date เขียนที่ write-back ท้ายฟังก์ชัน
             H = _notion_headers(nt_token)
             try:
                 urllib.request.urlopen(urllib.request.Request(
