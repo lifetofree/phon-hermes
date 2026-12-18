@@ -29,6 +29,7 @@ CD ✅ (WP ลงแล้วโดย copy flow)
   - WordPress = แปลง png→webp ตอนอัปบท (copy flow จัดการ)
 - **Gate: ถ้าไม่มี divider =11 / ไม่มีรูป = flow รอ (ไม่โพสต์)**
 - alt text = ยิงช่อง AltText ของ GP ตรง
+- **Metadata รูปบน WP มาจาก GP ทุกช่อง:** alt=AltText · caption=Image Caption · description=Image Description · **title=Image Title (ห้ามใช้ Headline)**
 
 ## Template Instagram (default — พรยังไม่แก้)
 - caption = รูปแบบเดียวกับ FB (title + จุดลอย + เนื้อหา) — ลิงก์ไม่ใส่อยู่แล้ว (IG กดลิงก์ไม่ได้)
