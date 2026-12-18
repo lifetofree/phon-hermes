@@ -566,3 +566,11 @@
 
 ## งานไม่รีบ-ห้ามลืม (18 ธ.ค.): ย้าย domain gap-programmer.com เข้า Cloudflare หลัง 5 ก.พ. 2027
 - เมื่อย้ายแล้วอย่าลืม: (1) **whitelist Facebook crawler** (facebookexternalhit/Facebot) เพื่อแก้ปัญหา og:image/og:title เก่าที่ FB scrape ไม่ได้ (2) og:image ต้องเป็น jpg/png ไม่ใช่ webp (3) ตั้ง cache rule ให้ wp-json กับ og meta ไม่โดน cache คางหมู (4) SSL mode Full (strict)
+
+## 🏆 18 ธ.ค. (ค่อย): flip → WordPress สำเร็จเต็มวงจรครั้งแรก!
+- ทดสอบจริง: flip ✅ (คลิปปิดเสียง) → webhook รับใน 5 วิ (sig ตรงหลังแก้ sha256= prefix) → bridge สร้างโพสต์ WP 3371 (38 บล็อก+category+excerpt) → ปกพร (webp 3372) → วันที่=วันยิง → SiteURL กลับ ✓ ครบทุกขั้น
+- บั๊กรากที่ปิดตายหมด: (1) state REPLACE→merge (2) list(dict).items() crash (3) lookup ต้อง auth+cache-buster (4) clearing ตาม edited = วนลูป เอาออก — flag ถาวรต่อแถว, re-run = รีเซ็ต record ด้วยมือ (5) bulk-seed 314 แถว + flip จริง = edited หลัง seed_at
+- scope วันนี้: WP เท่านั้น — FB/IG ปิดในโค้ด (FB_ENABLED/IG_ENABLED=False) — JetPack IG disconnect แล้ว (IG = สาย Meta API หลัง Live)
+- archive กองเก่า (ก.ย. 17-24) = ยังนอนถัง Notion (restore ทีหลังเมื่อจะ rerun — API มองไม่เห็น ต้อง UI หรือรู้ id)
+- โพสต์ WP ซ้ำ 10 ตัว = นอนถัง (คืน 1826 เมื่อไหร่ก็ได้ด้วยมือ)
+- พรุ่งนี้: FB token (dialog gap-poster) → app Live → IG propagate → ขยาย webhook ครบสาย
