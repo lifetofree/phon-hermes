@@ -23,6 +23,7 @@
 | **GLM (zai)** | ผม + พร เท่านั้น | กติกาเดิม (ห้ามแจกทีม OpenBot) |
 | **OpenRouter** | สำรองผม (เติมเงินเมื่อจำเป็น) + fallback จุดวิกฤตของ OpenBot | จ่ายต่อการใช้ ไม่มี subscription ตายตัว |
 | **OpenBot = local Qwen4 เป็นแกน** | AW/QC/Fact-pack/Distiller + ขยายได้อีก | ฟรี 100% · พิสูจน์แล้ว 3 ตำแหน่ง |
+| **Gemini ×2 accounts** | **เขียนโค้ดเมื่อจำเป็น (สลับเข้า)** + QC fallback ได้หาก quota เหลือ | free quota ต่อ account — ใช้เฉียบ ไม่ผูกตำแหน่งงานหลัก |
 
 ## 4. ตัวเลือกของ OpenBot (รอพรตัดสิน)
 
@@ -50,6 +51,8 @@
 | local ล่ม (GPU/รีบูต/โมดูลหาย) | provider OpenRouter ตั้งไว้ล่วงหน้า — สลับ 1 คลิกใน UI (ต้องวาง key ผ่าน UI เท่านั้น) |
 | คุณภาพ Critic ตกหลังย้าย | เกณฑ์ Benz DNA ล็อกใน template + ผมสุ่ม audit + ย้อนกลับ 1 คลิก |
 | โมเดลใหม่แรงกว่า (Qwen รุ่นถัดไป) | ทบทวน quarterly — upgrade local ฟรีเสมอ (ห้ามให้ runtime จัดหาเอง — HF_HUB_OFFLINE) |
+| งานเขียนโค้ดต้องใช้สมองแรงเกิน local | สลับ Gemini ×2 account เข้างานโค้ด (quota ต่อ account — ใช้หมดสลับอีกบัญชี) |
+| Gemini quota หมดระหว่างใช้ | สลับ account / งานโค้ดหนักจริง ๆ → OpenRouter |
 
 ## 8. หมายเหตุ
 - ตำแหน่งที่ local ยังไม่เคยพิสูจน์: **Critic** (ด่านคุณภาพสำคัญสุด — เพราะนั่นคือสายตาคนนอก) · **Scout** · **Copy** · **Distiller**
