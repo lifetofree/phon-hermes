@@ -31,6 +31,16 @@ def _fb_upload(pid, token, img_bytes, filename, caption=None, alt=None, publishe
         return {"_err": e.code, "_b": e.read().decode()[:200]}
 
 
+def _adump(path, obj):
+    """เขียนไฟล์ state แบบ atomic — กัน reader คนอื่นเห็นไฟล์ครึ่ง ๆ (อาการ 'list' object ใน load_cp)"""
+    tmp = path + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(obj, f)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(tmp, path)
+
+
 def _to_jpeg(raw):
     im = Image.open(io.BytesIO(raw)).convert("RGB")
     out = io.BytesIO()
@@ -211,21 +221,22 @@ def run_crosspost(page_id, name, st, log, sys_token, nt_token, edited=None):
                     log(f"CP {name[:30]}: WP featured ERR {str(e)[:60]}")
             patch = {"Site URL": {"url": wl}}
             # แก้ publish date = วันที่ยิงจริง (ครั้งเดียวต่อแถว — กันวันเด้งทุกรอบ)
+            date_str = None
             if not cp.get("wp_date_patched"):
                 from datetime import datetime as _dt
-                patch["date"] = _dt.now().strftime("%Y-%m-%dT%H:%M:%S")
+                date_str = _dt.now().strftime("%Y-%m-%dT%H:%M:%S")
                 cp["wp_date_patched"] = True
             H = _notion_headers(nt_token)
             try:
                 urllib.request.urlopen(urllib.request.Request(
                     f"https://api.notion.com/v1/pages/{page_id}",
                     data=json.dumps({"properties": patch}).encode(), headers=H, method="PATCH"), timeout=30)
-                wp_status = f"SiteURL ✓ {wl[:60]}" + (" +date" if "date" in patch else "")
+                wp_status = f"SiteURL ✓ {wl[:60]}" + (" +date" if date_str else "")
                 log(f"CP {name[:30]}: WP {wp_status}")
                 # แก้วันที่ฝั่ง WP ด้วย (โพสต์ที่ draft ค้างไว้นานจะได้วัน = วันยิงจริง)
-                if "date" in patch:
+                if date_str:
                     try:
-                        _wp_set_date(wl, patch["date"], nt_token)
+                        _wp_set_date(wl, date_str)
                     except Exception as e:
                         log(f"CP {name[:30]}: WP date ERR {str(e)[:60]}")
             except Exception as e:

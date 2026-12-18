@@ -158,7 +158,8 @@ BRIDGE_LOCK = "/home/lifetofree/.hermes/cache/pipeline-bridge.lock"
 
 def load_cp():
     try:
-        return json.load(open(cpmod.CROSSPOST_STATE))
+        d = json.load(open(cpmod.CROSSPOST_STATE))
+        return d
     except Exception:
         try:
             obj, _ = json.JSONDecoder().raw_decode(open(cpmod.CROSSPOST_STATE).read().strip())
@@ -267,7 +268,8 @@ def _main_body():
     if not os.path.exists(cpmod.CROSSPOST_STATE):
         json.dump({"gp_status": {k: v[0] for k, v in gcur.items()}, "crosspost": st.get("crosspost", {})}, open(cpmod.CROSSPOST_STATE, "w")); os.chmod(cpmod.CROSSPOST_STATE, 0o600)
     # IG retry ค้าง (fb ok + ig fail <12 — รอ propagate โดยไม่ต้องมีใครแก้แถว)
-    for gpid, cpd in list(load_cp().get("crosspost") or {}).items():
+    _cp_now = load_cp().get("crosspost")
+    for gpid, cpd in (_cp_now or {}).items():
         if cpd.get("status") == "done" and cpd.get("fb") == "ok" and cpd.get("ig") != "ok" and (cpd.get("ig_attempts") or 0) < 12:
             nm, ged = (gcur.get(gpid) or ("?", "?", ""))[1], (gcur.get(gpid) or ("?", "?", ""))[2]
             res = cpmod.run_crosspost(gpid, nm, st, log, posting_token, notion_token(), edited=ged)
