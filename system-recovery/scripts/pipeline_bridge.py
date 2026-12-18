@@ -111,7 +111,7 @@ def fire(url, content_id, status):
         return f"ERR {str(e)[:60]}"
 
 def rt_statuses():
-    """{page_id: 'name|status'} ของ Research Topics"""
+    """{page_id: 'name|status|edited'} ของ Research Topics (edited = last_edited_time ไว้จับเลือกซ้ำ)"""
     H = {"Authorization": f"Bearer {notion_token()}", "Notion-Version": "2022-06-28", "Content-Type": "application/json"}
     out, cursor = {}, None
     while True:
@@ -124,7 +124,7 @@ def rt_statuses():
         for p in d.get("results", []):
             stx = p["properties"].get("Status", {}).get("select")
             nm = "".join(x.get("plain_text", "") for x in p["properties"].get("Name", {}).get("title", []))
-            out[p["id"]] = f"{nm[:60]}|{stx['name'] if stx else '?'}"
+            out[p["id"]] = f"{nm[:60]}|{stx['name'] if stx else '?'}|{p.get('last_edited_time', '')}"
         if not d.get("has_more"):
             break
         cursor = d.get("next_cursor")
@@ -217,13 +217,21 @@ def _main_body():
     rt_cur = rt_statuses()
     rt_first = not rst
     for tid, val in rt_cur.items():
-        curst = val.split("|")[-1]
-        prevst = (rst.get(tid) or "").split("|")[-1] if rst.get(tid) else None
-        if rt_first or curst == prevst:
+        parts = val.split("|")
+        nm, curst, edited = parts[0], parts[-2], parts[-1]
+        prev = rst.get(tid) or ""
+        if rt_first:
+            rst[tid] = val  # รอบแรก = seed อย่างเดียว ไม่ยิง
             continue
-        if curst == "เลือกแล้ว":
+        if prev and len(prev.split("|")) < 3:
+            rst[tid] = val  # ย้าย format เก่า (name|status) → ใหม่ โดยไม่ยิงซ้ำ (ของเดิมยิงไปแล้ว)
+            continue
+        prevst = prev.split("|")[-2]
+        prev_ed = prev.split("|")[-1]
+        # ยิงเมื่อ: เลือกแล้ว และ (เพิ่งเปลี่ยนเป็นเลือกแล้ว หรือ แก้แถวใหม่ = เลือกซ้ำ topic เดิม)
+        if curst == "เลือกแล้ว" and (prevst != "เลือกแล้ว" or edited != prev_ed):
             res = fire(RT_WEBHOOK["url"], tid, curst)
-            msg = f"RT {val.split('|')[0][:40]} → {RT_WEBHOOK['flow']}: {res}"
+            msg = f"RT {nm[:40]} → {RT_WEBHOOK['flow']}: {res}"
             log(msg); fired.append(msg)
     json.dump(rt_cur, open(RT_STATE, "w"))
     # --- GP sweep: ✅ + divider+รูป (จับตาม edited) → cross-post FB + IG ---
