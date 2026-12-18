@@ -233,8 +233,8 @@ def _wp_set_date(wl, date_str):
         method="PATCH"), timeout=30)
 
 
-def run_crosspost(page_id, name, st, log, sys_token, nt_token, edited=None):
-    """ทำ cross-post 1 แถว; gate: divider+รูป; จำ edited เพื่อ re-check เมื่อพรแก้แถว"""
+def run_crosspost(page_id, name, st, log, sys_token, nt_token, edited=None, allow_create=False):
+    """ทำ cross-post 1 แถว; gate: divider+รูป; จำ edited เพื่อ re-check เมื่อพรแก้แถว; allow_create = gate 7 วันฝั่งสร้างโพสต์"""
     cp = st.setdefault("crosspost", {}).setdefault(page_id, {})
     if edited and cp.get("edited") == edited and cp.get("attempted"):
         return "skip(unchanged)"
@@ -255,6 +255,12 @@ def run_crosspost(page_id, name, st, log, sys_token, nt_token, edited=None):
         wl = _wp_link_by_slug(slug)
         if not wl:
             # ยังไม่มีโพสต์ → สร้างจากของใน GP โดยตรง (flip ✅ = พร้อมเผยแพร่แล้ว)
+            # allow_create = gate 7 วัน: บทเก่าไม่มีโพสต์ = ไม่สร้างย้อนหลัง (แค่ skip)
+            if not allow_create:
+                log(f"CP {name[:30]}: บทเก่า>7วัน ไม่มีโพสต์บน WP — ข้าม ไม่สร้างย้อนหลัง")
+                cp["attempted"] = True
+                cp["edited"] = edited or ""
+                return f"wp-skip(no-post, old)"
             try:
                 wl = _wp_create_post(headline, text, slug, category, excerpt)
                 log(f"CP {name[:30]}: WP สร้างโพสต์ใหม่ ✓ {wl[:60] if wl else 'ล้มเหลว'}")

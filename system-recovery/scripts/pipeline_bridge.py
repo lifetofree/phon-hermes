@@ -254,8 +254,9 @@ def _main_body():
         if seeded_at and gedit > seeded_at:
             for k in ("site_url_seen", "attempted", "fb", "fb_post_id", "ig", "ig_attempts", "wp_date_patched", "bulk_seeded_at"):
                 rec.pop(k, None)
-        # need_wp = ขา WP (สร้างโพสต์/featured/SiteURL) — เฉพาะแถวใหม่ ≤7 วัน + ยังไม่เคยผูก (ผูกแล้ว = จบตลอดชีพ)
-        need_wp = (not rec.get("site_url_seen")) and gedit >= seven_days
+        # need_wp = ขา WP: ผูก Site URL ได้ทุกแถวที่ยังไม่ผูก; การสร้างโพสต์ใหม่ = gate 7 วัน (ส่ง allow_create ให้ crosspost)
+        need_wp = not rec.get("site_url_seen")
+        allow_create = gedit >= seven_days
         need_fb = getattr(cpmod, "FB_ENABLED", False) and rec.get("fb") != "ok"
         need_ig = getattr(cpmod, "IG_ENABLED", False) and (rec.get("fb") == "ok") and rec.get("ig") != "ok" and (rec.get("ig_attempts") or 0) < 12
         if rec.get("attempted") and rec.get("edited") == gedit and not (need_fb or need_ig or need_wp):
@@ -270,7 +271,7 @@ def _main_body():
         fires += 1
         # seed record ที่ persist ไว้เข้า st (ไม่งั้น run_crosspost เห็น record เปล่า → flag หาย → วันที่โดนดันซ้ำ)
         st.setdefault("crosspost", {}).setdefault(gpid, rec)
-        res = cpmod.run_crosspost(gpid, gname, st, log, posting_token, notion_token(), edited=gedit)
+        res = cpmod.run_crosspost(gpid, gname, st, log, posting_token, notion_token(), edited=gedit, allow_create=allow_create)
         log(f"GP crosspost {gname[:30]}: {res}"); did.append(gname[:30])
         cps = load_cp()
         cps.setdefault("crosspost", {})[gpid] = st["crosspost"].get(gpid, {})
