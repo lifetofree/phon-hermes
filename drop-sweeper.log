@@ -21,3 +21,4 @@
 2026-12-16 18:00  publish-sync flip CD → ✅ Published: ใช้ OpenRouter เป็นตัวสำรองมา 2 สัปดาห์: ถูกจริง แต่มันตายตอนวิกฤต  (434df8d8-8d8c-81ef-a2a4-e556fb783302)
 2026-12-16 19:00  archived CD: Before/After อยู่ที่ 0.90x ในข้อมูล Postdom แต่ยังฟันธงไม่ได้  (438df8d8-8d8c-8172-a545-f1f338d441b6)
 2026-12-16 19:00  archived GP (cascade): Before/After อยู่ที่ 0.90x ในข้อมูล Postdom แต่ยังฟันธงไม่ได้  (438df8d8-8d8c-81f8-8cb1-f95fa11df489)
+2026-12-18 13:00  publish-sync flip CD → ✅ Published: NVIDIA Nemotron 3.5 Decision โมเดลตัดสินใจที่ไม่สร้างข้อความตอบ  (438df8d8-8d8c-81e4-83b8-dfbc9216002f)

@@ -550,3 +550,12 @@
 ### Watch list (รอโอกาส)
 - tela (sfumato-ai) — C++ engine gen video/audio (MiniMax-H3) + แก้รูป Ideogram 4.6 (multi-ref+snapback ตรงงานเป็ดแก๊ป) — beta, รอ v1.0 → ทดลอง ComfyUI nodes บน GPU1 · weights 50GB · BUSL ฟรี · ตัดคลิปไม่ได้ (ffmpeg ตามเดิม)
 - centillex/Qwen4-35B-A3B-TH-GGUF — แก้จีนหลุด+ภาษีไทย แต่ quant Q4_K_M แพ้ UD + ไม่มี benchmark general — จับตาเมื่อออก UD quant
+
+## ลำดับงาน cross-post (ล็ก 18 ธ.ค.): WP ✓ → FB token → Notion webhook chain → IG ปิดท้าย
+- WordPress leg ✓ ทดสอบผ่าน (post 3337 Nemotron + featured webp 3338 + metadata 4 ช่องจาก GP + system-core + Site URL)
+- WP creds: lifetofree + application password (ใน crosspost-state.json 600) · หมวด = GP Site Category → slug mapping (spec)
+- FB: system user token (gap-poster 122099736951587656) โพสต์ Page ✓ ทดสอบแล้ว (unpublished id 122149904241106626) · IG asset ยัง 400 รอ propagate
+- ตัว token ตาย: fb_page_token 301 ตัว + real_page_token 257 ตัว (whitespace + ถูก invalid หลัง regen) — ใช้ system_token เป็นหลัก
+- bridge: lock กันชน ✓ · cron */1 (เดิม */5) ✓ · IG_ENABLED=False รอ FB เสถียร
+- Notion webhook chain (รอ build): integration webhook (scope 3 DB: CD/RT/GP) + page.updated + signature verify + receiver ผ่าน tailscale funnel → filter → flow webhooks · ปิด cron เมื่อ chain ใช้ได้
+- QC อ้างอ่านรูปไม่ได้ = ปลอม (ทดสอบตรงท่อ: โมเดลอ่านรูป Nemotron ถูกต้อง) — re-run QC ด้วยคำสั่งห้ามอ้าง ยังไม่ได้ทำ

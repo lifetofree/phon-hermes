@@ -35,7 +35,7 @@ RT_STATE = "/home/lifetofree/.hermes/cache/pipeline-bridge-state-rt.json"
 
 def log(msg):
     with open(LOG, "a") as f:
-        f.write(f"[{datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] {msg}\n")
+        f.write(f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] {msg}\n")
 
 def notion_token():
     env = open(os.path.expanduser("~/.hermes/.env")).read()
@@ -144,13 +144,40 @@ def gp_all_statuses():
         for p in d.get("results", []):
             stx = p["properties"].get("Status", {}).get("select")
             nm = "".join(x.get("plain_text", "") for x in p["properties"].get("Headline", {}).get("title", []))
-            out[p["id"]] = (stx["name"] if stx else "?", nm[:60])
+            out[p["id"]] = (stx["name"] if stx else "?", nm[:60], p.get("last_edited_time", ""))
         if not d.get("has_more"):
             break
         cursor = d.get("next_cursor")
     return out
 
+import sys, time
+from datetime import datetime, timedelta, timezone
+import crosspost as cpmod
+
+BRIDGE_LOCK = "/home/lifetofree/.hermes/cache/pipeline-bridge.lock"
+
+def load_cp():
+    try:
+        return json.load(open(cpmod.CROSSPOST_STATE))
+    except Exception:
+        try:
+            obj, _ = json.JSONDecoder().raw_decode(open(cpmod.CROSSPOST_STATE).read().strip())
+            return obj if isinstance(obj, dict) else {}
+        except Exception:
+            return {}
+
 def main():
+    if os.path.exists(BRIDGE_LOCK) and time.time() - os.path.getmtime(BRIDGE_LOCK) < 600:
+        print("bridge: มี instance วิ่งอยู่ (<10 นาที) — ข้าม")
+        sys.exit(0)
+    open(BRIDGE_LOCK, "w").write(str(time.time()))
+    try:
+        _main_body()
+    finally:
+        try: os.remove(BRIDGE_LOCK)
+        except Exception: pass
+
+def _main_body():
     st = {}
     if os.path.exists(STATE):
         st = json.load(open(STATE))
@@ -195,31 +222,61 @@ def main():
             msg = f"RT {val.split('|')[0][:40]} → {RT_WEBHOOK['flow']}: {res}"
             log(msg); fired.append(msg)
     json.dump(rt_cur, open(RT_STATE, "w"))
-    # --- GP sweep: flip ✅ Published (มือพร) → cross-post FB + IG ---
-    import crosspost as cpmod
-    cp_state = {}
-    if os.path.exists(cpmod.CROSSPOST_STATE):
-        cp_state = json.load(open(cpmod.CROSSPOST_STATE))
+    # --- GP sweep: ✅ + divider+รูป (จับตาม edited) → cross-post FB + IG ---
+    cp_state = load_cp()
     gst = cp_state.get("gp_status", {})
-    posting_token = st.get("real_page_token") or st.get("fb_page_token")
+    if not os.path.exists(cpmod.CROSSPOST_STATE):
+        json.dump({"gp_status": gst, "crosspost": st.get("crosspost", {})}, open(cpmod.CROSSPOST_STATE, "w")); os.chmod(cpmod.CROSSPOST_STATE, 0o600)
+    posting_token = st.get("system_token") or st.get("fb_page_token") or st.get("real_page_token")
+    st.setdefault("ig_id", "17841477740586397")
     gcur = gp_all_statuses()
     gfirst = not gst
-    for gpid, (gstx, gname) in gcur.items():
-        prev = gst.get(gpid)
-        if gfirst or prev == gstx:
+    threshold = (datetime.now(timezone.utc) - timedelta(hours=72)).strftime("%Y-%m-%dT%H:%M:%S")
+    seven_days = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%S")
+    did = []
+    gcur = dict(sorted(gcur.items(), key=lambda kv: kv[1][2], reverse=True))  # แก้ใหม่ก่อน
+    fires = 0
+    MAX_PER_SWEEP = 1  # กันท่วมเพจ — 1 โพสต์/รอบ (5 นาที)
+    for gpid, (gstx, gname, gedit) in gcur.items():
+        if gstx != "✅ Published":
             continue
-        if gstx == "✅ Published" and posting_token:
-            res = cpmod.run_crosspost(gpid, gname, st, log, posting_token, notion_token())
-            log(f"GP crosspost {gname[:30]}: {res}")
-    # retry IG ค้าง (FB ok + IG ยังไม่สำเร็จ <12 ครั้ง — รอ propagate/ชั่วคราว)
-    for gpid, cpd in list(st.get("crosspost", {}).items()):
-        if cpd.get("fb") == "ok" and cpd.get("ig") != "ok" and (cpd.get("ig_attempts") or 0) < 12:
-            nm = gcur.get(gpid, ("?", "?"))[1]
-            res = cpmod.run_crosspost(gpid, nm, st, log, posting_token, notion_token())
+        rec = cp_state.get("crosspost", {}).get(gpid) or {}
+        if rec.get("fb") == "skip-old":
+            continue
+        need_fb = rec.get("fb") != "ok"
+        need_ig = (rec.get("fb") == "ok") and rec.get("ig") != "ok" and (rec.get("ig_attempts") or 0) < 12
+        if rec.get("attempted") and rec.get("edited") == gedit and not (need_fb or need_ig):
+            continue
+        if need_fb and gedit < seven_days:
+            rec["fb"] = "skip-old"; rec["attempted"] = True; rec["edited"] = gedit
+            continue  # บทเก่าเกิน 7 วัน = ไม่โพสต์ย้อนหลัง
+        if (need_fb or need_ig) and fires >= MAX_PER_SWEEP:
+            continue  # จำกัดจังหวะ — รอบหน้าค่อยยิงต่อ
+        if not (need_fb or need_ig):
+            continue
+        fires += 1
+        res = cpmod.run_crosspost(gpid, gname, st, log, posting_token, notion_token(), edited=gedit)
+        log(f"GP crosspost {gname[:30]}: {res}"); did.append(gname[:30])
+        cps = load_cp()
+        cps.setdefault("crosspost", {})[gpid] = st["crosspost"].get(gpid, {})
+        cps["gp_status"] = {k: v[0] for k, v in gcur.items()}
+        json.dump(cps, open(cpmod.CROSSPOST_STATE, "w")); os.chmod(cpmod.CROSSPOST_STATE, 0o600)
+    if not os.path.exists(cpmod.CROSSPOST_STATE):
+        json.dump({"gp_status": {k: v[0] for k, v in gcur.items()}, "crosspost": st.get("crosspost", {})}, open(cpmod.CROSSPOST_STATE, "w")); os.chmod(cpmod.CROSSPOST_STATE, 0o600)
+    # IG retry ค้าง (fb ok + ig fail <12 — รอ propagate โดยไม่ต้องมีใครแก้แถว)
+    for gpid, cpd in list(load_cp().get("crosspost") or {}).items():
+        if cpd.get("status") == "done" and cpd.get("fb") == "ok" and cpd.get("ig") != "ok" and (cpd.get("ig_attempts") or 0) < 12:
+            nm, ged = (gcur.get(gpid) or ("?", "?", ""))[1], (gcur.get(gpid) or ("?", "?", ""))[2]
+            res = cpmod.run_crosspost(gpid, nm, st, log, posting_token, notion_token(), edited=ged)
             log(f"CP retry IG {gpid[:8]}: {res}")
+            cps = json.load(open(cpmod.CROSSPOST_STATE))
+            cps.setdefault("crosspost", {})[gpid] = st["crosspost"].get(gpid, {})
+            json.dump(cps, open(cpmod.CROSSPOST_STATE, "w")); os.chmod(cpmod.CROSSPOST_STATE, 0o600)
     cp_state["gp_status"] = {k: v[0] for k, v in gcur.items()}
     cp_state["crosspost"] = st.get("crosspost", {})
     json.dump(cp_state, open(cpmod.CROSSPOST_STATE, "w")); os.chmod(cpmod.CROSSPOST_STATE, 0o600)
+    if did:
+        fired.append("cross-post: " + ", ".join(did))
     json.dump(cur, open(STATE, "w"))
     if fired:
         log(" | ".join(fired))

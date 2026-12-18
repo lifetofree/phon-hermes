@@ -4,6 +4,12 @@ from PIL import Image
 
 V = "v23.0"
 CROSSPOST_STATE = "/home/lifetofree/.hermes/cache/pipeline-bridge-cp.json"
+AUTH_STATE = "/home/lifetofree/.hermes/cache/crosspost-state.json"
+
+
+def _page_id():
+    auth = json.load(open(AUTH_STATE))
+    return next(iter(auth.get("pages", {}).keys()))
 
 
 def _fb_upload(pid, token, img_bytes, filename, caption=None, alt=None, published=True):
@@ -32,12 +38,23 @@ def _to_jpeg(raw):
     return out.getvalue()
 
 
+def _to_png(raw):
+    """แปลงอะไรก็ได้ (webp/jpg) → PNG สำหรับ FB (webp จากพร = ไฟล์เล็ก, FB ไม่รับ webp)"""
+    im = Image.open(io.BytesIO(raw))
+    if im.format == "PNG":
+        return raw  # เป็น png อยู่แล้ว ส่งตรง
+    im = im.convert("RGB") if im.mode not in ("RGB", "RGBA") else im
+    out = io.BytesIO()
+    im.save(out, "PNG")
+    return out.getvalue()
+
+
 def _notion_headers(tok):
     return {"Authorization": f"Bearer {tok}", "Notion-Version": "2022-06-28", "Content-Type": "application/json"}
 
 
 def fetch_gp_material(page_id, nt_token):
-    """คืน (headline, alt, text, img_urls[], divider_found)"""
+    """คืน (headline, alt, slug, text, img_urls[], divider_found)"""
     H = _notion_headers(nt_token)
     page = json.loads(urllib.request.urlopen(urllib.request.Request(
         f"https://api.notion.com/v1/pages/{page_id}", headers=H), timeout=30).read())
@@ -48,15 +65,14 @@ def fetch_gp_material(page_id, nt_token):
             if prx.get(t):
                 return "".join(x.get("plain_text", "") for x in prx[t]).strip()
         return ""
-    headline, alt = txt("Headline"), txt("AltText")
+    headline, alt, slug = txt("Headline"), txt("AltText"), txt("Slug")
     blocks, cursor = [], None
     while True:
-        body = {"page_size": 100}
+        params = {"page_size": 100}
         if cursor:
-            body["start_cursor"] = cursor
-        d = json.loads(urllib.request.urlopen(urllib.request.Request(
-            f"https://api.notion.com/v1/blocks/{page_id}/children",
-            data=json.dumps(body).encode(), headers=H, method="POST"), timeout=30).read())
+            params["start_cursor"] = cursor
+        u = f"https://api.notion.com/v1/blocks/{page_id}/children?" + urllib.parse.urlencode(params)
+        d = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers=H), timeout=30).read())
         blocks += d.get("results", [])
         if not d.get("has_more"):
             break
@@ -74,23 +90,69 @@ def fetch_gp_material(page_id, nt_token):
             src = (b["image"].get("file") or b["image"].get("external") or {}).get("url")
             if src:
                 img_urls.append(src)
-    return headline, alt, "\n\n".join(text_parts), img_urls, divider
+    return headline, alt, slug, "\n\n".join(text_parts), img_urls, divider
 
 
-def run_crosspost(page_id, name, st, log, sys_token, nt_token):
-    """ทำ cross-post 1 แถว; คืนสถานะ string — retry IG รอบถ่ายถ้า FB ผ่านแล้ว"""
-    cp = st.get("crosspost", {}).get(page_id, {})
-    headline, alt, text, img_urls, divider = fetch_gp_material(page_id, nt_token)
+def _wp_link_by_slug(slug):
+    try:
+        u = f"https://gap-programmer.com/wp-json/wp/v2/posts?slug={urllib.parse.quote(slug)}&_fields=id,link"
+        req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0) Chrome/126"})
+        d = json.loads(urllib.request.urlopen(req, timeout=30).read())
+        if d:
+            return d[0].get("link")
+    except Exception:
+        pass
+    return None
+
+
+def run_crosspost(page_id, name, st, log, sys_token, nt_token, edited=None):
+    """ทำ cross-post 1 แถว; gate: divider+รูป; จำ edited เพื่อ re-check เมื่อพรแก้แถว"""
+    cp = st.setdefault("crosspost", {}).setdefault(page_id, {})
+    if edited and cp.get("edited") == edited and cp.get("attempted"):
+        return "skip(unchanged)"
+    try:
+        headline, alt, slug, text, img_urls, divider = fetch_gp_material(page_id, nt_token)
+    except urllib.error.HTTPError as e:
+        body = ""
+        try: body = e.read().decode()[:200]
+        except Exception: pass
+        log(f"CP {name[:30]}: fetch HTTP {e.code} pid={page_id!r} {body}")
+        return f"fetch-err:{e.code}"
+    except Exception as e:
+        log(f"CP {name[:30]}: fetch ERR {str(e)[:80]}")
+        return "fetch-err"
+    # --- WordPress leg (ทำก่อน gate — ไม่ผูกกับ divider/รูป) ---
+    wp_status = ""
+    if slug:
+        wl = _wp_link_by_slug(slug)
+        if wl:
+            patch = {"Site URL": {"url": wl}}
+            H = _notion_headers(nt_token)
+            try:
+                urllib.request.urlopen(urllib.request.Request(
+                    f"https://api.notion.com/v1/pages/{page_id}",
+                    data=json.dumps({"properties": patch}).encode(), headers=H, method="PATCH"), timeout=30)
+                wp_status = f"SiteURL ✓ {wl[:60]}"
+                log(f"CP {name[:30]}: WP {wp_status}")
+            except Exception as e:
+                wp_status = f"SiteURL ERR {str(e)[:50]}"
+                log(f"CP {name[:30]}: WP {wp_status}")
+        else:
+            wp_status = "WP: ไม่เจอ post จาก slug"
+            log(f"CP {name[:30]}: {wp_status}")
     if not divider or not img_urls:
-        log(f"CP {name[:30]}: ยังไม่มี divider/รูป — รอ (ไม่นับ attempt)")
-        return "wait"
+        cp["status"] = "wait"; cp["edited"] = edited or ""
+        log(f"CP {name[:30]}: ยังไม่มี divider/รูป — WP เสร็จแล้ว รอ FB/IG (จับซ้ำเมื่อแถวถูกแก้)")
+        cp["attempted"] = True
+        return f"wp-done({wp_status})"
     caption = f"{headline}\n.\n{text}"
     raw = urllib.request.urlopen(img_urls[0], timeout=60).read()
-    pid = next(iter(st["pages"].keys()))
+    png_bytes = _to_png(raw)  # พรส่ง webp → แปลง png สำหรับ FB (ไม่เสียคุณภาพ)
+    pid = _page_id()
     results = {}
     # --- FB (png ตรง) ---
     if cp.get("fb") != "ok":
-        fbd = _fb_upload(pid, sys_token, raw, "cover.png", caption=caption, alt=alt, published=True)
+        fbd = _fb_upload(pid, sys_token, png_bytes, "cover.png", caption=caption, alt=alt, published=True)
         if fbd.get("_err"):
             log(f"CP {name[:30]}: FB ERR {fbd['_err']} {fbd.get('_b','')[:100]}")
             results["fb"] = f"fail:{fbd['_err']}"
@@ -100,10 +162,11 @@ def run_crosspost(page_id, name, st, log, sys_token, nt_token):
             log(f"CP {name[:30]}: FB OK {post_id}")
     else:
         results["fb"], results["fb_post_id"] = "ok", cp.get("fb_post_id")
-    # --- IG (JPEG จากรูปเดียวกัน) ---
-    if cp.get("ig") != "ok":
+    # --- IG (JPEG จากรูปเดียวกัน) — พรสั่งไว้ก่อน: เปิดเมื่อ FB เสถียร + propagate ครบ ---
+    IG_ENABLED = False
+    if IG_ENABLED and cp.get("ig") != "ok" and results.get("fb") == "ok":
         try:
-            jpg = _to_jpeg(raw)
+            jpg = _to_jpeg(png_bytes)
             # อัป jpg แบบ unpublished ไว้ที่ FB CDN เพื่อให้ IG ดึง URL สาธารณะ
             up = _fb_upload(pid, sys_token, jpg, "cover.jpg", published=False)
             ig_url = None
@@ -131,17 +194,25 @@ def run_crosspost(page_id, name, st, log, sys_token, nt_token):
             results["ig"] = f"fail:{n}"
             results["ig_attempts"] = n
             log(f"CP {name[:30]}: IG ERR ({n}) {str(e)[:100]}")
-    # --- เขียนลิงก์กลับ GP ---
-    fb_link = f"https://www.facebook.com/{results.get('fb_post_id')}" if results.get("fb_post_id") else None
-    if fb_link:
+    # --- เขียนกลับ GP: Site URL (WP) + Facebook URL ---
+    patch = {}
+    if slug:
+        wl = _wp_link_by_slug(slug)
+        if wl:
+            patch["Site URL"] = {"url": wl}
+    if results.get("fb_post_id"):
+        patch["Facebook URL"] = {"url": f"https://www.facebook.com/{results['fb_post_id']}"}
+    if patch:
         H = _notion_headers(nt_token)
-        body = {"properties": {"Facebook URL": {"url": fb_link}}}
         try:
             urllib.request.urlopen(urllib.request.Request(
                 f"https://api.notion.com/v1/pages/{page_id}",
-                data=json.dumps(body).encode(), headers=H, method="PATCH"), timeout=30)
+                data=json.dumps({"properties": patch}).encode(), headers=H, method="PATCH"), timeout=30)
+            log(f"CP {name[:30]}: เขียนกลับ GP → {list(patch.keys())}")
         except Exception as e:
-            log(f"CP {name[:30]}: เขียน Facebook URL ERR {str(e)[:60]}")
+            log(f"CP {name[:30]}: เขียนกลับ GP ERR {str(e)[:60]}")
     cp.update(results)
-    st.setdefault("crosspost", {})[page_id] = cp
-    return "done"
+    cp["status"] = "done" if results.get("fb") == "ok" else "attempted"
+    cp["edited"] = edited or ""
+    cp["attempted"] = True
+    return "done" if cp["status"] == "done" else "partial"
