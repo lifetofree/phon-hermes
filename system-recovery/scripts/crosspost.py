@@ -105,6 +105,56 @@ def _wp_link_by_slug(slug):
     return None
 
 
+def _to_webp(raw):
+    """รูปอะไรก็ได้ → webp สำหรับ WP (ตามสเปกพร: WP = webp)"""
+    im = Image.open(io.BytesIO(raw))
+    if im.format == "WEBP":
+        return raw
+    out = io.BytesIO()
+    im.convert("RGB").save(out, "WEBP", quality=90)
+    return out.getvalue()
+
+
+def _wp_state_auth():
+    import base64, os as _os
+    sf = _os.path.expanduser("~/.hermes/cache/crosspost-state.json")
+    stx = json.load(open(sf))
+    return "Basic " + base64.b64encode(f"lifetofree:{stx['wp_app_password']}".encode()).decode(), \
+        "Mozilla/5.0 (Windows NT 10.0) Chrome/126"
+
+
+def _wp_featured_upload(wl, img_bytes, title, alt_text, caption, description):
+    """ถ้าโพสต์ยังไม่มี featured → อัปรูป + set featured; คืน (media_id, featured_id) หรือ None"""
+    auth, UA = _wp_state_auth()
+    slug = wl.rstrip("/").split("/")[-1]
+    d = json.loads(urllib.request.urlopen(urllib.request.Request(
+        f"https://gap-programmer.com/wp-json/wp/v2/posts?slug={urllib.parse.quote(slug)}&_fields=id,featured_media",
+        headers={"Authorization": auth, "User-Agent": UA}), timeout=30).read())
+    if not d:
+        return None
+    pid, fmid = d[0]["id"], d[0].get("featured_media") or 0
+    if fmid:
+        return ("exists", fmid)  # มีปกอยู่แล้ว — ไม่ยิงซ้ำ
+    b = "----wpu"
+    mp = b""
+    mp += f"--{b}\r\nContent-Disposition: form-data; name=\"title\"\r\n\r\n{title}\r\n".encode()
+    mp += f"--{b}\r\nContent-Disposition: form-data; name=\"alt_text\"\r\n\r\n{alt_text}\r\n".encode()
+    mp += f"--{b}\r\nContent-Disposition: form-data; name=\"caption\"\r\n\r\n{caption}\r\n".encode()
+    mp += f"--{b}\r\nContent-Disposition: form-data; name=\"description\"\r\n\r\n{description}\r\n".encode()
+    mp += f"--{b}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"cover.webp\"\r\nContent-Type: image/webp\r\n\r\n".encode() + img_bytes + f"\r\n--{b}--\r\n".encode()
+    med = json.loads(urllib.request.urlopen(urllib.request.Request(
+        "https://gap-programmer.com/wp-json/wp/v2/media", data=mp,
+        headers={"Authorization": auth, "User-Agent": UA, "Content-Type": f"multipart/form-data; boundary={b}"},
+        method="POST"), timeout=120).read())
+    mid = med.get("id")
+    urllib.request.urlopen(urllib.request.Request(
+        f"https://gap-programmer.com/wp-json/wp/v2/posts/{pid}",
+        data=json.dumps({"featured_media": mid}).encode(),
+        headers={"Authorization": auth, "User-Agent": UA, "Content-Type": "application/json"},
+        method="PATCH"), timeout=30)
+    return (mid, pid)
+
+
 def _wp_set_date(wl, date_str):
     """แก้ publish date ของโพสต์ WP ให้ = วันที่ยิงจริง (โพสต์ที่ draft ค้างนานจะได้วันใหม่)"""
     import base64, os as _os
@@ -146,6 +196,19 @@ def run_crosspost(page_id, name, st, log, sys_token, nt_token, edited=None):
     if slug:
         wl = _wp_link_by_slug(slug)
         if wl:
+            # featured image: ถ้าโพสต์ยังไม่มีปก + GP มีรูปใต้ divider → อัปเป็น featured (webp) อัตโนมัติ
+            if img_urls:
+                try:
+                    raw0 = urllib.request.urlopen(img_urls[0], timeout=60).read()
+                    webp = _to_webp(raw0)
+                    # meta ของรูป: title จาก Headline, alt จาก AltText, caption/description จาก Note ถ้ามี
+                    fu = _wp_featured_upload(wl, webp, headline, alt, "", "")
+                    if fu and fu[0] not in ("exists", None):
+                        log(f"CP {name[:30]}: WP featured ✓ media {fu[0]}")
+                    elif fu:
+                        log(f"CP {name[:30]}: WP featured มีอยู่แล้ว ({fu[1]})")
+                except Exception as e:
+                    log(f"CP {name[:30]}: WP featured ERR {str(e)[:60]}")
             patch = {"Site URL": {"url": wl}}
             # แก้ publish date = วันที่ยิงจริง (ครั้งเดียวต่อแถว — กันวันเด้งทุกรอบ)
             if not cp.get("wp_date_patched"):
