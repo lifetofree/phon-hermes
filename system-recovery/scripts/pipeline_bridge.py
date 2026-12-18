@@ -253,10 +253,10 @@ def _main_body():
         if rec and gedit and rec.get("edited") != gedit:
             for k in ("site_url_seen", "attempted", "fb", "fb_post_id", "ig", "ig_attempts", "wp_date_patched"):
                 rec.pop(k, None)
-        # need_wp = ขา WP (สร้างโพสต์/featured/SiteURL) = ทำเสมอแม้ FB ปิด; FB_ENABLED บล็อกเฉพาะยิง FB จริง
-        need_wp = (not rec.get("site_url_seen")) or (rec.get("edited") != gedit)
-        need_fb = FB_ENABLED and rec.get("fb") != "ok"
-        need_ig = IG_ENABLED and (rec.get("fb") == "ok") and rec.get("ig") != "ok" and (rec.get("ig_attempts") or 0) < 12
+        # need_wp = ขา WP (สร้างโพสต์/featured/SiteURL) — เฉพาะแถวใหม่ ≤7 วันเท่านั้น (บทเก่าห้ามแตะ!)
+        need_wp = ((not rec.get("site_url_seen")) or (rec.get("edited") != gedit)) and gedit >= seven_days
+        need_fb = getattr(cpmod, "FB_ENABLED", False) and rec.get("fb") != "ok"
+        need_ig = getattr(cpmod, "IG_ENABLED", False) and (rec.get("fb") == "ok") and rec.get("ig") != "ok" and (rec.get("ig_attempts") or 0) < 12
         if rec.get("attempted") and rec.get("edited") == gedit and not (need_fb or need_ig or need_wp):
             continue
         if need_fb and gedit < seven_days:
