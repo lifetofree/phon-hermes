@@ -249,17 +249,22 @@ def _main_body():
             continue
         fb_on = getattr(cpmod, "FB_ENABLED", False)
         ig_on = getattr(cpmod, "IG_ENABLED", False)
-        # need_fb = ขา WP ด้วย (สร้างโพสต์/featured/SiteURL) = ทำเสมอแม้ FB ปิด; FB_ENABLED บล็อกเฉพาะยิง FB จริง
-        need_fb = rec.get("fb") != "ok"
-        need_ig = ig_on and (rec.get("fb") == "ok") and rec.get("ig") != "ok" and (rec.get("ig_attempts") or 0) < 12
-        if rec.get("attempted") and rec.get("edited") == gedit and not (need_fb or need_ig):
+        # แถวถูกแก้/flip ใหม่ (edited เปลี่ยน) = เริ่มวงจรสด — ล้าง flag one-time ให้ขา WP รี-รัน (สร้างโพสต์ใหม่ถ้าโพสต์โดนลบ)
+        if rec and gedit and rec.get("edited") != gedit:
+            for k in ("site_url_seen", "attempted", "fb", "fb_post_id", "ig", "ig_attempts", "wp_date_patched"):
+                rec.pop(k, None)
+        # need_wp = ขา WP (สร้างโพสต์/featured/SiteURL) = ทำเสมอแม้ FB ปิด; FB_ENABLED บล็อกเฉพาะยิง FB จริง
+        need_wp = (not rec.get("site_url_seen")) or (rec.get("edited") != gedit)
+        need_fb = FB_ENABLED and rec.get("fb") != "ok"
+        need_ig = IG_ENABLED and (rec.get("fb") == "ok") and rec.get("ig") != "ok" and (rec.get("ig_attempts") or 0) < 12
+        if rec.get("attempted") and rec.get("edited") == gedit and not (need_fb or need_ig or need_wp):
             continue
         if need_fb and gedit < seven_days:
             rec["fb"] = "skip-old"; rec["attempted"] = True; rec["edited"] = gedit
             continue  # บทเก่าเกิน 7 วัน = ไม่โพสต์ย้อนหลัง
-        if (need_fb or need_ig) and fires >= MAX_PER_SWEEP:
+        if (need_fb or need_ig or need_wp) and fires >= MAX_PER_SWEEP:
             continue  # จำกัดจังหวะ — รอบหน้าค่อยยิงต่อ
-        if not (need_fb or need_ig):
+        if not (need_fb or need_ig or need_wp):
             continue
         fires += 1
         # seed record ที่ persist ไว้เข้า st (ไม่งั้น run_crosspost เห็น record เปล่า → flag หาย → วันที่โดนดันซ้ำ)
