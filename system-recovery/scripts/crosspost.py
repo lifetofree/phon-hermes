@@ -6,7 +6,7 @@ V = "v23.0"
 CROSSPOST_STATE = "/home/lifetofree/.hermes/cache/pipeline-bridge-cp.json"
 
 # module-level flags (bridge อ่านเพื่อกันแถวที่ leg ปิดกินงบยิง)
-FB_ENABLED = False  # พรโพสต์เองช่วงรอ app Live
+FB_ENABLED = True   # ✅ 18 ธ.ค.: พิสูจน์แล้ว — Page token ไม่มีวันหมดอายุ + โพสต์ dev mode = สาธารณะ (พรยืนยันจาก incognito)
 IG_ENABLED = False  # เปิดทีหลัง
 AUTH_STATE = "/home/lifetofree/.hermes/cache/crosspost-state.json"
 
