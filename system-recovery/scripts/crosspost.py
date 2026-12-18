@@ -150,8 +150,9 @@ def run_crosspost(page_id, name, st, log, sys_token, nt_token, edited=None):
     png_bytes = _to_png(raw)  # พรส่ง webp → แปลง png สำหรับ FB (ไม่เสียคุณภาพ)
     pid = _page_id()
     results = {}
+    FB_ENABLED = False  # พรโพสต์เองช่วงรอ business verification + app Live — เปิดกลับเมื่อ Live ผ่าน
     # --- FB (png ตรง) ---
-    if cp.get("fb") != "ok":
+    if FB_ENABLED and cp.get("fb") != "ok":
         fbd = _fb_upload(pid, sys_token, png_bytes, "cover.png", caption=caption, alt=alt, published=True)
         if fbd.get("_err"):
             log(f"CP {name[:30]}: FB ERR {fbd['_err']} {fbd.get('_b','')[:100]}")

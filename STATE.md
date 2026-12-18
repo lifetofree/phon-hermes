@@ -559,3 +559,10 @@
 - bridge: lock กันชน ✓ · cron */1 (เดิม */5) ✓ · IG_ENABLED=False รอ FB เสถียร
 - Notion webhook chain (รอ build): integration webhook (scope 3 DB: CD/RT/GP) + page.updated + signature verify + receiver ผ่าน tailscale funnel → filter → flow webhooks · ปิด cron เมื่อ chain ใช้ได้
 - QC อ้างอ่านรูปไม่ได้ = ปลอม (ทดสอบตรงท่อ: โมเดลอ่านรูป Nemotron ถูกต้อง) — re-run QC ด้วยคำสั่งห้ามอ้าง ยังไม่ได้ทำ
+
+## งานไม่รีบ-ห้ามลืม (18 ธ.ค.): สร้าง FB profile ใหม่สำหรับ Gap Programmer
+- สร้าง Facebook **profile ธรรมดา** ใหม่สำหรับแบรนด์ Gap Programmer → เอาไว้เป็น account สำรองใน Meta Business Suite (กัน account หลักมีปัญหา)
+- หมายเหตุ: FB profile ≠ Page — Page ต้องมี profile ยึดอยู่ข้างหลังเสมอ
+
+## งานไม่รีบ-ห้ามลืม (18 ธ.ค.): ย้าย domain gap-programmer.com เข้า Cloudflare หลัง 5 ก.พ. 2027
+- เมื่อย้ายแล้วอย่าลืม: (1) **whitelist Facebook crawler** (facebookexternalhit/Facebot) เพื่อแก้ปัญหา og:image/og:title เก่าที่ FB scrape ไม่ได้ (2) og:image ต้องเป็น jpg/png ไม่ใช่ webp (3) ตั้ง cache rule ให้ wp-json กับ og meta ไม่โดน cache คางหมู (4) SSL mode Full (strict)

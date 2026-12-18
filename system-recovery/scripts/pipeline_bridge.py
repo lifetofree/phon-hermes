@@ -185,11 +185,12 @@ def _main_body():
     fired = []
     gp_map = {}
     first_run = not st  # run แรก = seed อย่างเดียว กันยิงย้อนหลังทั้ง db
+    CD_FIRES_ENABLED = False  # พรสั่ง 18 ธ.ค.: ปิด CD flip→webhook (รอ Notion webhook แทน — schedules ของ flow เป็น fallback)
     for cid, status in cur.items():
         prev = st.get(cid)
         if first_run:
             continue
-        if prev != status and status in WEBHOOKS:
+        if prev != status and status in WEBHOOKS and CD_FIRES_ENABLED:
             w = WEBHOOKS[status]
             res = fire(w["url"], cid, status)
             msg = f"{cid} → {status} → {w['flow']}: {res}"
@@ -206,6 +207,8 @@ def _main_body():
                 log(f"GP {cid}: ไม่พบแถวคู่ใน GP — ข้าม")
         elif prev != status and prev not in (None, "?") and status in TRACK_ONLY:
             log(f"track: {cid} → {status} (ไม่มี webhook — บันทึกไว้)")
+    # เซฟ state ของ CD ทันที (เดิม dump ท้าย main — ถ้า section หลัง crash = state ค้างเก่า → ยิงซ้ำทุกรอบ = บั๊กลูป 18 ธ.ค.)
+    json.dump(cur, open(STATE, "w"))
     # --- Research Topics sweep: flip 'เลือกแล้ว' → ยิง content-draft ---
     rst = {}
     if os.path.exists(RT_STATE):
