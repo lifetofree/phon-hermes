@@ -4,6 +4,10 @@ from PIL import Image
 
 V = "v23.0"
 CROSSPOST_STATE = "/home/lifetofree/.hermes/cache/pipeline-bridge-cp.json"
+
+# module-level flags (bridge อ่านเพื่อกันแถวที่ leg ปิดกินงบยิง)
+FB_ENABLED = False  # พรโพสต์เองช่วงรอ app Live
+IG_ENABLED = False  # เปิดทีหลัง
 AUTH_STATE = "/home/lifetofree/.hermes/cache/crosspost-state.json"
 
 
@@ -309,7 +313,6 @@ def run_crosspost(page_id, name, st, log, sys_token, nt_token, edited=None):
     png_bytes = _to_png(raw)  # พรส่ง webp → แปลง png สำหรับ FB (ไม่เสียคุณภาพ)
     pid = _page_id()
     results = {}
-    FB_ENABLED = False  # พรโพสต์เองช่วงรอ business verification + app Live — เปิดกลับเมื่อ Live ผ่าน
     # --- FB (png ตรง) ---
     if FB_ENABLED and cp.get("fb") != "ok":
         fbd = _fb_upload(pid, sys_token, png_bytes, "cover.png", caption=caption, alt=alt, published=True)

@@ -247,8 +247,10 @@ def _main_body():
         rec = cp_state.get("crosspost", {}).get(gpid) or {}
         if rec.get("fb") == "skip-old":
             continue
-        need_fb = rec.get("fb") != "ok"
-        need_ig = (rec.get("fb") == "ok") and rec.get("ig") != "ok" and (rec.get("ig_attempts") or 0) < 12
+        fb_on = getattr(cpmod, "FB_ENABLED", False)
+        ig_on = getattr(cpmod, "IG_ENABLED", False)
+        need_fb = fb_on and rec.get("fb") != "ok"
+        need_ig = ig_on and (rec.get("fb") == "ok") and rec.get("ig") != "ok" and (rec.get("ig_attempts") or 0) < 12
         if rec.get("attempted") and rec.get("edited") == gedit and not (need_fb or need_ig):
             continue
         if need_fb and gedit < seven_days:
