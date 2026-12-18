@@ -64,7 +64,7 @@ def _notion_headers(tok):
 
 
 def fetch_gp_material(page_id, nt_token):
-    """คืน (headline, alt, slug, text, img_urls[], divider_found)"""
+    """คืน (headline, alt, slug, text, img_urls[], divider, category, excerpt)"""
     H = _notion_headers(nt_token)
     page = json.loads(urllib.request.urlopen(urllib.request.Request(
         f"https://api.notion.com/v1/pages/{page_id}", headers=H), timeout=30).read())
@@ -76,6 +76,9 @@ def fetch_gp_material(page_id, nt_token):
                 return "".join(x.get("plain_text", "") for x in prx[t]).strip()
         return ""
     headline, alt, slug = txt("Headline"), txt("AltText"), txt("Slug")
+    excerpt = txt("Excerpt")
+    catx = pr.get("Site Category", {}).get("select") or {}
+    category = catx.get("name") or ""
     blocks, cursor = [], None
     while True:
         params = {"page_size": 100}
@@ -100,7 +103,44 @@ def fetch_gp_material(page_id, nt_token):
             src = (b["image"].get("file") or b["image"].get("external") or {}).get("url")
             if src:
                 img_urls.append(src)
-    return headline, alt, slug, "\n\n".join(text_parts), img_urls, divider
+    return headline, alt, slug, "\n\n".join(text_parts), img_urls, divider, category, excerpt
+
+
+def _wp_categories():
+    """{name_lower: id} ของหมวดใน WP"""
+    try:
+        auth, UA = _wp_state_auth()
+        d = json.loads(urllib.request.urlopen(urllib.request.Request(
+            "https://gap-programmer.com/wp-json/wp/v2/categories?per_page=50&_fields=id,name",
+            headers={"Authorization": auth, "User-Agent": UA}), timeout=30).read())
+        return {c["name"].lower(): c["id"] for c in d}
+    except Exception:
+        return {}
+
+
+def _wp_create_post(headline, body_text, slug, category, excerpt):
+    """สร้างโพสต์ WP จากของใน GP (publish ทันที = วันที่ถูกต้องโดยอัตโนมัติ) — คืนลิงก์"""
+    auth, UA = _wp_state_auth()
+    paras = [p.strip() for p in body_text.split("\n\n") if p.strip() and p.strip() not in (".",)]
+    content = "\n".join(f"<p>{p}</p>" for p in paras)
+    cats = _wp_categories()
+    cat_id = None
+    want = (category or "").lower()
+    for name, cid in cats.items():
+        if want and (want in name or name in want):
+            cat_id = cid
+            break
+    payload = {"title": headline, "content": content, "slug": slug, "status": "publish"}
+    if cat_id:
+        payload["categories"] = [cat_id]
+    if excerpt:
+        payload["excerpt"] = excerpt
+    d = json.loads(urllib.request.urlopen(urllib.request.Request(
+        "https://gap-programmer.com/wp-json/wp/v2/posts",
+        data=json.dumps(payload).encode(),
+        headers={"Authorization": auth, "User-Agent": UA, "Content-Type": "application/json"},
+        method="POST"), timeout=60).read())
+    return d.get("link")
 
 
 def _wp_link_by_slug(slug):
@@ -191,7 +231,7 @@ def run_crosspost(page_id, name, st, log, sys_token, nt_token, edited=None):
     if edited and cp.get("edited") == edited and cp.get("attempted"):
         return "skip(unchanged)"
     try:
-        headline, alt, slug, text, img_urls, divider = fetch_gp_material(page_id, nt_token)
+        headline, alt, slug, text, img_urls, divider, category, excerpt = fetch_gp_material(page_id, nt_token)
     except urllib.error.HTTPError as e:
         body = ""
         try: body = e.read().decode()[:200]
@@ -205,6 +245,13 @@ def run_crosspost(page_id, name, st, log, sys_token, nt_token, edited=None):
     wp_status = ""
     if slug:
         wl = _wp_link_by_slug(slug)
+        if not wl:
+            # ยังไม่มีโพสต์ → สร้างจากของใน GP โดยตรง (flip ✅ = พร้อมเผยแพร่แล้ว)
+            try:
+                wl = _wp_create_post(headline, text, slug, category, excerpt)
+                log(f"CP {name[:30]}: WP สร้างโพสต์ใหม่ ✓ {wl[:60] if wl else 'ล้มเหลว'}")
+            except Exception as e:
+                log(f"CP {name[:30]}: WP create ERR {str(e)[:80]}")
         if wl:
             # featured image: ถ้าโพสต์ยังไม่มีปก + GP มีรูปใต้ divider → อัปเป็น featured (webp) อัตโนมัติ
             if img_urls:
