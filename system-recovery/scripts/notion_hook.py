@@ -58,7 +58,11 @@ class H(BaseHTTPRequestHandler):
             ok_sig = hmac.compare_digest(calc, sig.lower().removeprefix("sha256="))
         elif not tok:
             ok_sig = None  # LEARN
-        log(f"IN {self.path} | mode={mode} | sig_hdr={sig or 'NONE'} | my_calc={calc} | verdict={'OK' if ok_sig else ('MISS' if ok_sig is None else 'BAD')} | body={raw[:300].decode('utf-8', 'ignore')}")
+        log(f"IN {self.path} | mode={mode} | verdict={'OK' if ok_sig else ('MISS' if ok_sig is None else 'BAD')}")
+        # เก็บ body เต็มของ event ที่ผ่าน signature (ไว้ดึง page id ของแถว archived กลับคืน)
+        if ok_sig or ok_sig is None:
+            with open("/home/lifetofree/.hermes/cache/notion-hook-events.jsonl", "a") as f:
+                f.write(raw.decode("utf-8", "ignore") + "\n")
 
         if mode == "ENFORCE" and not ok_sig:
             return self._reply(401, b"bad signature")
@@ -77,14 +81,10 @@ class H(BaseHTTPRequestHandler):
         pid = ent.get("id") or (d.get("page_id") or "")
         data = d.get("data") or {}
 
-        # GP flip ✅ → trigger WP leg
-        if ev == "page.updated" or d.get("data", {}).get("parent"):
-            txt = json.dumps(d, ensure_ascii=False)
-            if GP_DB in txt or pid:
-                # เจอ event เกี่ยวกับ page — ถ้า data บอก parent = GP DB → ยิง bridge (bridge กรองเองว่าแถวไหน ✅)
-                if "✅" in txt or "Published" in txt or GP_DB in txt:
-                    gp_flip_handler(pid or "?", raw.decode("utf-8", "ignore"))
-                    log(f"FIRE bridge (GP flip?) page={pid[:8]}")
+        # ทุก event เกี่ยวกับ page (GP/RT/CD) → ตื่น bridge ทันที (bridge = ผู้ route จริง: มี logic ทุก DB + lock กันซ้ำ)
+        if ev in ("page.properties_updated", "page.content_updated", "page.updated") and pid:
+            gp_flip_handler(pid or "?", raw.decode("utf-8", "ignore"))
+            log(f"FIRE bridge (event={ev}) page={pid[:8]}")
         return self._reply(200)
 
     def do_GET(self):
