@@ -280,7 +280,9 @@ def run_crosspost(page_id, name, st, log, sys_token, nt_token, edited=None, allo
                         log(f"CP {name[:30]}: WP featured มีอยู่แล้ว ({fu[1]})")
                 except Exception as e:
                     log(f"CP {name[:30]}: WP featured ERR {str(e)[:60]}")
-            patch = {"Site URL": {"url": wl}}
+            from datetime import datetime as _dt2
+            patch = {"Site URL": {"url": wl},
+                     "Publish Date": {"date": {"start": _dt2.now().strftime("%Y-%m-%dT%H:%M:%S")}}}  # วันที่ flip = วัน publish จริง
             # แก้ publish date = วันที่ยิงจริง (ครั้งเดียวต่อแถว — กันวันเด้งทุกรอบ)
             # ⚠️ WP_DATE_ENABLED=False ชั่วคราว (18 ธ.ค.): flag ไม่ persist แน่ ๆ ทำวันที่บทเก่าโดนดัน — ปิดจนกว่าจะทดสอบจริงจัง
             WP_DATE_ENABLED = False
