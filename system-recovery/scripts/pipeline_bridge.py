@@ -25,6 +25,14 @@ TRACK_ONLY = ["✍️ AW writing", "🔍 Benz review", "🧬 DNA review", "🔧 
 GP_DB = "303df8d8-8d8c-8013-baa1-c2fd25e7c9a5"
 GP_MAP = {"🟧 Visualizing": "🟧 Visualizing", "🟦 Ready": "🟦 Ready", "✅ Published": "✅ Published"}
 
+# Research Topics sweep: flip เป็น 'เลือกแล้ว' → ยิง content-draft webhook (Distiller ค้น → AW เขียน)
+RT_DB = "427df8d8-8d8c-815e-98d1-e2f3f0bfb8df"
+RT_WEBHOOK = {
+    "url": "https://signal.openbot.run/v1/webhooks/f627d42a-519c-417e-91f6-f52544bcf4f6/xqCzlnVLdCXi6Dbs0ZFGSX4Ly4zys_7O4MJjGzvIY8E",
+    "flow": "content-draft",
+}
+RT_STATE = "/home/lifetofree/.hermes/cache/pipeline-bridge-state-rt.json"
+
 def log(msg):
     with open(LOG, "a") as f:
         f.write(f"[{datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] {msg}\n")
@@ -102,6 +110,26 @@ def fire(url, content_id, status):
     except Exception as e:
         return f"ERR {str(e)[:60]}"
 
+def rt_statuses():
+    """{page_id: 'name|status'} ของ Research Topics"""
+    H = {"Authorization": f"Bearer {notion_token()}", "Notion-Version": "2022-06-28", "Content-Type": "application/json"}
+    out, cursor = {}, None
+    while True:
+        body = {"page_size": 100}
+        if cursor:
+            body["start_cursor"] = cursor
+        d = json.loads(urllib.request.urlopen(urllib.request.Request(
+            f"https://api.notion.com/v1/databases/{RT_DB}/query",
+            data=json.dumps(body).encode(), headers=H, method="POST"), timeout=60).read())
+        for p in d.get("results", []):
+            stx = p["properties"].get("Status", {}).get("select")
+            nm = "".join(x.get("plain_text", "") for x in p["properties"].get("Name", {}).get("title", []))
+            out[p["id"]] = f"{nm[:60]}|{stx['name'] if stx else '?'}"
+        if not d.get("has_more"):
+            break
+        cursor = d.get("next_cursor")
+    return out
+
 def main():
     st = {}
     if os.path.exists(STATE):
@@ -131,6 +159,22 @@ def main():
                 log(f"GP {cid}: ไม่พบแถวคู่ใน GP — ข้าม")
         elif prev != status and prev not in (None, "?") and status in TRACK_ONLY:
             log(f"track: {cid} → {status} (ไม่มี webhook — บันทึกไว้)")
+    # --- Research Topics sweep: flip 'เลือกแล้ว' → ยิง content-draft ---
+    rst = {}
+    if os.path.exists(RT_STATE):
+        rst = json.load(open(RT_STATE))
+    rt_cur = rt_statuses()
+    rt_first = not rst
+    for tid, val in rt_cur.items():
+        curst = val.split("|")[-1]
+        prevst = (rst.get(tid) or "").split("|")[-1] if rst.get(tid) else None
+        if rt_first or curst == prevst:
+            continue
+        if curst == "เลือกแล้ว":
+            res = fire(RT_WEBHOOK["url"], tid, curst)
+            msg = f"RT {val.split('|')[0][:40]} → {RT_WEBHOOK['flow']}: {res}"
+            log(msg); fired.append(msg)
+    json.dump(rt_cur, open(RT_STATE, "w"))
     json.dump(cur, open(STATE, "w"))
     if fired:
         log(" | ".join(fired))
