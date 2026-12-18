@@ -30,6 +30,7 @@ CD ✅ (WP ลงแล้วโดย copy flow)
 - **Gate: ถ้าไม่มี divider =11 / ไม่มีรูป = flow รอ (ไม่โพสต์)**
 - alt text = ยิงช่อง AltText ของ GP ตรง
 - **Metadata รูปบน WP มาจาก GP ทุกช่อง:** alt=AltText · caption=Image Caption · description=Image Description · **title=Image Title (ห้ามใช้ Headline)**
+- **หมวดหมู่ WP = GP "Site Category" → slug:** ⚙️ System Core→system-core · ⚖️ Decision Protocols→protocols · 🛡️ Survival Guide→survival · 🩺 System Awareness→system-awareness · 📚 Asset Library→library · 🛠️ Productivity Hacks→productivity-hacks · 🎬 System In Action→system-in-action · (Duck OS logs→duck-os-logs)
 
 ## Template Instagram (default — พรยังไม่แก้)
 - caption = รูปแบบเดียวกับ FB (title + จุดลอย + เนื้อหา) — ลิงก์ไม่ใส่อยู่แล้ว (IG กดลิงก์ไม่ได้)
