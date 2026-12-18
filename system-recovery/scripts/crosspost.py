@@ -309,12 +309,16 @@ def run_crosspost(page_id, name, st, log, sys_token, nt_token, edited=None):
         cp["attempted"] = True
         return f"wp-done({wp_status})"
     caption = f"{headline}\n.\n{text}"
-    raw = urllib.request.urlopen(img_urls[0], timeout=60).read()
-    png_bytes = _to_png(raw)  # พรส่ง webp → แปลง png สำหรับ FB (ไม่เสียคุณภาพ)
+    png_bytes = b""
+    try:
+        raw = urllib.request.urlopen(img_urls[0], timeout=60).read()
+        png_bytes = _to_png(raw)  # พรส่ง webp → แปลง png สำหรับ FB (ไม่เสียคุณภาพ)
+    except Exception as e:
+        log(f"CP {name[:30]}: โหลดรูป ERR {str(e)[:60]} (URL อาจหมดอายุ — ข้าม FB/IG, WP ไม่กระทบ)")
     pid = _page_id()
     results = {}
     # --- FB (png ตรง) ---
-    if FB_ENABLED and cp.get("fb") != "ok":
+    if FB_ENABLED and png_bytes and cp.get("fb") != "ok":
         fbd = _fb_upload(pid, sys_token, png_bytes, "cover.png", caption=caption, alt=alt, published=True)
         if fbd.get("_err"):
             log(f"CP {name[:30]}: FB ERR {fbd['_err']} {fbd.get('_b','')[:100]}")
