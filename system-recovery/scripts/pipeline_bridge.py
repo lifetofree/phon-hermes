@@ -231,7 +231,11 @@ def _main_body():
     gst = cp_state.get("gp_status", {})
     if not os.path.exists(cpmod.CROSSPOST_STATE):
         json.dump({"gp_status": gst, "crosspost": st.get("crosspost", {})}, open(cpmod.CROSSPOST_STATE, "w")); os.chmod(cpmod.CROSSPOST_STATE, 0o600)
-    posting_token = st.get("page_token_never") or st.get("system_token") or st.get("fb_page_token")  # never-expiring ก่อนเสมอ
+    try:
+        tok_st = json.load(open(cpmod.AUTH_STATE))  # ไฟล์ token จริง (มี page_token_never)
+    except Exception:
+        tok_st = {}
+    posting_token = tok_st.get("page_token_never") or st.get("page_token_never") or tok_st.get("system_token") or st.get("system_token") or st.get("fb_page_token")  # never-expiring ก่อนเสมอ
     st.setdefault("ig_id", "17841477740586397")
     gcur = gp_all_statuses()
     gfirst = not gst

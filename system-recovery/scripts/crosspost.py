@@ -236,8 +236,8 @@ def _wp_set_date(wl, date_str):
 def run_crosspost(page_id, name, st, log, sys_token, nt_token, edited=None, allow_create=False):
     """ทำ cross-post 1 แถว; gate: divider+รูป; จำ edited เพื่อ re-check เมื่อพรแก้แถว; allow_create = gate 7 วันฝั่งสร้างโพสต์"""
     cp = st.setdefault("crosspost", {}).setdefault(page_id, {})
-    if edited and cp.get("edited") == edited and cp.get("attempted"):
-        return "skip(unchanged)"
+    if edited and cp.get("edited") == edited and cp.get("attempted") and (not FB_ENABLED or cp.get("fb") == "ok"):
+        return "skip(unchanged)"  # skip เมื่อจบครบทุกขาเปิดไว้เท่านั้น — FB ยังไม่ ok = ต้องได้ retry
     try:
         headline, alt, slug, text, img_urls, divider, category, excerpt = fetch_gp_material(page_id, nt_token)
     except urllib.error.HTTPError as e:
@@ -281,8 +281,7 @@ def run_crosspost(page_id, name, st, log, sys_token, nt_token, edited=None, allo
                 except Exception as e:
                     log(f"CP {name[:30]}: WP featured ERR {str(e)[:60]}")
             from datetime import datetime as _dt2
-            patch = {"Site URL": {"url": wl},
-                     "Publish Date": {"date": {"start": _dt2.now().strftime("%Y-%m-%dT%H:%M:%S")}}}  # วันที่ flip = วัน publish จริง
+            wp_ts = _dt2.now().strftime("%Y-%m-%dT%H:%M:%S")  # วันที่ flip = วัน publish จริง (เขียนกลับตอนท้าย)
             # แก้ publish date = วันที่ยิงจริง (ครั้งเดียวต่อแถว — กันวันเด้งทุกรอบ)
             # ⚠️ WP_DATE_ENABLED=False ชั่วคราว (18 ธ.ค.): flag ไม่ persist แน่ ๆ ทำวันที่บทเก่าโดนดัน — ปิดจนกว่าจะทดสอบจริงจัง
             WP_DATE_ENABLED = False
@@ -377,6 +376,10 @@ def run_crosspost(page_id, name, st, log, sys_token, nt_token, edited=None, allo
             patch["Site URL"] = {"url": wl}
     if results.get("fb_post_id"):
         patch["Facebook URL"] = {"url": f"https://www.facebook.com/{results['fb_post_id']}"}
+    try:
+        patch["Publish Date"] = {"date": {"start": wp_ts}}  # จากขา WP (วันที่ flip) — wp_ts ตั้งเมื่อ WP สำเร็จเท่านั้น
+    except NameError:
+        pass
     if patch:
         H = _notion_headers(nt_token)
         try:
