@@ -105,6 +105,26 @@ def _wp_link_by_slug(slug):
     return None
 
 
+def _wp_set_date(wl, date_str):
+    """แก้ publish date ของโพสต์ WP ให้ = วันที่ยิงจริง (โพสต์ที่ draft ค้างนานจะได้วันใหม่)"""
+    import base64, os as _os
+    slug = wl.rstrip("/").split("/")[-1]
+    sf = _os.path.expanduser("~/.hermes/cache/crosspost-state.json")
+    stx = json.load(open(sf))
+    auth = "Basic " + base64.b64encode(f"lifetofree:{stx['wp_app_password']}".encode()).decode()
+    UA = "Mozilla/5.0 (Windows NT 10.0) Chrome/126"
+    d = json.loads(urllib.request.urlopen(urllib.request.Request(
+        f"https://gap-programmer.com/wp-json/wp/v2/posts?slug={urllib.parse.quote(slug)}&_fields=id",
+        headers={"Authorization": auth, "User-Agent": UA}), timeout=30).read())
+    if not d:
+        return
+    urllib.request.urlopen(urllib.request.Request(
+        f"https://gap-programmer.com/wp-json/wp/v2/posts/{d[0]['id']}",
+        data=json.dumps({"date": date_str}).encode(),
+        headers={"Authorization": auth, "User-Agent": UA, "Content-Type": "application/json"},
+        method="PATCH"), timeout=30)
+
+
 def run_crosspost(page_id, name, st, log, sys_token, nt_token, edited=None):
     """ทำ cross-post 1 แถว; gate: divider+รูป; จำ edited เพื่อ re-check เมื่อพรแก้แถว"""
     cp = st.setdefault("crosspost", {}).setdefault(page_id, {})
@@ -127,13 +147,24 @@ def run_crosspost(page_id, name, st, log, sys_token, nt_token, edited=None):
         wl = _wp_link_by_slug(slug)
         if wl:
             patch = {"Site URL": {"url": wl}}
+            # แก้ publish date = วันที่ยิงจริง (ครั้งเดียวต่อแถว — กันวันเด้งทุกรอบ)
+            if not cp.get("wp_date_patched"):
+                from datetime import datetime as _dt
+                patch["date"] = _dt.now().strftime("%Y-%m-%dT%H:%M:%S")
+                cp["wp_date_patched"] = True
             H = _notion_headers(nt_token)
             try:
                 urllib.request.urlopen(urllib.request.Request(
                     f"https://api.notion.com/v1/pages/{page_id}",
                     data=json.dumps({"properties": patch}).encode(), headers=H, method="PATCH"), timeout=30)
-                wp_status = f"SiteURL ✓ {wl[:60]}"
+                wp_status = f"SiteURL ✓ {wl[:60]}" + (" +date" if "date" in patch else "")
                 log(f"CP {name[:30]}: WP {wp_status}")
+                # แก้วันที่ฝั่ง WP ด้วย (โพสต์ที่ draft ค้างไว้นานจะได้วัน = วันยิงจริง)
+                if "date" in patch:
+                    try:
+                        _wp_set_date(wl, patch["date"], nt_token)
+                    except Exception as e:
+                        log(f"CP {name[:30]}: WP date ERR {str(e)[:60]}")
             except Exception as e:
                 wp_status = f"SiteURL ERR {str(e)[:50]}"
                 log(f"CP {name[:30]}: WP {wp_status}")
