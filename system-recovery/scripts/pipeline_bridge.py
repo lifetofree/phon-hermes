@@ -271,16 +271,17 @@ def _main_body():
         json.dump(cps, open(cpmod.CROSSPOST_STATE, "w")); os.chmod(cpmod.CROSSPOST_STATE, 0o600)
     if not os.path.exists(cpmod.CROSSPOST_STATE):
         json.dump({"gp_status": {k: v[0] for k, v in gcur.items()}, "crosspost": st.get("crosspost", {})}, open(cpmod.CROSSPOST_STATE, "w")); os.chmod(cpmod.CROSSPOST_STATE, 0o600)
-    # IG retry ค้าง (fb ok + ig fail <12 — รอ propagate โดยไม่ต้องมีใครแก้แถว)
-    _cp_now = load_cp().get("crosspost")
-    for gpid, cpd in (_cp_now or {}).items():
-        if cpd.get("status") == "done" and cpd.get("fb") == "ok" and cpd.get("ig") != "ok" and (cpd.get("ig_attempts") or 0) < 12:
-            nm, ged = (gcur.get(gpid) or ("?", "?", ""))[1], (gcur.get(gpid) or ("?", "?", ""))[2]
-            res = cpmod.run_crosspost(gpid, nm, st, log, posting_token, notion_token(), edited=ged)
-            log(f"CP retry IG {gpid[:8]}: {res}")
-            cps = json.load(open(cpmod.CROSSPOST_STATE))
-            cps.setdefault("crosspost", {})[gpid] = st["crosspost"].get(gpid, {})
-            json.dump(cps, open(cpmod.CROSSPOST_STATE, "w")); os.chmod(cpmod.CROSSPOST_STATE, 0o600)
+    # IG retry ค้าง (fb ok + ig fail <12 — รอ propagate โดยไม่ต้องมีใครแก้แถว) — ทำเฉพาะเมื่อ IG เปิด
+    if getattr(cpmod, "IG_ENABLED", False):
+        _cp_now = load_cp().get("crosspost")
+        for gpid, cpd in (_cp_now or {}).items():
+            if cpd.get("status") == "done" and cpd.get("fb") == "ok" and cpd.get("ig") != "ok" and (cpd.get("ig_attempts") or 0) < 12:
+                nm, ged = (gcur.get(gpid) or ("?", "?", ""))[1], (gcur.get(gpid) or ("?", "?", ""))[2]
+                res = cpmod.run_crosspost(gpid, nm, st, log, posting_token, notion_token(), edited=ged)
+                log(f"CP retry IG {gpid[:8]}: {res}")
+                cps = json.load(open(cpmod.CROSSPOST_STATE))
+                cps.setdefault("crosspost", {})[gpid] = st["crosspost"].get(gpid, {})
+                json.dump(cps, open(cpmod.CROSSPOST_STATE, "w")); os.chmod(cpmod.CROSSPOST_STATE, 0o600)
     cp_state["gp_status"] = {k: v[0] for k, v in gcur.items()}
     cp_state["crosspost"] = st.get("crosspost", {})
     json.dump(cp_state, open(cpmod.CROSSPOST_STATE, "w")); os.chmod(cpmod.CROSSPOST_STATE, 0o600)
