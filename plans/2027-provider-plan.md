@@ -13,8 +13,8 @@
 | — | สำรองผม | OpenRouter (เหลือ $14.29) | เติมเมื่อจำเป็น |
 
 ## 2. เมื่อ Kilo ปิด — สิ่งที่ต้องย้าย
-- **Distiller** (kilo-auto/efficient) → เป้า: local Qwen4 (งาน distill ไม่โหด)
-- ตรวจซ้ำตอน migrate จริงว่ามี agent อื่นหลงเหลือใช้ Kilo อีกไหม
+- **ตรวจสอบจริง 18 ธ.ค.:** ผู้ใช้ Kilo ที่เหลือมีแค่ 3 ตัว: Research Distiller · Research Scout · CEO (paused)
+- **ย้ายทั้ง 3 ตัว → opencode-go/deepseek-v4.1-flash** (พรแก้ผ่าน UI — กติกา per-agent model = UI) → **Kilo ไม่มีผู้ใช้ = ปิดได้ทันที เร็วกว่าแผนเดิม** (Copy/Scout/Critic/IG/Clip อยู่ Go อยู่แล้วทั้งหมด)
 
 ## 3. โครงเป้าหมาย (เหลือ 3 ตัวตามที่พรว่า)
 
