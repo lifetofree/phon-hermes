@@ -249,9 +249,11 @@ def _main_body():
             continue
         fb_on = getattr(cpmod, "FB_ENABLED", False)
         ig_on = getattr(cpmod, "IG_ENABLED", False)
-        # ⚠️ ไม่มี clearing ตาม last_edited อีกแล้ว (SiteURL write-back เองก็แก้ edited → วนลูปไม่จบ!)
-        # site_url_seen = ถาวรต่อแถว: flip ครั้งเดียว = จบ WP leg ตลอดชีพ
-        # ถ้าต้องการ re-run แถวไหน (โพสต์โดนลบ/แก้ครั้งใหญ่) = รีเซ็ต record เฉพาะแถวด้วยมือ (ปลอดภัยตาม brand-safety)
+        # ⚠️ flip จริง = แถวถูกแก้หลังจุด bulk-seed (พร flip หลัง 18:21 ไทย = วงจรสดทันที)
+        seeded_at = rec.get("bulk_seeded_at")
+        if seeded_at and gedit > seeded_at:
+            for k in ("site_url_seen", "attempted", "fb", "fb_post_id", "ig", "ig_attempts", "wp_date_patched", "bulk_seeded_at"):
+                rec.pop(k, None)
         # need_wp = ขา WP (สร้างโพสต์/featured/SiteURL) — เฉพาะแถวใหม่ ≤7 วัน + ยังไม่เคยผูก (ผูกแล้ว = จบตลอดชีพ)
         need_wp = (not rec.get("site_url_seen")) and gedit >= seven_days
         need_fb = getattr(cpmod, "FB_ENABLED", False) and rec.get("fb") != "ok"
