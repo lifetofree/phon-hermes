@@ -209,7 +209,7 @@ def _main_body():
         elif prev != status and prev not in (None, "?") and status in TRACK_ONLY:
             log(f"track: {cid} → {status} (ไม่มี webhook — บันทึกไว้)")
     # เซฟ state ของ CD ทันที (เดิม dump ท้าย main — ถ้า section หลัง crash = state ค้างเก่า → ยิงซ้ำทุกรอบ = บั๊กลูป 18 ธ.ค.)
-    json.dump(cur, open(STATE, "w"))
+    cpmod._adump(STATE, cur)
     # --- Research Topics sweep: flip 'เลือกแล้ว' → ยิง content-draft ---
     rst = {}
     if os.path.exists(RT_STATE):
@@ -269,9 +269,9 @@ def _main_body():
         cps = load_cp()
         cps.setdefault("crosspost", {})[gpid] = st["crosspost"].get(gpid, {})
         cps["gp_status"] = {k: v[0] for k, v in gcur.items()}
-        json.dump(cps, open(cpmod.CROSSPOST_STATE, "w")); os.chmod(cpmod.CROSSPOST_STATE, 0o600)
+        cpmod._adump(cpmod.CROSSPOST_STATE, cps); os.chmod(cpmod.CROSSPOST_STATE, 0o600)
     if not os.path.exists(cpmod.CROSSPOST_STATE):
-        json.dump({"gp_status": {k: v[0] for k, v in gcur.items()}, "crosspost": st.get("crosspost", {})}, open(cpmod.CROSSPOST_STATE, "w")); os.chmod(cpmod.CROSSPOST_STATE, 0o600)
+        cpmod._adump(cpmod.CROSSPOST_STATE, {"gp_status": {k: v[0] for k, v in gcur.items()}, "crosspost": st.get("crosspost", {})}); os.chmod(cpmod.CROSSPOST_STATE, 0o600)
     # IG retry ค้าง (fb ok + ig fail <12 — รอ propagate โดยไม่ต้องมีใครแก้แถว) — ทำเฉพาะเมื่อ IG เปิด
     if getattr(cpmod, "IG_ENABLED", False):
         _cp_now = load_cp().get("crosspost")
@@ -282,13 +282,14 @@ def _main_body():
                 log(f"CP retry IG {gpid[:8]}: {res}")
                 cps = json.load(open(cpmod.CROSSPOST_STATE))
                 cps.setdefault("crosspost", {})[gpid] = st["crosspost"].get(gpid, {})
-                json.dump(cps, open(cpmod.CROSSPOST_STATE, "w")); os.chmod(cpmod.CROSSPOST_STATE, 0o600)
+                cpmod._adump(cpmod.CROSSPOST_STATE, cps); os.chmod(cpmod.CROSSPOST_STATE, 0o600)
     cp_state["gp_status"] = {k: v[0] for k, v in gcur.items()}
-    cp_state["crosspost"] = st.get("crosspost", {})
-    json.dump(cp_state, open(cpmod.CROSSPOST_STATE, "w")); os.chmod(cpmod.CROSSPOST_STATE, 0o600)
+    # merge records เข้าไป (เดิม = REPLACE ทั้งไฟล์ด้วยของรอบนั้น = ล้าง flag ทุกตัว = ต้นเหตุสร้างซ้ำไม่จบ!)
+    cp_state.setdefault("crosspost", {}).update(st.get("crosspost", {}))
+    cpmod._adump(cpmod.CROSSPOST_STATE, cp_state); os.chmod(cpmod.CROSSPOST_STATE, 0o600)
     if did:
         fired.append("cross-post: " + ", ".join(did))
-    json.dump(cur, open(STATE, "w"))
+    cpmod._adump(STATE, cur)
     if fired:
         log(" | ".join(fired))
         print(f"🌉 pipeline-bridge: " + " · ".join(fired))
