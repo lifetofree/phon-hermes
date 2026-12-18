@@ -254,8 +254,9 @@ def _main_body():
         if seeded_at and gedit > seeded_at:
             for k in ("site_url_seen", "attempted", "fb", "fb_post_id", "ig", "ig_attempts", "wp_date_patched", "bulk_seeded_at"):
                 rec.pop(k, None)
-        # need_wp = ขา WP: ผูก Site URL ได้ทุกแถวที่ยังไม่ผูก; การสร้างโพสต์ใหม่ = gate 7 วัน (ส่ง allow_create ให้ crosspost)
-        need_wp = not rec.get("site_url_seen")
+        # need_wp = ขา WP: เฉพาะแถวที่ "พร flip เอง" (ไม่มี bulk_seeded_at = ไม่ใช่บทเก่ากอง archive)
+        # บทเก่า 314 ที่ bulk-seeded = ไม่แตะสมบัติ (ต้องการ rerun แถวไหน = รีเซ็ต record แถวนั้นด้วยมือ)
+        need_wp = (not rec.get("site_url_seen")) and (not rec.get("bulk_seeded_at"))
         allow_create = gedit >= seven_days
         need_fb = getattr(cpmod, "FB_ENABLED", False) and rec.get("fb") != "ok"
         need_ig = getattr(cpmod, "IG_ENABLED", False) and (rec.get("fb") == "ok") and rec.get("ig") != "ok" and (rec.get("ig_attempts") or 0) < 12
