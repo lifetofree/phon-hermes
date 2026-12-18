@@ -249,7 +249,8 @@ def _main_body():
             continue
         fb_on = getattr(cpmod, "FB_ENABLED", False)
         ig_on = getattr(cpmod, "IG_ENABLED", False)
-        need_fb = fb_on and rec.get("fb") != "ok"
+        # need_fb = ขา WP ด้วย (สร้างโพสต์/featured/SiteURL) = ทำเสมอแม้ FB ปิด; FB_ENABLED บล็อกเฉพาะยิง FB จริง
+        need_fb = rec.get("fb") != "ok"
         need_ig = ig_on and (rec.get("fb") == "ok") and rec.get("ig") != "ok" and (rec.get("ig_attempts") or 0) < 12
         if rec.get("attempted") and rec.get("edited") == gedit and not (need_fb or need_ig):
             continue
