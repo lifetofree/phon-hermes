@@ -13,8 +13,9 @@
 | — | สำรองผม | OpenRouter (เหลือ $14.29) | เติมเมื่อจำเป็น |
 
 ## 2. เมื่อ Kilo ปิด — สิ่งที่ต้องย้าย
-- **ตรวจสอบจริง 18 ธ.ค.:** ผู้ใช้ Kilo ที่เหลือมีแค่ 3 ตัว: Research Distiller · Research Scout · CEO (paused)
-- **ย้ายทั้ง 3 ตัว → opencode-go/deepseek-v4.1-flash** (พรแก้ผ่าน UI — กติกา per-agent model = UI) → **Kilo ไม่มีผู้ใช้ = ปิดได้ทันที เร็วกว่าแผนเดิม** (Copy/Scout/Critic/IG/Clip อยู่ Go อยู่แล้วทั้งหมด)
+- **ตรวจสอบจริง 18 ธ.ค.:** ผู้ใช้ Kilo ที่เหลือมีแค่ 3 ตัว: Research Distiller · Research Scout · CEO (paused) — Copy/Scout/Critic/IG/Clip อยู่ Go อยู่แล้ว
+- **การตัดสินของพร (18 ธ.ค.): ใช้ Kilo ต่อจนหมดต้นปีหน้า** (จ่ายแล้ว หมดพร้อมกัน ~ต้น ม.ค. เหมือน Go) — **ไม่ปิดก่อน**
+- ตอน Kilo หมด → ย้ายทั้ง 3 ตัว → `opencode-go/deepseek-v4.1-flash` (พรแก้ผ่าน UI — กติกา per-agent model = UI) หรือ local ตามผล A/B ตอนนั้น
 
 ## 3. โครงเป้าหมาย (เหลือ 3 ตัวตามที่พรว่า)
 
