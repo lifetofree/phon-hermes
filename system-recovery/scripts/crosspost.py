@@ -237,8 +237,8 @@ def _wp_set_date(wl, date_str):
 def run_crosspost(page_id, name, st, log, sys_token, nt_token, edited=None, allow_create=False):
     """ทำ cross-post 1 แถว; gate: divider+รูป; จำ edited เพื่อ re-check เมื่อพรแก้แถว; allow_create = gate 7 วันฝั่งสร้างโพสต์"""
     cp = st.setdefault("crosspost", {}).setdefault(page_id, {})
-    if edited and cp.get("edited") == edited and cp.get("attempted") and (not FB_ENABLED or cp.get("fb") == "ok") and (not STORY_ENABLED or cp.get("story") == "ok"):
-        return "skip(unchanged)"  # skip เมื่อจบครบทุกขาเปิดไว้เท่านั้น — FB ยังไม่ ok = ต้องได้ retry
+    if edited and cp.get("edited") == edited and cp.get("attempted") and (not FB_ENABLED or cp.get("fb") == "ok"):
+        return "skip(unchanged)"  # skip เมื่อจบครบทุกขาเปิดไว้เท่านั้น — FB ยังไม่ ok = ต้องได้ retry (⚠️ ห้ามคิด story ใน gate นี้ — แถวเก่า fb ok แต่ไม่มี story จะโดน re-process + story ทวีป + Publish Date บวม — จบด้วยบั๊ก 19 ธ.ค. 12:02 Lyria 4)
     try:
         headline, alt, slug, text, img_urls, divider, category, excerpt = fetch_gp_material(page_id, nt_token)
     except urllib.error.HTTPError as e:
