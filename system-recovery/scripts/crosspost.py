@@ -135,7 +135,7 @@ def _wp_create_post(headline, body_text, slug, category, excerpt):
         if want and (want in name or name in want):
             cat_id = cid
             break
-    payload = {"title": headline, "content": content, "slug": slug, "status": "publish"}
+    payload = {"title": headline, "content": content, "slug": slug, "status": "draft"}
     if cat_id:
         payload["categories"] = [cat_id]
     if excerpt:
@@ -145,7 +145,18 @@ def _wp_create_post(headline, body_text, slug, category, excerpt):
         data=json.dumps(payload).encode(),
         headers={"Authorization": auth, "User-Agent": UA, "Content-Type": "application/json"},
         method="POST"), timeout=60).read())
-    return d.get("link")
+    post_id = d.get("id")
+    # 🆕 19 ธ.ค. (owner อนุมัติ): สร้างเป็น draft แล้ว publish ต่อทันที — ให้เกิด transition draft→publish
+    # ซึ่ง Jetpack Social ใช้ยิง IG auto-share (insert ตรง publish = ไม่มี transition → Jetpack ไม่ share)
+    pub = {"status": "publish"}
+    if cat_id:
+        pub["categories"] = [cat_id]
+    d2 = json.loads(urllib.request.urlopen(urllib.request.Request(
+        f"https://gap-programmer.com/wp-json/wp/v2/posts/{post_id}",
+        data=json.dumps(pub).encode(),
+        headers={"Authorization": auth, "User-Agent": UA, "Content-Type": "application/json"},
+        method="POST"), timeout=60).read())
+    return d2.get("link")
 
 
 def _wp_link_by_slug(slug):
