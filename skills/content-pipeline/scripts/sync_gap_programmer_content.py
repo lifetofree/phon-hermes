@@ -383,7 +383,7 @@ def flip_published_sources():
             st = prop_sel(p.get("Status", {}))
             fn = prop_txt(p.get("Filename", {})).strip().lower()
             if st == "📥 รอ copy" and fn and fn in site_ok:
-                api("PATCH", f"pages/{r['id']}",
+                api("PATCH", f"/pages/{r['id']}",
                     {"properties": {"Status": {"select": {"name": "✅ Published"}}}})
                 print(f"  flip source → ✅: {fn}")
                 flipped += 1
@@ -419,7 +419,7 @@ def archive_written_topics():
             m = re.search(r"CD:\s*\S*?([0-9a-f]{32})", note, re.I)
             if not m: continue
             if cd_status.get(m.group(1)) == "✅ Published":
-                api("PATCH", f"pages/{r['id']}", {"archived": True})
+                api("PATCH", f"/pages/{r['id']}", {"archived": True})
                 nm = "".join(t["plain_text"] for t in r["properties"].get("Name", {}).get("title", []))
                 print(f"  archive topic: {nm[:60]}")
                 archived += 1
