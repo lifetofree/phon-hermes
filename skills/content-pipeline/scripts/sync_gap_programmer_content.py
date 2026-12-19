@@ -391,9 +391,49 @@ def flip_published_sources():
         cursor = d.get("next_cursor")
     print(f"publish-sync flip: {flipped} source page(s) → ✅")
 
+def archive_written_topics():
+    """กติกา 19 ธ.ค. (ทาง ก — owner อนุมัติ): AW สร้างหน้า CD เสร็จ = set สถานะแถว Research Topics
+    เป็น "ส่งเขียนแล้ว" + แปะลิงก์ CD ท้าย Note (รูปแบบ `CD: <page_url>`) แทนการ archive
+    → ที่นี่คือผู้ปิด lifecycle: เมื่อหน้า CD ที่ลิงก์ถึง = ✅ Published แล้ว → archive แถว topic อัตโนมัติ"""
+    RT_DB = "427df8d8-8d8c-815e-98d1-e2f3f0bfb8df"
+    DRAFTS_DB = "3ccdf8d8-8d8c-81ae-bdf8-cb9eb1821520"
+    cd_status = {}
+    cursor = None
+    while True:
+        body = {"page_size": 100}
+        if cursor: body["start_cursor"] = cursor
+        d = api("POST", f"/databases/{DRAFTS_DB}/query", body)
+        for r in d.get("results", []):
+            cd_status[r["id"].replace("-", "")] = prop_sel(r["properties"].get("Status", {}))
+        if not d.get("has_more"): break
+        cursor = d.get("next_cursor")
+    archived = 0
+    cursor = None
+    while True:
+        body = {"page_size": 100}
+        if cursor: body["start_cursor"] = cursor
+        d = api("POST", f"/databases/{RT_DB}/query", body)
+        for r in d.get("results", []):
+            if prop_sel(r["properties"].get("Status", {})) != "ส่งเขียนแล้ว": continue
+            note = prop_txt(r["properties"].get("Note", {}))
+            m = re.search(r"CD:\s*\S*?([0-9a-f]{32})", note, re.I)
+            if not m: continue
+            if cd_status.get(m.group(1)) == "✅ Published":
+                api("PATCH", f"pages/{r['id']}", {"archived": True})
+                nm = "".join(t["plain_text"] for t in r["properties"].get("Name", {}).get("title", []))
+                print(f"  archive topic: {nm[:60]}")
+                archived += 1
+        if not d.get("has_more"): break
+        cursor = d.get("next_cursor")
+    print(f"publish-sync archive: {archived} topic row(s)")
+
 if __name__ == "__main__":
     try:
         flip_published_sources()
     except Exception as e:
         print(f"publish-sync flip skip: {e}")
+    try:
+        archive_written_topics()
+    except Exception as e:
+        print(f"publish-sync archive skip: {e}")
     main()
