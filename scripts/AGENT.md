@@ -189,6 +189,7 @@ flowchart TD
 - Read/write at the block level (paragraph, to-do, toggle, callout)
 - If the user provides a new page link → update config.yaml before using it
 - Always update STATE.md whenever the state changes or an important decision is made
+- **Sync ops ลง GitHub ทุกครั้ง** (กติกา owner 19 ธ.ค.): สร้าง/แก้ cron job, bridge, scripts, หรือเปลี่ยน branch → รัน `python3 ~/hermes-agent/scripts/sync_cron_backup.py` + commit/push ให้ครบ เผื่อย้ายเครื่องแล้วทำงานต่อได้ทันที
 - Store valuable information in the Notion DB so it can be searched and reused in the future
 
 ## Notion API (via bash + curl)

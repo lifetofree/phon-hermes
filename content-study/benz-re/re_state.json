@@ -1,0 +1,5 @@
+{
+ "baseline_covered": true,
+ "note": "34 รายการเดิม (ยุคก่อนมี timestamp) คลุมด้วย BENZ-PLAYBOOK 52 ข้อ ที่ถอดจาก Benz Verdict จริง 23 ฉบับ (4-9 ธ.ค. 2026) แล้ว — รอบถัดไปวิเคราะห์เฉพาะรายการใหม่จาก collector (มี timestamp) ที่ใหม่กว่าจุดนี้",
+ "collector_live_since": "2026-12-19T13:39+07:00"
+}

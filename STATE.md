@@ -606,3 +606,11 @@
 - กติกาเสนอทางเลือก: a/b หรือ 1/2/3 ห้าม ก/ข/ค (voice-to-text) — บันทึก memory แล้ว
 - flip 🔧/🧬 ยิง draft ทันทีใน hook + collector ข้าม verdict ป้าย "AI วิจารณ์ ไม่ใช่เบนซ์เอง" (เฉพาะ Benz จริงเข้าคลัง RE) — commit ครบ push แล้ว
 - 🆕 ค่ำ: ต่อขั้นสุดท้ายใน bridge — GP ✅ → CD flip ✅ Published + RT archive อัตโนมัติ (เดิมรันมือ; พิสูจน์จริง: ChatGPT คุยเสียง + AI พาคนเข้าสู่การซื้อ flip ทันทีใน sweep แรก แถมยิง cross-post Time is a Lie ที่ค้าง) — วงจรครบทุกขั้นไม่มีจุดมือเหลือ
+
+## 19 ธ.ค. ค่ำ (ต่อ) — ตรวจ local model stack (unsloth) ทั้งระบบ + ระบบ backup ลง GitHub
+- **สถาปัตยกรรมจริงของ local stack** (สำรวจ 19 ธ.ค.): unsloth-studio.service (:8081 proxy, CUDA_VISIBLE_DEVICES=0 = GPU0 เท่านั้น) → llama-server ตัวจริง (--port 43841 เปลี่ยนได้ทุก launch, --parallel 2 ตั้งมาแล้ว, -c 117248 + --kv-unified = pool KV รวมก้อนเดียวที่ 2 slot แช่, --cache-ram 8192, --fit on/auto, --spec-type draft-mtp สปีดดีคอดเดอร์, --api-key-file สุ่มชื่อตาม launch อยู่ ~/.unsloth/studio/auth/) — ผู้ใช้ก้อนนี้: AW + QC Vision (Critic/IG/Distiller = cloud ไม่เกี่ยว)
+- **ต้นตอ QC ช้าขึ้น 3–10x เมื่อชน AW** (วัดจริง run #421 vs #419/#420): pool KV unified 117K ไม่พอ 2 session ใหญ่พร้อมกัน — ไม่ใช่ปัญหา slot
+- **แก้ llama-clear-slots.sh (v3)** — เดิมชี้ port ตาย :8080 → parse error ทุกนาที (watch failed หลายวัน): แก้ 3 จุด = (1) ค้น port จาก llama-server.pid (รูปแบบ "pid:timestamp") → /proc cmdline (2) อ่าน --api-key-file จาก cmdline เป็น Bearer (3) export LLAMA_URL/KEY ให้ python ด้านใน — ทดสอบผ่าน: "pool usage 0/117248" ✓ watch จะเขียวรอบถัดไป
+- **แผนขยาย pool (พรอนุมัติทาง a — รอพรกดใน UI)**: -c/--fit-ctx 117248→240000 + cache-ram 8192→16384 ผ่าน studio UI :8081 (ค่าถูกคุมโดย studio ภายใน ไม่มีไฟล์ config ให้แก้ — db settings ว่าง) → หลังพรกด: ผมพิสูจน์ 2 request พร้อมกันไม่ตีกัน + จับเวลาเทียบ baseline QC 0.2–2.1 นาที
+- **ระบบ backup ใหม่ (กติกาใหม่ owner 19 ธ.ค.: ทุก cron/bridge/scripts/branch → repo)**: scripts/sync_cron_backup.py — sync ~/.hermes/cron/jobs.json + ~/.hermes/scripts/*.{py,sh} + ~/scripts/*.sh → system-recovery/ + commit+push (สแกน secret ก่อน commit; เงียบเมื่อไม่มี diff) — รันแรกแล้ว 23 ไฟล์
+- ⚠️ **พบ repo phon-hermes เป็น PUBLIC** และมี webhook secret tails (signal.openbot.run) ใน system-recovery scripts ที่ push อยู่แล้ว — รอคำตัดสิน owner: เปลี่ยนเป็น private หรือ rotate secrets (NOTION key/FB token ไม่หลุด — อยู่ไฟล์นอก repo)
