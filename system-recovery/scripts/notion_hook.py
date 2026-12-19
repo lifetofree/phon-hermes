@@ -144,11 +144,14 @@ def cd_flip_handler(page_id):
                 if prev is None:
                     log(f"CD seed {page_id[:8]}: status={st} (เจอครั้งแรก — ไม่ยิง)")
                 return
-            # 🆕 19 ธ.ค. (ต่อยอด): flip 🔧/🧬 (แก้ตาม verdict/DNA) → ยิง DRAFT webhook ให้ AW เริ่มแก้ทันที (เดิมไม่มี trigger = รอ schedule)
+            # 🆕 19 ธ.ค. (ต่อยอด 2): ทุก flip ใน ladder (✍️/🔍/🧬/🔧) → ยิง DRAFT webhook ต่อคิวทันที (เดิม 🔍 ไม่มี trigger = Critic ยืนยันรอ schedule)
             draft_w = CD_FIRE_WEBHOOKS.get("__draft__")
             if st in ("🔧 แก้ตาม verdict", "🧬 DNA review") and draft_w:
                 fire = draft_w
                 log(f"CD {page_id[:8]}: flip {st} → ยิง draft (AW แก้ตาม verdict ทันที)")
+            elif st not in CD_FIRE_WEBHOOKS and st != "✅ Published" and draft_w:
+                fire = draft_w
+                log(f"CD {page_id[:8]}: flip {st} → ยิง draft (ต่อคิว AW/Critic ทันที)")
             # 🆕 19 ธ.ค.: flip 📥 แต่ยังไม่มีปก → ยิง image แทน copy (IG เขียนใบสั่ง+gen รอบเดียว → QC PASS ยิง copy ต่อเอง)
             if st == "📥 รอ copy":
                 fn = ""
