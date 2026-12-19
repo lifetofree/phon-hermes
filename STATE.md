@@ -599,3 +599,9 @@
 - flip→webhook→WP(เนื้อหา+ปก+วันที่)→FB สาธารณะ→เขียนกลับ GP (Site URL+Publish Date+Facebook URL) — พิสูจน์จริงบท Tailscale (โพสต์ WP + FB 122149933605106626)
 - FB: dev mode โพสต์สาธารณะ (incognito+ป้าย🌐) — ไม่ต้อง verification/Live; Page token ไม่มีวันหมดอายุ (แลกจาก LLT 60 วันของพร) — bridge อ่านจาก AUTH_STATE เสมอ
 - Business verification ตีกลับ = ไม่ต้องสน (ไม่จำเป็นแล้ว); IG = ถอด JetPack → Meta API รอ propagate; แก้บั๊กคืนนี้: token file ผิด / skip 2 ชั้นตีกัน / Publish Date dict ตาย
+
+## 19 ธ.ค. ค่ำ — AW context monitor + รู้ต้นตอความช้าของ AW
+- ต้นตอ AW ช้า = วิ่งบน local-unsloth Qwen4-35B Q3 (GPU0-only, port 8081, window 117,248 + --no-context-shift) และ session pi สะสมข้าม run ไม่เคยเคลียร์ (เคยพีค 7.9M cached tokens/call → วันนี้ reset แล้วเหลือ ~500-670K และโตอีก)
+- แก้ = cron aw-context-monitor (67bf8ebd4a67, */15, no_agent 0 token, script scripts/aw_context_monitor.py): cached >1M + ไม่มี draft run วิ่ง → archive pi session AW (sessions_archive/) แจ้ง TG — ความรู้ปลอดภัย (playbook/lessons/tasks เป็นไฟล์)
+- กติกาเสนอทางเลือก: a/b หรือ 1/2/3 ห้าม ก/ข/ค (voice-to-text) — บันทึก memory แล้ว
+- flip 🔧/🧬 ยิง draft ทันทีใน hook + collector ข้าม verdict ป้าย "AI วิจารณ์ ไม่ใช่เบนซ์เอง" (เฉพาะ Benz จริงเข้าคลัง RE) — commit ครบ push แล้ว
