@@ -29,6 +29,10 @@ CD_FIRE_WEBHOOKS = {
         "url": "https://signal.openbot.run/v1/webhooks/1234d51b-ef50-43a8-9d7d-dac220fe21c9/LgQgjnrilo7TCLzHtXlxfLgGypjMBnflT9hG34VgM30",
         "flow": "content-copy",
     },
+    "__draft__": {
+        "url": "https://signal.openbot.run/v1/webhooks/f627d42a-519c-417e-91f6-f52544bcf4f6/xqCzlnVLdCXi6Dbs0ZFGSX4Ly4zys_7O4MJjGzvIY8E",
+        "flow": "content-draft",
+    },
 }
 CD_STATE = "/home/lifetofree/.hermes/cache/notion-hook-cd-state.json"
 CD_LOCK = threading.Lock()
@@ -62,6 +66,10 @@ COLLECT_FILE = "/home/lifetofree/hermes-agent/content-study/benz-re/verdicts_raw
 
 def _collect_benz_verdict(page_data, verdict):
     """🆕 19 ธ.ค.: เก็บ Benz Verdict ตัวจริงลงคลัง RE (dedupe ตาม title+verdict — RE จาก Benz DNA ตัวจริงเท่านั้น)"""
+    # กติกา owner 19 ธ.ค.: เฉพาะ Benz DNA ตัวจริง — verdict ที่ติดป้าย "AI วิจารณ์ ไม่ใช่เบนซ์เอง" ไม่เข้าคลัง RE
+    if ("ไม่ใช่เบนซ์" in verdict[:200]) or ("AI วิจารณ์" in verdict[:200]):
+        log(f"benz-collect SKIP (AI วิจารณ์ ไม่ใช่ Benz จริง): {str(page_data.get('id',''))[:8]}")
+        return
     title = ""
     for k, v in (page_data.get("properties") or {}).items():
         if v.get("type") == "title":
@@ -136,6 +144,11 @@ def cd_flip_handler(page_id):
                 if prev is None:
                     log(f"CD seed {page_id[:8]}: status={st} (เจอครั้งแรก — ไม่ยิง)")
                 return
+            # 🆕 19 ธ.ค. (ต่อยอด): flip 🔧/🧬 (แก้ตาม verdict/DNA) → ยิง DRAFT webhook ให้ AW เริ่มแก้ทันที (เดิมไม่มี trigger = รอ schedule)
+            draft_w = CD_FIRE_WEBHOOKS.get("__draft__")
+            if st in ("🔧 แก้ตาม verdict", "🧬 DNA review") and draft_w:
+                fire = draft_w
+                log(f"CD {page_id[:8]}: flip {st} → ยิง draft (AW แก้ตาม verdict ทันที)")
             # 🆕 19 ธ.ค.: flip 📥 แต่ยังไม่มีปก → ยิง image แทน copy (IG เขียนใบสั่ง+gen รอบเดียว → QC PASS ยิง copy ต่อเอง)
             if st == "📥 รอ copy":
                 fn = ""
