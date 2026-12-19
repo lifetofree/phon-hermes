@@ -57,6 +57,33 @@ def notion_api_key():
     return os.environ.get("NOTION_API_KEY", "")
 
 
+COLLECT_FILE = "/home/lifetofree/hermes-agent/content-study/benz-re/verdicts_raw.json"
+
+
+def _collect_benz_verdict(page_data, verdict):
+    """🆕 19 ธ.ค.: เก็บ Benz Verdict ตัวจริงลงคลัง RE (dedupe ตาม title+verdict — RE จาก Benz DNA ตัวจริงเท่านั้น)"""
+    title = ""
+    for k, v in (page_data.get("properties") or {}).items():
+        if v.get("type") == "title":
+            title = "".join(x.get("plain_text", "") for x in v.get("title", []))
+    try:
+        items = json.load(open(COLLECT_FILE))
+        if not isinstance(items, list):
+            items = items.get("verdicts", [])
+    except Exception:
+        items = []
+    sig = (title[:60] + "|" + verdict[:100])
+    for it in items:
+        if (str(it.get("title", ""))[:60] + "|" + str(it.get("benz_verdict", ""))[:100]) == sig:
+            return  # มีคำตัดสินเดิมอยู่แล้ว
+    items.append({"title": title, "benz_verdict": verdict, "review_note": "",
+                  "timestamp": page_data.get("last_edited_time", ""),
+                  "content_id": page_data.get("id", "")})
+    os.makedirs(os.path.dirname(COLLECT_FILE), exist_ok=True)
+    json.dump(items, open(COLLECT_FILE, "w"), ensure_ascii=False, indent=1)
+    log(f"benz-collect: +1 verdict ({title[:40]}…) total={len(items)}")
+
+
 def cd_state_load():
     try:
         return json.load(open(CD_STATE))
@@ -130,6 +157,18 @@ def cd_flip_handler(page_id):
                         if imgw:
                             fire = imgw
                             log(f"CD {page_id[:8]}: ยังไม่มีปก → ยิง image แทน copy")
+            # 🆕 19 ธ.ค.: collector Benz Verdict ตัวจริง → คลัง reverse engineering
+            bv = ""
+            for k, v in (d.get("properties") or {}).items():
+                if v.get("type") == "rich_text" and k.lower() in ("benz verdict", "benzverdict"):
+                    bv = "".join(x.get("plain_text", "") for x in v.get("rich_text", [])).strip()
+                    if bv:
+                        break
+            if bv:
+                try:
+                    _collect_benz_verdict(d, bv)
+                except Exception as ce:
+                    log(f"benz-collect ERR {page_id[:8]}: {str(ce)[:80]}")
             payload = json.dumps({"contentId": page_id, "status": st,
                                   "source": "notion-hook", "eventId": f"{page_id}:{st}"},
                                  ensure_ascii=False).encode()
