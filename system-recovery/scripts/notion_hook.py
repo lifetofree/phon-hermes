@@ -1,17 +1,38 @@
 #!/usr/bin/env python3
-"""Notion webhook receiver — รับ event จาก Notion (ทดลอง GP DB ก่อน)
-- รับ POST /notion → log ทุก event → ถ้า GP page flip ✅ Published → ยิง pipeline-bridge (WP leg: featured+date+SiteURL)
+"""Notion webhook receiver — รับ event จาก Notion แล้ว route ให้ flow ที่เกี่ยว (event-driven ครบวงจร)
+- รับ POST /notion → log ทุก event → ตื่น pipeline-bridge (GP sweep: WP leg / RT sweep)
+- 🆕 CD leg (19 ธ.ค. — owner อนุมัติ "ข้อ 1"): flip สถานะ Content Drafts → ยิง webhook ของ flow ถัดไปทันที
+  - เข้าสถานะ "🏁 พร้อมโพสต์" → ยิง content-image webhook (IG เจนปก)
+  - เข้าสถานะ "📥 รอ copy"   → ยิง content-copy webhook (สร้างแถว GP + ฝังปกใน CD)
+  - กันยิงซ้ำ: state จำสถานะล่าสุดต่อ page (ไฟล์ CD_STATE) — ยิงเฉพาะตอนสถานะ "เปลี่ยนเข้า" เป้าหมาย
+    + หน้าที่เจอครั้งแรก (state ไม่รู้จัก) = seed เงียบ กันยิงทวีปหลัง restart
+  - bridge ไม่ยิง CD แล้ว (CD_FIRES_ENABLED=False ตามสั่ง 18 ธ.ค.) — CD leg นี้คือผู้ยิงเดียว
 - Signature: HMAC-SHA256 (X-Notion-Signature) เทียบ token ใน ~/.hermes/cache/notion-hook-token
   - ถ้ายังไม่มี token ไฟล์ = LEARN mode (รับหมด + บันทึกสถานะ signature ให้เห็น)
   - มี token แล้ว = ENFORCE (signature ผิด = 401 ทิ้ง)
 """
-import json, hmac, hashlib, os, subprocess, threading
+import json, hmac, hashlib, os, subprocess, threading, urllib.request, time
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 PORT = 8890
 LOG = "/home/lifetofree/.hermes/cache/notion-hook.log"
 TOKEN_FILE = "/home/lifetofree/.hermes/cache/notion-hook-token"
 GP_DB = "303df8d8-8d8c-8013-baa1-c2fd25e7c9a5"
+
+# --- CD flip → webhook (แผนที่สถานะ → flow ถัดไป; URL/secret เดียวกับที่ bridge เคยใช้) ---
+CD_FIRE_WEBHOOKS = {
+    "🏁 พร้อมโพสต์": {
+        "url": "https://signal.openbot.run/v1/webhooks/388e64e7-d261-4b7a-9d1e-c2957ad23b2e/ipM0S-NX2heue7NwQVWGawHnWv2RX5SeYGFtkm5laPw",
+        "flow": "content-image",
+    },
+    "📥 รอ copy": {
+        "url": "https://signal.openbot.run/v1/webhooks/1234d51b-ef50-43a8-9d7d-dac220fe21c9/LgQgjnrilo7TCLzHtXlxfLgGypjMBnflT9hG34VgM30",
+        "flow": "content-copy",
+    },
+}
+CD_STATE = "/home/lifetofree/.hermes/cache/notion-hook-cd-state.json"
+CD_LOCK = threading.Lock()
+NOTION_ENV = os.path.expanduser("~/.hermes/.env")
 
 
 def log(msg):
@@ -26,6 +47,27 @@ def token():
         return ""
 
 
+def notion_api_key():
+    try:
+        for line in open(NOTION_ENV):
+            if line.startswith("NOTION_API_KEY="):
+                return line.strip().split("=", 1)[1]
+    except Exception:
+        pass
+    return os.environ.get("NOTION_API_KEY", "")
+
+
+def cd_state_load():
+    try:
+        return json.load(open(CD_STATE))
+    except Exception:
+        return {}
+
+
+def cd_state_save(m):
+    json.dump(m, open(CD_STATE, "w"))
+
+
 def gp_flip_handler(page_id, payload_str):
     """ยิง bridge sweep แบบไม่บล็อกการตอบ (รันหลังตอบ 200 แล้ว)"""
     def run():
@@ -35,6 +77,48 @@ def gp_flip_handler(page_id, payload_str):
             log(f"bridge after flip {page_id[:8]}: exit={r.returncode} {r.stdout.strip()[:120]} {r.stderr.strip()[:120]}")
         except Exception as e:
             log(f"bridge ERR {page_id[:8]}: {e}")
+    threading.Thread(target=run, daemon=True).start()
+
+
+def cd_flip_handler(page_id):
+    """CD leg: เช็คสถานะปัจจุบันของหน้า → เปลี่ยนเข้า 🏁/📥 = ยิง webhook ของ flow ถัดไป (1 ครั้ง/transition)"""
+    def run():
+        key = notion_api_key()
+        if not key or not page_id:
+            return
+        try:
+            req = urllib.request.Request(
+                f"https://api.notion.com/v1/pages/{page_id}",
+                headers={"Authorization": f"Bearer {key}", "Notion-Version": "2022-06-28"})
+            d = json.load(urllib.request.urlopen(req, timeout=30))
+            sp = (d.get("properties") or {}).get("Status") or {}
+            st = (sp.get("select") or {}).get("name") if sp.get("type") == "select" else None
+            if st is None:
+                return  # ไม่ใช่หน้าที่มีสถานะ (GP/RT ฯลฯ) — ข้าม
+            fire = None
+            with CD_LOCK:
+                m = cd_state_load()
+                prev = m.get(page_id)
+                if prev == st:
+                    return  # สถานะเดิม — ไม่ทำอะไร (กัน Notion ยิง event ซ้ำ)
+                m[page_id] = st
+                cd_state_save(m)
+                if prev is not None and st in CD_FIRE_WEBHOOKS:
+                    fire = CD_FIRE_WEBHOOKS[st]
+            if not fire:
+                if prev is None:
+                    log(f"CD seed {page_id[:8]}: status={st} (เจอครั้งแรก — ไม่ยิง)")
+                return
+            payload = json.dumps({"contentId": page_id, "status": st,
+                                  "source": "notion-hook", "eventId": f"{page_id}:{st}"},
+                                 ensure_ascii=False).encode()
+            req2 = urllib.request.Request(fire["url"], payload,
+                                          {"Content-Type": "application/json"}, method="POST")
+            t0 = time.time()
+            resp = urllib.request.urlopen(req2, timeout=60)
+            log(f"CD fire {st} {page_id[:8]} → {fire['flow']}: HTTP {resp.status} ({time.time()-t0:.1f}s)")
+        except Exception as e:
+            log(f"CD ERR {page_id[:8]}: {e}")
     threading.Thread(target=run, daemon=True).start()
 
 
@@ -81,10 +165,12 @@ class H(BaseHTTPRequestHandler):
         pid = ent.get("id") or (d.get("page_id") or "")
         data = d.get("data") or {}
 
-        # ทุก event เกี่ยวกับ page (GP/RT/CD) → ตื่น bridge ทันที (bridge = ผู้ route จริง: มี logic ทุก DB + lock กันซ้ำ)
+        # ทุก event เกี่ยวกับ page (GP/RT/CD) → ตื่น bridge ทันที (GP sweep + RT sweep ยังอยู่กับ bridge)
         if ev in ("page.properties_updated", "page.content_updated", "page.updated") and pid:
             gp_flip_handler(pid or "?", raw.decode("utf-8", "ignore"))
             log(f"FIRE bridge (event={ev}) page={pid[:8]}")
+            # 🆕 CD leg: flip สถานะ CD → ยิง webhook flow ถัดไปทันที (image/copy)
+            cd_flip_handler(pid)
         return self._reply(200)
 
     def do_GET(self):
@@ -95,5 +181,5 @@ class H(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    log(f"receiver start port={PORT} mode={'ENFORCE' if token() else 'LEARN'}")
+    log(f"receiver start port={PORT} mode={'ENFORCE' if token() else 'LEARN'} cd_leg=on")
     HTTPServer(("127.0.0.1", PORT), H).serve_forever()
