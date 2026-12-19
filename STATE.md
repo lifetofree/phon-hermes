@@ -605,3 +605,4 @@
 - แก้ = cron aw-context-monitor (67bf8ebd4a67, */15, no_agent 0 token, script scripts/aw_context_monitor.py): cached >1M + ไม่มี draft run วิ่ง → archive pi session AW (sessions_archive/) แจ้ง TG — ความรู้ปลอดภัย (playbook/lessons/tasks เป็นไฟล์)
 - กติกาเสนอทางเลือก: a/b หรือ 1/2/3 ห้าม ก/ข/ค (voice-to-text) — บันทึก memory แล้ว
 - flip 🔧/🧬 ยิง draft ทันทีใน hook + collector ข้าม verdict ป้าย "AI วิจารณ์ ไม่ใช่เบนซ์เอง" (เฉพาะ Benz จริงเข้าคลัง RE) — commit ครบ push แล้ว
+- 🆕 ค่ำ: ต่อขั้นสุดท้ายใน bridge — GP ✅ → CD flip ✅ Published + RT archive อัตโนมัติ (เดิมรันมือ; พิสูจน์จริง: ChatGPT คุยเสียง + AI พาคนเข้าสู่การซื้อ flip ทันทีใน sweep แรก แถมยิง cross-post Time is a Lie ที่ค้าง) — วงจรครบทุกขั้นไม่มีจุดมือเหลือ
