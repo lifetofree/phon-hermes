@@ -7,13 +7,33 @@
 #                                        largest idle caches first, stop at <=50%
 # 2026-11-17 v2: threshold mode = smart partial clear (keeps small caches for
 # prompt reuse; 24/7 usage makes cache reuse valuable, so no blind hourly sweep)
-URL="${LLAMA_URL:-http://127.0.0.1:8080}"
+# 2026-12-19 v3: port จริงของ llama-server หา dynamic (studio เปลี่ยน port ได้ทุก restart)
+# ค้นจาก ~/.unsloth/studio/llama-server.pid → /proc/<pid>/cmdline --port (LLAMA_URL env override ได้เสมอ)
+PIDF="$HOME/.unsloth/studio/llama-server.pid"
+PORT=""
+if [ -r "$PIDF" ]; then
+  LPID=$(cut -d: -f1 "$PIDF" 2>/dev/null | tr -dc '0-9')   # รูปแบบไฟล์ "pid:timestamp"
+  if [ -n "$LPID" ] && [ -r "/proc/$LPID/cmdline" ]; then
+    PORT=$(tr '\0' '\n' < "/proc/$LPID/cmdline" 2>/dev/null | grep -A1 '^--port$' | tail -1)
+  fi
+fi
+if [ -n "$LLAMA_URL" ]; then URL="$LLAMA_URL"; elif [ -n "$PORT" ]; then URL="http://127.0.0.1:$PORT"; else echo "หา port llama-server ไม่เจอ (pid ตาย?) — LLAMA_URL=... ระบุเองได้"; exit 1; fi
+# v3b: llama-server ต้องมี Bearer key (--api-key-file บน cmdline — ชื่อไฟล์เปลี่ยนตาม launch)
+KEYFILE=""
+if [ -n "$LPID" ] && [ -r "/proc/$LPID/cmdline" ]; then
+  KEYFILE=$(tr '\0' '\n' < "/proc/$LPID/cmdline" 2>/dev/null | grep -A1 '^--api-key-file$' | tail -1)
+fi
+KEY=""
+[ -n "$KEYFILE" ] && [ -r "$KEYFILE" ] && KEY=$(tr -d ' \n\r' < "$KEYFILE")
 THRESH=""
 if [ "$1" = "--if-over" ] && [ -n "$2" ]; then THRESH="$2"; fi
-export LLAMA_URL THRESH
-curl -s --max-time 10 "$URL/slots" | python3 -c "
+export LLAMA_KEY="$KEY"   # v3b: key สำหรับ Bearer
+export THRESH
+export LLAMA_URL="$URL"
+curl -s --max-time 10 -H "Authorization: Bearer $KEY" "$URL/slots" | python3 -c "
 import sys, json, os, urllib.request
-url = os.environ.get(\"LLAMA_URL\", \"http://127.0.0.1:8080\")
+url = os.environ.get(\"LLAMA_URL\", \"\")
+key = os.environ.get(\"LLAMA_KEY\", \"\")
 thresh = os.environ.get(\"THRESH\", \"\")
 TARGET = 50.0  # stop erasing once usage falls to this %
 def pool_used(slots):
@@ -43,7 +63,8 @@ if thresh:
 for s in idle:
     if thresh and used * 100.0 / n_ctx <= TARGET:
         print(f\"reached target <= {TARGET:.0f}% - stopping, keeping smaller caches\"); break
-    req = urllib.request.Request(f\"{url}/slots/{s.get(chr(105)+chr(100))}?action=erase\", method=\"POST\")
+    req = urllib.request.Request(f\"{url}/slots/{s.get(chr(105)+chr(100))}?action=erase\", method=\"POST\",
+                                 headers={\"Authorization\": f\"Bearer {key}\"})
     try:
         with urllib.request.urlopen(req, timeout=10) as r:
             freed = s.get(\"n_prompt_tokens_cache\") or 0
