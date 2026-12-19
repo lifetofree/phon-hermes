@@ -8,6 +8,7 @@ CROSSPOST_STATE = "/home/lifetofree/.hermes/cache/pipeline-bridge-cp.json"
 # module-level flags (bridge อ่านเพื่อกันแถวที่ leg ปิดกินงบยิง)
 FB_ENABLED = True   # ✅ 18 ธ.ค.: พิสูจน์แล้ว — Page token ไม่มีวันหมดอายุ + โพสต์ dev mode = สาธารณะ (พรยืนยันจาก incognito)
 IG_ENABLED = False  # เปิดทีหลัง
+STORY_ENABLED = True  # ✅ 19 ธ.ค. (owner อนุมัติ): โพสต์ FB story ใช้ปกเดิมทันทีหลัง feed post ok — photo story ไม่รับ text (title/excerpt อยู่กับ feed post)
 AUTH_STATE = "/home/lifetofree/.hermes/cache/crosspost-state.json"
 
 
@@ -236,7 +237,7 @@ def _wp_set_date(wl, date_str):
 def run_crosspost(page_id, name, st, log, sys_token, nt_token, edited=None, allow_create=False):
     """ทำ cross-post 1 แถว; gate: divider+รูป; จำ edited เพื่อ re-check เมื่อพรแก้แถว; allow_create = gate 7 วันฝั่งสร้างโพสต์"""
     cp = st.setdefault("crosspost", {}).setdefault(page_id, {})
-    if edited and cp.get("edited") == edited and cp.get("attempted") and (not FB_ENABLED or cp.get("fb") == "ok"):
+    if edited and cp.get("edited") == edited and cp.get("attempted") and (not FB_ENABLED or cp.get("fb") == "ok") and (not STORY_ENABLED or cp.get("story") == "ok"):
         return "skip(unchanged)"  # skip เมื่อจบครบทุกขาเปิดไว้เท่านั้น — FB ยังไม่ ok = ต้องได้ retry
     try:
         headline, alt, slug, text, img_urls, divider, category, excerpt = fetch_gp_material(page_id, nt_token)
@@ -337,6 +338,24 @@ def run_crosspost(page_id, name, st, log, sys_token, nt_token, edited=None, allo
             log(f"CP {name[:30]}: FB OK {post_id}")
     else:
         results["fb"], results["fb_post_id"] = "ok", cp.get("fb_post_id")
+    # --- FB Story (19 ธ.ค. — owner อนุมัติ): ปกเดิมโพสต์เป็น story หลัง feed post ok; photo story ไม่รับ text ---
+    if STORY_ENABLED and png_bytes and cp.get("story") != "ok" and results.get("fb") == "ok":
+        try:
+            up = _fb_upload(pid, sys_token, png_bytes, "story.png", published=False)
+            if up.get("_err"):
+                raise RuntimeError(f"upload: {up['_err']} {up.get('_b','')[:80]}")
+            photo_id = up.get("id")
+            if not photo_id:
+                raise RuntimeError("ไม่ได้ photo_id จาก unpublished upload")
+            sbody = urllib.parse.urlencode({"access_token": sys_token, "photo_id": photo_id}).encode()
+            sd = json.loads(urllib.request.urlopen(urllib.request.Request(
+                f"https://graph.facebook.com/{V}/{pid}/photo_stories", data=sbody, method="POST"), timeout=60).read())
+            results["story"] = "ok"; results["story_id"] = sd.get("id") or photo_id
+            log(f"CP {name[:30]}: Story OK {results['story_id']}")
+        except Exception as e:
+            n = (cp.get("story_attempts") or 0) + 1
+            results["story"] = f"fail:{n}"; results["story_attempts"] = n
+            log(f"CP {name[:30]}: Story ERR ({n}) {str(e)[:100]}")
     # --- IG (JPEG จากรูปเดียวกัน) — พรสั่งไว้ก่อน: เปิดเมื่อ FB เสถียร + propagate ครบ ---
     IG_ENABLED = False
     if IG_ENABLED and cp.get("ig") != "ok" and results.get("fb") == "ok":
