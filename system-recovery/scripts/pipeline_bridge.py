@@ -226,8 +226,9 @@ def _main_body():
         if prev and len(prev.split("|")) < 3:
             rst[tid] = val  # ย้าย format เก่า (name|status) → ใหม่ โดยไม่ยิงซ้ำ (ของเดิมยิงไปแล้ว)
             continue
-        prevst = prev.split("|")[-2]
-        prev_ed = prev.split("|")[-1]
+        pp = prev.split("|") if prev else []
+        prevst = pp[-2] if len(pp) >= 2 else None
+        prev_ed = pp[-1] if len(pp) >= 3 else None
         # ยิงเมื่อ: เลือกแล้ว และ (เพิ่งเปลี่ยนเป็นเลือกแล้ว หรือ แก้แถวใหม่ = เลือกซ้ำ topic เดิม)
         if curst == "เลือกแล้ว" and (prevst != "เลือกแล้ว" or edited != prev_ed):
             res = fire(RT_WEBHOOK["url"], tid, curst)
