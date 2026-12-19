@@ -109,6 +109,27 @@ def cd_flip_handler(page_id):
                 if prev is None:
                     log(f"CD seed {page_id[:8]}: status={st} (เจอครั้งแรก — ไม่ยิง)")
                 return
+            # 🆕 19 ธ.ค.: flip 📥 แต่ยังไม่มีปก → ยิง image แทน copy (IG เขียนใบสั่ง+gen รอบเดียว → QC PASS ยิง copy ต่อเอง)
+            if st == "📥 รอ copy":
+                fn = ""
+                for k, v in (d.get("properties") or {}).items():
+                    if v.get("type") == "rich_text" and k.lower() == "filename":
+                        fn = "".join(x.get("plain_text", "") for x in v.get("rich_text", [])).strip().lower()
+                        if fn:
+                            break
+                if fn:
+                    try:
+                        chk = subprocess.run(["docker", "exec", "openbot-real-openbot-1", "ls",
+                                              f"/data/outbox/covers/{fn}.png"], capture_output=True, timeout=25)
+                        has_cover = (chk.returncode == 0)
+                    except Exception as e:
+                        has_cover = None
+                        log(f"CD cover-check ERR {page_id[:8]}: {str(e)[:60]}")
+                    if has_cover is False:
+                        imgw = CD_FIRE_WEBHOOKS.get("🏁 พร้อมโพสต์")
+                        if imgw:
+                            fire = imgw
+                            log(f"CD {page_id[:8]}: ยังไม่มีปก → ยิง image แทน copy")
             payload = json.dumps({"contentId": page_id, "status": st,
                                   "source": "notion-hook", "eventId": f"{page_id}:{st}"},
                                  ensure_ascii=False).encode()
