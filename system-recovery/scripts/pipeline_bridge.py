@@ -308,6 +308,22 @@ def _main_body():
     # merge records เข้าไป (เดิม = REPLACE ทั้งไฟล์ด้วยของรอบนั้น = ล้าง flag ทุกตัว = ต้นเหตุสร้างซ้ำไม่จบ!)
     cp_state.setdefault("crosspost", {}).update(st.get("crosspost", {}))
     cpmod._adump(cpmod.CROSSPOST_STATE, cp_state); os.chmod(cpmod.CROSSPOST_STATE, 0o600)
+    # 🆕 19 ธ.ค.: ปิด lifecycle ให้อัตโนมัติ — GP ✅ → CD flip ✅ Published + RT archive (เดิมเป็นขั้นมือล้วน)
+    try:
+        _ps_mark = os.path.expanduser("~/.hermes/cache/pipeline-bridge-psync.marker")
+        if not os.path.exists(_ps_mark) or time.time() - os.path.getmtime(_ps_mark) >= 300:
+            open(_ps_mark, "w").write(str(time.time()))
+            import io as _io, contextlib as _ctx
+            import sync_gap_programmer_content as _sync
+            _cap = _io.StringIO()
+            with _ctx.redirect_stdout(_cap):
+                _sync.flip_published_sources()
+                _sync.archive_written_topics()
+            _hits = [l.strip() for l in _cap.getvalue().splitlines() if ("flip source" in l or "archive topic" in l)]
+            if _hits:
+                fired.append("publish-sync: " + "; ".join(_hits[:6]))
+    except Exception as _pse:
+        log(f"publish-sync error: {_pse}")
     if did:
         fired.append("cross-post: " + ", ".join(did))
     cpmod._adump(STATE, cur)
