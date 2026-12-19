@@ -210,6 +210,34 @@ def _main_body():
             log(f"track: {cid} → {status} (ไม่มี webhook — บันทึกไว้)")
     # เซฟ state ของ CD ทันที (เดิม dump ท้าย main — ถ้า section หลัง crash = state ค้างเก่า → ยิงซ้ำทุกรอบ = บั๊กลูป 18 ธ.ค.)
     cpmod._adump(STATE, cur)
+    # --- 🆕 19 ธ.ค. race guard: 📥 มีปก+sidecar ครบแต่ยังไม่มี GP row → ยิง copy แทน ---
+    # เคส: IG ยิง gen เสร็จแต่ไฟล์ปกมาทีหลัง QC/gate เช็ค → ทุกตัวข้าม → ไม่มีใครยิงซ้ำ (เคส Hermes Mobile 18:00)
+    try:
+        import subprocess as _sp_mod
+        _sp_run = _sp_mod.run
+        _rg_file = os.path.expanduser("~/.hermes/cache/pipeline-bridge-raceguard.json")
+        _rg = json.load(open(_rg_file)) if os.path.exists(_rg_file) else {}
+        _inbox = [cid for cid, s in cur.items() if s == "📥 รอ copy"]
+        if _inbox and not first_run:
+            _cw = WEBHOOKS.get("📥 รอ copy")
+            _gp = gp_pair_map()
+            for cid in _inbox:
+                if _rg.get(cid):
+                    continue
+                if _gp.get(cid):  # มี GP row แล้ว = copy เคยทำงาน
+                    _rg[cid] = "has-gp"; continue
+                _probe = _sp_run(["docker", "exec", "openbot-real-openbot-1", "sh", "-c",
+                    f'for f in /data/outbox/covers/{cid}.png /data/outbox/covers/{cid}.title.txt /data/outbox/covers/{cid}.caption.txt /data/outbox/covers/{cid}.description.txt /data/outbox/covers/{cid}.alt.txt; do [ -s "$f" ] || exit 1; done; echo OK'],
+                    capture_output=True, text=True, timeout=30)
+                if "OK" not in (_probe.stdout or ""):
+                    continue  # ปก/sidecar ยังไม่ครบ — รอ tick หน้า
+                res = fire(_cw["url"], cid, "📥 รอ copy")
+                _rg[cid] = f"fired:{res}"
+                msg = f"race-guard {cid}: ยิง copy ({res})"
+                log(msg); fired.append(msg)
+        json.dump(_rg, open(_rg_file, "w"))
+    except Exception as _rge:
+        log(f"race-guard error: {_rge}")
     # --- Research Topics sweep: flip 'เลือกแล้ว' → ยิง content-draft ---
     rst = {}
     if os.path.exists(RT_STATE):
