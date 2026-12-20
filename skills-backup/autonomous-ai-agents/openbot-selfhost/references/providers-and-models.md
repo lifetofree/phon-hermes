@@ -37,6 +37,11 @@
 - Cron `openrouter-balance-watch` (`~/.hermes/scripts/openrouter_balance_watch.py`, every 12h, no_agent → Telegram DM) alerts ONCE when balance < $2 (owner-set limit), re-arms only after balance ≥ $2.50 (hysteresis state file next to the script), silent otherwise — empty output = nothing delivered, matching the NO-WORK-quiet convention.
 - Balance = `GET https://openrouter.ai/api/v1/credits` → `total_credits - total_usage`; spend at pipeline scale ≈ $0.5-1/day (only ticks with real work bill), so $13≈2 weeks of headroom. Owner's standing rule: paid models are acceptable but bounded — keep per-run cost transparent and surface any spend-rate change rather than silently absorbing it.
 
+## Subscription quota & burn measurement (Go/Kilo-class lanes)
+- The provider-side LIMIT % and reset date live ONLY in the app's sidebar usage ring (cloud-reported) — they are not stored in the server db or config; a precise "how much is left" answer needs the owner to read the ring number.
+- Burn IS measurable locally from `agent_usage_records`: daily sums via `json_extract(tokens_json,'$.output')` grouped by `substr(occurred_at,1,10)`. `estimated_cost_usd` stays 0 on flat-subscription lanes (no per-call cost exists), so project subscription usage in TOKENS/day against the plan's calendar window — never as $/day.
+- Recompute the daily rate AFTER any workload shift (a stage moved to local/cloud) before estimating exhaustion — rates measured before a big stage moved overstate remaining consumption by multiples and flip the verdict from "quota will cut us off early" to "we are under-using the plan" (under-use of an expiring paid plan = shift MORE work onto it, not less).
+
 ## Keys hygiene
 - Provider API keys live in the app's own config once entered; Hermes keeps copies in `~/.hermes/state/.<provider>-api-key` (chmod 600, gitignored) for re-entry. Never print or commit them.
 

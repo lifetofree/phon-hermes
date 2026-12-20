@@ -44,6 +44,15 @@ the `cronjob` tool, the `hermes cron` CLI (`list`, `add`, `edit`,
 
 User docs: https://hermes-agent.nousresearch.com/docs/user-guide/features/cron
 
+**Lesson (2026-12-15):** NEVER hand-edit `~/.hermes/cron/jobs.json` to add a job —
+a hand-written entry with guessed keys (`expression` instead of `expr`, missing
+`state: "scheduled"` / `next_run_at`) is silently never fired by the scheduler:
+no error, no log, just a job that never runs. Always create/edit jobs through
+the `cronjob_manage` tool (or `hermes cron` CLI), then verify `state=scheduled`
+and `next_run_at` is set in the create response. Also: `script` paths under
+`~/.hermes/scripts/` are traversal-checked — a symlink pointing outside the
+dir is rejected; use a real copy and keep the git-backed original in sync.
+
 ### Curator (skill lifecycle)
 
 Background maintenance for agent-created skills. Tracks usage, marks

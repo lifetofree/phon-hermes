@@ -84,6 +84,10 @@ $HERMES_HOME/skills/        Installed skills
 
 Profiles use `~/.hermes/profiles/<name>/` with the same layout. When a profile is active, resolve the real home from `$HERMES_HOME` — never hardcode `~/.hermes`.
 
+### Recovering prior-session context (owner references an exchange not in this session)
+
+When the owner's message leans on a previous exchange that is not in the current context ("the first option", an earlier plan), go to ground truth in `state.db` instead of re-asking: (1) find the most recent prior session — `SELECT id, started_at, last_activity_at, title FROM sessions WHERE origin_json LIKE '%telegram%' AND chat_type='dm' ORDER BY last_activity_at DESC LIMIT 5` (adjust the origin/platform predicate to the chat in question); (2) read its tail — `SELECT id, role, content, timestamp FROM messages WHERE session_id='<id>' AND role IN ('user','assistant') AND active=1 ORDER BY id DESC LIMIT 14`, printed in reverse. Prefer this over `session_search` discovery mode when the reference is recent: FTS discovery ranks by keyword relevance across ALL history and can miss the newest session entirely, returning only stale wrong-topic matches; use discovery for old-topic lookups, or search inside a known session id. To map a platform chat to its active session id, use the gateway routing index (`gateway_routing` table in state.db; `~/.hermes/sessions/sessions.json` is its legacy mirror).
+
 Memory-tool pitfall: `memory` patch can report `No entry matched` for byte-exact Thai `old_text` (the matcher fails on Thai strings). Locate the entry with grep in the store file (`~/.hermes/memories/USER.md` for target=user; entries separated by `§` lines) and edit that file directly with the patch tool instead, keeping the total under the char budget.
 
 ## Routing Table — load the reference for the task
