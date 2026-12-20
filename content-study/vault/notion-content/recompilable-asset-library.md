@@ -352,4 +352,4 @@ Compound
 #Adduckivity #DuckOS #NeuroDivergent #PublicTerminal #WorldHQ #RentedLand #FlowToStock #SystemThinking
 ===========
 
-*Synced: 2026-11-02 19:54 +07 · [Notion](https://www.notion.so/3e3df8d88d8c802db4edd1a940d5b7b9) · ✅ Published*
+*Synced: 2026-12-20 10:32 +07 · [Notion](https://www.notion.so/3e3df8d88d8c802db4edd1a940d5b7b9) · ✅ Published*

@@ -3,7 +3,7 @@
 **Excerpt:** ค่า API เดือนละเท่าไหร่ถ้าเปลี่ยนเป็นศูนย์ได้ การรัน Ollama บน Server ส่วนตัวคือการสร้าง AI Infrastructure ให้ทั้งทีมใช้ร่วมกัน ไม่ต้องส่งโค้ดหรือเอกสารลับออกนอกเครือข่าย ไม่มีบิลต่อโทเคนกวนใจ และปลดแอกจากข้อจำกัดของผู้ให้บริการภายนอก
 **Laws:** [[🛡️ Law 3: Protect System]] · [[🛠️ Decision Protocol]]
 **Site Category:** [[📚 Asset Library]]
-**Tags:** [[Adduckivity]] · [[DuckOS]] · [[NeuroDivergent]] · #Ollama · [[LocalLLM]] · #SelfHosted · [[AIDev]] · #LLM · #Inference · #Server · #MiniDatacenter
+**Tags:** [[Adduckivity]] · [[DuckOS]] · [[NeuroDivergent]] · #Ollama · [[LocalLLM]] · [[SelfHosted]] · [[AIDev]] · #LLM · #Inference · #Server · #MiniDatacenter
 
 ---
 
@@ -84,4 +84,4 @@ Ollama ตัวเดียว เล่นได้ทั้ง 2 บท — �
 #Adduckivity #DuckOS #NeuroDivergent #Ollama #LocalLLM #SelfHosted #AIDev #MiniDatacenter
 ===========
 
-*Synced: 2026-11-02 19:54 +07 · [Notion](https://www.notion.so/3d4df8d88d8c80428841eef3abb9d536) · ✅ Published*
+*Synced: 2026-12-20 10:33 +07 · [Notion](https://www.notion.so/3d4df8d88d8c80428841eef3abb9d536) · ✅ Published*

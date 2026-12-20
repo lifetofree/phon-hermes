@@ -3,7 +3,7 @@
 **Excerpt:** Opera ระบุว่า Browser Connector ให้ ChatGPT และ Claude อ่านแท็บใน Opera One ได้โดยตรง ฟรีทุก subscription ผู้ใช้ต้องเชื่อมบัญชีและอนุมัติการเข้าถึง ฟีเจอร์ค้นประวัติและปิดแท็บเริ่มต้นแบบปิด
 **Note:** copied by content-copy 2026-12-11
 **Site Category:** [[🛠️ Productivity Hacks]]
-**Tags:** [[GapProgrammer]] · #OperaBrowser · #BrowserConnector · #ChatGPT · #Claude · #AIBrowser
+**Tags:** [[GapProgrammer]] · #OperaBrowser · #BrowserConnector · [[ChatGPT]] · #Claude · #AIBrowser
 
 ---
 
@@ -61,4 +61,4 @@ Opera ระบุว่า extension ทั่วไปมีข้อจำก
 .
 #GapProgrammer #OperaBrowser #BrowserConnector #ChatGPT #Claude #AIBrowser
 
-*Synced: 2026-12-13 10:31 +07 · [Notion](https://www.notion.so/433df8d88d8c816f8622eb86e4a4d538) · ✅ Published*
+*Synced: 2026-12-20 10:30 +07 · [Notion](https://www.notion.so/433df8d88d8c816f8622eb86e4a4d538) · ✅ Published*

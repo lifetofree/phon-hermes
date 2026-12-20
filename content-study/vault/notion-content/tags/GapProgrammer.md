@@ -6,7 +6,7 @@ name: "GapProgrammer"
 
 # GapProgrammer
 
-21 content (14 published, 7 ยังไม่ published)
+39 content (36 published, 3 ยังไม่ published)
 
 ## ✅ Published
 
@@ -24,13 +24,31 @@ name: "GapProgrammer"
 - [[dotmail-dots-email|Dotmail: ให้ AI มีอีเมลของตัวเอง โดยไม่ต้องยกทั้]] — 2026-12-12
 - [[google-mozilla-ditch-p256|Google และ Mozilla ขยับเลิกเชื่อถือกุญแจ P-256 ห]] — 2026-12-12
 - [[pillowfort-game-builder|Google Labs เปิด Pillowfort: สร้างและแก้เกมบนเบร]] — 2026-12-12
+- [[amazon-ai-toys-delist|Amazon ถอดของเล่น AI สำหรับเด็กส่วนใหญ่ออกจากร้า]] — 2026-12-13
+- [[openbot-6days-story|6 วันกับโรงงานคอนเทนต์อัตโนมัติ สิ่งที่ OpenBot ]] — 2026-12-14
+- [[wordpress-com-vs-wordpress-org|WordPress.com กับ WordPress.org เทียบ 3 มุมที่ต้]] — 2026-12-15
+- [[meta-whatsapp-ai-agent-ban|ซีอีโอ Instinct ระบุว่า Instinct จะถูกถอดจาก Wha]] — 2026-12-15
+- [[rakazo-to-openbot|ปิด Rakazo เปิด OpenBot: เล่าสองยุคของการ self-h]] — 2026-12-15
+- [[gemini-chrome-skills|Gemini ใน Chrome หยิบสกิลที่บันทึกไว้มาใช้เองเมื]] — 2026-12-15
+- [[insta360-toast|หน้าร้าน Insta360 สหรัฐฯ แสดง Toast ราคา $74.99 ]] — 2026-12-16
+- [[adobe-ai-assistant-connectors|Adobe นำเครื่องมือ Photoshop และ Acrobat เข้าไปอ]] — 2026-12-16
+- [[openrouter-fallback-experience|ใช้ OpenRouter เป็นตัวสำรองมา 2 สัปดาห์: ถูกจริง]] — 2026-12-16
+- [[google-favorites|Google รวมแหล่งข่าวโปรดไว้ใน Favorites: เลือกครั]] — 2026-12-17
+- [[nvidia-nemotron-3-5-decision|NVIDIA Nemotron 3.5 Decision โมเดลตัดสินใจที่ไม่]] — 2026-12-17
+- [[on-screen-hook-text-3s|คลิปที่เปิดดูแบบปิดเสียงแล้วไม่รู้เรื่อง: ทำไมข้]] — 2026-12-17
+- [[agent-staged-filesystem|AI agent แก้ไฟล์แล้วมีทางย้อนกลับ: แยกพื้นที่ลอง]] — 2026-12-17
+- [[tailscale-ai-agent-identity|AI agent เข้า network ของ Tailscale เป็น "เจ้าขอ]] — 2026-12-18
+- [[google-lyria-4|Google Lyria 4 วางแผนเพลงก่อนสร้าง แก้ทีละท่อนได]] — 2026-12-18
+- [[chatgpt-voice-live-video|ChatGPT คุยเสียงแล้วเห็นภาพสด ชี้กล้องให้ดูป้ายห]] — 2026-12-19
+- [[ai-shopping-agents-blockers|AI พาคนเข้าสู่การซื้อมากขึ้นตามที่ร้านรายงาน แต่]] — 2026-12-19
+- [[perplexity-for-engineering|Perplexity เปิดตัว AI เขียนโค้ดสลับโมเดลกลางงานไ]] — 2026-12-19
+- [[google-search-login-wall|Google ค้นหาแบบไม่ล็อกอิน: เห็นแค่ 3 หน้าแรก หน้]] — 2026-12-19
+- [[apple-icloud-plus-th-tv-arcade|Apple เปิด iCloud+ ในไทย 35 บาท/เดือน แถม Apple ]] — 2026-12-19
+- [[gpt-63-astra-surveillance|คลิปไวรัลแห่ใช้ GPT-6.3 Astra ทำเป็นเครื่องสอดแน]] — 2026-12-20
+- [[meta-muse-interests-connector|Meta ประกาศเริ่มแชร์สรุปความสนใจจากแชตกับ AI Mus]] — 2026-12-20
 
 ## · ยังไม่ published
 
-- [[zapier-agent-built-zaps|Zapier เปิด Agent-built Zaps: ให้ AI agent สร้าง]] — 2026-12-12
-- [[ai-song-inkigayo|เพลง AI ขึ้นอันดับ 1 Inkigayo 4,997 คะแนน ทั้งที]] — 2026-12-12
-- [[on-screen-hook-text-3s|คลิปที่เปิดดูแบบปิดเสียงแล้วไม่รู้เรื่อง: ทำไมข้]] — 2026-12-12
-- [[meta-muse-uk-new-customers|Meta Muse ในอังกฤษ: THG รายงานว่า 53% ของคำสั่งซ]] — 2026-12-12
-- [[apple-homeview-27-3-ai-apps|Apple HomeView 27.3 เพิ่มทางเข้าแอป ChatGPT, Cla]] — 2026-12-12
-- [[amazon-ai-toys-delist|Amazon ถอดของเล่น AI สำหรับเด็กส่วนใหญ่ออกจากร้า]] — 2026-12-13
-- [[ai-shopping-agent-black-friday|ทดสอบ AI shopping agent ช่วง Black Friday: ยอด S]] — 2026-12-13
+- [[claude-voice-quick-write|Claude สั่งงานด้วยเสียงและให้พิมพ์แทนในแอปอื่นได]] — 2026-12-19
+- [[hermes-mobile-app-store-markup|Hermes Mobile: คุยกับเอเจนต์ที่บ้านจากมือถือ แต่]] — 2026-12-19
+- [[google-search-history-ai-training-off|Google เปิดให้ปิด "ใช้ประวัติค้นหาฝึก AI" โดยไม่]] — 2026-12-20

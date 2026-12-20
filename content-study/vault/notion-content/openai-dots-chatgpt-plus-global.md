@@ -3,7 +3,7 @@
 **Excerpt:** OpenAI ประกาศ 2 ธ.ค. 2026 เปิด Dots ให้ผู้ใช้ ChatGPT Plus ทั่วโลก เป็นผู้ช่วย AI ที่ทำงานต่อเนื่องบนคลาวด์ มีจุดอนุมัติก่อนทำเรื่องสำคัญ แต่ยังค่อย ๆ เปิดให้บางบัญชีและขึ้นกับแผน/พื้นที่
 **Laws:** [[⚙️ Law 1: System > Emotion]] · [[🛡️ Law 3: Protect System]]
 **Site Category:** [[🛠️ Productivity Hacks]]
-**Tags:** [[Adduckivity]] · [[DuckOS]] · #NeuroDivergentThinking · [[AI]] · #ChatGPT · [[OpenAI]] · [[Productivity]]
+**Tags:** [[Adduckivity]] · [[DuckOS]] · #NeuroDivergentThinking · [[AI]] · [[ChatGPT]] · [[OpenAI]] · [[Productivity]]
 
 ---
 
@@ -45,4 +45,4 @@ Law
 #Adduckivity #DuckOS #NeuroDivergentThinking #AI #ChatGPT #OpenAI #Productivity
 ===========
 
-*Synced: 2026-12-13 10:31 +07 · [Notion](https://www.notion.so/42edf8d88d8c8128ba22dfd041bdd8b9) · ✅ Published*
+*Synced: 2026-12-20 10:30 +07 · [Notion](https://www.notion.so/42edf8d88d8c8128ba22dfd041bdd8b9) · ✅ Published*

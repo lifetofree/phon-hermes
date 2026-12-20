@@ -52,4 +52,4 @@
 #Adduckivity #DuckOS #NeuroDivergent #Stress #Stoicism #DichotomyOfControl #SystemThinking #RealityOverAssumption
 ===========
 
-*Synced: 2026-12-06 10:31 +07 · [Notion](https://www.notion.so/405df8d88d8c80c19c02f64a7644140d) · ✅ Published*
+*Synced: 2026-12-20 10:31 +07 · [Notion](https://www.notion.so/405df8d88d8c80c19c02f64a7644140d) · ✅ Published*

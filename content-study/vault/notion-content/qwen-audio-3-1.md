@@ -6,7 +6,7 @@
 Image Caption: Five voice models, one inviting violet door. Qwen Audio 3.1 cuts API prices up to 95 percent.
 **Laws:** [[⚙️ Law 1: System > Emotion]] · [[🛡️ Law 3: Protect System]]
 **Site Category:** [[🩺 System Awareness]]
-**Tags:** [[Adduckivity]] · [[DuckOS]] · [[NeuroDivergent]] · [[ProductivityHacks]] · [[SystemInAction]] · [[AIAgents]] · #Qwen · #VoiceAI
+**Tags:** [[Adduckivity]] · [[DuckOS]] · [[NeuroDivergent]] · [[ProductivityHacks]] · [[SystemInAction]] · [[AIAgents]] · #Qwen · [[VoiceAI]]
 
 ---
 
@@ -37,4 +37,4 @@ Alibaba เปิดตัว Qwen-Audio-3.1 ตามรายงานข่�
 #Adduckivity #DuckOS #NeuroDivergent #ProductivityHacks #SystemInAction #AIAgents #Qwen #VoiceAI
 ===========
 
-*Synced: 2026-12-06 10:31 +07 · [Notion](https://www.notion.so/429df8d88d8c8170ab94cb7cb2d116f0) · ✅ Published*
+*Synced: 2026-12-20 10:30 +07 · [Notion](https://www.notion.so/429df8d88d8c8170ab94cb7cb2d116f0) · ✅ Published*

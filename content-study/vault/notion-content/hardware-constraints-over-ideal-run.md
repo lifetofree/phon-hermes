@@ -146,4 +146,4 @@ Output ที่เกิดขึ้นแล้ว
 #Adduckivity #DuckOS #NeuroDivergent #Constraints #LocalLLM #SystemThinking #Observation
 ===========
 
-*Synced: 2026-11-02 19:53 +07 · [Notion](https://www.notion.so/3f1df8d88d8c8031987eddb6ce388413) · ✅ Published*
+*Synced: 2026-12-20 10:32 +07 · [Notion](https://www.notion.so/3f1df8d88d8c8031987eddb6ce388413) · ✅ Published*

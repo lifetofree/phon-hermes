@@ -3,7 +3,7 @@
 **Excerpt:** กำแพงสุดท้ายที่กั้นคนส่วนใหญ่ออกจาก local LLM ไม่ใช่ GPU แต่คือ terminal — LM Studio คือประตู GUI ที่พาคนธรรมดาเข้าถึง open models ได้ใน 3 คลิก พร้อมของใหม่ปี 2026 อย่าง Bionic agent และ LM Link ที่ให้ใช้โมเดลที่บ้านได้จากทุกที่ — ครบทั้ง GUI, CLI, server และ agent ในบ้านเดียว
 **Laws:** [[🔥 Law 2: Action > Motivation]] · [[🛡️ Law 3: Protect System]]
 **Site Category:** [[📚 Asset Library]]
-**Tags:** [[Adduckivity]] · [[DuckOS]] · [[NeuroDivergent]] · #LMStudio · [[LocalLLM]] · #Bionic · #MCP · #RAG · #OpenAI · #PrivacyFirst · [[AIDev]]
+**Tags:** [[Adduckivity]] · [[DuckOS]] · [[NeuroDivergent]] · #LMStudio · [[LocalLLM]] · #Bionic · [[MCP]] · #RAG · [[OpenAI]] · #PrivacyFirst · [[AIDev]]
 
 ---
 
@@ -99,4 +99,4 @@ exchange ที่ต้องแลก: app proprietary, Intel Mac ตัด, L
 #Adduckivity #DuckOS #LMStudio #LocalLLM #Bionic #MCP #RAG #PrivacyFirst #AIDev
 ===========
 
-*Synced: 2026-11-02 19:54 +07 · [Notion](https://www.notion.so/3dbdf8d88d8c80438efdda83cd83fcc3) · ✅ Published*
+*Synced: 2026-12-20 10:33 +07 · [Notion](https://www.notion.so/3dbdf8d88d8c80438efdda83cd83fcc3) · ✅ Published*

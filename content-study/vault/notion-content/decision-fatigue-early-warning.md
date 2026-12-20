@@ -3,7 +3,7 @@
 **Excerpt:** ตอนเย็นถึงรู้สึกเหนื่อย แต่ระหว่างวันพรเริ่มเลือกเรื่องเล็กๆ ยากขึ้นแล้ว ความลังเลระหว่างวันไม่ได้แปลว่าขี้เกียจ แต่มันคือสัญญาณเตือนของ Decision Fatigue ก่อนที่ร่างกายจะหมดแรงจริง
 **Laws:** [[⚙️ Law 1: System > Emotion]] · [[🛡️ Law 3: Protect System]]
 **Site Category:** [[⚙️ System Core]]
-**Tags:** [[Adduckivity]] · [[DuckOS]] · [[NeuroDivergent]] · [[DecisionFatigue]]
+**Tags:** [[Adduckivity]] · [[DuckOS]] · [[NeuroDivergent]] · #DecisionFatigue
 
 ---
 
@@ -46,4 +46,4 @@
 #Adduckivity #DuckOS #NeuroDivergent #DecisionFatigue
 ===========
 
-*Synced: 2026-12-06 10:32 +07 · [Notion](https://www.notion.so/3f5df8d88d8c80a897d9e77035e91071) · ✅ Published*
+*Synced: 2026-12-20 10:31 +07 · [Notion](https://www.notion.so/3f5df8d88d8c80a897d9e77035e91071) · ✅ Published*

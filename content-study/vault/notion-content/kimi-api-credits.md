@@ -49,4 +49,4 @@ Kimi for Science เปิดรับสมัครนักวิจัยแ
 #Adduckivity #DuckOS #NeuroDivergent #ProductivityHacks #SystemInAction #AIResearch #Kimi
 ===========
 
-*Synced: 2026-12-06 10:31 +07 · [Notion](https://www.notion.so/42cdf8d88d8c81709c6acaa2b0aad155) · ✅ Published*
+*Synced: 2026-12-20 10:30 +07 · [Notion](https://www.notion.so/42cdf8d88d8c81709c6acaa2b0aad155) · ✅ Published*

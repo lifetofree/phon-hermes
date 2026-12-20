@@ -6,7 +6,7 @@ name: "AIAgent"
 
 # AIAgent
 
-14 content (13 published, 1 ยังไม่ published)
+17 content (16 published, 1 ยังไม่ published)
 
 ## ✅ Published
 
@@ -23,7 +23,10 @@ name: "AIAgent"
 - [[codync-mobile-ai-agent|Codync สั่งผู้ช่วย AI บนคอมจากมือถือ ฟรี โอเพนซอ]] — 2026-12-09
 - [[canva-cora-ai-creative-partner|Canva เปิดตัว Cora เอเจนต์ AI ตัวเดียวสร้างงานแก]] — 2026-12-09
 - [[dotmail-dots-email|Dotmail: ให้ AI มีอีเมลของตัวเอง โดยไม่ต้องยกทั้]] — 2026-12-12
+- [[nvidia-nemotron-3-5-decision|NVIDIA Nemotron 3.5 Decision โมเดลตัดสินใจที่ไม่]] — 2026-12-17
+- [[tailscale-ai-agent-identity|AI agent เข้า network ของ Tailscale เป็น "เจ้าขอ]] — 2026-12-18
+- [[ai-shopping-agents-blockers|AI พาคนเข้าสู่การซื้อมากขึ้นตามที่ร้านรายงาน แต่]] — 2026-12-19
 
 ## · ยังไม่ published
 
-- [[ai-shopping-agent-black-friday|ทดสอบ AI shopping agent ช่วง Black Friday: ยอด S]] — 2026-12-13
+- [[hermes-mobile-app-store-markup|Hermes Mobile: คุยกับเอเจนต์ที่บ้านจากมือถือ แต่]] — 2026-12-19

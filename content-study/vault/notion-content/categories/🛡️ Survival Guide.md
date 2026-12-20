@@ -6,7 +6,7 @@ name: "🛡️ Survival Guide"
 
 # 🛡️ Survival Guide
 
-19 content (17 published, 2 ยังไม่ published)
+19 content (19 published, 0 ยังไม่ published)
 
 ## ✅ Published
 
@@ -27,8 +27,5 @@ name: "🛡️ Survival Guide"
 - [[reliable-system-over-fallible-memory|เรื่องเล่าจากหมาแก่]] — 2026-10-25
 - [[meta-ai-content-label|Meta กำหนดให้ติดป้ายภาพ AI สมจริง บน Facebook แล]] — 2026-12-10
 - [[google-mozilla-ditch-p256|Google และ Mozilla ขยับเลิกเชื่อถือกุญแจ P-256 ห]] — 2026-12-12
-
-## · ยังไม่ published
-
 - [[amazon-ai-toys-delist|Amazon ถอดของเล่น AI สำหรับเด็กส่วนใหญ่ออกจากร้า]] — 2026-12-13
-- [[ai-shopping-agent-black-friday|ทดสอบ AI shopping agent ช่วง Black Friday: ยอด S]] — 2026-12-13
+- [[tailscale-ai-agent-identity|AI agent เข้า network ของ Tailscale เป็น "เจ้าขอ]] — 2026-12-18

@@ -6,7 +6,7 @@ name: "🛠️ Decision Protocol"
 
 # 🛠️ Decision Protocol
 
-73 content (71 published, 2 ยังไม่ published)
+71 content (71 published, 0 ยังไม่ published)
 
 ## ✅ Published
 
@@ -81,8 +81,3 @@ name: "🛠️ Decision Protocol"
 - [[browser-use-agent-secretary|Browser-use ที่พรยังไม่ได้ลอง: เลขา AI เขียนโค้ด]] — 2026-11-29
 - [[google-workspace-mcp-quota-throttle-audit|Google ไม่ได้ห้าม REST แต่ agent จะถูกบีบโควตา 1]] — 2026-11-30
 - [[single-keyword-cta|Single keyword CTA ปิดท้ายคลิป: คอมเมนต์ 4.5 ต่อ]] — 2026-12-05
-
-## · ยังไม่ published
-
-- [[agent-governance-preflight|ก่อนให้ agent แตะบัญชีจริง : 3 คำถามที่ต้องตอบได]] — 2026-12-12
-- [[apple-homeview-27-3-ai-apps|Apple HomeView 27.3 เพิ่มทางเข้าแอป ChatGPT, Cla]] — 2026-12-12

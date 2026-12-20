@@ -41,4 +41,4 @@ Law 2: Action > Motivation ตัวเลขชุดนี้บอกได�
 #Adduckivity #DuckOS #NeuroDivergent #SystemAwareness #ContentCTA #ProductivityHacks
 ===========
 
-*Synced: 2026-12-06 10:31 +07 · [Notion](https://www.notion.so/42cdf8d88d8c8146ba36efb6ce59fc4c) · ✅ Published*
+*Synced: 2026-12-20 10:30 +07 · [Notion](https://www.notion.so/42cdf8d88d8c8146ba36efb6ce59fc4c) · ✅ Published*

@@ -6,7 +6,7 @@ name: "🛠️ Productivity Hacks"
 
 # 🛠️ Productivity Hacks
 
-40 content (40 published, 0 ยังไม่ published)
+46 content (46 published, 0 ยังไม่ published)
 
 ## ✅ Published
 
@@ -50,3 +50,9 @@ name: "🛠️ Productivity Hacks"
 - [[opera-browser-connector|Opera เชื่อม ChatGPT และ Claude เข้าเบราว์เซอร์โ]] — 2026-12-11
 - [[dotmail-dots-email|Dotmail: ให้ AI มีอีเมลของตัวเอง โดยไม่ต้องยกทั้]] — 2026-12-12
 - [[pillowfort-game-builder|Google Labs เปิด Pillowfort: สร้างและแก้เกมบนเบร]] — 2026-12-12
+- [[gemini-chrome-skills|Gemini ใน Chrome หยิบสกิลที่บันทึกไว้มาใช้เองเมื]] — 2026-12-15
+- [[insta360-toast|หน้าร้าน Insta360 สหรัฐฯ แสดง Toast ราคา $74.99 ]] — 2026-12-16
+- [[adobe-ai-assistant-connectors|Adobe นำเครื่องมือ Photoshop และ Acrobat เข้าไปอ]] — 2026-12-16
+- [[google-favorites|Google รวมแหล่งข่าวโปรดไว้ใน Favorites: เลือกครั]] — 2026-12-17
+- [[agent-staged-filesystem|AI agent แก้ไฟล์แล้วมีทางย้อนกลับ: แยกพื้นที่ลอง]] — 2026-12-17
+- [[google-lyria-4|Google Lyria 4 วางแผนเพลงก่อนสร้าง แก้ทีละท่อนได]] — 2026-12-18

@@ -2,7 +2,7 @@
 
 **Excerpt:** ตอนมองเขาหายใจ พรเผลอนับสิ่งที่ลมหายใจไม่ได้บอก ลมหายใจหนึ่งครั้งบอกได้ว่ามันเกิดขึ้นแล้ว แต่มันไม่ได้บอกว่าเหลืออีกกี่ครั้ง ตัวเลขที่เรานับกำลังบอกอดีต หรือเราเผลอใช้มันตอบสิ่งที่ยังไม่รู้?
 **Site Category:** [[📝 Duck OS Logs]]
-**Tags:** [[Adduckivity]] · [[DuckOS]] · [[NeuroDivergent]] · [[Stoicism]] · [[SystemThinking]] · #Presence · [[RealityOverAssumption]] · [[InnerCitadel]]
+**Tags:** [[Adduckivity]] · [[DuckOS]] · [[NeuroDivergent]] · [[Stoicism]] · [[SystemThinking]] · #Presence · [[RealityOverAssumption]] · #InnerCitadel
 
 ---
 
@@ -155,4 +155,4 @@
 #Adduckivity #DuckOS #NeuroDivergent #Stoicism #SystemThinking #Presence #RealityOverAssumption #InnerCitadel
 ===========
 
-*Synced: 2026-11-02 19:53 +07 · [Notion](https://www.notion.so/3f1df8d88d8c80699c12fd532ca953d8) · ✅ Published*
+*Synced: 2026-12-20 10:32 +07 · [Notion](https://www.notion.so/3f1df8d88d8c80699c12fd532ca953d8) · ✅ Published*

@@ -6,7 +6,7 @@ name: "⚙️ System Core"
 
 # ⚙️ System Core
 
-104 content (104 published, 0 ยังไม่ published)
+105 content (105 published, 0 ยังไม่ published)
 
 ## ✅ Published
 
@@ -114,3 +114,4 @@ name: "⚙️ System Core"
 - [[cognitive-reserve-brain-network-redundancy|สมองมีร่องรอยอัลไซเมอร์ แต่ทำไมบางคนยังไม่มีอากา]] — 2026-11-15
 - [[feedback-loop-closed-system-telemetry-ai|ปล่อยยานขึ้นไปได้ แล้วเราเรียนรู้อะไรจากการเดินท]] — 2026-11-15
 - [[nvidia-bus-factor-single-point-of-failure|Nvidia ดีดราวหนึ่งในสามในวันเดียว หลังข่าวว่าคนเ]] — 2026-11-24
+- [[nvidia-nemotron-3-5-decision|NVIDIA Nemotron 3.5 Decision โมเดลตัดสินใจที่ไม่]] — 2026-12-17

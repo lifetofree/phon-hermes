@@ -3,7 +3,7 @@
 **Excerpt:** งานบางอย่างไม่ต้องการ AI ที่ฉลาดขึ้น แต่มันต้องการระบบที่ไม่รอให้เราเป็นคนกด Start เช็กความต่างระหว่าง Chatbot แบบเดิมกับ Agent Runtime ว่าใครจำเป็นต้องอยู่ตรงนั้นตอนงานเริ่ม 
 **Laws:** [[⚙️ Law 1: System > Emotion]] · [[🛡️ Law 3: Protect System]]
 **Site Category:** [[⚙️ System Core]]
-**Tags:** [[Adduckivity]] · [[DuckOS]] · [[NeuroDivergent]] · [[AIAgent]] · [[AutoClaw]] · #AgentRuntime · #Automation · [[Productivity]]
+**Tags:** [[Adduckivity]] · [[DuckOS]] · [[NeuroDivergent]] · [[AIAgent]] · [[AutoClaw]] · #AgentRuntime · [[Automation]] · [[Productivity]]
 
 ---
 
@@ -391,4 +391,4 @@ Tools
 #Adduckivity #DuckOS #NeuroDivergent #AIAgent #AutoClaw #AgentRuntime #Automation #Productivity
 ===========
 
-*Synced: 2026-11-02 19:53 +07 · [Notion](https://www.notion.so/3f1df8d88d8c8025907cdc2eaea55cf9) · ✅ Published*
+*Synced: 2026-12-20 10:32 +07 · [Notion](https://www.notion.so/3f1df8d88d8c8025907cdc2eaea55cf9) · ✅ Published*

@@ -105,4 +105,4 @@ ThinkRail ไม่ได้แก้ปัญหาว่า Agent ทำงา
 #Adduckivity #DuckOS #NeuroDivergent #DevTools #AIAgents #ThinkRail #JetBrains
 ===========
 
-*Synced: 2026-12-06 10:31 +07 · [Notion](https://www.notion.so/410df8d88d8c8065b453e61beb818052) · ✅ Published*
+*Synced: 2026-12-20 10:31 +07 · [Notion](https://www.notion.so/410df8d88d8c8065b453e61beb818052) · ✅ Published*

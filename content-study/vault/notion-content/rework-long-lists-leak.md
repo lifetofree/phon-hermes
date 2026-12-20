@@ -76,4 +76,4 @@ System > List Length.
 Slice it, top it, close it — ประคองระบบของคุณไว้คับ 🦆
 #Adduckivity #DuckOS #NeuroDivergent #ToDoList #SystemThinking
 
-*Synced: 2026-11-15 10:30 +07 · [Notion](https://www.notion.so/3dfdf8d88d8c802999bddef318357c9b) · ✅ Published*
+*Synced: 2026-12-20 10:33 +07 · [Notion](https://www.notion.so/3dfdf8d88d8c802999bddef318357c9b) · ✅ Published*

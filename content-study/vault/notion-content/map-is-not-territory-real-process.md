@@ -52,4 +52,4 @@
 #Adduckivity #DuckOS #NeuroDivergent #MapIsNotTerritory #SystemThinking
 ===========
 
-*Synced: 2026-12-06 10:31 +07 · [Notion](https://www.notion.so/40fdf8d88d8c809680e9cd272082c673) · ✅ Published*
+*Synced: 2026-12-20 10:31 +07 · [Notion](https://www.notion.so/40fdf8d88d8c809680e9cd272082c673) · ✅ Published*

@@ -104,4 +104,4 @@ N — Neuroticism
 .
 #Adduckivity #DuckOS #NeuroDivergent #Psychology #BigFive
 
-*Synced: 2026-12-06 10:31 +07 · [Notion](https://www.notion.so/416df8d88d8c80d28de6e286cb4863c2) · ✅ Published*
+*Synced: 2026-12-20 10:31 +07 · [Notion](https://www.notion.so/416df8d88d8c80d28de6e286cb4863c2) · ✅ Published*

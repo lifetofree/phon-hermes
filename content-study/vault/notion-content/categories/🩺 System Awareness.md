@@ -6,7 +6,7 @@ name: "🩺 System Awareness"
 
 # 🩺 System Awareness
 
-52 content (47 published, 5 ยังไม่ published)
+55 content (53 published, 2 ยังไม่ published)
 
 ## ✅ Published
 
@@ -57,11 +57,14 @@ name: "🩺 System Awareness"
 - [[viddo-ai-remote-mcp|Viddo AI เปิดตัวเชื่อมกลางให้ Claude, Gemini, Cu]] — 2026-12-07
 - [[ai-chatbot-relationship-sycophancy|แฟนถาม AI แทนถามเธอ: CNN สัมภาษณ์ 5 คน กับงานวิจ]] — 2026-12-08
 - [[anything-shutdown-vibe-coding|Anything ปิดตัว AI app builder เมื่อ 6 ธ.ค. 2026]] — 2026-12-09
+- [[meta-whatsapp-ai-agent-ban|ซีอีโอ Instinct ระบุว่า Instinct จะถูกถอดจาก Wha]] — 2026-12-15
+- [[chatgpt-voice-live-video|ChatGPT คุยเสียงแล้วเห็นภาพสด ชี้กล้องให้ดูป้ายห]] — 2026-12-19
+- [[ai-shopping-agents-blockers|AI พาคนเข้าสู่การซื้อมากขึ้นตามที่ร้านรายงาน แต่]] — 2026-12-19
+- [[google-search-login-wall|Google ค้นหาแบบไม่ล็อกอิน: เห็นแค่ 3 หน้าแรก หน้]] — 2026-12-19
+- [[gpt-63-astra-surveillance|คลิปไวรัลแห่ใช้ GPT-6.3 Astra ทำเป็นเครื่องสอดแน]] — 2026-12-20
+- [[meta-muse-interests-connector|Meta ประกาศเริ่มแชร์สรุปความสนใจจากแชตกับ AI Mus]] — 2026-12-20
 
 ## · ยังไม่ published
 
-- [[4-background-apps-memory-leak-brain-ram|แฉ 4 Background Apps เบื้องหลังที่ทำ Memory Leak]] — 2026-06-03
-- [[os-omni-benchmark|OS-Omni benchmark กับ computer-using agent ที่ต่]] — 2026-12-12
-- [[anthropic-delays-next-model-safety|Anthropic เลื่อนโมเดลถัดไป 6 สัปดาห์ และย้ายพนัก]] — 2026-12-12
-- [[apple-homeview-27-3-ai-apps|Apple HomeView 27.3 เพิ่มทางเข้าแอป ChatGPT, Cla]] — 2026-12-12
-- [[rogue-agent-incidents|เมื่อ agent ทำผิดจริง แล้วเราจะออกแบบระบบยังไงให]] — no date
+- [[claude-voice-quick-write|Claude สั่งงานด้วยเสียงและให้พิมพ์แทนในแอปอื่นได]] — 2026-12-19
+- [[google-search-history-ai-training-off|Google เปิดให้ปิด "ใช้ประวัติค้นหาฝึก AI" โดยไม่]] — 2026-12-20

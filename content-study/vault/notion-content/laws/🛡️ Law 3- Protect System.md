@@ -6,7 +6,7 @@ name: "🛡️ Law 3: Protect System"
 
 # 🛡️ Law 3: Protect System
 
-198 content (190 published, 8 ยังไม่ published)
+191 content (191 published, 0 ยังไม่ published)
 
 ## ✅ Published
 
@@ -200,14 +200,4 @@ name: "🛡️ Law 3: Protect System"
 - [[anything-shutdown-vibe-coding|Anything ปิดตัว AI app builder เมื่อ 6 ธ.ค. 2026]] — 2026-12-09
 - [[meta-ai-content-label|Meta กำหนดให้ติดป้ายภาพ AI สมจริง บน Facebook แล]] — 2026-12-10
 - [[google-mozilla-ditch-p256|Google และ Mozilla ขยับเลิกเชื่อถือกุญแจ P-256 ห]] — 2026-12-12
-
-## · ยังไม่ published
-
-- [[4-background-apps-memory-leak-brain-ram|แฉ 4 Background Apps เบื้องหลังที่ทำ Memory Leak]] — 2026-06-03
-- [[github-dependabot-fix-dependencies-deploy-crash|🛠️ GitHub Dependabot ตัวช่วยดูแล Dependencies เว]] — 2026-06-18
-- [[os-omni-benchmark|OS-Omni benchmark กับ computer-using agent ที่ต่]] — 2026-12-12
-- [[anthropic-delays-next-model-safety|Anthropic เลื่อนโมเดลถัดไป 6 สัปดาห์ และย้ายพนัก]] — 2026-12-12
-- [[agent-governance-preflight|ก่อนให้ agent แตะบัญชีจริง : 3 คำถามที่ต้องตอบได]] — 2026-12-12
 - [[amazon-ai-toys-delist|Amazon ถอดของเล่น AI สำหรับเด็กส่วนใหญ่ออกจากร้า]] — 2026-12-13
-- [[ai-shopping-agent-black-friday|ทดสอบ AI shopping agent ช่วง Black Friday: ยอด S]] — 2026-12-13
-- [[rogue-agent-incidents|เมื่อ agent ทำผิดจริง แล้วเราจะออกแบบระบบยังไงให]] — no date

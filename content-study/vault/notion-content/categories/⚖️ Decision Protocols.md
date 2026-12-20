@@ -6,7 +6,7 @@ name: "⚖️ Decision Protocols"
 
 # ⚖️ Decision Protocols
 
-27 content (26 published, 1 ยังไม่ published)
+31 content (30 published, 1 ยังไม่ published)
 
 ## ✅ Published
 
@@ -36,7 +36,11 @@ name: "⚖️ Decision Protocols"
 - [[left-digit-effect-perception-step|ราคาต่างกัน 1 เซนต์ แต่สมองรู้สึกต่างเป็นขั้น: L]] — 2026-11-21
 - [[ai-team-3-options-rakazo-vs-openbot|ทีม AI ทำงานแทนคุณ มี 3 ตัวเลือกที่พรดูอยู่ แล้ว]] — 2026-11-25
 - [[cloudflare-search-for-agents|Cloudflare เปิดทางให้ agent ค้นเว็บของเราได้ ก่อ]] — 2026-11-30
+- [[wordpress-com-vs-wordpress-org|WordPress.com กับ WordPress.org เทียบ 3 มุมที่ต้]] — 2026-12-15
+- [[rakazo-to-openbot|ปิด Rakazo เปิด OpenBot: เล่าสองยุคของการ self-h]] — 2026-12-15
+- [[perplexity-for-engineering|Perplexity เปิดตัว AI เขียนโค้ดสลับโมเดลกลางงานไ]] — 2026-12-19
+- [[apple-icloud-plus-th-tv-arcade|Apple เปิด iCloud+ ในไทย 35 บาท/เดือน แถม Apple ]] — 2026-12-19
 
 ## · ยังไม่ published
 
-- [[agent-governance-preflight|ก่อนให้ agent แตะบัญชีจริง : 3 คำถามที่ต้องตอบได]] — 2026-12-12
+- [[hermes-mobile-app-store-markup|Hermes Mobile: คุยกับเอเจนต์ที่บ้านจากมือถือ แต่]] — 2026-12-19

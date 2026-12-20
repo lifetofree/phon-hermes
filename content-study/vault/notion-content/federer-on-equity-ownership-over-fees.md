@@ -60,4 +60,4 @@ Leverage — นำความเชี่ยวชาญ ชื่อเสี
 #Adduckivity #DuckOS #NeuroDivergent #Business #Ownership #Investing
 ===========
 
-*Synced: 2026-12-06 10:31 +07 · [Notion](https://www.notion.so/418df8d88d8c80939708c401417da039) · ✅ Published*
+*Synced: 2026-12-20 10:31 +07 · [Notion](https://www.notion.so/418df8d88d8c80939708c401417da039) · ✅ Published*

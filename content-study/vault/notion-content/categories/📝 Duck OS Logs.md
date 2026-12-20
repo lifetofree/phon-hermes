@@ -6,7 +6,7 @@ name: "📝 Duck OS Logs"
 
 # 📝 Duck OS Logs
 
-10 content (8 published, 2 ยังไม่ published)
+8 content (8 published, 0 ยังไม่ published)
 
 ## ✅ Published
 
@@ -18,8 +18,3 @@ name: "📝 Duck OS Logs"
 - [[one-year-360-posts-system-over-inspiration|หนึ่งปี 360 โพสต์ — ตัวเลขที่บอกว่าเดินมาได้เพรา]] — 2026-11-01
 - [[kintsugi|รอยทองไม่ได้ทำให้ความเสียหายกลายเป็นเรื่องดี]] — 2026-11-14
 - [[contrast-bath-baseline-comparison-recovery|Contrast Bath — ชนะการพักเฉย ๆ แต่ยังไม่ชนะวิธีฟ]] — 2026-11-18
-
-## · ยังไม่ published
-
-- [[github-dependabot-fix-dependencies-deploy-crash|🛠️ GitHub Dependabot ตัวช่วยดูแล Dependencies เว]] — 2026-06-18
-- [[git-worktree-guide|วิธีจัดการงานแทรกใน 5 วิไม่ให้ระบบพังและข้อมูลหา]] — 2026-06-30

@@ -48,4 +48,4 @@ BleepingComputer ยังลองตรวจสายใบรับรอง
 #GapProgrammer #CyberSecurity #HTTPS #Chrome #Firefox #PostQuantum
 ===========
 
-*Synced: 2026-12-13 10:31 +07 · [Notion](https://www.notion.so/433df8d88d8c8141a39ed6661ad35138) · ✅ Published*
+*Synced: 2026-12-20 10:30 +07 · [Notion](https://www.notion.so/433df8d88d8c8141a39ed6661ad35138) · ✅ Published*

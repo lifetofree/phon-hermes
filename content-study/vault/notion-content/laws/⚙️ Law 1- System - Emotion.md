@@ -6,7 +6,7 @@ name: "⚙️ Law 1: System > Emotion"
 
 # ⚙️ Law 1: System > Emotion
 
-188 content (182 published, 6 ยังไม่ published)
+182 content (182 published, 0 ยังไม่ published)
 
 ## ✅ Published
 
@@ -192,12 +192,3 @@ name: "⚙️ Law 1: System > Emotion"
 - [[openai-dots-chatgpt-plus-global|OpenAI เปิด Dots ให้คนใช้ ChatGPT Plus ทั่วโลก ผ]] — 2026-12-07
 - [[cohere-transcribe-2-nano|Cohere เปิด Transcribe 2 + Nano โมเดลถอดเสียงโอเ]] — 2026-12-09
 - [[krea-bots-ai-teammate|Krea เปิดตัว Krea Bots ผู้ช่วย AI มีหน้า มีงานปร]] — 2026-12-10
-
-## · ยังไม่ published
-
-- [[4-background-apps-memory-leak-brain-ram|แฉ 4 Background Apps เบื้องหลังที่ทำ Memory Leak]] — 2026-06-03
-- [[os-omni-benchmark|OS-Omni benchmark กับ computer-using agent ที่ต่]] — 2026-12-12
-- [[anthropic-delays-next-model-safety|Anthropic เลื่อนโมเดลถัดไป 6 สัปดาห์ และย้ายพนัก]] — 2026-12-12
-- [[agent-governance-preflight|ก่อนให้ agent แตะบัญชีจริง : 3 คำถามที่ต้องตอบได]] — 2026-12-12
-- [[meta-muse-uk-new-customers|Meta Muse ในอังกฤษ: THG รายงานว่า 53% ของคำสั่งซ]] — 2026-12-12
-- [[rogue-agent-incidents|เมื่อ agent ทำผิดจริง แล้วเราจะออกแบบระบบยังไงให]] — no date

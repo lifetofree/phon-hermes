@@ -6,7 +6,7 @@ name: "Automation"
 
 # Automation
 
-6 content (5 published, 1 ยังไม่ published)
+7 content (7 published, 0 ยังไม่ published)
 
 ## ✅ Published
 
@@ -15,7 +15,5 @@ name: "Automation"
 - [[feedback-loop-closed-system-telemetry-ai|ปล่อยยานขึ้นไปได้ แล้วเราเรียนรู้อะไรจากการเดินท]] — 2026-11-15
 - [[krea-bots-ai-teammate|Krea เปิดตัว Krea Bots ผู้ช่วย AI มีหน้า มีงานปร]] — 2026-12-10
 - [[openbot-webhook-bug-story|อัปเดตซอฟต์แวร์คลิกเดียว ระบบอัตโนมัติเงียบทั้งบ]] — 2026-12-11
-
-## · ยังไม่ published
-
-- [[zapier-agent-built-zaps|Zapier เปิด Agent-built Zaps: ให้ AI agent สร้าง]] — 2026-12-12
+- [[openbot-6days-story|6 วันกับโรงงานคอนเทนต์อัตโนมัติ สิ่งที่ OpenBot ]] — 2026-12-14
+- [[openrouter-fallback-experience|ใช้ OpenRouter เป็นตัวสำรองมา 2 สัปดาห์: ถูกจริง]] — 2026-12-16

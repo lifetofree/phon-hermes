@@ -64,4 +64,4 @@
 #Adduckivity #DuckOS #NeuroDivergent #Overload #Attention
 ============
 
-*Synced: 2026-12-06 10:31 +07 · [Notion](https://www.notion.so/3f7df8d88d8c80228612c8a1b07cdc0b) · ✅ Published*
+*Synced: 2026-12-20 10:31 +07 · [Notion](https://www.notion.so/3f7df8d88d8c80228612c8a1b07cdc0b) · ✅ Published*

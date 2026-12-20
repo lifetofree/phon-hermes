@@ -75,4 +75,4 @@ Rakazo รองรับการเชื่อมต่อ 4 ชั้น แ
 #Adduckivity #DuckOS #NeuroDivergent #SelfHosted #AIAgent #MCP #Rakazo
 ===========
 
-*Synced: 2026-12-06 10:31 +07 · [Notion](https://www.notion.so/41ddf8d88d8c80aebe51da8c62f7547c) · ✅ Published*
+*Synced: 2026-12-20 10:31 +07 · [Notion](https://www.notion.so/41ddf8d88d8c80aebe51da8c62f7547c) · ✅ Published*

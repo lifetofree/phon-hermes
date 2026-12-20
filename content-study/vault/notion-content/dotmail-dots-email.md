@@ -51,4 +51,4 @@ Dotmail คืออีเมลแยกที่ผู้ใช้ตั้ง
 #GapProgrammer #Dotmail #ChatGPTDots #AIAgent #EmailWorkflow
 ===========
 
-*Synced: 2026-12-13 10:31 +07 · [Notion](https://www.notion.so/433df8d88d8c812c957ad1a3d7cae0c3) · ✅ Published*
+*Synced: 2026-12-20 10:30 +07 · [Notion](https://www.notion.so/433df8d88d8c812c957ad1a3d7cae0c3) · ✅ Published*

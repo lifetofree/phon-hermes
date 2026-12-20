@@ -6,7 +6,7 @@ name: "OpenSource"
 
 # OpenSource
 
-8 content (8 published, 0 ยังไม่ published)
+9 content (8 published, 1 ยังไม่ published)
 
 ## ✅ Published
 
@@ -18,3 +18,7 @@ name: "OpenSource"
 - [[rakazo-self-hosted-ai-agent-governance|Rakazo บนเครื่องเราเอง — ติดตั้ง AI Agent ได้แล้]] — 2026-11-18
 - [[codync-mobile-ai-agent|Codync สั่งผู้ช่วย AI บนคอมจากมือถือ ฟรี โอเพนซอ]] — 2026-12-09
 - [[openbot-webhook-bug-story|อัปเดตซอฟต์แวร์คลิกเดียว ระบบอัตโนมัติเงียบทั้งบ]] — 2026-12-11
+
+## · ยังไม่ published
+
+- [[hermes-mobile-app-store-markup|Hermes Mobile: คุยกับเอเจนต์ที่บ้านจากมือถือ แต่]] — 2026-12-19

@@ -43,4 +43,4 @@ Dr. Rikke Amundsen จาก King's College London เรียกงานท�
 #GapProgrammer #AIChatbot #Sycophancy #SystemAwareness
 ===========
 
-*Synced: 2026-12-13 10:31 +07 · [Notion](https://www.notion.so/430df8d88d8c81d3b056c1381fc3fe99) · ✅ Published*
+*Synced: 2026-12-20 10:30 +07 · [Notion](https://www.notion.so/430df8d88d8c81d3b056c1381fc3fe99) · ✅ Published*

@@ -6,7 +6,7 @@ name: "AI"
 
 # AI
 
-27 content (24 published, 3 ยังไม่ published)
+30 content (30 published, 0 ยังไม่ published)
 
 ## ✅ Published
 
@@ -34,9 +34,9 @@ name: "AI"
 - [[viddo-ai-remote-mcp|Viddo AI เปิดตัวเชื่อมกลางให้ Claude, Gemini, Cu]] — 2026-12-07
 - [[openai-dots-chatgpt-plus-global|OpenAI เปิด Dots ให้คนใช้ ChatGPT Plus ทั่วโลก ผ]] — 2026-12-07
 - [[claude-duet-proactive-agent|Claude Duet ส่งสรุปก่อน และทำงานต่อเมื่อเราไม่อย]] — 2026-12-11
-
-## · ยังไม่ published
-
-- [[zapier-agent-built-zaps|Zapier เปิด Agent-built Zaps: ให้ AI agent สร้าง]] — 2026-12-12
-- [[meta-muse-uk-new-customers|Meta Muse ในอังกฤษ: THG รายงานว่า 53% ของคำสั่งซ]] — 2026-12-12
-- [[apple-homeview-27-3-ai-apps|Apple HomeView 27.3 เพิ่มทางเข้าแอป ChatGPT, Cla]] — 2026-12-12
+- [[meta-whatsapp-ai-agent-ban|ซีอีโอ Instinct ระบุว่า Instinct จะถูกถอดจาก Wha]] — 2026-12-15
+- [[gemini-chrome-skills|Gemini ใน Chrome หยิบสกิลที่บันทึกไว้มาใช้เองเมื]] — 2026-12-15
+- [[adobe-ai-assistant-connectors|Adobe นำเครื่องมือ Photoshop และ Acrobat เข้าไปอ]] — 2026-12-16
+- [[openrouter-fallback-experience|ใช้ OpenRouter เป็นตัวสำรองมา 2 สัปดาห์: ถูกจริง]] — 2026-12-16
+- [[google-favorites|Google รวมแหล่งข่าวโปรดไว้ใน Favorites: เลือกครั]] — 2026-12-17
+- [[agent-staged-filesystem|AI agent แก้ไฟล์แล้วมีทางย้อนกลับ: แยกพื้นที่ลอง]] — 2026-12-17

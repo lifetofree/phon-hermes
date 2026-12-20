@@ -3,7 +3,7 @@
 **Excerpt:** มอบงานทั้งวันให้ AI จุดอนุมัติที่ดี ต้องทำให้เรารู้ว่า AI กำลังจะทำอะไร ก่อนที่เราจะรับผิดชอบต่อผลของมัน เมื่อ AI ทำงานเบื้องหลังได้แม้ปิดแอป จุดอนุมัติและจุดส่งงานกลับคือหัวใจที่ทำให้คนยังคุมระบบได้จริง
 **Laws:** [[⚙️ Law 1: System > Emotion]] · [[🛡️ Law 3: Protect System]] · [[🛠️ Decision Protocol]]
 **Site Category:** [[🎬 System in Action]]
-**Tags:** [[Adduckivity]] · [[DuckOS]] · [[NeuroDivergent]] · [[Mindset]] · #Meta · #Muse · #AITools
+**Tags:** [[Adduckivity]] · [[DuckOS]] · [[NeuroDivergent]] · [[Mindset]] · [[Meta]] · #Muse · [[AITools]]
 
 ---
 
@@ -62,4 +62,4 @@ AI ควรรับงานไปทำ ไม่ใช่รับสิท�
 .
 #Adduckivity #DuckOS #NeuroDivergent #Mindset #Meta #Muse #AITools
 
-*Synced: 2026-12-06 10:31 +07 · [Notion](https://www.notion.so/413df8d88d8c803f9791f1f68ca2a34f) · ✅ Published*
+*Synced: 2026-12-20 10:31 +07 · [Notion](https://www.notion.so/413df8d88d8c803f9791f1f68ca2a34f) · ✅ Published*

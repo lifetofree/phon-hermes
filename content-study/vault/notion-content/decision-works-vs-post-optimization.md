@@ -2,7 +2,7 @@
 
 **Excerpt:** พรถามว่าแก้ได้ไหม แต่พอแก้ได้กลับถามว่าเลือกดีที่สุดหรือยัง Result ไม่ได้เปลี่ยน คำถามต่างหากที่เปลี่ยน คำถามใหม่ที่โผล่มาหลังการตัดสินใจจบลงแล้ว จำเป็นต้องตอบทุกข้อจริงหรือ?
 **Site Category:** [[⚙️ System Core]]
-**Tags:** [[Adduckivity]] · [[DuckOS]] · [[NeuroDivergent]] · [[SystemThinking]] · [[DecisionMaking]] · #TechOps · [[Observation]]
+**Tags:** [[Adduckivity]] · [[DuckOS]] · [[NeuroDivergent]] · [[SystemThinking]] · [[DecisionMaking]] · [[TechOps]] · [[Observation]]
 
 ---
 
@@ -162,4 +162,4 @@ Result เดิมพอหรือเปล่า
 #Adduckivity #DuckOS #NeuroDivergent #SystemThinking #DecisionMaking #TechOps #Observation
 ===========
 
-*Synced: 2026-11-02 19:53 +07 · [Notion](https://www.notion.so/3f1df8d88d8c809c817adda8df410bd3) · ✅ Published*
+*Synced: 2026-12-20 10:32 +07 · [Notion](https://www.notion.so/3f1df8d88d8c809c817adda8df410bd3) · ✅ Published*

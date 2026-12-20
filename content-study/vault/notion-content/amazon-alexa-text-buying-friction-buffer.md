@@ -3,7 +3,7 @@
 **Excerpt:** สั่งของด้วยข้อความ เมื่อ AI ลดขั้นตอนซื้อ เราต้องสร้างจุดพักในการตัดสินใจเอง งานที่รู้ตัวแล้วควรลดขั้นตอนให้มากที่สุด แต่ความต้องการที่ยังไม่ตกผลึก ไม่ควรรีบเปลี่ยนให้กลายเป็นคำสั่งซื้อ
 **Laws:** [[⚙️ Law 1: System > Emotion]] · [[🛡️ Law 3: Protect System]] · [[🛠️ Decision Protocol]]
 **Site Category:** [[🩺 System Awareness]]
-**Tags:** [[Adduckivity]] · [[DuckOS]] · [[NeuroDivergent]] · [[Mindset]] · #Amazon · #Alexa · #AITools
+**Tags:** [[Adduckivity]] · [[DuckOS]] · [[NeuroDivergent]] · [[Mindset]] · #Amazon · #Alexa · [[AITools]]
 
 ---
 
@@ -64,4 +64,4 @@
 #Adduckivity #DuckOS #NeuroDivergent #Mindset #Amazon #Alexa #AITools
 ===========
 
-*Synced: 2026-12-06 10:31 +07 · [Notion](https://www.notion.so/412df8d88d8c80a9b1c7ff6294d000df) · ✅ Published*
+*Synced: 2026-12-20 10:31 +07 · [Notion](https://www.notion.so/412df8d88d8c80a9b1c7ff6294d000df) · ✅ Published*

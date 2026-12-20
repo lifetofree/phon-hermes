@@ -46,4 +46,4 @@ Law 1: System > Emotion และ Law 2: Action > Motivation ตัวเลข�
 #Adduckivity #DuckOS #NeuroDivergent #SystemAwareness #LossAversion #HookWriting
 ===========
 
-*Synced: 2026-12-06 10:31 +07 · [Notion](https://www.notion.so/42cdf8d88d8c81da8010c77f84b744af) · ✅ Published*
+*Synced: 2026-12-20 10:30 +07 · [Notion](https://www.notion.so/42cdf8d88d8c81da8010c77f84b744af) · ✅ Published*

@@ -76,4 +76,4 @@ AI ช่วยคิดแทนเราได้บางส่วน แต�
 #Adduckivity #DuckOS #NeuroDivergent #SystemThinking #DecisionMaking #AI
 ===========
 
-*Synced: 2026-12-06 10:31 +07 · [Notion](https://www.notion.so/3fddf8d88d8c803da768f765057b3e8d) · ✅ Published*
+*Synced: 2026-12-20 10:31 +07 · [Notion](https://www.notion.so/3fddf8d88d8c803da768f765057b3e8d) · ✅ Published*

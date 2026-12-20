@@ -6,7 +6,7 @@ name: "AIAgents"
 
 # AIAgents
 
-12 content (11 published, 1 ยังไม่ published)
+12 content (12 published, 0 ยังไม่ published)
 
 ## ✅ Published
 
@@ -21,7 +21,4 @@ name: "AIAgents"
 - [[qwen-audio-3-1|Qwen Audio 3.1 — voice API 5 โมเดล ราคาลดสูงสุด ]] — 2026-12-01
 - [[openai-agent-builder|OpenAI ปิด Agent Builder เมื่อ 30 พ.ย. 2026 ย้าย]] — 2026-12-04
 - [[krea-bots-ai-teammate|Krea เปิดตัว Krea Bots ผู้ช่วย AI มีหน้า มีงานปร]] — 2026-12-10
-
-## · ยังไม่ published
-
-- [[agent-governance-preflight|ก่อนให้ agent แตะบัญชีจริง : 3 คำถามที่ต้องตอบได]] — 2026-12-12
+- [[rakazo-to-openbot|ปิด Rakazo เปิด OpenBot: เล่าสองยุคของการ self-h]] — 2026-12-15

@@ -42,4 +42,4 @@ Law 1: System > Emotion กฎนี้เกี่ยวกับเรื่�
 #Adduckivity #DuckOS #NeuroDivergent #SystemAwareness #ProofOverClaim #AssetLibrary
 ===========
 
-*Synced: 2026-12-08 11:32 +07 · [Notion](https://www.notion.so/42cdf8d88d8c81728b56f50fe11a51a9) · ✅ Published*
+*Synced: 2026-12-20 10:30 +07 · [Notion](https://www.notion.so/42cdf8d88d8c81728b56f50fe11a51a9) · ✅ Published*
