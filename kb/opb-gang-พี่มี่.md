@@ -5,7 +5,7 @@ category: work
 tags: ai, reference, opb, investing, business
 source: 
 created: 2026-11-14
-updated: 2026-12-13
+updated: 2026-12-20
 ---
 
 # OPB Gang - พี่มี่

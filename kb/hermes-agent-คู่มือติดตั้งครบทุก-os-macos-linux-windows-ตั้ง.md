@@ -5,7 +5,7 @@ category: tech
 tags: hermes, agents, ai, reference, self-hosted
 source: https://hermes-agent.nousresearch.com/docs
 created: 2026-12-09
-updated: 2026-12-13
+updated: 2026-12-20
 ---
 
 # Hermes Agent — คู่มือติดตั้งครบทุก OS (macOS, Linux, Windows) ตั้งแต่ต้นจนจบ

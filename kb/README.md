@@ -1,7 +1,37 @@
 # Knowledge Base — Gap Programmer
 
-สแนปชอต: 2026-12-13 · จำนวนแถว: 38
+สแนปชอต: 2026-12-20 · จำนวนแถว: 68
 
+- [Google เปิดให้ปิด "ใช้ประวัติค้นหาฝึก AI" โดยไม่ต้องลบประวัติ](./google-เปิดให้ปิด-ใช้ประวัติค้นหาฝึก-ai-โดยไม่ต้องลบประวัติ.md) — tech · GapProgrammer, Google, Privacy
+- [Claude สั่งงานด้วยเสียงและให้พิมพ์แทนในแอปอื่นได้แล้ว Quick Write ใช้ได้ถึงแผนฟรีแต่ยังเป็นเบต้า](./claude-สั่งงานด้วยเสียงและให้พิมพ์แทนในแอปอื่นได้แล้ว-quick-.md) — tech · GapProgrammer, Claude, VoiceAI, Productivity
+- [คลิปไวรัลแห่ใช้ GPT-6.3 Astra ทำเป็นเครื่องสอดแนม อ่านปากในคลิปไม่มีเสียง เดารหัสผ่านจากวิดีโอ The Verge ลองเองผลครึ่งๆ กลางๆ แต่เดาตัวอักษรที่คนเขียนได้ตรงตัว](./คลิปไวรัลแห่ใช้-gpt-6-3-astra-ทำเป็นเครื่องสอดแนม-อ่านปากในค.md) — tech · GapProgrammer, AIPrivacy, OpenAI
+- [Meta ประกาศเริ่มแชร์สรุปความสนใจจากแชตกับ AI Muse ไปให้ Facebook กับ Instagram ใช้ปรับโฆษณา คนสมัครใหม่ถูกเปิดอัตโนมัติแต่ปิดได้](./meta-ประกาศเริ่มแชร์สรุปความสนใจจากแชตกับ-ai-muse-ไปให้-face.md) — tech · GapProgrammer, Meta, Muse, AIPrivacy
+- [Hermes Mobile: คุยกับเอเจนต์ที่บ้านจากมือถือ แต่สมัครคลาวด์ผ่าน App Store ในสหรัฐฯ แพงกว่าเว็บราว 50%](./hermes-mobile-คุยกับเอเจนต์ที่บ้านจากมือถือ-แต่สมัครคลาวด์ผ่.md) — tech · GapProgrammer, hermes, AIAgent, OpenSource
+- [ChatGPT คุยเสียงแล้วเห็นภาพสด ชี้กล้องให้ดูป้ายหรือเมนูแล้วคุยต่อได้ทันที แต่ประกาศระบุให้แผน Plus ขึ้นไป](./chatgpt-คุยเสียงแล้วเห็นภาพสด-ชี้กล้องให้ดูป้ายหรือเมนูแล้วค.md) — tech · GapProgrammer, ChatGPT, VoiceAI, OpenAI
+- [AI พาคนเข้าสู่การซื้อมากขึ้นตามที่ร้านรายงาน แต่ agent ที่กดสั่งซื้อแทนเรายังน้อยมาก: Uber มีแค่ 4 เที่ยวในสัปดาห์ฮาโลวีน](./ai-พาคนเข้าสู่การซื้อมากขึ้นตามที่ร้านรายงาน-แต่-agent-ที่กด.md) — tech · GapProgrammer, AIShopping, AIAgent
+- [Perplexity เปิดตัว AI เขียนโค้ดสลับโมเดลกลางงานได้: สั่ง Gemini เขียน ให้ Claude ตรวจ ปิดฝาแล็ปท็อปงานยังเดินต่อ](./perplexity-เปิดตัว-ai-เขียนโค้ดสลับโมเดลกลางงานได้-สั่ง-gemi.md) — tech · GapProgrammer, Perplexity, AICoding
+- [Google ค้นหาแบบไม่ล็อกอิน: เห็นแค่ 3 หน้าแรก หน้า 4 เด้งกล่องให้ sign-in แทนผลค้นหา (เฉพาะบนคอม)](./google-ค้นหาแบบไม่ล็อกอิน-เห็นแค่-3-หน้าแรก-หน้า-4-เด้งกล่อง.md) — tech · GapProgrammer, GoogleSearch, Privacy
+- [อ่านตัวเลข benchmark ของ AI agent ให้ถูก: แยกตัวเลขผู้ขายรายงานเองออกจากดัชนีอิสระ และดู harness/วันที่วัด](./อ่านตัวเลข-benchmark-ของ-ai-agent-ให้ถูก-แยกตัวเลขผู้ขายรายง.md) — tech · Benchmark, ai, agents, reference
+- [Apple เปิด iCloud+ ในไทย 35 บาท/เดือน แถม Apple TV + Apple Arcade + Apple Music Select คุ้มจริงไหม](./apple-เปิด-icloud-ในไทย-35-บาท-เดือน-แถม-apple-tv-apple-arca.md) — tech · GapProgrammer, Apple, iCloudPlus
+- [AI agent เข้า network ของ Tailscale เป็น "เจ้าของบัญชี": whois ถามใคร ตอบอีเมลของเจ้าของ ไม่ใช่ชื่อ agent](./ai-agent-เข้า-network-ของ-tailscale-เป็น-เจ้าของบัญชี-whois-.md) — tech · GapProgrammer, tailscale, AIAgent, MetaMuse, IdentitySecurity
+- [Google Lyria 4 วางแผนเพลงก่อนสร้าง แก้ทีละท่อนได้ แต่แปลเนื้อร้องยังไม่มีไทย](./google-lyria-4-วางแผนเพลงก่อนสร้าง-แก้ทีละท่อนได้-แต่แปลเนื้.md) — tech · GapProgrammer, Google, Lyria4, AIMusic, FlowMusic
+- [Beeper — แอปรวมแชท 20+ เครือข่ายในกล่องเดียว + built-in MCP server ให้ AI agent อ่าน/ส่งแชทบนเครื่อง](./beeper-แอปรวมแชท-20-เครือข่ายในกล่องเดียว-built-in-mcp-serve.md) — tech · ai, agents, mcp, self-hosted, reference, tech
+- [Google รวมแหล่งข่าวโปรดไว้ใน Favorites: เลือกครั้งเดียว ใช้ใน Search และ Discover](./google-รวมแหล่งข่าวโปรดไว้ใน-favorites-เลือกครั้งเดียว-ใช้ใน.md) — tech · GapProgrammer, GoogleSearch, ai
+- [NVIDIA Nemotron 3.5 Decision โมเดลตัดสินใจที่ไม่สร้างข้อความตอบ](./nvidia-nemotron-3-5-decision-โมเดลตัดสินใจที่ไม่สร้างข้อความ.md) — tech · GapProgrammer, nvidia, Nemotron, AIAgent
+- [AI agent แก้ไฟล์แล้วมีทางย้อนกลับ: แยกพื้นที่ลองและบันทึกการทำงาน](./ai-agent-แก้ไฟล์แล้วมีทางย้อนกลับ-แยกพื้นที่ลองและบันทึกการท.md) — tech · GapProgrammer, ai, AgentSystems
+- [หน้าร้าน Insta360 สหรัฐฯ แสดง Toast ราคา $74.99 และมีสินค้า ณ 16 ธ.ค. 2026 11:30 UTC](./หน้าร้าน-insta360-สหรัฐฯ-แสดง-toast-ราคา-74-99-และมีสินค้า-ณ.md) — tech · GapProgrammer, Insta360, EInk, PhotoFrame
+- [Google เปิด Lyria 4 + Flow agent: แต่งเพลงจากเสียงฮัม สั่งแก้ทีละท่อน และทำวิดีโอ 60 วิในแชทเดียว](./google-เปิด-lyria-4-flow-agent-แต่งเพลงจากเสียงฮัม-สั่งแก้ที.md) — tech · GapProgrammer, ai, Gemini, AIMusic, GoogleLabs, agents, video-generation
+- [NVIDIA เปิด Nemotron 3.5 Decision: โมเดลเปิด 8B ให้ AI agent ตัดสินใจใน 18 มิลลิวินาที](./nvidia-เปิด-nemotron-3-5-decision-โมเดลเปิด-8b-ให้-ai-agent-.md) — tech · GapProgrammer, ai, nvidia, agents, llm, OpenSource
+- [Adobe นำเครื่องมือ Photoshop และ Acrobat เข้าไปอยู่ในแชต AI แต่สิทธิ์ใช้ต่างกัน](./adobe-นำเครื่องมือ-photoshop-และ-acrobat-เข้าไปอยู่ในแชต-ai-.md) — tech · GapProgrammer, ai, Adobe
+- [ใช้ OpenRouter เป็นตัวสำรองมา 2 สัปดาห์: ถูกจริง แต่มันตายตอนวิกฤต](./ใช้-openrouter-เป็นตัวสำรองมา-2-สัปดาห์-ถูกจริง-แต่มันตายตอน.md) — tech · GapProgrammer, OpenRouter, ai, Automation, SelfHosted
+- [OpenAI เปิด Skydive ให้ ChatGPT คุมจอ Mac: อ้างเวลาโต้ตอบเร็วขึ้น 17 เท่าเทียบกับ Computer Use เดิม](./openai-เปิด-skydive-ให้-chatgpt-คุมจอ-mac-อ้างเวลาโต้ตอบเร็ว.md) — tech · GapProgrammer, ai, OpenAI, ChatGPT, Skydive
+- [WordPress.com กับ WordPress.org เทียบ 3 มุมที่ต้องรู้ ความปลอดภัย การใช้งาน ฟังก์ชัน](./wordpress-com-กับ-wordpress-org-เทียบ-3-มุมที่ต้องรู้-ความปล.md) — tech · GapProgrammer, WordPress, WordPressCom, WordPressOrg, ความปลอดภัยเว็บไซต์
+- [ซีอีโอ Instinct ระบุว่า Instinct จะถูกถอดจาก WhatsApp วันที่ 14 ธ.ค. ในตลาดส่วนใหญ่ แต่คดียังไม่ตัดสิน](./ซีอีโอ-instinct-ระบุว่า-instinct-จะถูกถอดจาก-whatsapp-วันที่.md) — tech · GapProgrammer, ai, Meta, WhatsApp
+- [ปิด Rakazo เปิด OpenBot: เล่าสองยุคของการ self-host AI agent ในเครื่องเดียว](./ปิด-rakazo-เปิด-openbot-เล่าสองยุคของการ-self-host-ai-agent-.md) — tech · GapProgrammer, SelfHosted, OpenBot, AIAgents, DockerCompose
+- [Gemini ใน Chrome หยิบสกิลที่บันทึกไว้มาใช้เองเมื่องานตรงกัน](./gemini-ใน-chrome-หยิบสกิลที่บันทึกไว้มาใช้เองเมื่องานตรงกัน.md) — tech · GapProgrammer, ai, Chrome, Gemini
+- [Mastercard กับกรุงไทยสำรวจ AI จ่ายผ่าน PromptPay: ยังไม่มีวันเปิดใช้จริง](./mastercard-กับกรุงไทยสำรวจ-ai-จ่ายผ่าน-promptpay-ยังไม่มีวัน.md) — tech · GapProgrammer, ai, PromptPay
+- [OpenAI รายงานค่าน้ำและไฟต่อคำขอ AI: ค่าน้ำเฉลี่ยที่ศูนย์ข้อมูลสูงกว่ากลางราว 500 เท่า](./openai-รายงานค่าน้ำและไฟต่อคำขอ-ai-ค่าน้ำเฉลี่ยที่ศูนย์ข้อมู.md) — tech · GapProgrammer, ai, DataCenter
+- [6 วันกับโรงงานคอนเทนต์อัตโนมัติ สิ่งที่ OpenBot สอนเรื่องการสร้างระบบที่ดูแลตัวเอง](./6-วันกับโรงงานคอนเทนต์อัตโนมัติ-สิ่งที่-openbot-สอนเรื่องการ.md) — tech · GapProgrammer, OpenBot, Automation, AIWorkflow, SelfHosted
 - [Amazon ถอดของเล่น AI สำหรับเด็กส่วนใหญ่ออกจากร้าน หลังการทดสอบเจอคำตอบเรื่องมีดและเพศ](./amazon-ถอดของเล่น-ai-สำหรับเด็กส่วนใหญ่ออกจากร้าน-หลังการทดส.md) — tech · GapProgrammer, AIToys, ChildSafety, Amazon, AIPolicy
 - [Zapier เปิด Agent-built Zaps: ให้ AI agent สร้าง automation ที่รันต่อเองหลังปิดแชต](./zapier-เปิด-agent-built-zaps-ให้-ai-agent-สร้าง-automation-ท.md) — tech · GapProgrammer, ai, Automation
 - [OS-Omni benchmark กับ computer-using agent ที่ต่างกันมากตาม OS](./os-omni-benchmark-กับ-computer-using-agent-ที่ต่างกันมากตาม-.md) — tech · Adduckivity, DuckOS, NeuroDivergent, SystemAwareness, OSOmni, Benchmark
@@ -39,4 +69,4 @@
 - [ComfyUI Usage Guide — สร้างภาพและคลิปผ่าน Web UI และ API (phon-server)](./comfyui-usage-guide-สร้างภาพและคลิปผ่าน-web-ui-และ-api-phon-.md) — tech · comfyui, image-generation, ai, self-hosted
 - [Tailscale Serve — เปิด service บน localhost ให้เข้าถึงผ่าน tailnet (ComfyUI, Unsloth)](./tailscale-serve-เปิด-service-บน-localhost-ให้เข้าถึงผ่าน-tai.md) — tech · networking, comfyui, self-hosted, ai
 - [ComfyUI บน Ubuntu (Wayland) — คู่มือติดตั้ง Step by Step สำหรับ NVIDIA RTX 5060 Ti](./comfyui-บน-ubuntu-wayland-คู่มือติดตั้ง-step-by-step-สำหรับ-.md) — tech · comfyui, nvidia, ubuntu, wayland, image-generation, ai
-- [Tailscale — Mesh VPN บน WireGuard สำหรับเข้าถึงอุปกรณ์ส่วนตัว](./tailscale-mesh-vpn-บน-wireguard-สำหรับเข้าถึงอุปกรณ์ส่วนตัว.md) — tech · networking, vpn, wireguard, security, self-hosted
+- [Tailscale — Mesh VPN บน WireGuard สำหรับเข้าถึงอุปกรณ์ส่วนตัว](./tailscale-mesh-vpn-บน-wireguard-สำหรับเข้าถึงอุปกรณ์ส่วนตัว.md) — tech · networking, vpn, wireguard, security, self-hosted, ai, agents

@@ -5,7 +5,7 @@ category: reference
 tags: news, daily-digest, ai, tech, world
 source: https://techcrunch.com/2026/09/27/can-muse-overcome-metas-trust-issues/
 created: 2026-09-28
-updated: 2026-12-13
+updated: 2026-12-20
 ---
 
 # International News Digest — 2026-09-28

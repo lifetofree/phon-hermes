@@ -5,7 +5,7 @@ category: tech
 tags: tech, news
 source: https://www.firstpost.com/tech/vivo-launches-x500-series-in-india-price-starts-at-rs-119999-14062789.html
 created: 2026-11-27
-updated: 2026-12-13
+updated: 2026-12-20
 ---
 
 # Vivo X500 Series: การเปิดตัว สเปก กล้อง ZEISS แบตเตอรี่ และราคาในอินเดีย

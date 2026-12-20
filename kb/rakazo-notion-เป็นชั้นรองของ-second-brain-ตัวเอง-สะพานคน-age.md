@@ -5,7 +5,7 @@ category: tech
 tags: reference, ai, agents, rakazo, notion
 source: https://rakazo.com/docs/routines.md
 created: 2026-11-20
-updated: 2026-12-13
+updated: 2026-12-20
 ---
 
 # Rakazo + Notion เป็นชั้นรองของ Second Brain ตัวเอง — สะพานคน↔agent + 5 ทางที่ agent ดึงข้อมูลกลับมาได้จริง

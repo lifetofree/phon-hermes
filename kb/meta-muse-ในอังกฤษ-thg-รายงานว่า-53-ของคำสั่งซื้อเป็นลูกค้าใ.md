@@ -5,7 +5,7 @@ category: tech
 tags: GapProgrammer, ai, Ecommerce
 source: https://www.notion.so/434df8d88d8c81189963f21787a180a5
 created: 2026-12-12
-updated: 2026-12-13
+updated: 2026-12-20
 ---
 
 # Meta Muse ในอังกฤษ: THG รายงานว่า 53% ของคำสั่งซื้อเป็นลูกค้าใหม่

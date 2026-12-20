@@ -5,7 +5,7 @@ category: tech
 tags: Adduckivity, DuckOS, NeuroDivergent, SystemAwareness, Anthropic, AISafety
 source: https://www.notion.so/429df8d88d8c818fa66fe813cebc413f
 created: 2026-12-12
-updated: 2026-12-13
+updated: 2026-12-20
 ---
 
 # Anthropic เลื่อนโมเดลถัดไป 6 สัปดาห์ และย้ายพนักงานเทคนิค 100+ คนไปทำ safety

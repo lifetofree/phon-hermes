@@ -5,7 +5,7 @@ category: tech
 tags: GapProgrammer, ai, AppleHomeView
 source: https://www.notion.so/433df8d88d8c818da6e5ebda9b27d839
 created: 2026-12-12
-updated: 2026-12-13
+updated: 2026-12-20
 ---
 
 # Apple HomeView 27.3 เพิ่มทางเข้าแอป ChatGPT, Claude และ Gemini

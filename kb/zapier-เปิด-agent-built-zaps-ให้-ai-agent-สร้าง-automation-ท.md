@@ -5,7 +5,7 @@ category: tech
 tags: GapProgrammer, ai, Automation
 source: https://app.notion.com/p/Zapier-Agent-built-Zaps-AI-agent-automation-434df8d88d8c81fe9d4aec1a7f8dbe81
 created: 2026-12-12
-updated: 2026-12-13
+updated: 2026-12-20
 ---
 
 # Zapier เปิด Agent-built Zaps: ให้ AI agent สร้าง automation ที่รันต่อเองหลังปิดแชต

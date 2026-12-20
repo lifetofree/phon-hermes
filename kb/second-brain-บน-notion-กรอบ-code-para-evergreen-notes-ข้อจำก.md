@@ -5,7 +5,7 @@ category: tech
 tags: reference, agents, ai, rakazo, notion
 source: https://fortelabs.com/blog/basboverview/
 created: 2026-11-20
-updated: 2026-12-13
+updated: 2026-12-20
 ---
 
 # Second Brain บน Notion — กรอบ CODE/PARA/Evergreen Notes + ข้อจำกัด API ของ Notion + AI agent ที่ใช้ฐานความรู้

@@ -5,7 +5,7 @@ category: tech
 tags: agents, self-hosted, reference, rakazo
 source: https://rakazo.com/docs.md
 created: 2026-11-16
-updated: 2026-12-13
+updated: 2026-12-20
 ---
 
 # Rakazo — ตั้งค่าและเริ่มใช้งานตั้งแต่ต้น: sign in, สร้าง bot, เชื่อมแอป, routine, approvals

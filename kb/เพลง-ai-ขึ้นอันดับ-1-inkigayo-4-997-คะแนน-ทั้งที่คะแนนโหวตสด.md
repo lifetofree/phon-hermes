@@ -5,7 +5,7 @@ category: tech
 tags: GapProgrammer, AIMusic, Inkigayo, Copyright
 source: https://www.notion.so/431df8d88d8c81ed93c0d9ab7938c5a2
 created: 2026-12-12
-updated: 2026-12-13
+updated: 2026-12-20
 ---
 
 # เพลง AI ขึ้นอันดับ 1 Inkigayo 4,997 คะแนน ทั้งที่คะแนนโหวตสดเป็นศูนย์

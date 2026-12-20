@@ -5,7 +5,7 @@ category: tech
 tags: tech, agents, ai, self-hosted
 source: https://openbot.run/
 created: 2026-11-26
-updated: 2026-12-13
+updated: 2026-12-20
 ---
 
 # OpenBot (openbot.run) — วิธีการติดตั้งบน Desktop, Linux Server และ Docker

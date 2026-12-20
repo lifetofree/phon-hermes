@@ -5,7 +5,7 @@ category: tech
 tags: Adduckivity, DuckOS, NeuroDivergent, SystemAwareness, AIAgents, AIGovernance
 source: https://www.notion.so/429df8d88d8c811f950ff12c2c5e9b20
 created: 2026-12-12
-updated: 2026-12-13
+updated: 2026-12-20
 ---
 
 # ก่อนให้ agent แตะบัญชีจริง : 3 คำถามที่ต้องตอบได้ และ 78% ของผู้ร่วม tabletop (n=59) ที่ยังไม่มี runbook ที่ทดสอบใน 6 เดือนล่าสุด

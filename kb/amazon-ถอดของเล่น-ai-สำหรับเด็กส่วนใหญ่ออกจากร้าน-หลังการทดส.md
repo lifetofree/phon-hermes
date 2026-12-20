@@ -5,7 +5,7 @@ category: tech
 tags: GapProgrammer, AIToys, ChildSafety, Amazon, AIPolicy
 source: https://www.notion.so/431df8d88d8c81ccb483e91d0d37ba17
 created: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-20
 ---
 
 # Amazon ถอดของเล่น AI สำหรับเด็กส่วนใหญ่ออกจากร้าน หลังการทดสอบเจอคำตอบเรื่องมีดและเพศ

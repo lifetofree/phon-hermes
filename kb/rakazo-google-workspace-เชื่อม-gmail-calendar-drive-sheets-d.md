@@ -5,7 +5,7 @@ category: tech
 tags: rakazo, reference, workspace
 source: https://rakazo.com/docs/integrations/
 created: 2026-11-22
-updated: 2026-12-13
+updated: 2026-12-20
 ---
 
 # Rakazo × Google Workspace — เชื่อม Gmail/Calendar/Drive/Sheets/Docs/Contacts/Meet ผ่าน app connector

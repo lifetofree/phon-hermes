@@ -5,7 +5,7 @@ category: tech
 tags: tailscale, comfyui, unsloth, gpu, troubleshooting
 source: 
 created: 2026-08-28
-updated: 2026-12-13
+updated: 2026-12-20
 ---
 
 # Playbook: รัน ComfyUI + Unsloth Studio ผ่าน Tailscale Serve (GPU แยกชัด + วิธีแก้เมื่อพัง)

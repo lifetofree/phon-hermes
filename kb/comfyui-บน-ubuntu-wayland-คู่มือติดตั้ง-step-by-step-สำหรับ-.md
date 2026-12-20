@@ -5,7 +5,7 @@ category: tech
 tags: comfyui, nvidia, ubuntu, wayland, image-generation, ai
 source: https://docs.comfy.org/installation
 created: 2026-08-28
-updated: 2026-12-13
+updated: 2026-12-20
 ---
 
 # ComfyUI บน Ubuntu (Wayland) — คู่มือติดตั้ง Step by Step สำหรับ NVIDIA RTX 5060 Ti

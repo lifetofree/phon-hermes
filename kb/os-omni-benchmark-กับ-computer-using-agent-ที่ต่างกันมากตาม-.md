@@ -5,7 +5,7 @@ category: tech
 tags: Adduckivity, DuckOS, NeuroDivergent, SystemAwareness, OSOmni, Benchmark
 source: https://www.notion.so/429df8d88d8c8107b4deee5f4a05effb
 created: 2026-12-12
-updated: 2026-12-13
+updated: 2026-12-20
 ---
 
 # OS-Omni benchmark กับ computer-using agent ที่ต่างกันมากตาม OS
