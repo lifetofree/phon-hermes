@@ -406,7 +406,7 @@ def _ig_image_publish(sys_token, ig_id, image_url, caption=None, story=False):
 def _ig_reel_publish(sys_token, ig_id, video_url, caption):
     """IG Reel: container (REELS) → poll FINISHED → media_publish; คืน id"""
     body = urllib.parse.urlencode({"access_token": sys_token, "media_type": "REELS",
-        "video_url": video_url, "caption": caption, "share_to_feed": "true"}).encode()
+        "video_url": video_url, "caption": caption}).encode()  # ⚠️ ห้าม share_to_feed — ผลจริง 21 ธ.ค.: ใส่แล้ว IG ลบ reel ทุกครั้ง (2/2); reel = แท็บ Reels, grid = IG feed post แทน
     d1 = json.loads(urllib.request.urlopen(urllib.request.Request(
         f"https://graph.facebook.com/{V}/{ig_id}/media", data=body, method="POST"), timeout=60).read())
     cid = d1.get("id")
