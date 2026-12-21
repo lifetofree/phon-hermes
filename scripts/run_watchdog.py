@@ -6,7 +6,7 @@
 import json, os, subprocess, sys
 from datetime import datetime, timezone
 
-THRESHOLD_MIN = 45
+THRESHOLD_MIN = 75  # ✅ 21 ธ.ค.: ปรับจาก 45 — run ปกติมีตั้ง 48 นาที (#412 เมื่อวาน) อย่าตัดของดี; เกณฑ์เดิม 45 สั้นไป
 CONTAINER = "openbot-real-openbot-1"
 KILL_LOG = os.path.expanduser("~/hermes-agent/watchdog-kills.log")
 
