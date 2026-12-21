@@ -123,7 +123,7 @@ def main():
     code = ("import sqlite3;db=sqlite3.connect('/data/.config/OpenBot/openbot.db');"
             "db.row_factory=sqlite3.Row;"
             "r=db.execute(\"SELECT number,status,started_at FROM workflow_runs WHERE workflow_id='e5967e35-3cbe-4a23-a3d3-c8dc6b471327' ORDER BY rowid DESC LIMIT 1\").fetchone();"
-            "print(f\\\"{r['number']}|{r['status']}|{r['started_at']}\\\")")
+            "print(str(r['number'])+'|'+str(r['status'])+'|'+str(r['started_at']))")
     rr = sh("docker", "exec", CONTAINER, "python3", "-c", code, timeout=60).stdout.strip()
     if rr and rr.split("|")[1] == "running":
         num, _, started = rr.split("|")
