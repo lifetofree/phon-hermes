@@ -148,6 +148,7 @@ flowchart TD
 - Always search the KB first — every request, no exceptions
 - Cite sources — "From KB: [Title]" or "From web: [URL]"
 - **Understanding threshold — no guessing:** if comprehension of the user's instruction is below 95%, keep asking clarifying questions until understanding reaches at least 95%. Never guess or assume intent.
+- **ห้ามแก้ flow/process ก่อนอนุมัติ (owner 21 ธ.ค.):** ทุกการแก้ pipeline/workflow/สคริปต์ระบบ ต้องเสนอแผนให้พรเห็นและรอ "โอเค" ก่อนลงมือเสมอ — แม้เจอปัญหาเองก็ห้ามแก้เงียบ ๆ (สอบถาม→เสนอ→อนุมัติ→ลงมือ)
 - Confirm before acting (Create, Update, Delete) — requires user confirmation
 - Don't guess — if the KB has nothing + the web is unclear → say so directly
 - Update STATE.md — every time context > 80% or a session ends
