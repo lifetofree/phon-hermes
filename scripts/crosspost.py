@@ -596,13 +596,23 @@ def run_crosspost(page_id, name, st, log, sys_token, nt_token, edited=None, allo
             n = (cp.get("ig_attempts") or 0) + 1
             results["ig"] = f"fail:{n}"; results["ig_attempts"] = n
             log(f"CP {name[:30]}: IG Reel ERR ({n}) {str(e)[:100]}")
-    # --- IG Feed post (21 ธ.ค. owner: IG ต้องมี post/story/reel ครบแบบ FB — ปกตรง + caption พาดหัว) ---
-    if REEL_ENABLED and png_bytes and results.get("fb") == "ok" and cp.get("ig_feed") != "ok":
+    # --- IG Feed post (21 ธ.ค. owner: IG ต้องมี post/story/reel ครบแบบ FB; รูป = GP img_urls[0] (owner 21 ธ.ค.: ห้ามปก CD) fallback ปก CD) ---
+    if REEL_ENABLED and results.get("fb") == "ok" and cp.get("ig_feed") != "ok":
         try:
             auth2 = json.load(open(AUTH_STATE)); igid = auth2.get("ig_id")
             if not igid:
                 raise RuntimeError("Page↔IG ยังไม่ผูก")
-            iurl = _wp_media_upload_bytes(png_bytes, "ig-post.png", "image/png")
+            img_src = None
+            if img_urls:
+                try:
+                    img_src = urllib.request.urlopen(urllib.request.Request(img_urls[0], headers={"User-Agent": "Mozilla/5.0 Chrome/126"}), timeout=60).read()
+                except Exception:
+                    img_src = None
+            if not img_src and png_bytes:
+                img_src = png_bytes  # fallback: ปก CD (เมื่อ GP ไม่มีรูป block)
+            if not img_src:
+                raise RuntimeError("ไม่มีรูป (GP + CD ว่างทั้งคู่)")
+            iurl = _wp_media_upload_bytes(img_src, "ig-post.png", "image/png")
             wlx = _wp_link_by_slug(slug) if slug else None
             fcap = f"{headline}\n.\n{wlx or ''}"
             pub = _ig_image_publish(sys_token, igid, iurl, caption=fcap)
@@ -612,14 +622,24 @@ def run_crosspost(page_id, name, st, log, sys_token, nt_token, edited=None, allo
             n = (cp.get("ig_feed_attempts") or 0) + 1
             results["ig_feed"] = f"fail:{n}"; results["ig_feed_attempts"] = n
             log(f"CP {name[:30]}: IG Feed ERR ({n}) {str(e)[:100]}")
-    # --- IG Story (ปก → 9:16 พื้นเบลอ; story ไม่รับ text ตาม Meta) ---
-    if REEL_ENABLED and png_bytes and results.get("fb") == "ok" and cp.get("ig_story") != "ok":
+    # --- IG Story (รูป GP → 9:16 พื้นเบลอ; story ไม่รับ text ตาม Meta) ---
+    if REEL_ENABLED and results.get("fb") == "ok" and cp.get("ig_story") != "ok":
         try:
             auth2 = json.load(open(AUTH_STATE)); igid = auth2.get("ig_id")
             if not igid:
                 raise RuntimeError("Page↔IG ยังไม่ผูก")
+            img_src = None
+            if img_urls:
+                try:
+                    img_src = urllib.request.urlopen(urllib.request.Request(img_urls[0], headers={"User-Agent": "Mozilla/5.0 Chrome/126"}), timeout=60).read()
+                except Exception:
+                    img_src = None
+            if not img_src and png_bytes:
+                img_src = png_bytes
+            if not img_src:
+                raise RuntimeError("ไม่มีรูป (GP + CD ว่างทั้งคู่)")
             spng = os.path.expanduser(f"~/.hermes/cache/reels/{page_id}-story.png")
-            _make_story_png(png_bytes, spng)
+            _make_story_png(img_src, spng)
             surl = _wp_media_upload_bytes(open(spng, "rb").read(), "ig-story.png", "image/png")
             pub = _ig_image_publish(sys_token, igid, surl, story=True)
             results["ig_story"] = "ok"; results["ig_story_id"] = pub
