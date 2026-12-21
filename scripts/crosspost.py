@@ -334,10 +334,79 @@ def _wp_video_upload(mp4_path):
     return url
 
 
+def _make_story_png(png_bytes, out_path):
+    """ปก → PNG 1080x1920 (พื้นเบลอ + ภาพเต็มกลาง) — IG story API รับเฉพาะ 9:16"""
+    import subprocess, tempfile
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as tf:
+        tf.write(png_bytes); png_path = tf.name
+    try:
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", png_path,
+            "-filter_complex", ("[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,gblur=sigma=28[bg];"
+                    "[0:v]scale=1080:1920:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1[v]"),
+            "-map", "[v]", "-frames:v", "1", out_path], check=True, timeout=120,
+            capture_output=True)
+    finally:
+        try: os.unlink(png_path)
+        except OSError: pass
+    return out_path
+
+
+def _wp_media_upload_bytes(data, filename, content_type):
+    """อัปไฟล์ขึ้น WP media → คืน URL สาธารณะ (สำหรับ IG container ดึงภาพ)"""
+    import base64
+    stx = json.load(open(AUTH_STATE))
+    a = "Basic " + base64.b64encode(f"lifetofree:{stx['wp_app_password']}".encode()).decode()
+    req = urllib.request.Request(
+        "https://gap-programmer.com/wp-json/wp/v2/media", data=data, method="POST",
+        headers={"Authorization": a, "Content-Type": content_type,
+                 "Content-Disposition": f'attachment; filename="{filename}"',
+                 "User-Agent": "Mozilla/5.0 Chrome/126"})
+    d = json.loads(urllib.request.urlopen(req, timeout=120).read())
+    url = d.get("source_url")
+    if not url:
+        raise RuntimeError(f"wp media: no source_url {str(d)[:100]}")
+    return url
+
+
+def _ig_image_publish(sys_token, ig_id, image_url, caption=None, story=False):
+    """IG ภาพนิ่ง: container (feed หรือ STORIES) → poll FINISHED → media_publish; คืน id"""
+    params = {"access_token": sys_token, "image_url": image_url}
+    if story:
+        params["media_type"] = "STORIES"  # story ไม่รับ caption (Meta ปฏิเสธ)
+    else:
+        if caption:
+            params["caption"] = caption
+    d1 = json.loads(urllib.request.urlopen(urllib.request.Request(
+        f"https://graph.facebook.com/{V}/{ig_id}/media",
+        data=urllib.parse.urlencode(params).encode(), method="POST"), timeout=60).read())
+    cid = d1.get("id")
+    if not cid:
+        raise RuntimeError(f"container: {str(d1)[:120]}")
+    status = ""
+    for _ in range(30):
+        time.sleep(4)
+        s = json.loads(urllib.request.urlopen(urllib.request.Request(
+            f"https://graph.facebook.com/{V}/{cid}?fields=status_code&access_token={sys_token}"), timeout=30).read())
+        status = s.get("status_code", "")
+        if status in ("FINISHED", "ERROR"):
+            break
+    if status != "FINISHED":
+        raise RuntimeError(f"container status={status}")
+    d2 = json.loads(urllib.request.urlopen(urllib.request.Request(
+        f"https://graph.facebook.com/{V}/{ig_id}/media_publish",
+        data=urllib.parse.urlencode({"access_token": sys_token, "creation_id": cid}).encode(),
+        method="POST"), timeout=60).read())
+    pub = d2.get("id")
+    if not pub:
+        raise RuntimeError(f"publish: {str(d2)[:120]}")
+    return pub
+
+
 def _ig_reel_publish(sys_token, ig_id, video_url, caption):
     """IG Reel: container (REELS) → poll FINISHED → media_publish; คืน id"""
     body = urllib.parse.urlencode({"access_token": sys_token, "media_type": "REELS",
-        "video_url": video_url, "caption": caption}).encode()
+        "video_url": video_url, "caption": caption, "share_to_feed": "true"}).encode()
     d1 = json.loads(urllib.request.urlopen(urllib.request.Request(
         f"https://graph.facebook.com/{V}/{ig_id}/media", data=body, method="POST"), timeout=60).read())
     cid = d1.get("id")
@@ -527,6 +596,38 @@ def run_crosspost(page_id, name, st, log, sys_token, nt_token, edited=None, allo
             n = (cp.get("ig_attempts") or 0) + 1
             results["ig"] = f"fail:{n}"; results["ig_attempts"] = n
             log(f"CP {name[:30]}: IG Reel ERR ({n}) {str(e)[:100]}")
+    # --- IG Feed post (21 ธ.ค. owner: IG ต้องมี post/story/reel ครบแบบ FB — ปกตรง + caption พาดหัว) ---
+    if REEL_ENABLED and png_bytes and results.get("fb") == "ok" and cp.get("ig_feed") != "ok":
+        try:
+            auth2 = json.load(open(AUTH_STATE)); igid = auth2.get("ig_id")
+            if not igid:
+                raise RuntimeError("Page↔IG ยังไม่ผูก")
+            iurl = _wp_media_upload_bytes(png_bytes, "ig-post.png", "image/png")
+            wlx = _wp_link_by_slug(slug) if slug else None
+            fcap = f"{headline}\n.\n{wlx or ''}"
+            pub = _ig_image_publish(sys_token, igid, iurl, caption=fcap)
+            results["ig_feed"] = "ok"; results["ig_feed_id"] = pub
+            log(f"CP {name[:30]}: IG Feed OK {pub}")
+        except Exception as e:
+            n = (cp.get("ig_feed_attempts") or 0) + 1
+            results["ig_feed"] = f"fail:{n}"; results["ig_feed_attempts"] = n
+            log(f"CP {name[:30]}: IG Feed ERR ({n}) {str(e)[:100]}")
+    # --- IG Story (ปก → 9:16 พื้นเบลอ; story ไม่รับ text ตาม Meta) ---
+    if REEL_ENABLED and png_bytes and results.get("fb") == "ok" and cp.get("ig_story") != "ok":
+        try:
+            auth2 = json.load(open(AUTH_STATE)); igid = auth2.get("ig_id")
+            if not igid:
+                raise RuntimeError("Page↔IG ยังไม่ผูก")
+            spng = os.path.expanduser(f"~/.hermes/cache/reels/{page_id}-story.png")
+            _make_story_png(png_bytes, spng)
+            surl = _wp_media_upload_bytes(open(spng, "rb").read(), "ig-story.png", "image/png")
+            pub = _ig_image_publish(sys_token, igid, surl, story=True)
+            results["ig_story"] = "ok"; results["ig_story_id"] = pub
+            log(f"CP {name[:30]}: IG Story OK {pub}")
+        except Exception as e:
+            n = (cp.get("ig_story_attempts") or 0) + 1
+            results["ig_story"] = f"fail:{n}"; results["ig_story_attempts"] = n
+            log(f"CP {name[:30]}: IG Story ERR ({n}) {str(e)[:100]}")
     # --- เขียนกลับ GP: Site URL (WP) + Facebook URL ---
     patch = {}
     if slug:
