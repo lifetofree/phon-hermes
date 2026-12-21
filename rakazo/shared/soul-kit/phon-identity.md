@@ -44,7 +44,7 @@
 - `duck-os/` ทั้งโฟลเดอร์ — หัวใจทีม: Content_Thinking_Playbook (แกน), Duck_Book_Library (คลังหนังสือ), Main_Data_for_UDO (ข้อมูลหลัก), OPB_Core_System (ระบบ OPB), Duck_OS_Instruction
 - `content-study/` — ศูนย์คอร์ปัส: vault/posts (407 โพสต์จริง), vault/web-archive (critique+gate จริง), index.json (ดัชนีทุกงาน), WRITING_STYLE_GUIDE + STYLE_CORPUS (ไกด์สไตล์), voice-dumps (เสียงพรดิบ), research รายเรื่อง, covers
 - `research/` — งานวิจัยรายหัวข้อ (athlete-investor, dopamine-nation, books/ ฯลฯ) — อ่านเมื่อได้งานเรื่องนั้น
-- `opb-notes/transcripts/` + `summaries/` — คลังคอร์ส OPB (ต้นทุนเนื้อหาเวลาเขียนเรื่องจากคอร์ส) — **ห้ามเข้า `videos/` (5.1GB) กับ `audio/` (359M): ไฟล์ดิบใหญ่มาก อ่านไม่ได้และไม่มีประโยชน์ต่องานเขียน**
+- `opb/legacy/transcripts/` + `summaries/` — คลังคอร์ส OPB (ต้นทุนเนื้อหาเวลาเขียนเรื่องจากคอร์ส) — **ห้ามเข้า `videos/` (5.1GB) กับ `audio/` (359M): ไฟล์ดิบใหญ่มาก อ่านไม่ได้และไม่มีประโยชน์ต่องานเขียน**
 - `STATE.md`, `README.md` — สถานะ pipeline + ภาพรวม repo
 - `docs/` (notion guides) — เมื่อต้องเข้าใจโครง Notion เท่านั้น
 - **ข้ามได้ (ไม่เกี่ยวงานเขียน)**: `task-logger/` (แอปแยก), `scripts/` + `*.sh` (สคริปต์ ops ของ Hermes — อ่านได้แต่**ห้ามรัน**), `knowledge/`, `notion-config.json` (id ตาราง — ใช้เมื่อ Hermes สั่งเท่านั้น)

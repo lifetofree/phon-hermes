@@ -12,10 +12,10 @@ metadata:
 
 # Video Transcription Pipeline (Mac → PHON-SERVER → Notion)
 
-Working pipeline, built 2026-11-16 for OPB course videos (reusable for the remaining ~75). All code lives in `~/hermes-agent/opb-notes/` (git-backed).
+Working pipeline, built 2026-11-16 for OPB course videos (reusable for the remaining ~75). All code lives in `~/hermes-agent/opb/legacy/` (git-backed).
 
 ## When to Use
-- User asks to transcribe videos from the MacBook (`focusroom-opb-notes/videos`), save transcripts as markdown, and store summaries in a Notion database.
+- User asks to transcribe videos from the MacBook (`focusroom-opb/legacy/videos`), save transcripts as markdown, and store summaries in a Notion database.
 
 ## Procedure
 1. **Copy videos over LAN IP, not Tailscale IP.** `tailscale status` shows each node's LAN address (e.g. macbook = 192.168.1.34). rsync via that IP ≈ 7 MB/s vs 4-5 via 100.x. Add `-o StrictHostKeyChecking=accept-new` — a new host IP means a new known_hosts entry and BatchMode can't prompt. Verify byte-exact with `stat -c %s` (Linux) vs `stat -f %z` (macOS).
