@@ -147,3 +147,65 @@ Sales (ขายตัวเอง) → Attention → Idea → Offer → Sale �
 - demo ระบบ/แพลตฟอร์มทีละปุ่ม: Discord (check-in, voice room, Form ลงทะเบียน), ระบบเกม OPB Bootcamp (scoreboard/skin 60 ชิ้น/แข่งบ้าน/cutoff), ระบบส่วนตัวของเบน (Whoop → API → เลขา AI จัด Calendar), รายละเอียดเทคนิค chatbot + ตัวอย่างแชทสินค้า
 - มุก/จังหวะในห้องเรียน (King of Logo, แก๊งโสด, "90-day boyfriend/girlfriend", ซิกเซเว่น, ล้อสไลด์ 500 หน้า, เรื่องโพดแคสต์โดนเพื่อนล้อ) + บริหารคลาส (แบ่งกลุ่ม 25-50 คน + TA, หากัปตัน volunteer, โหวตเลือกแก๊ง, ตาราง sprint, teaser ตอนหน้า)
 - สถิติ/ตัวเลขเครดิตคอร์สและตัวเลขอ้างอิงส่วนตัว (จ่าย AI subscription ~2%, survey คนอเมริกา say no, top 20% podcast ใช้โชว์ความดัง) — รายละเอียดครบในหัว "ตัดออก" ของแต่ละไฟล์ 01a-01d
+
+## 🖼️ สไลด์สำคัญจากวิดีโอ (วิเคราะห์ 60 เฟรม → 32 ไม่ซ้ำ → คัดเฉพาะใบสอน)
+
+### How to start Business [slide-01]
+สไลด์เปิดหัวข้อ blueprint — ป้าย "START" นำเข้าสู่ "จะเริ่มธุรกิจ OPB อย่างไร"
+
+### Start with Solution → Surf board Problem [slide-05, 06]
+หลักตั้งต้น: เริ่มจาก **Solution ที่แก้ปัญหาคน** — ตัวอย่าง: คนหาดอยากเล่นเซิร์ฟแต่ไม่มีกระดาน → ธุรกิจเช่ากระดาน (ปัญหาก่อน ไม่ใช่สินค้าก่อน)
+
+### Arete stoic / Self Gap [slide-10]
+```mermaid
+flowchart TB
+    YOU["You (ตอนนี้)"] -- "Self Gap" --> IDEAL["Ideal You"]
+```
+ช่องว่างระหว่างตัวเราปัจจุบันกับ Ideal You = ฐานคิดของ OPB (Arete — ความเป็นเลิศแบบสตออิก)
+
+### IT FEELS LIKE PLAY TO YOU, BUT WORK TO OTHERS [slide-25]
+งานที่ใช่ต้องรู้สึก "เหมือนเล่น" สำหรับเรา แต่คนอื่นมองว่า "งานจริงจัง" ที่พร้อมจ่าย — จุดตั้งต้นของ OPB
+
+### 5 Types of One Person Business [slide-28]
+1. E-Commerce · 2. Software · 3. Education · 4. Service · 5. Media
+
+### The Minimum Spending — Without Material Game [slide-34]
+คำนวณ **ค่าใช้จ่ายขั้นต่ำต่อเดือน** 3 หมวด: Rent / Food / Life-Style แบบพอเพียง (ไม่เล่นเกมวัตถุ) → ตัวเลขนี้คือ **Magic Number** จุดตั้งต้นของ Freedom Equation
+
+### Interrupted vs Focused Workflow [slide-35]
+```mermaid
+flowchart LR
+  subgraph INT["Interrupted — เวลายาว"]
+    A1["งานหลัก"] --> S1["Switch"] --> C1["หลุดโฟกัส"] --> S2["Switch"] --> A2["งานหลัก"] --> F1(["เสร็จ"])
+  end
+  subgraph FOC["Focused — เวลาสั้น"]
+    B1["งานหลักก้อนเดียวต่อเนื่อง"] --> F2(["เสร็จ"])
+  end
+```
+Multitasking ไม่ประหยัดเวลา — เปลืองเวลา (สอดคล้อง cognitive budget 90-180 นาที)
+
+### Signal 90 นาที vs Noise [slide-40]
+Signal ต่อวันมีแค่ราว **90 นาที** (2 ก้อน) ที่เหลือล้วน Noise — ต้องออกแบบวันให้ signal ได้ก้อนใหญ่ ไม่ถูก noise กิน
+
+### 1,000 True Fans — 0.1% [slide-41, 42]
+ไม่ต้องการฟอลล้าน — ขอแค่ **แฟนจริง 1,000 คน** (0.1% ของล้าน) ที่จ่ายซ้ำสม่ำเสมอ (Kevin Kelly)
+
+### เคสจริง: ฟอล 5,800 → ~$1M/ปี [slide-43]
+Alex Hormozi เล่าเคสเพื่อน: ฟอล 5,800 โพสต์ได้ 19 ไลก์ แต่ niche คม (ช่วย dietitian วางบิลประกัน) ทำรายได้ ~$1M/ปี — *"Some businesses don't need more followers. They need the right followers."*
+
+### Magic Number × 1,000 Fan = FREEDOM [slide-48, 49]
+สมการอิสระ: (ค่าใช้จ่ายขั้นต่ำ) × 1,000 แฟนจริง — เริ่มขายของชิ้นเล็ก **20-50 บาท** ให้แฟนจ่ายจริงก่อน ไม่ต้องรองานใหญ่
+
+### Homework: Identity Self → Weekly Content [slide-50, 54]
+```mermaid
+flowchart LR
+    A["HW 1.3: Past / Present / Future<br/>(Self-Framework)"] --> B["เลือกไอเดีย 7 ชิ้น"]
+    B --> C["วันละ 1 ชิ้น<br/>เขียน/อัด/โพสต์"]
+    C --> D["ครบ 7 วัน = คอนเทนต์สัปดาห์"]
+```
+
+### Why 90 Days: Habit ∩ Platform ∩ Skill [slide-59]
+ทำ content ทุกวัน 90 วัน = ปลูก **3 อย่างพร้อมกัน**: วินัย (Habit) + งานสะสมบนแพลตฟอร์ม (Platform — คนตัดสินซื้อเมื่อเห็นความต่อเนื่อง 6-8 สัปดาห์) + ฝีมือ (Skill)
+
+### เฟรมแชร์จอ (โน้ตสั้น — หลักฐานประกอบ)
+AppSumo AI SaaS lifetime deals $49-79 (ตลาดซอฟต์แวร์) · Noah Kagan "Million Dollar Weekend" · งานโลโก้เบนส์สมัย "King of Logo" (2019, WishVee) · Canva Blueprint 116 หน้า · เพจ "บาสเดือย" 1.4 แสนฟอล — "แรงก้าวครั้งที่ 100"
