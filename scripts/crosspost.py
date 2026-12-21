@@ -570,22 +570,33 @@ def run_crosspost(page_id, name, st, log, sys_token, nt_token, edited=None, allo
             n = (cp.get("fb_reel_attempts") or 0) + 1
             results["fb_reel"] = f"fail:{n}"; results["fb_reel_attempts"] = n
             log(f"CP {name[:30]}: FB Reel ERR ({n}) {str(e)[:100]}")
-    # --- IG Reel (21 ธ.ค. owner เลือก b: Meta API ตรง ไม่ผ่าน Jetpack) — ig_id ต้องมาจาก Page→IG ผูกจริงเท่านั้น ---
+    # --- IG (21 ธ.ค. owner เลือก b: Meta API ตรง; รูปทุกชิ้น = GP img_urls[0] (owner: ห้ามปก CD) fallback ปก CD) ---
+    ig_img_src = None
+    if img_urls:
+        try:
+            ig_img_src = urllib.request.urlopen(urllib.request.Request(img_urls[0], headers={"User-Agent": "Mozilla/5.0 Chrome/126"}), timeout=60).read()
+        except Exception:
+            ig_img_src = None
+    if not ig_img_src and png_bytes:
+        ig_img_src = png_bytes
+    igid = None
+    try:
+        auth2 = json.load(open(AUTH_STATE)); igid = auth2.get("ig_id")
+        pd = json.loads(urllib.request.urlopen(urllib.request.Request(
+            f"https://graph.facebook.com/{V}/{pid}?fields=instagram_business_account&access_token={sys_token}"), timeout=30).read())
+        live_ig = (pd.get("instagram_business_account") or {}).get("id")
+        if live_ig and live_ig != igid:
+            auth2["ig_id"] = live_ig
+            _adump(AUTH_STATE, auth2)
+            igid = live_ig
+    except Exception:
+        auth2 = json.load(open(AUTH_STATE)); igid = auth2.get("ig_id")
     if REEL_ENABLED and png_bytes and results.get("fb") == "ok" and cp.get("ig") != "ok":
         try:
-            auth2 = json.load(open(AUTH_STATE))
-            igid = auth2.get("ig_id")
-            pd = json.loads(urllib.request.urlopen(urllib.request.Request(
-                f"https://graph.facebook.com/{V}/{pid}?fields=instagram_business_account&access_token={sys_token}"), timeout=30).read())
-            live_ig = (pd.get("instagram_business_account") or {}).get("id")
-            if live_ig and live_ig != igid:
-                auth2["ig_id"] = live_ig
-                _adump(AUTH_STATE, auth2)
-                igid = live_ig
             if not igid:
                 raise RuntimeError("Page↔IG ยังไม่ผูก (instagram_business_account ว่าง) — พรผูกแล้วรอบถัดไปจะยิงเอง")
             mp4 = os.path.expanduser(f"~/.hermes/cache/reels/{page_id}.mp4")
-            mp4, iattr = _make_reel_mp4(png_bytes, mp4)  # render ใหม่ทุกครั้ง — สุ่มเพลงใหม่
+            mp4, iattr = _make_reel_mp4(ig_img_src or png_bytes, mp4)  # render ใหม่ทุกครั้ง — สุ่มเพลงใหม่; เฟรม = รูป GP (owner 21 ธ.ค.)
             wlx = _wp_link_by_slug(slug) if slug else None
             vurl = _wp_video_upload(mp4)
             icap = f"{headline}\n.\n{wlx or ''}\n.\n{iattr}"
@@ -596,23 +607,14 @@ def run_crosspost(page_id, name, st, log, sys_token, nt_token, edited=None, allo
             n = (cp.get("ig_attempts") or 0) + 1
             results["ig"] = f"fail:{n}"; results["ig_attempts"] = n
             log(f"CP {name[:30]}: IG Reel ERR ({n}) {str(e)[:100]}")
-    # --- IG Feed post (21 ธ.ค. owner: IG ต้องมี post/story/reel ครบแบบ FB; รูป = GP img_urls[0] (owner 21 ธ.ค.: ห้ามปก CD) fallback ปก CD) ---
+    # --- IG Feed post (21 ธ.ค. owner: IG ต้องมี post/story/reel ครบแบบ FB; รูป = GP) ---
     if REEL_ENABLED and results.get("fb") == "ok" and cp.get("ig_feed") != "ok":
         try:
-            auth2 = json.load(open(AUTH_STATE)); igid = auth2.get("ig_id")
             if not igid:
                 raise RuntimeError("Page↔IG ยังไม่ผูก")
-            img_src = None
-            if img_urls:
-                try:
-                    img_src = urllib.request.urlopen(urllib.request.Request(img_urls[0], headers={"User-Agent": "Mozilla/5.0 Chrome/126"}), timeout=60).read()
-                except Exception:
-                    img_src = None
-            if not img_src and png_bytes:
-                img_src = png_bytes  # fallback: ปก CD (เมื่อ GP ไม่มีรูป block)
-            if not img_src:
+            if not ig_img_src:
                 raise RuntimeError("ไม่มีรูป (GP + CD ว่างทั้งคู่)")
-            iurl = _wp_media_upload_bytes(img_src, "ig-post.png", "image/png")
+            iurl = _wp_media_upload_bytes(ig_img_src, "ig-post.png", "image/png")
             wlx = _wp_link_by_slug(slug) if slug else None
             fcap = f"{headline}\n.\n{wlx or ''}"
             pub = _ig_image_publish(sys_token, igid, iurl, caption=fcap)
@@ -625,21 +627,12 @@ def run_crosspost(page_id, name, st, log, sys_token, nt_token, edited=None, allo
     # --- IG Story (รูป GP → 9:16 พื้นเบลอ; story ไม่รับ text ตาม Meta) ---
     if REEL_ENABLED and results.get("fb") == "ok" and cp.get("ig_story") != "ok":
         try:
-            auth2 = json.load(open(AUTH_STATE)); igid = auth2.get("ig_id")
             if not igid:
                 raise RuntimeError("Page↔IG ยังไม่ผูก")
-            img_src = None
-            if img_urls:
-                try:
-                    img_src = urllib.request.urlopen(urllib.request.Request(img_urls[0], headers={"User-Agent": "Mozilla/5.0 Chrome/126"}), timeout=60).read()
-                except Exception:
-                    img_src = None
-            if not img_src and png_bytes:
-                img_src = png_bytes
-            if not img_src:
+            if not ig_img_src:
                 raise RuntimeError("ไม่มีรูป (GP + CD ว่างทั้งคู่)")
             spng = os.path.expanduser(f"~/.hermes/cache/reels/{page_id}-story.png")
-            _make_story_png(img_src, spng)
+            _make_story_png(ig_img_src, spng)
             surl = _wp_media_upload_bytes(open(spng, "rb").read(), "ig-story.png", "image/png")
             pub = _ig_image_publish(sys_token, igid, surl, story=True)
             results["ig_story"] = "ok"; results["ig_story_id"] = pub
