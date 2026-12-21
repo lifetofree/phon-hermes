@@ -10,8 +10,8 @@ FB_ENABLED = True   # ✅ 18 ธ.ค.: พิสูจน์แล้ว — Pag
 IG_ENABLED = False  # เปิดทีหลัง
 STORY_ENABLED = True  # ✅ 19 ธ.ค. (owner อนุมัติ): โพสต์ FB story ใช้ปกเดิมทันทีหลัง feed post ok — photo story ไม่รับ text (title/excerpt อยู่กับ feed post)
 REEL_ENABLED = True  # ✅ 21 ธ.ค. (owner สั่ง): FB Reel + IG Reel — ปกนิ่ง 12 วิ + ดนตรี (ไม่ซูม — owner: ซูมแล้วอ่าน title ไม่ออก) + เครดิตเพลงท้ายแคปชั่น (CC BY)
-REEL_MUSIC = "/home/lifetofree/.hermes/assets/reels-music/bg1.mp3"  # Kevin MacLeod - Carefree (CC BY 4.0)
-REEL_ATTRIBUTION = "🎵 Music: Carefree — Kevin MacLeod (incompetech.com), CC BY 4.0"
+REEL_MUSIC_DIR = "/home/lifetofree/.hermes/assets/reels-music"  # stock เพลงสุ่ม (manifest.json = ไฟล์→ชื่อ) — fallback bg1.mp3
+REEL_ATTRIBUTION = "🎵 Music: Carefree — Kevin MacLeod (incompetech.com), CC BY 4.0"  # fallback เครดิต (ใช้เมื่อไม่มี manifest)
 AUTH_STATE = "/home/lifetofree/.hermes/cache/crosspost-state.json"
 
 
@@ -248,16 +248,32 @@ def _wp_set_date(wl, date_str):
         method="PATCH"), timeout=30)
 
 
+def _pick_track():
+    """สุ่มเพลงจาก stock (manifest.json = ไฟล์→ชื่อเพลง สำหรับเครดิต CC BY) — ไม่มี stock ใช้ bg1.mp3"""
+    import random
+    try:
+        tracks = json.load(open(os.path.join(REEL_MUSIC_DIR, "manifest.json")))
+        items = [(p, t) for p, t in tracks.items() if os.path.exists(p)]
+        if items:
+            p, t = random.choice(items)
+            return p, f"🎵 Music: {t} — Kevin MacLeod (incompetech.com), CC BY 4.0"
+    except Exception:
+        pass
+    return os.path.join(REEL_MUSIC_DIR, "bg1.mp3"), REEL_ATTRIBUTION
+
+
 def _make_reel_mp4(png_bytes, out_path):
-    """ปกนิ่ง 9:16 (1080x1920) + ดนตรี 12 วิ — ไม่ซูม (owner 21 ธ.ค.: ซูมแล้ว title อ่านไม่ออก); พื้นหลังเบลอเต็มจอ + ภาพคมกลาง"""
+    """ปกนิ่ง 9:16 (1080x1920) + ดนตรีสุ่มจาก stock 12 วิ — ไม่ซูม (owner 21 ธ.ค.: ซูมแล้ว title อ่านไม่ออก); ภาพเต็มไม่ crop (owner feedback 21 ธ.ค.)
+    คืน (path_mp4, attribution_line)"""
     import subprocess, tempfile
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    music_path, attribution = _pick_track()
     with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as tf:
         tf.write(png_bytes); png_path = tf.name
     try:
         cmd = ["ffmpeg", "-y", "-loglevel", "error",
                "-loop", "1", "-i", png_path,
-               "-stream_loop", "-1", "-i", REEL_MUSIC,
+               "-stream_loop", "-1", "-i", music_path,
                "-filter_complex",
                "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,gblur=sigma=28[bg];"
                "[0:v]scale=1080:1920:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1[v]",
@@ -269,7 +285,7 @@ def _make_reel_mp4(png_bytes, out_path):
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
         if r.returncode != 0 or not os.path.exists(out_path) or os.path.getsize(out_path) < 50_000:
             raise RuntimeError(f"ffmpeg: {r.stderr[:150]}")
-        return out_path
+        return out_path, attribution
     finally:
         os.unlink(png_path)
 
@@ -473,10 +489,9 @@ def run_crosspost(page_id, name, st, log, sys_token, nt_token, edited=None, allo
     if REEL_ENABLED and png_bytes and results.get("fb") == "ok" and cp.get("fb_reel") != "ok":
         try:
             mp4 = os.path.expanduser(f"~/.hermes/cache/reels/{page_id}.mp4")
-            if not os.path.exists(mp4):
-                _make_reel_mp4(png_bytes, mp4)
+            mp4, rattr = _make_reel_mp4(png_bytes, mp4)  # render ใหม่ทุกครั้ง — สุ่มเพลงใหม่ (cache จะ freeze เพลงเดิม)
             wlx = _wp_link_by_slug(slug) if slug else None
-            rdesc = f"{headline}\n.\n{wlx or ''}\n.\n{REEL_ATTRIBUTION}"
+            rdesc = f"{headline}\n.\n{wlx or ''}\n.\n{rattr}"
             rd = _fb_reel_upload(pid, sys_token, mp4, rdesc)
             if rd.get("_err"):
                 raise RuntimeError(rd["_err"])
@@ -501,11 +516,10 @@ def run_crosspost(page_id, name, st, log, sys_token, nt_token, edited=None, allo
             if not igid:
                 raise RuntimeError("Page↔IG ยังไม่ผูก (instagram_business_account ว่าง) — พรผูกแล้วรอบถัดไปจะยิงเอง")
             mp4 = os.path.expanduser(f"~/.hermes/cache/reels/{page_id}.mp4")
-            if not os.path.exists(mp4):
-                _make_reel_mp4(png_bytes, mp4)
+            mp4, iattr = _make_reel_mp4(png_bytes, mp4)  # render ใหม่ทุกครั้ง — สุ่มเพลงใหม่
             wlx = _wp_link_by_slug(slug) if slug else None
             vurl = _wp_video_upload(mp4)
-            icap = f"{headline}\n.\n{wlx or ''}\n.\n{REEL_ATTRIBUTION}"
+            icap = f"{headline}\n.\n{wlx or ''}\n.\n{iattr}"
             pub = _ig_reel_publish(sys_token, igid, vurl, icap)
             results["ig"] = "ok"; results["ig_id_pub"] = pub
             log(f"CP {name[:30]}: IG Reel OK {pub}")
