@@ -23,16 +23,13 @@ def detect():
             "rows = con.execute(\"SELECT r.run_id, w.title, r.started_at FROM workflow_runs r "
             "JOIN workflows w ON w.workflow_id=r.workflow_id WHERE r.status='running'\").fetchall();"
             "now = datetime.datetime.now(datetime.timezone.utc);"
-            "out = [];"
-            "for rid, title, st in rows:"
-            "    mins = (now - datetime.datetime.fromisoformat(st.replace('Z','+00:00'))).total_seconds()/60;"
-            "    out.append([rid, title, st, round(mins,1)]);"
+            "out = [[rid, title, st, round((now - datetime.datetime.fromisoformat(st.replace('Z','+00:00'))).total_seconds()/60, 1)] for rid, title, st in rows];"
             "print(json.dumps(out))")
     r = docker_py(code)
     try:
         return [x for x in json.loads(r.stdout) if x[3] >= THRESHOLD_MIN]
     except Exception:
-        sys.stderr.write("watchdog: อ่าน db ไม่ได้ — %s\n" % r.stderr[:120])
+        sys.stderr.write("watchdog: อ่าน db ไม่ได้ — %s\n" % r.stderr[:200])
         return []
 
 
@@ -40,22 +37,18 @@ def main():
     test_mode = "--test" in sys.argv
     stale = detect()
     if test_mode:
-        all_running = []
-        code = ("import json, sqlite3, datetime;"
+        all_code = ("import json, sqlite3, datetime;"
                 "con = sqlite3.connect('file:/data/.config/OpenBot/openbot.db?mode=ro', uri=True);"
                 "rows = con.execute(\"SELECT r.run_id, w.title, r.started_at FROM workflow_runs r "
                 "JOIN workflows w ON w.workflow_id=r.workflow_id WHERE r.status='running'\").fetchall();"
                 "now = datetime.datetime.now(datetime.timezone.utc);"
-                "out = [];"
-                "for rid, title, st in rows:"
-                "    mins = (now - datetime.datetime.fromisoformat(st.replace('Z','+00:00'))).total_seconds()/60;"
-                "    out.append([rid[:8], title[:30], round(mins,1)]);"
+                "out = [[rid[:8], str(title)[:30], round((now - datetime.datetime.fromisoformat(st.replace('Z','+00:00'))).total_seconds()/60, 1)] for rid, title, st in rows];"
                 "print(json.dumps(out))")
-        r = docker_py(code)
+        r = docker_py(all_code)
         try:
             print("running ทั้งหมด:", json.loads(r.stdout))
         except Exception:
-            print("อ่าน db ไม่ได้:", r.stderr[:120])
+            print("อ่าน db ไม่ได้:", r.stderr[:200])
         print("ผ่านเกณฑ์ตัด (>= %d นาที): %d ตัว" % (THRESHOLD_MIN, len(stale)))
         return
 
