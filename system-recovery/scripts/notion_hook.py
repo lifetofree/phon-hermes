@@ -12,6 +12,17 @@
   - มี token แล้ว = ENFORCE (signature ผิด = 401 ทิ้ง)
 """
 import json, hmac, hashlib, os, subprocess, threading, urllib.request, time
+# --- 19 ธ.ค.: webhook secrets อยู่นอก repo (~/.hermes/secrets/phon-hermes-webhooks.json) ---
+def _load_webhook_secrets():
+    try:
+        return json.load(open(os.path.expanduser("~/.hermes/secrets/phon-hermes-webhooks.json"), encoding="utf-8")).get("webhooks", {})
+    except Exception:
+        return {}
+def _fill_webhook_secret(url):
+    def _sub(m):
+        return "webhooks/" + m.group(1) + "/" + _load_webhook_secrets().get(m.group(1), "__WEBHOOK_SECRET__")
+    return re.sub(r"webhooks/([a-f0-9-]{36})/__WEBHOOK_SECRET__", _sub, url)
+
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 PORT = 8890
@@ -22,18 +33,20 @@ GP_DB = "303df8d8-8d8c-8013-baa1-c2fd25e7c9a5"
 # --- CD flip → webhook (แผนที่สถานะ → flow ถัดไป; URL/secret เดียวกับที่ bridge เคยใช้) ---
 CD_FIRE_WEBHOOKS = {
     "🏁 พร้อมโพสต์": {
-        "url": "https://signal.openbot.run/v1/webhooks/388e64e7-d261-4b7a-9d1e-c2957ad23b2e/ipM0S-NX2heue7NwQVWGawHnWv2RX5SeYGFtkm5laPw",
+        "url": "https://signal.openbot.run/v1/webhooks/388e64e7-d261-4b7a-9d1e-c2957ad23b2e/__WEBHOOK_SECRET__",
         "flow": "content-image",
     },
     "📥 รอ copy": {
-        "url": "https://signal.openbot.run/v1/webhooks/1234d51b-ef50-43a8-9d7d-dac220fe21c9/LgQgjnrilo7TCLzHtXlxfLgGypjMBnflT9hG34VgM30",
+        "url": "https://signal.openbot.run/v1/webhooks/1234d51b-ef50-43a8-9d7d-dac220fe21c9/__WEBHOOK_SECRET__",
         "flow": "content-copy",
     },
     "__draft__": {
-        "url": "https://signal.openbot.run/v1/webhooks/f627d42a-519c-417e-91f6-f52544bcf4f6/xqCzlnVLdCXi6Dbs0ZFGSX4Ly4zys_7O4MJjGzvIY8E",
+        "url": "https://signal.openbot.run/v1/webhooks/f627d42a-519c-417e-91f6-f52544bcf4f6/__WEBHOOK_SECRET__",
         "flow": "content-draft",
     },
 }
+for _v in CD_FIRE_WEBHOOKS.values():
+    _v["url"] = _fill_webhook_secret(_v["url"])
 CD_STATE = "/home/lifetofree/.hermes/cache/notion-hook-cd-state.json"
 CD_LOCK = threading.Lock()
 NOTION_ENV = os.path.expanduser("~/.hermes/.env")

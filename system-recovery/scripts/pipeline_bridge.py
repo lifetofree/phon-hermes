@@ -3,6 +3,17 @@
 # (event-driven pipeline: flip ปุ๊บ = flow ถัดไปทำงานปั๊บ ไม่ต้องรอ cron รอบ)
 # cron: */5 * * * * no_agent — เงียบยกเว้นมี action/error (watchdog pattern)
 import subprocess, json, os, re, sys, datetime, urllib.request, urllib.error
+# --- 19 ธ.ค.: webhook secrets อยู่นอก repo (~/.hermes/secrets/phon-hermes-webhooks.json) ---
+def _load_webhook_secrets():
+    try:
+        return json.load(open(os.path.expanduser("~/.hermes/secrets/phon-hermes-webhooks.json"), encoding="utf-8")).get("webhooks", {})
+    except Exception:
+        return {}
+def _fill_webhook_secret(url):
+    def _sub(m):
+        return "webhooks/" + m.group(1) + "/" + _load_webhook_secrets().get(m.group(1), "__WEBHOOK_SECRET__")
+    return re.sub(r"webhooks/([a-f0-9-]{36})/__WEBHOOK_SECRET__", _sub, url)
+
 
 STATE = "/home/lifetofree/.hermes/cache/pipeline-bridge-state.json"
 LOG = "/home/lifetofree/.hermes/cache/pipeline-bridge.log"
@@ -10,11 +21,11 @@ LOG = "/home/lifetofree/.hermes/cache/pipeline-bridge.log"
 # สถานะ → webhook (URL-with-secret)
 WEBHOOKS = {
     "🏁 พร้อมโพสต์": {
-        "url": "https://signal.openbot.run/v1/webhooks/388e64e7-d261-4b7a-9d1e-c2957ad23b2e/ipM0S-NX2heue7NwQVWGawHnWv2RX5SeYGFtkm5laPw",
+        "url": "https://signal.openbot.run/v1/webhooks/388e64e7-d261-4b7a-9d1e-c2957ad23b2e/__WEBHOOK_SECRET__",
         "flow": "content-image",
     },
     "📥 รอ copy": {
-        "url": "https://signal.openbot.run/v1/webhooks/1234d51b-ef50-43a8-9d7d-dac220fe21c9/LgQgjnrilo7TCLzHtXlxfLgGypjMBnflT9hG34VgM30",
+        "url": "https://signal.openbot.run/v1/webhooks/1234d51b-ef50-43a8-9d7d-dac220fe21c9/__WEBHOOK_SECRET__",
         "flow": "content-copy",
     },
 }
@@ -28,9 +39,12 @@ GP_MAP = {"🟧 Visualizing": "🟧 Visualizing", "🟦 Ready": "🟦 Ready"}  #
 # Research Topics sweep: flip เป็น 'เลือกแล้ว' → ยิง content-draft webhook (Distiller ค้น → AW เขียน)
 RT_DB = "427df8d8-8d8c-815e-98d1-e2f3f0bfb8df"
 RT_WEBHOOK = {
-    "url": "https://signal.openbot.run/v1/webhooks/f627d42a-519c-417e-91f6-f52544bcf4f6/xqCzlnVLdCXi6Dbs0ZFGSX4Ly4zys_7O4MJjGzvIY8E",
+    "url": "https://signal.openbot.run/v1/webhooks/f627d42a-519c-417e-91f6-f52544bcf4f6/__WEBHOOK_SECRET__",
     "flow": "content-draft",
 }
+for _d in (WEBHOOKS, RT_WEBHOOK):
+    for _v in _d.values():
+        _v["url"] = _fill_webhook_secret(_v["url"])
 RT_STATE = "/home/lifetofree/.hermes/cache/pipeline-bridge-state-rt.json"
 
 def log(msg):
