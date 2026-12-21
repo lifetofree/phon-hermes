@@ -10,6 +10,7 @@
 - แหล่งวิดีโอ: MacBook `~/Documents/Projects/focusroom-opb-notes/videos/` (125 คลิป 103GB)
 
 ## สถานะการถอด: 4/37 (Live 01 ครบ: 01a/01b/01c/01d ✓ 20:45)
+📁 ฉบับรวมตรวจ: [`opb/lessons/live-01-complete.md`](lessons/live-01-complete.md) (รอ owner ตรวจ)
 
 ## 🧠 Framework แกนหลัก (จาก Live 01)
 
