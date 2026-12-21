@@ -36,7 +36,7 @@ def main():
     test = "--test" in sys.argv
     state = json.load(open(STATE_F)) if os.path.exists(STATE_F) else {}
     q = api_notion("POST", f"/databases/{CD_DB}/query",
-                   {"filter": {"property": "Status", "select": {"name": "📥 รอ copy"}}, "page_size": 20})
+                   {"filter": {"property": "Status", "select": {"equals": "📥 รอ copy"}}, "page_size": 20})
     pages = q.get("results", [])
     if not pages:
         print(f"[{time.strftime('%H:%M')}] ไม่มีหน้า 📥 — ผ่าน")
