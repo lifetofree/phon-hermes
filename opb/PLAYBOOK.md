@@ -9,7 +9,7 @@
 - `legacy/` — ของเดิมทั้งก้อน (จดเอง + สรุปโครง + json) — backup ไม่ลบ
 - แหล่งวิดีโอ: MacBook `~/Documents/Projects/focusroom-opb-notes/videos/` (125 คลิป 103GB)
 
-## สถานะการถอด: 2/37 (live-01a ✓ · live-01b ✓ 19:35 — 01c/01d ถอดอยู่)
+## สถานะการถอด: 4/37 (Live 01 ครบ: 01a/01b/01c/01d ✓ 20:45)
 
 ## 🧠 Framework แกนหลัก (จาก Live 01)
 
@@ -24,6 +24,10 @@
 9. **4 บ้าน = ขั้นความสุกธุรกิจ (จาก 01b)**: 1 Wisdom (ไม่มีไอเดีย) → 2 Courage (มีไอเดีย กล้าเริ่ม) → 3 Discipline (ทำแต่ไม่สม่ำเสมอ) → 4 Justice (มีรายได้ ต้อง system/scale — "ตัดสินว่าอะไรต้อง/ไม่ต้องทำ") · **GP อยู่บ้าน 3→4** — เลือกงานแบบ systematize ก่อน
 10. **Sprint 2 สัปดาห์ (จาก 01b)** — โฟกัส 1 หัวข้อ/2 สัปดาห์ ปิดก่อนข้าม · 90 นาที signal/วัน · Too big to care (โปรเจกต์ใหญ่แบ่งย่อยเสมอ) · Group Flow (ทำพร้อมเพื่อน = ไม่หลุด)
 11. **ยืนยัน Benz DNA (จาก 01b)** — เบนทำ Benz DNA AI จริง (เทรน 600-700 ไฟล์ ไว้ตรวจการบ้าน "ดุ") → โปรเจกต์ Benz DNA ของเรา = ทิศทางตรงกับคอร์ส ✓ เร่งทำฉบับใช้งานได้
+12. **OPB Blueprint = Economy of Intelligence (จาก 01d)** — เริ่มจาก Self ไม่ใช่ปัญหาตลาด: loop Sales(ตัวเอง) → Attention → Idea → Offer → Sale → Build → Scale · ทุกปัญหาที่แก้มาแล้ว = ของขาย ถ้า reframe เป็น ("ทุกคนมี $100K ติดในหัว" — Dan Koe) · Sale first, Build last · เลือกงานที่กับเราเหมือนเล่น แต่กับคนอื่นคืองาน
+13. **ลำดับ 5 โมเดล OPB (จาก 01d)** — E-commerce/Software/Education/Service/Media · คนยังไม่มีรายได้เริ่ม **Service → Education → Media → ค่อย Software/E-commerce** (ได้เงิน Day 1 ไม่นั่งรอสปอนด์ 2 ปี) · Attention ≠ Demand — test demand = หาคนยอมจ่ายก่อน build
+14. **Freedom Equation (จาก 01d)** — Magic Number (ค่าใช้จ่ายขั้นต่ำ ไม่หรูหรา = ตัวเลขที่ซื้ออิสระ พอให้ exit เกมที่ไม่อยากเล่น) + 1,000 True Fans (Kevin Kelly) · สูตร: **Magic ÷ 1,000 = ราคาของ** · serve วงแคบได้แฟนจริง ไม่ล่าไวรัล
+15. **โพสต์ทุกวัน 90 วัน + Embarrassment (จาก 01d)** — 3 เหตุผล: Habit / Platform (เห็นคอนเทนต์ต่อเนื่อง **6-8 สัปดาห์** ถึงตัดสินใจซื้อ) / Skill (ไม่ใช่ 10,000 ชั่วโมง แต่ **10,000 ครั้ง** · ช่วงแรกเขียนเอง ไม่ให้ AI เจนแทน) · "Embarrassment is the price of entry" — คอนเทนต์แรกเงียบ = ราคาที่ต้องจ่าย
 
 ## ลำดับการเรียน (คิวทยอยถอด 1-2 ตอน/วัน)
 Live 01 (Survive OPB era + Blueprint) → 02 (Design your game) → 03 (Second brain + Content machine) → 04 (Physics of attention) → 05 (Discover product) → 06 (Product + Blackhole funnel + Email) → 07 (Meteor offer) → 08 (Value path) → 09 (Tiny experiments + AI 101) → 10-12 (AI automation + Scale)
