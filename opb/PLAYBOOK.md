@@ -19,7 +19,6 @@
 4. **The One Thing + Domino effect** (Gary Keller) — โฟกัสสิ่งเดียวซ้ำ: domino ทบ 50% → ครั้ง 57 ถึงดวงจันทร์ · ห้าม cherry-pick คอร์ส
 5. **Signal vs Noise** — signal ต่างกันตามคน: มือใหม่ = เข้าใจธุรกิจก่อน, คนมีธุรกิจ = AI
 6. **เรียนจากคนทำมา 20+ ปี** (Sean D'Souza: OPB 24 ปี, ~$500K/ปี, ทำงาน 3 หยุด 1)
-7. **ตัวเลขจริงคอร์ส**: รุ่น 2 = 33% · รุ่น 3 = 326 สมัคร → 68 จบจริง (21%) → 27 ทักมาบอกได้รายได้ = 39% · เป้ารุ่น 4 = 40%+
 
 ## ลำดับการเรียน (คิวทยอยถอด 1-2 ตอน/วัน)
 Live 01 (Survive OPB era + Blueprint) → 02 (Design your game) → 03 (Second brain + Content machine) → 04 (Physics of attention) → 05 (Discover product) → 06 (Product + Blackhole funnel + Email) → 07 (Meteor offer) → 08 (Value path) → 09 (Tiny experiments + AI 101) → 10-12 (AI automation + Scale)
