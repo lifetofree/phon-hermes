@@ -1,5 +1,5 @@
 """Cross-post module: GP flip ✅ → FB (png) + IG (JPEG) — เรียกจาก pipeline_bridge.py"""
-import json, os, re, io, time, uuid, urllib.request, urllib.parse
+import json, os, re, io, time, uuid, subprocess, urllib.request, urllib.parse
 from PIL import Image
 
 V = "v23.0"
@@ -194,6 +194,17 @@ def _wp_state_auth():
     stx = json.load(open(sf))
     return "Basic " + base64.b64encode(f"lifetofree:{stx['wp_app_password']}".encode()).decode(), \
         "Mozilla/5.0 (Windows NT 10.0) Chrome/126"
+
+
+def _sidecar_text(slug, kind):
+    """อ่าน sidecar จาก container: covers/*-<slug>.<kind>.txt → str (ว่างถ้าไม่มี)"""
+    try:
+        r = subprocess.run(["docker", "exec", "openbot-real-openbot-1", "sh", "-c",
+            f"cat \"$(ls -1 /data/outbox/covers/*-{slug}.{kind}.txt 2>/dev/null | head -1)\" 2>/dev/null"],
+            capture_output=True, text=True, timeout=30)
+        return (r.stdout or "").strip()
+    except Exception:
+        return ""
 
 
 def _wp_featured_upload(wl, img_bytes, title, alt_text, caption, description):
@@ -471,8 +482,12 @@ def run_crosspost(page_id, name, st, log, sys_token, nt_token, edited=None, allo
                 try:
                     raw0 = urllib.request.urlopen(img_urls[0], timeout=60).read()
                     webp = _to_webp(raw0)
-                    # meta ของรูป: title จาก Headline, alt จาก AltText, caption/description จาก Note ถ้ามี
-                    fu = _wp_featured_upload(wl, webp, headline, alt, "", "")
+                    # meta ของรูป: title จาก Headline, alt/caption/description จาก sidecar (ห้ามส่งว่าง — สั่งพร 22 ธ.ค.)
+                    if not alt:
+                        alt = _sidecar_text(slug, "alt")
+                    scap = _sidecar_text(slug, "caption")
+                    sdesc = _sidecar_text(slug, "description")
+                    fu = _wp_featured_upload(wl, webp, headline, alt, scap or headline, sdesc or headline)
                     if fu and fu[0] not in ("exists", None):
                         log(f"CP {name[:30]}: WP featured ✓ media {fu[0]}")
                     elif fu:
