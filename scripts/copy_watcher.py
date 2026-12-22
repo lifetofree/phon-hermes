@@ -58,7 +58,15 @@ def main():
         if not fn:
             print(f"[{time.strftime('%H:%M')}] {pid[:8]}: 📥 แต่ไม่มี Filename — ข้าม")
             continue
-        age = container_file_age(f"/data/outbox/covers/{fn}.png")
+        age = None
+        cpath = None
+        # หาปกด้วย slug (ชื่อไฟล์จริงมีวันที่นำหน้า: YYYYMMDD-cnt-<fn>.png)
+        gl = subprocess.run(["docker", "exec", CONTAINER, "sh", "-c",
+                             f"ls -1 /data/outbox/covers/*{fn}*.png 2>/dev/null | head -1"],
+                            capture_output=True, text=True, timeout=30)
+        cpath = gl.stdout.strip()
+        if cpath:
+            age = container_file_age(cpath)
         if age is None:
             # ไม่มีปก → ยิง content-image แทน hook (Notion webhook down 22 ธ.ค.)
             if state.get(pid, {}).get("image_fired"):
