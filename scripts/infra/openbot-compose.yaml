@@ -1,0 +1,19 @@
+services:
+  openbot:
+    image: ghcr.io/nightly-labs/openbot:0.94.0
+    restart: unless-stopped
+    security_opt:
+      - seccomp=./seccomp.json
+      - no-new-privileges:true
+    shm_size: 1g
+    stop_grace_period: 60s
+    volumes:
+      - openbot-data:/data
+      - /home/lifetofree/hermes-agent/content-study/watchdog-inbox:/data/outbox
+    environment:
+      # กัน pi runtime โหลด VLM (Qwen2.5-VL-3B ~7GB) ลง /tmp เองตอนเรียก tool vision-describe
+      # (เกิด 16 ธ.ค. — ลบทิ้งแล้ว; ถ้าวันหน้าอยากให้ pi มี VLM ตัวเอง ลบบรรทัดนี้ออก)
+      - HF_HUB_OFFLINE=1
+
+volumes:
+  openbot-data:
