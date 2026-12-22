@@ -655,3 +655,9 @@
 - drainer รอบใหม่ proc_cc8e79936647 (สูงสุด 7 ยิง เลิก 11:30) สำหรับคิว RT 6 หัวข้อที่เหลือ
 - owner จะคิด "วิธีแก้แบบถาวร" เอง — ห้ามแก้ flow เพิ่มจนกว่าจะเสนอ+โอเค (AGENT.md มีกติกาแล้ว)
 - ค้าง: QC PASS ไม่ยิง copy (copy_watcher cron */5 ครอบอยู่) · 2 บทรอที่ 🧬 DNA review (ทีวี ACR + Wendy Suzuki)
+
+### 22 ธ.ค. 08:45 — monitor v3 STOP_NOW (owner เสนอ+อนุมัติ)
+- ดีไซน์ใหม่ (owner: "เกินเกณฑ์ = ตัดกลางทางได้ แต่ส่งงานด้วย handoff"): monitor เจอเกินเกณฑ์ + run วิ่ง → เขียน /data/outbox/STOP_NOW.md → AW (กฎใหม่ใน task: เช็คก่อนงานย่อยทุกชิ้น) เจอแล้วเขียน HANDOFF.md สรุปงานค้างแล้วหยุดเอง → monitor รอบถัดไป reset + ลบ marker → drainer ยิงต่อ
+- แก้ 2 จุด: aw_context_monitor.py v3 (request_stop/wait/reset + clear marker) + task AW ใน projection_agents.agent_json (backup /data/outbox/backup-AW-agent_json-20261222.json)
+- ทดสอบแล้ว: marker write/read/clear ✓ · monitor วิ่งไม่พัง ✓ · end-to-end รอ run ถัดไปที่เกินเกณฑ์จริง
+- บทเรียนซ้ำ: heredoc บล็อกแรกยิง path container ใส่ host = fail เงียบ — แยก host/container ให้ชัดก่อนรัน
