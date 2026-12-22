@@ -668,3 +668,8 @@
 - ใหม่ใน 0.94: backup model ย้ายเองเมื่อโควตา Ultra เดือนหมด · routine runs เป็นการ์ด · schedule โหลดเร็วขึ้น
 - ค้าง: พรต้องรีสตาร์ท Mac app · เฝ้ารอบ 14:00/15:00 ว่า schedule ยิงปกติ
 - ระหว่างวัน: republish ทีวี ACR ด้วยรูป GP (media 3445 + FB/IG ใหม่) · crosspost อ่าน caption/description จาก sidecar แล้ว · copy_watcher ยิง image เองเมื่อ 📥 ไม่มีปก + หาปกด้วย glob slug
+- **ผลพิสูจน์ local model (สมมติฐานเช้า 22 ธ.ค. ยืนยัน)**: AW = Qwen4-35B local (Unsloth Studio :39157, --parallel 2) — SHORT เขียนจบ 8 นาที · MEDIUM (Anthropic 14 วัน) 22 นาที < หน้าตัด 45 ✓ · ตัวร้ายความช้า = **context ใหญ่ต้อง prefill (~66 tok/s) ไม่ใช่ตัวโมเดล** · ทางแก้ = force handoff (monitor reset ทันทีที่ run จบ) ✓ ทำงานจริง
+- **กลไก config ที่ค้นพบ**: model จริงของ agent ติดกับ session ของมัน — แก้ projection_agents ไม่สติก (runtime เขียนทับตอน step จบ) · node definition = label คร่าว (big-pickle) · การอัปเดตเวอร์ชันสร้าง projection ใหม่จากไฟล์ต้นทาง = สลับแบบ projection หลุด
+- Critic-on-local: ยังไม่ทดสอบสำเร็จ (session เก่าตรึง deepseek) — รอจังหวะ restart session
+- **แผนล่วงหน้า (รอพรดูก่อน): ตัดคลิป** — พรอาจทำเอง ผมไม่ลงมือจนกว่าสั่งชัด
+- ทิศทาง train โมเดล (คุยคร่าว ๆ): เครื่อง train 35B ไม่ไหว (ต้อง 74GB VRAM) — ถ้าทำจริงใช้ Colab A100 + ต้องชนะ A/B ก่อนรับ — เป้าบทผ่าน 50-100 เล่มก่อนค่อยพิจารณา
