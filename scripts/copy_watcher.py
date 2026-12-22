@@ -60,7 +60,22 @@ def main():
             continue
         age = container_file_age(f"/data/outbox/covers/{fn}.png")
         if age is None:
-            print(f"[{time.strftime('%H:%M')}] {pid[:8]} ({fn}): ยังไม่มีปก — รอ image workflow")
+            # ไม่มีปก → ยิง content-image แทน hook (Notion webhook down 22 ธ.ค.)
+            if state.get(pid, {}).get("image_fired"):
+                print(f"[{time.strftime('%H:%M')}] {pid[:8]} ({fn}): รอปก (image ยิงไปแล้ว)")
+                continue
+            if test:
+                print(f"[TEST] จะยิง content-image ให้ {pid[:8]} ({fn})")
+                continue
+            img_tail = "388e64e7-d261-4b7a-9d1e-c2957ad23b2e"
+            img_url = "https://signal.openbot.run/v1/webhooks/" + img_tail + "/" + sec[img_tail]
+            payload = json.dumps({"contentId": pid, "status": "รอ copy", "source": "copy-watcher",
+                                  "eventId": f"cw-img-{pid[:8]}-{int(time.time())}"}).encode()
+            req = urllib.request.Request(img_url, payload, {"Content-Type": "application/json"}, method="POST")
+            code = urllib.request.urlopen(req, timeout=60).status
+            print(f"[{time.strftime('%H:%M')}] ✅ ยิง content-image {pid[:8]} ({fn}) → HTTP {code} (รอปก แล้วค่อยยิง copy)")
+            state.setdefault(pid, {})["image_fired"] = time.strftime("%Y-%m-%dT%H:%M:%S")
+            json.dump(state, open(STATE_F, "w"), ensure_ascii=False, indent=1)
             continue
         if age < MIN_AGE_SEC:
             print(f"[{time.strftime('%H:%M')}] {pid[:8]} ({fn}): ปกอายุ {age}s < {MIN_AGE_SEC}s — QC น่าจะยังวิ่ง รอ")
