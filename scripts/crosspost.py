@@ -20,6 +20,15 @@ def _page_id():
     return next(iter(auth.get("pages", {}).keys()))
 
 
+def _fb_plain_links(text):
+    """สั่งเจ้าของ 22 ธ.ค.: ลิงก์ในโพสต์ FB = ข้อความธรรมดา กดไม่ได้ (แทรก U+200B หักโครง URL — ตาไม่เห็น)
+    IG ไม่กระทบ (คลิกไม่ได้อยู่แล้ว) · WP = ลิงก์ปกติ (ไม่ผ่านฟังก์ชันนี้)"""
+    def _br(m):
+        u = m.group(0)
+        return u.replace('/', '/\u200b').replace('.', '.\u200b')
+    return re.sub(r'https?://[^\s\)]+', _br, text)
+
+
 def _fb_upload(pid, token, img_bytes, filename, caption=None, alt=None, published=True):
     b = uuid.uuid4().hex
     body = b""
@@ -530,7 +539,7 @@ def run_crosspost(page_id, name, st, log, sys_token, nt_token, edited=None, allo
         log(f"CP {name[:30]}: ยังไม่มี divider/รูป — WP เสร็จแล้ว รอ FB/IG (จับซ้ำเมื่อแถวถูกแก้)")
         cp["attempted"] = True
         return f"wp-done({wp_status})"
-    caption = f"{headline}\n.\n{text}"
+    caption = _fb_plain_links(f"{headline}\n.\n{text}")
     png_bytes = b""
     try:
         raw = urllib.request.urlopen(img_urls[0], timeout=60).read()
