@@ -661,3 +661,10 @@
 - แก้ 2 จุด: aw_context_monitor.py v3 (request_stop/wait/reset + clear marker) + task AW ใน projection_agents.agent_json (backup /data/outbox/backup-AW-agent_json-20261222.json)
 - ทดสอบแล้ว: marker write/read/clear ✓ · monitor วิ่งไม่พัง ✓ · end-to-end รอ run ถัดไปที่เกินเกณฑ์จริง
 - บทเรียนซ้ำ: heredoc บล็อกแรกยิง path container ใส่ host = fail เงียบ — แยก host/container ให้ชัดก่อนรัน
+
+## 22 ธ.ค. — อัป OpenBot 0.92.0 → 0.94.0 (สำเร็จ)
+- สลับ 13:09 ไทย หลัง run เงียบ (ไม่ตัด run) · backup db 942MB ก่อนอัป → /data/openbot.db.bak-pre094
+- verify: webhook 3 สาย 200 ✓ (secret ไม่ถูกหมุน) · schema ครบ 14 ตาราง · boot noise = dbus + legacy agent dir agent-1bb0e83e (known)
+- ใหม่ใน 0.94: backup model ย้ายเองเมื่อโควตา Ultra เดือนหมด · routine runs เป็นการ์ด · schedule โหลดเร็วขึ้น
+- ค้าง: พรต้องรีสตาร์ท Mac app · เฝ้ารอบ 14:00/15:00 ว่า schedule ยิงปกติ
+- ระหว่างวัน: republish ทีวี ACR ด้วยรูป GP (media 3445 + FB/IG ใหม่) · crosspost อ่าน caption/description จาก sidecar แล้ว · copy_watcher ยิง image เองเมื่อ 📥 ไม่มีปก + หาปกด้วย glob slug
