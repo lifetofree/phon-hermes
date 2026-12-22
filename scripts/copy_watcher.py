@@ -45,8 +45,10 @@ def main():
     copy_url = "https://signal.openbot.run/v1/webhooks/1234d51b-ef50-43a8-9d7d-dac220fe21c9/" + sec["1234d51b-ef50-43a8-9d7d-dac220fe21c9"]
     for page in pages:
         pid = page["id"]
-        if state.get(pid):
-            continue  # ยิงไปแล้ว
+        if state.get(pid, {}).get("copy_fired"):
+            continue  # ยิง copy แล้ว — จบ
+        if state.get(pid, {}).get("image_fired") and not state.get(pid, {}).get("copy_fired"):
+            pass  # ยิง image ไปแล้ว — ยังต้องเช็คปกเพื่อยิง copy ต่อ
         props = page["properties"]
         fn = ""
         for k, v in props.items():
@@ -97,7 +99,7 @@ def main():
         req = urllib.request.Request(copy_url, payload, {"Content-Type": "application/json"}, method="POST")
         code = urllib.request.urlopen(req, timeout=60).status
         print(f"[{time.strftime('%H:%M')}] ✅ ยิง copy {pid[:8]} ({fn}) ปกอายุ {age}s → HTTP {code}")
-        state[pid] = {"fired_at": time.strftime("%Y-%m-%dT%H:%M:%S"), "fn": fn}
+        state[pid] = {"fired_at": time.strftime("%Y-%m-%dT%H:%M:%S"), "fn": fn, "copy_fired": True}
         json.dump(state, open(STATE_F, "w"), ensure_ascii=False, indent=1)
 
 if __name__ == "__main__":
