@@ -648,3 +648,10 @@
 **คืนนี้:** drainer proc_4506ac077a43 ยิง draft ทุกครั้งที่ว่าง (สูงสุด 8 ครั้ง เลิก 06:30) + watchdog ตัด 75 นาที (runwatch01 cron ทุก 5 นาที — เกณฑ์จริง 75 ไม่ใช่ 45) + monitor crontab */15 (ติดจริงแล้ว) → เป้าเช้า: 6-8 บทรอ review ให้พร
 **⚠️ ช่องว่างค้างเช้านี้:** image QC PASS ไม่ยิง copy ต่อ (design gap) — พร flip 📥 แล้วต้องยิง copy webhook มือ (ใน secrets f627... ไม่ใช่! copy = 1234d51b-...) หรือแก้ QC task — ทำเป็นอย่างแรกของเช้า
 **บทเรียน coding (จำ):** f-string ครอบ regex แล้ว `{1,3}` ถูก Python กลืนเป็น string ตาย = match ไม่ได้แต่รายงาน ok — ห้ามใช้ f-string กับ regex ที่มี quantifier braces; ทดสอบผ่าน ≠ ติดตั้งแล้ว (watchdog/monitor ต้องเช็ค crontab/cron จริง)
+
+### 22 ธ.ค. 01:35 — สลับ AW → deepseek (owner อนุมัติ)
+- จุดสั่ง: `projection_agents.model` ของ agent-7360ca6d (AW) = local-unsloth/UD-Q3_K_XL → **opencode-go/deepseek-v4.1-flash** (backup ค่าเดิมใน log นี้) · ไม่ต้อง restart container — run ถัดไปใช้ทันที (พิสูจน์: run #430 turn แรก 01:30:30 = deepseek ✓)
+- หลักฐานรากคืนก่อน: 6 runs (422-426) AW local ไม่มี turn เสร็จเลยใน 78 นาที (0 usage record) → watchdog ตัดหมด · #427-429 local turn เสร็จไว 1-2 นาที = ไม่เขียนอะไร
+- drainer รอบใหม่ proc_cc8e79936647 (สูงสุด 7 ยิง เลิก 11:30) สำหรับคิว RT 6 หัวข้อที่เหลือ
+- owner จะคิด "วิธีแก้แบบถาวร" เอง — ห้ามแก้ flow เพิ่มจนกว่าจะเสนอ+โอเค (AGENT.md มีกติกาแล้ว)
+- ค้าง: QC PASS ไม่ยิง copy (copy_watcher cron */5 ครอบอยู่) · 2 บทรอที่ 🧬 DNA review (ทีวี ACR + Wendy Suzuki)
