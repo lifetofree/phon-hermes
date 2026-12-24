@@ -1,5 +1,9 @@
 # STATE.md — KhaoKlong (สถานะปัจจุบัน — ประวัติย้ายออกหมด ดู vault)
 
+## 🆕 24 ธ.ค. — OpenCode ต่อ Go Plus สำเร็จ (ย้ายงานออกจาก GLM weekly)
+
+- **✅ OpenCode CLI ใช้งานได้จริง (งานรับสั่งจากพร):** เพราะ GLM weekly เหลือ 12% ตัดรอบ 25 ธ.ค. + พรต้องการใช้โควตา OpenCode ที่เหลือ 27% (~$11 ของ $40 Go Plus) ให้คุ้ม — วิธี: ดึง key ไม่สร้างใหม่ จาก OpenBot custom-provider "Kilo" (container openbot-real-openbot-1, `/data/.config/OpenBot/provider-state/openbot-pi-endpoints-ACiMix/endpoints.json` field apiKey; dir XcQm70 ถูก pi respawn ลบไป) → curl ทดสอบผ่าน Kilo gateway ✓ → เขียน `~/.config/opencode/opencode.jsonc` + `~/.local/share/opencode/auth.json` · **จุดติด 3 ชั้น:** (1) default model = gemini-3-pro-image-preview ไม่รองรับ tool use (2) prefix `opencode/...` = balance billing ว่าง ต้องใช้ `opencode-go/...` จึงเข้าโควตา Go (3) auth.json ต้องมี 2 entries `opencode` + `opencode-go` (key เดียวกัน) · haiku-4-5 เคยถูกปิด model access ใน workspace (พรเปิด haiku-4-5 + haiku-5-5 ที่ console แล้ว) · config สุดท้าย: `opencode-go/claude-haiku-5-5` ทั้ง model หลัก + agent build/plan · ทดสอบผ่าน: ตอบไทยถูกต้อง "พร้อมทำงานแล้ว" · บทเรียนครบ: skill opencode/references/opencode-go-setup.md
+
 ## 🆕 19 ธ.ค. — RT lifecycle ทาง (ก) + แก้ trigger ภาพตายเงียบ
 
 - **RT lifecycle ใหม่ (owner เลือก ก):** AW สร้างหน้า CD เสร็จ = set แถว Research Topics "ส่งเขียนแล้ว" + แปะ `CD: <page_url>` ท้าย property Note (ห้าม archive — แก้ task AW content-draft rev 239→240 ผ่าน clash-check 70s, read-back ยืนยัน) · **ผู้ปิด lifecycle = publish-sync**: ฟังก์ชันใหม่ `archive_written_topics()` ใน sync_gap_programmer_content.py archive แถวเมื่อ CD ที่ลิงก์ = ✅ Published (match 32hex จาก Note; commit a6c7fb7; เทสจริง = 0 archived ถูกต้องเพราะยังไม่มีบท publish) · gotcha: RT ฐาน 427df8d8 reject select-filter server-side → กรอง client-side · 2 แถวเดิม (Perplexity + Astra ไม่มีลิงก์ CD ใน Note) จะไม่โดน auto-archive — ให้ AW เติมลิงก์เองถ้าแตะหน้าอีกที หรือเก็บมือตอน publish
