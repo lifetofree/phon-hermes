@@ -698,3 +698,9 @@
 - "Time is a Lie" (✅ Published 18 ธ.ค.) ค้าง wait divider/รูป → crosspost run_crosspost โดนเรียกทุกรอบ (gate ต้นฟังก์ชันไม่ข้ามเพราะ fb != ok = ตีความว่า "ต้อง retry") → log วน ~2 ครั้ง/นาที ทั้งคืน (13,377+ บรรทัด)
 - **แก้ 2 ชั้น (live + repo copy):** (1) crosspost.py wait branch — log เฉพาะครั้งแรกที่เข้า wait ที่ edit เดิม (_was_wait) (2) pipeline_bridge.py — `status=wait + edited==gedit` = ข้ามทั้งรอบ (ติดเนื้อหา ไม่ใช่ token · พรแก้แถว gedit เปลี่ยน = กลับมาตรวจเอง) · FB retry บทที่มี divider/รูปครบไม่กระทบ
 - **พิสูจน์จริง:** cron รอบ 18:26+ เงียบทุกแถว (log ไฟล์ไม่โต) · mirror live→repo crosspost.py (repo เกาะของเก่า — ขาด slug_unique 24 ธ.ค. + reels absolute path) ตามแก้ GP ซ้ำข้างบน · sync ทั้งหมดผ่าน sync_cron_backup
+
+### 25 ธ.ค. 19:2x — ✅ ปิดช่อง copy ตามสัญญาณล้าสมัย (owner อนุมัติ)
+- **อาการ:** flip CD → 🏁 แล้ว GP ยังโดน copy เอง (GemJam 18:29 · SHELP 292MB 19:12) — ต้นตอ: สาย trigger copy (Notion→funnel→hook→relay→OpenBot) **มาถึงช้า** payload แปะ status "รอ copy" ล้าสมัย และ copy node ยึด contentId จาก webhook โดยไม่ query สถานะสด → หน้าที่พรดึงกลับเป็น 🏁 แล้วยังโดน copy
+- **แก้:** เพิ่ม "🔒 กติกาสูงสุดก่อนคัดลอกทุกครั้ง" บนสุดของ task copy node (workflow_nodes.fields_json — backup /data/outbox/backup-copy-fields-20261225.json): webhook ส่ง contentId มา = ต้อง query สด Status อีกครั้ง ≠ 📥 = SKIP ห้ามแตะ GP
+- **พิสูจน์ end-to-end:** ยิง copy webhook จริงด้วย contentId ของ SHELP (🏁 อยู่) + payload อ้าง "รอ copy" → run #358 (21 วิ) ตอบ "SKIP (status เปลี่ยนกลางทาง)" ตรงตามกฎ ไม่สร้างแถว (GP 292MB ยัง 1 แถว) · backup เก็บก่อนแก้ + read-back json valid
+- **หมายเหตุ Critic:** วิ่งปกติ (รอบล่าสุด 18:11-18:18 ตรวจ "ชิป" รอบใหม่ 1/3 ตามคำสั่ง owner) — กอง 🔍 5 ตัว = ทุกตัวมี Review Note แล้ว อยู่ในวง AW แก้→Critic ตรวจ, ชั่วโมงละ 1 หน้า, รอบถัดไป 19:00
