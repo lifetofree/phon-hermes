@@ -349,6 +349,15 @@ def _main_body():
         cd_orphan_sweep(log)
     except Exception as e:
         log(f"CD orphan sweep ERR: {str(e)[:80]}")
+    # --- RT archive-on-CD: CD ถูกสร้าง = archive แถว RT ต้นทางทันที (owner 25 ธ.ค. — ยกเลิกสถานะ ส่งเขียนแล้ว) ---
+    try:
+        import subprocess as _sp_rta
+        _r = _sp_rta.run(["/usr/bin/python3", "/home/lifetofree/.hermes/scripts/rt_archive_on_cd.py"],
+                         capture_output=True, text=True, timeout=180)
+        if _r.returncode != 0:
+            log(f"RT archive-on-CD ERR: {(_r.stderr or '')[:100]}")
+    except Exception as e:
+        log(f"RT archive-on-CD ERR: {str(e)[:80]}")
     # --- GP sweep: ✅ + divider+รูป (จับตาม edited) → cross-post FB + IG ---
     cp_state = load_cp()
     gst = cp_state.get("gp_status", {})

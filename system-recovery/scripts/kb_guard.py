@@ -59,5 +59,37 @@ def main():
     if not killed:
         print(f"[{time.strftime('%H:%M')}] สะอาด — ไม่มีข่าวหลุด (ตรวจ {len(rows)} แถวใหม่)")
 
+    # --- GP guard: แถว 🟨 Drafting = ขยะซ้ำจาก copy routine (GP สร้างทางเดียว = Ready) → เกิน 30 นาที archive ---
+    gp_rows, gcursor = [], None
+    while True:
+        body = {"page_size": 100}
+        if gcursor: body["start_cursor"] = gcursor
+        r = api(f"/databases/303df8d8-8d8c-8013-baa1-c2fd25e7c9a5/query",
+                {"filter": {"property": "Status", "select": {"equals": "🟨 Drafting"}}, "page_size": 100}, "POST")
+        gp_rows.extend(r.get("results", []))
+        if not r.get("has_more"):
+            break
+        gcursor = r.get("next_cursor")
+    gp_killed = 0
+    for row in gp_rows:
+        created = row.get("created_time", "").replace("T", " ").replace("Z", "")
+        try:
+            ct = time.mktime(time.strptime(created, "%Y-%m-%d %H:%M:%S"))
+            age_min = (time.time() - ct) / 60
+        except ValueError:
+            continue
+        if age_min < 30:
+            continue  # ให้ flow ที่กำลังวิ่งมีเวลาจบก่อน
+        t = "".join(x.get("plain_text", "") for x in row.get("properties", {}).get("Headline", {}).get("title", []))[:60]
+        api(f"/pages/{row['id']}", {"archived": True}, "PATCH")
+        gp_killed += 1
+        print(f"[{time.strftime('%H:%M')}] 🗑 GP Drafting ซ้ำ ({age_min:.0f} นาที): {t}")
+        time.sleep(0.3)
+    if gp_killed:
+        state["gp_drafting_archived"] = state.get("gp_drafting_archived", 0) + gp_killed
+        json.dump(state, open(STATE_F, "w"))
+    elif gp_rows:
+        print(f"[{time.strftime('%H:%M')}] GP Drafting {len(gp_rows)} แถว — ยังอายุน้อย รอรอบหน้า")
+
 if __name__ == "__main__":
     main()
