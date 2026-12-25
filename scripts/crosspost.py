@@ -135,6 +135,24 @@ def _wp_categories():
         return {}
 
 
+def _slug_unique(base):
+    """เช็ค slug ซ้ำกับโพสต์เดิม — ถ้าซ้ำเลื่อนเป็น -2/-3/-4 จนกว่าจะว่าง (กฎเจ้าของ 24 ธ.ค.)"""
+    import urllib.request as _u
+    auth, UA = _wp_state_auth()
+    import datetime
+    tag = datetime.datetime.now().strftime("%m%d")  # เช่น 1224
+    cand = f"{base}-{tag}"
+    for n in range(2, 50):
+        try:
+            u = f"https://gap-programmer.com/wp-json/wp/v2/posts?slug={cand}&per_page=1&_fields=id"
+            r = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={"Authorization": auth, "User-Agent": UA}), timeout=20).read())
+            if not r:
+                return cand
+        except Exception:
+            return base
+        cand = f"{base}-{tag}{n}"
+    return f"{base}-{tag}x{int(time.time())%1000}"
+
 def _wp_create_post(headline, body_text, slug, category, excerpt):
     """สร้างโพสต์ WP จากของใน GP (publish ทันที = วันที่ถูกต้องโดยอัตโนมัติ) — คืนลิงก์"""
     auth, UA = _wp_state_auth()
@@ -147,6 +165,7 @@ def _wp_create_post(headline, body_text, slug, category, excerpt):
         if want and (want in name or name in want):
             cat_id = cid
             break
+    slug = _slug_unique(slug or _slugify(headline))
     payload = {"title": headline, "content": content, "slug": slug, "status": "draft"}
     if cat_id:
         payload["categories"] = [cat_id]
@@ -273,7 +292,11 @@ def _pick_track():
     import random
     try:
         tracks = json.load(open(os.path.join(REEL_MUSIC_DIR, "manifest.json")))
-        items = [(p, t) for p, t in tracks.items() if os.path.exists(p)]
+        items = []
+        for p, t in tracks.items():
+            fp = p if os.path.isabs(p) else os.path.join(REEL_MUSIC_DIR, p)
+            if os.path.exists(fp):
+                items.append((fp, t))
         if items:
             p, t = random.choice(items)
             return p, f"🎵 Music: {t} — Kevin MacLeod (incompetech.com), CC BY 4.0"
@@ -535,9 +558,13 @@ def run_crosspost(page_id, name, st, log, sys_token, nt_token, edited=None, allo
             wp_status = "WP: ไม่เจอ post จาก slug"
             log(f"CP {name[:30]}: {wp_status}")
     if not divider or not img_urls:
+        # [25 ธ.ค. 2026] wait เดิม = log วนทุกรอบ (บท "Time is a Lie" ค้างรอ divider/รูป ยิง log ทุก ~30 วิ ทั้งคืน)
+        # เงียบเมื่อยังรอที่ edit เดิม — พรแก้แถว (gedit เปลี่ยน) = gate ต้นฟังก์ชันตีกลับอยู่แล้ว → กลับมาตรวจ FB ตามดีไซน์เดิม
+        _was_wait = cp.get("status") == "wait" and cp.get("edited") == (edited or "")
         cp["status"] = "wait"; cp["edited"] = edited or ""
-        log(f"CP {name[:30]}: ยังไม่มี divider/รูป — WP เสร็จแล้ว รอ FB/IG (จับซ้ำเมื่อแถวถูกแก้)")
         cp["attempted"] = True
+        if not _was_wait:
+            log(f"CP {name[:30]}: ยังไม่มี divider/รูป — WP เสร็จแล้ว รอ FB/IG (จับซ้ำเมื่อแถวถูกแก้)")
         return f"wp-done({wp_status})"
     caption = _fb_plain_links(f"{headline}\n.\n{text}")
     png_bytes = b""

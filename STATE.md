@@ -693,3 +693,8 @@
 - **(b) kb_guard dedupe net:** เพิ่มชั้นที่ 3 — สแกน GP 7 วันล่าสุด จับแถวซ้ำ ContentID (ไม่ว่าใครสร้าง) → เก็บตัวไม่ Drafting/เก่าสุด 1 แถว archive ที่เหลือ (cap 10/รอบ) · unit-test 3 เคส ผ่าน · รันจริง: สแกน 45 แถว ไม่มีซ้ำ (twin ถูกเก็บไปแล้ว)
 - **พิสูจน์แล้ว:** watcher รันจริง 2 รอบ = EXIT 0 ไม่สร้างแถว + alert ครบ · Inferrax ใน GP เหลือ active 1 แถว (🟦 Ready ไม่มี icon) · sync repo commit c006d8c
 - **ผลต่อ flip ของพร:** flip 📥 → ทางเดียว = OpenBot copy workflow (ceo_dispatch ยิง webhook ทุก 10 นาที + QC/hook ยิงตาม) — แถว GP ถูกสร้าง 1 แถวเท่านั้น และถ้ามีตัวไหนสร้างซ้ำอีก guard เก็บใน ≤10 นาที
+
+### 25 ธ.ค. 18:2x (ต่อ) — ✅ แก้ bridge log loop ควบ (พบระหว่างไล่ GP ซ้ำ)
+- "Time is a Lie" (✅ Published 18 ธ.ค.) ค้าง wait divider/รูป → crosspost run_crosspost โดนเรียกทุกรอบ (gate ต้นฟังก์ชันไม่ข้ามเพราะ fb != ok = ตีความว่า "ต้อง retry") → log วน ~2 ครั้ง/นาที ทั้งคืน (13,377+ บรรทัด)
+- **แก้ 2 ชั้น (live + repo copy):** (1) crosspost.py wait branch — log เฉพาะครั้งแรกที่เข้า wait ที่ edit เดิม (_was_wait) (2) pipeline_bridge.py — `status=wait + edited==gedit` = ข้ามทั้งรอบ (ติดเนื้อหา ไม่ใช่ token · พรแก้แถว gedit เปลี่ยน = กลับมาตรวจเอง) · FB retry บทที่มี divider/รูปครบไม่กระทบ
+- **พิสูจน์จริง:** cron รอบ 18:26+ เงียบทุกแถว (log ไฟล์ไม่โต) · mirror live→repo crosspost.py (repo เกาะของเก่า — ขาด slug_unique 24 ธ.ค. + reels absolute path) ตามแก้ GP ซ้ำข้างบน · sync ทั้งหมดผ่าน sync_cron_backup

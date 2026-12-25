@@ -19,7 +19,7 @@ WEBHOOKS = {
     },
 }
 # สถานะพวกนี้ "แค่ seed" — ยังไม่มี flow ถูก trigger (เก็บไว้กันยิงย้อนหลัง)
-TRACK_ONLY = ["✍️ AW writing", "🔍 Benz review", "🧬 DNA review", "🔧 แก้ตาม verdict", "🟦 Ready", "✅ Published", "drop"]
+TRACK_ONLY = ["✍️ AW writing", "🔍 Review", "🧬 DNA review", "🔧 แก้ตาม verdict", "🟦 Ready", "✅ Published", "drop"]
 
 # GP mirroring: CD flip ถึงสถานะเหล่านี้ → GP คู่ (จับคู่ด้วย ContentID) เดินตามอัตโนมัติ
 GP_DB = "303df8d8-8d8c-8013-baa1-c2fd25e7c9a5"
@@ -138,7 +138,7 @@ def cd_orphan_sweep(log):
     ยิง run เดียวพอ — Critic มี gate เก่าสุดก่อนหยิบเอง; หน้าหลุดจาก 🔍 = ลบ state"""
     import subprocess
     H = {"Authorization": f"Bearer {notion_token()}", "Notion-Version": "2022-06-28", "Content-Type": "application/json"}
-    body = {"page_size": 20, "filter": {"property": "Status", "select": {"equals": "🔍 Benz review"}}}
+    body = {"page_size": 20, "filter": {"property": "Status", "select": {"equals": "🔍 Review"}}}
     d = json.loads(urllib.request.urlopen(urllib.request.Request(
         f"https://api.notion.com/v1/databases/{CD_DB}/query", data=json.dumps(body).encode(),
         headers=H, method="POST"), timeout=60).read())
@@ -165,6 +165,22 @@ def cd_orphan_sweep(log):
     for p in results:
         pid = p["id"]
         live_ids.add(pid)
+        # 💡→🔍 transition (โหมดไอเดียจากพร 24 ธ.ค.): เคยจดว่าเป็น 💡 แล้วพรสลับเป็น 🔍 = ยิง AW ขยายไอเดีย
+        curst = ""
+        for _k, _v in p.get("properties", {}).items():
+            if _k == "Status" and _v.get("type") == "select":
+                curst = (_v.get("select") or {}).get("name") or ""
+                break
+        if curst == "💡 Idea" and not orph.get(pid + ":idea"):
+            orph[pid + ":idea"] = True
+            json.dump(orph, open(CD_ORPHAN_STATE, "w"), ensure_ascii=False)
+            log(f"GP idea: จด CD 💡 Idea ({pid[:8]}) — รอพรสลับเป็น 🔍")
+        elif curst == "🔍 Review" and orph.get(pid + ":idea") and not orph.get(pid):
+            res = fire(RT_WEBHOOK["url"], pid, "🔍 Review")
+            log(f"GP idea→review: ยิง AW ขยายไอเดียพร ({pid[:8]}) {res}")
+            orph[pid + ":idea"] = False
+            json.dump(orph, open(CD_ORPHAN_STATE, "w"), ensure_ascii=False)
+            continue
         if orph.get(pid):
             continue  # ยิงให้หน้านี้ไปแล้ว — รอผล
         rn = p["properties"].get("Review Note", {}).get("rich_text") or []
@@ -177,7 +193,7 @@ def cd_orphan_sweep(log):
         if age < 10:
             continue  # เพิ่งเกิด/กำลังถูกแต่ง — ให้เวลา 10 นาที
         nm = "".join(x.get("plain_text", "") for x in p["properties"].get("Name", {}).get("title", []))
-        res = fire(RT_WEBHOOK["url"], pid, "🔍 Benz review")
+        res = fire(RT_WEBHOOK["url"], pid, "🔍 Review")
         log(f"CD orphan {nm[:40]} → content-draft: {res}")
         orph[pid] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
         break  # ยิง run เดียวพอต่อรอบ — Critic gate เก่าสุดก่อนจะจัดการที่เหลือเอง
@@ -296,10 +312,11 @@ def _main_body():
                     capture_output=True, text=True, timeout=30)
                 if "OK" not in (_probe.stdout or ""):
                     continue  # ปก/sidecar ยังไม่ครบ — รอ tick หน้า
-                res = fire(_cw["url"], cid, "📥 รอ copy")
-                _rg[cid] = f"fired:{res}"
-                msg = f"race-guard {cid}: ยิง copy ({res})"
+                # 🆕 25 ธ.ค. (root fix GP twin): ปิด race-guard ยิง copy — copy_watcher เป็นผู้ยิงเดียว
+                _rg[cid] = "disabled-single-dispatcher"
+                msg = f"race-guard {cid}: ปิดยิง copy แล้ว (copy_watcher เป็นผู้ยิงเดียว — กัน GP twin)"
                 log(msg); fired.append(msg)
+                continue
         json.dump(_rg, open(_rg_file, "w"))
     except Exception as _rge:
         log(f"race-guard error: {_rge}")
@@ -333,6 +350,15 @@ def _main_body():
         cd_orphan_sweep(log)
     except Exception as e:
         log(f"CD orphan sweep ERR: {str(e)[:80]}")
+    # --- RT archive-on-CD: CD ถูกสร้าง = archive แถว RT ต้นทางทันที (owner 25 ธ.ค. — ยกเลิกสถานะ ส่งเขียนแล้ว) ---
+    try:
+        import subprocess as _sp_rta
+        _r = _sp_rta.run(["/usr/bin/python3", "/home/lifetofree/.hermes/scripts/rt_archive_on_cd.py"],
+                         capture_output=True, text=True, timeout=180)
+        if _r.returncode != 0:
+            log(f"RT archive-on-CD ERR: {(_r.stderr or '')[:100]}")
+    except Exception as e:
+        log(f"RT archive-on-CD ERR: {str(e)[:80]}")
     # --- GP sweep: ✅ + divider+รูป (จับตาม edited) → cross-post FB + IG ---
     cp_state = load_cp()
     gst = cp_state.get("gp_status", {})
@@ -371,6 +397,10 @@ def _main_body():
         allow_create = gedit >= seven_days
         need_fb = getattr(cpmod, "FB_ENABLED", False) and rec.get("fb") != "ok"
         need_ig = getattr(cpmod, "IG_ENABLED", False) and (rec.get("fb") == "ok") and rec.get("ig") != "ok" and (rec.get("ig_attempts") or 0) < 12
+        # [25 ธ.ค.] wait = ค้างรอ divider/รูป (ติดเนื้อหา ไม่ใช่ token) — แถวยังไม่ถูกแก้ = ไม่มีอะไรจะทำ ข้ามทั้งรอบ
+        # (พรแก้แถว = gedit เปลี่ยน → เงื่อนไขตีกลับ → ตรวจและโพสต์ตามดีไซน์เดิม)
+        if rec.get("status") == "wait" and rec.get("edited") == gedit and not (need_ig):
+            continue
         if rec.get("attempted") and rec.get("edited") == gedit and not (need_fb or need_ig or need_wp):
             continue
         if need_fb and gedit < seven_days:
