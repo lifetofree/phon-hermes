@@ -3,30 +3,17 @@
 เส้นทาง: POST /copy → content-copy webhook
 bind เฉพาะ 172.23.0.1 (docker bridge — ไม่เปิดสู่อินเทอร์เน็ต)
 """
-import json, os, re, time, uuid, base64, hashlib, hmac, urllib.request
-# --- 19 ธ.ค.: webhook secrets อยู่นอก repo (~/.hermes/secrets/phon-hermes-webhooks.json) ---
-def _load_webhook_secrets():
-    try:
-        return json.load(open(os.path.expanduser("~/.hermes/secrets/phon-hermes-webhooks.json"), encoding="utf-8")).get("webhooks", {})
-    except Exception:
-        return {}
-def _fill_webhook_secret(url):
-    def _sub(m):
-        return "webhooks/" + m.group(1) + "/" + _load_webhook_secrets().get(m.group(1), "__WEBHOOK_SECRET__")
-    return re.sub(r"webhooks/([a-f0-9-]{36})/__WEBHOOK_SECRET__", _sub, url)
-
+import json, time, uuid, base64, hashlib, hmac, urllib.request
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 BIND = ("172.23.0.1", 8787)
 ROUTES = {
     "/copy": {
-        "url": "https://signal.openbot.run/v1/webhooks/1234d51b-ef50-43a8-9d7d-dac220fe21c9/__WEBHOOK_SECRET__",
+        "url": "https://signal.openbot.run/v1/webhooks/1234d51b-ef50-43a8-9d7d-dac220fe21c9/LgQgjnrilo7TCLzHtXlxfLgGypjMBnflT9hG34VgM30",
         "source": "openbot-relay",
     }
 }
 
-for _v in ROUTES.values():
-    _v["url"] = _fill_webhook_secret(_v["url"])
 def forward(path, data_in):
     """🆕 19 ธ.ค.: ยิง plain JSON แบบ pipeline-bridge (bridge พิสูจน์แล้วว่า endpoint รับ plain)
     เดิม sign Svix — secret ฝั่ง OpenBot ถูกหมุน 17 ธ.ค. → ลายเซ็นเก่าโดน 401 ตลอด"""

@@ -33,7 +33,7 @@ THROTTLE_S = 15 * 60
 CONTAINER = "openbot-real-openbot-1"
 # สถานะที่ถือว่า "มีงานรอ" (แก้ได้ตามสถานะจริงในตาราง)
 TOPIC_GO_STATUSES = {"เลือกแล้ว", "อนุมัติ"}
-DRAFT_REDO_STATUSES = {"🔧 แก้ตาม verdict", "🔍 Benz review"}
+DRAFT_REDO_STATUSES = {"🔧 แก้ตาม verdict", "🔍 Review"}
 DRAFT_COPY_STATUSES = {"📥 รอ copy"}
 # ===========================
 

@@ -497,7 +497,7 @@ if not _fleet_sick:
   for p in d.get("results", []):
     pr = p["properties"]
     st0 = (pr.get("Status", {}).get("select") or {}).get("name", "")
-    if st0 != "🔍 Benz review" or p["id"] in BF:
+    if st0 != "🔍 Review" or p["id"] in BF:
         continue
     rn = field_text(pr, "Review Note")
     import datetime as _dt
@@ -547,7 +547,7 @@ if not _fleet_sick:
   for p in d.get("results", []):
     pr = p["properties"]
     stC = (pr.get("Status", {}).get("select") or {}).get("name", "")
-    if stC not in ("🔍 Benz review", "🟦 รอส่ง Benz DNA", "🏁 พร้อมโพสต์", "📥 รอ copy") or p["id"] in CD:
+    if stC not in ("🔍 Review", "🟦 รอส่ง Benz DNA", "🏁 พร้อมโพสต์", "📥 รอ copy") or p["id"] in CD:
         continue
     _has_cover_file = bool(field_text(pr, "Cover Image File")) or bool(pr.get("Cover", {}).get("files", []))
     if _has_cover_file:

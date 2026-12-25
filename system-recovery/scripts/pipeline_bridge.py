@@ -3,17 +3,6 @@
 # (event-driven pipeline: flip ปุ๊บ = flow ถัดไปทำงานปั๊บ ไม่ต้องรอ cron รอบ)
 # cron: */5 * * * * no_agent — เงียบยกเว้นมี action/error (watchdog pattern)
 import subprocess, json, os, re, sys, datetime, urllib.request, urllib.error
-# --- 19 ธ.ค.: webhook secrets อยู่นอก repo (~/.hermes/secrets/phon-hermes-webhooks.json) ---
-def _load_webhook_secrets():
-    try:
-        return json.load(open(os.path.expanduser("~/.hermes/secrets/phon-hermes-webhooks.json"), encoding="utf-8")).get("webhooks", {})
-    except Exception:
-        return {}
-def _fill_webhook_secret(url):
-    def _sub(m):
-        return "webhooks/" + m.group(1) + "/" + _load_webhook_secrets().get(m.group(1), "__WEBHOOK_SECRET__")
-    return re.sub(r"webhooks/([a-f0-9-]{36})/__WEBHOOK_SECRET__", _sub, url)
-
 
 STATE = "/home/lifetofree/.hermes/cache/pipeline-bridge-state.json"
 LOG = "/home/lifetofree/.hermes/cache/pipeline-bridge.log"
@@ -21,16 +10,16 @@ LOG = "/home/lifetofree/.hermes/cache/pipeline-bridge.log"
 # สถานะ → webhook (URL-with-secret)
 WEBHOOKS = {
     "🏁 พร้อมโพสต์": {
-        "url": "https://signal.openbot.run/v1/webhooks/388e64e7-d261-4b7a-9d1e-c2957ad23b2e/__WEBHOOK_SECRET__",
+        "url": "https://signal.openbot.run/v1/webhooks/388e64e7-d261-4b7a-9d1e-c2957ad23b2e/ipM0S-NX2heue7NwQVWGawHnWv2RX5SeYGFtkm5laPw",
         "flow": "content-image",
     },
     "📥 รอ copy": {
-        "url": "https://signal.openbot.run/v1/webhooks/1234d51b-ef50-43a8-9d7d-dac220fe21c9/__WEBHOOK_SECRET__",
+        "url": "https://signal.openbot.run/v1/webhooks/1234d51b-ef50-43a8-9d7d-dac220fe21c9/LgQgjnrilo7TCLzHtXlxfLgGypjMBnflT9hG34VgM30",
         "flow": "content-copy",
     },
 }
 # สถานะพวกนี้ "แค่ seed" — ยังไม่มี flow ถูก trigger (เก็บไว้กันยิงย้อนหลัง)
-TRACK_ONLY = ["✍️ AW writing", "🔍 Benz review", "🧬 DNA review", "🔧 แก้ตาม verdict", "🟦 Ready", "✅ Published", "drop"]
+TRACK_ONLY = ["✍️ AW writing", "🔍 Review", "🧬 DNA review", "🔧 แก้ตาม verdict", "🟦 Ready", "✅ Published", "drop"]
 
 # GP mirroring: CD flip ถึงสถานะเหล่านี้ → GP คู่ (จับคู่ด้วย ContentID) เดินตามอัตโนมัติ
 GP_DB = "303df8d8-8d8c-8013-baa1-c2fd25e7c9a5"
@@ -39,13 +28,12 @@ GP_MAP = {"🟧 Visualizing": "🟧 Visualizing", "🟦 Ready": "🟦 Ready"}  #
 # Research Topics sweep: flip เป็น 'เลือกแล้ว' → ยิง content-draft webhook (Distiller ค้น → AW เขียน)
 RT_DB = "427df8d8-8d8c-815e-98d1-e2f3f0bfb8df"
 RT_WEBHOOK = {
-    "url": "https://signal.openbot.run/v1/webhooks/f627d42a-519c-417e-91f6-f52544bcf4f6/__WEBHOOK_SECRET__",
+    "url": "https://signal.openbot.run/v1/webhooks/f627d42a-519c-417e-91f6-f52544bcf4f6/xqCzlnVLdCXi6Dbs0ZFGSX4Ly4zys_7O4MJjGzvIY8E",
     "flow": "content-draft",
 }
-for _d in (WEBHOOKS, RT_WEBHOOK):
-    for _v in _d.values():
-        _v["url"] = _fill_webhook_secret(_v["url"])
 RT_STATE = "/home/lifetofree/.hermes/cache/pipeline-bridge-state-rt.json"
+CD_DB = "3ccdf8d8-8d8c-81ae-bdf8-cb9eb1821520"
+CD_ORPHAN_STATE = "/home/lifetofree/.hermes/cache/pipeline-bridge-orphan.json"
 
 def log(msg):
     with open(LOG, "a") as f:
@@ -143,6 +131,85 @@ def rt_statuses():
             break
         cursor = d.get("next_cursor")
     return out
+
+def cd_orphan_sweep(log):
+    """owner เลือก b (21 ธ.ค.): หน้า CD 'เกิดมาเป็น 🔍' (AW สร้างพร้อมสถานะ → ไม่มี event เปลี่ยนสถานะให้ trigger จับ)
+    เงื่อนไขยิง: Review Note ว่าง (ยังไม่เคยโดนตรวจ) + แก้ล่าสุด >10 นาที + ไม่มี draft run วิ่ง (กันโดน skip ซ้ำ)
+    ยิง run เดียวพอ — Critic มี gate เก่าสุดก่อนหยิบเอง; หน้าหลุดจาก 🔍 = ลบ state"""
+    import subprocess
+    H = {"Authorization": f"Bearer {notion_token()}", "Notion-Version": "2022-06-28", "Content-Type": "application/json"}
+    body = {"page_size": 20, "filter": {"property": "Status", "select": {"equals": "🔍 Review"}}}
+    d = json.loads(urllib.request.urlopen(urllib.request.Request(
+        f"https://api.notion.com/v1/databases/{CD_DB}/query", data=json.dumps(body).encode(),
+        headers=H, method="POST"), timeout=60).read())
+    results = d.get("results", [])
+    if not results:
+        return
+    code = ("import sqlite3;db=sqlite3.connect('/data/.config/OpenBot/openbot.db');"
+            "print(db.execute(\"SELECT COUNT(*) FROM workflow_runs WHERE workflow_id='e5967e35-3cbe-4a23-a3d3-c8dc6b471327' AND status='running'\").fetchone()[0])")
+    rr = subprocess.run(["docker", "exec", "openbot-real-openbot-1", "python3", "-c", code],
+                        capture_output=True, text=True, timeout=60)
+    try:
+        if int(rr.stdout.strip() or "1") > 0:
+            return  # มี run วิ่ง — รอรอบถัดไป (ไม่ยิงทับให้โดน skip)
+    except Exception:
+        return
+    orph = {}
+    if os.path.exists(CD_ORPHAN_STATE):
+        try:
+            orph = json.load(open(CD_ORPHAN_STATE))
+        except Exception:
+            orph = {}
+    live_ids = set()
+    now = datetime.now(timezone.utc)
+    for p in results:
+        pid = p["id"]
+        live_ids.add(pid)
+        # 💡→🔍 transition (โหมดไอเดียจากพร 24 ธ.ค.): เคยจดว่าเป็น 💡 แล้วพรสลับเป็น 🔍 = ยิง AW ขยายไอเดีย
+        curst = ""
+        for _k, _v in p.get("properties", {}).items():
+            if _k == "Status" and _v.get("type") == "select":
+                curst = (_v.get("select") or {}).get("name") or ""
+                break
+        if curst == "💡 Idea" and not orph.get(pid + ":idea"):
+            orph[pid + ":idea"] = True
+            json.dump(orph, open(CD_ORPHAN_STATE, "w"), ensure_ascii=False)
+            log(f"GP idea: จด CD 💡 Idea ({pid[:8]}) — รอพรสลับเป็น 🔍")
+        elif curst == "🔍 Review" and orph.get(pid + ":idea") and not orph.get(pid):
+            res = fire(RT_WEBHOOK["url"], pid, "🔍 Review")
+            log(f"GP idea→review: ยิง AW ขยายไอเดียพร ({pid[:8]}) {res}")
+            orph[pid + ":idea"] = False
+            json.dump(orph, open(CD_ORPHAN_STATE, "w"), ensure_ascii=False)
+            continue
+        if orph.get(pid):
+            continue  # ยิงให้หน้านี้ไปแล้ว — รอผล
+        rn = p["properties"].get("Review Note", {}).get("rich_text") or []
+        if "".join(x.get("plain_text", "") for x in rn).strip():
+            continue  # มีรอบตรวจแล้ว = ไม่ใช่กำพร้า
+        try:
+            age = (now - datetime.fromisoformat(p.get("last_edited_time", "").replace("Z", "+00:00"))).total_seconds() / 60
+        except Exception:
+            continue
+        if age < 10:
+            continue  # เพิ่งเกิด/กำลังถูกแต่ง — ให้เวลา 10 นาที
+        nm = "".join(x.get("plain_text", "") for x in p["properties"].get("Name", {}).get("title", []))
+        res = fire(RT_WEBHOOK["url"], pid, "🔍 Review")
+        log(f"CD orphan {nm[:40]} → content-draft: {res}")
+        orph[pid] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+        break  # ยิง run เดียวพอต่อรอบ — Critic gate เก่าสุดก่อนจะจัดการที่เหลือเอง
+    for k in [k for k in orph if k not in live_ids]:
+        del orph[k]  # หน้าหลุดจาก 🔍 แล้ว (โดนตรวจ/เปลี่ยนสถานะ) — เคลียร์
+    _adump_json(CD_ORPHAN_STATE, orph)
+
+
+def _adump_json(path, obj):
+    tmp = path + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(obj, f)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(tmp, path)
+
 
 def gp_all_statuses():
     """{page_id: (status, name)} ของ GP ทุกแถว"""
@@ -277,6 +344,11 @@ def _main_body():
             msg = f"RT {nm[:40]} → {RT_WEBHOOK['flow']}: {res}"
             log(msg); fired.append(msg)
     json.dump(rt_cur, open(RT_STATE, "w"))
+    # --- CD orphan sweep: หน้า 'เกิดมาเป็น 🔍' ไม่มีรอบตรวจ → ยิง draft (owner เลือก b 21 ธ.ค.) ---
+    try:
+        cd_orphan_sweep(log)
+    except Exception as e:
+        log(f"CD orphan sweep ERR: {str(e)[:80]}")
     # --- GP sweep: ✅ + divider+รูป (จับตาม edited) → cross-post FB + IG ---
     cp_state = load_cp()
     gst = cp_state.get("gp_status", {})
