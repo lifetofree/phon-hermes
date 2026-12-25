@@ -312,10 +312,11 @@ def _main_body():
                     capture_output=True, text=True, timeout=30)
                 if "OK" not in (_probe.stdout or ""):
                     continue  # ปก/sidecar ยังไม่ครบ — รอ tick หน้า
-                res = fire(_cw["url"], cid, "📥 รอ copy")
-                _rg[cid] = f"fired:{res}"
-                msg = f"race-guard {cid}: ยิง copy ({res})"
+                # 🆕 25 ธ.ค. (root fix GP twin): ปิด race-guard ยิง copy — copy_watcher เป็นผู้ยิงเดียว
+                _rg[cid] = "disabled-single-dispatcher"
+                msg = f"race-guard {cid}: ปิดยิง copy แล้ว (copy_watcher เป็นผู้ยิงเดียว — กัน GP twin)"
                 log(msg); fired.append(msg)
+                continue
         json.dump(_rg, open(_rg_file, "w"))
     except Exception as _rge:
         log(f"race-guard error: {_rge}")

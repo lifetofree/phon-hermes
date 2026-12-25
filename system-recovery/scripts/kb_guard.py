@@ -4,7 +4,7 @@
 แถวที่มี Source ภายนอกจริง (docs/blog ค่าย) หรือไม่มี Source = ไม่แตะ
 state: ~/.hermes/cache/kb-guard-state.json · log: ~/.hermes/cache/kb-guard.log
 """
-import json, os, time, urllib.request
+import calendar, json, os, time, urllib.request
 
 KB = "3c9df8d8-8d8c-81ac-ba5e-fa129e493638"
 STATE_F = "/home/lifetofree/.hermes/cache/kb-guard-state.json"
@@ -72,11 +72,12 @@ def main():
         gcursor = r.get("next_cursor")
     gp_killed = 0
     for row in gp_rows:
-        created = row.get("created_time", "").replace("T", " ").replace("Z", "")
+        created = row.get("created_time", "").replace("T", " ").split(".")[0]  # ตัด .000 มิลลิวินาที — strptime %S ตายเงียบถ้าไม่ตัด
         try:
-            ct = time.mktime(time.strptime(created, "%Y-%m-%d %H:%M:%S"))
+            ct = calendar.timegm(time.strptime(created, "%Y-%m-%d %H:%M:%S"))  # Notion ให้ UTC — ห้าม mktime (อ่านเป็น local = อายุบวม 7 ชม.)
             age_min = (time.time() - ct) / 60
         except ValueError:
+            print(f"[{time.strftime('%H:%M')}] ⚠️ parse created_time fail: {row.get('created_time')!r}")
             continue
         if age_min < 30:
             continue  # ให้ flow ที่กำลังวิ่งมีเวลาจบก่อน

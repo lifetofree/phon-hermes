@@ -9,8 +9,27 @@ AUTH = "/home/lifetofree/.hermes/cache/crosspost-state.json"
 SECRETS = "/home/lifetofree/.hermes/secrets/phon-hermes-webhooks.json"
 STATE_F = "/home/lifetofree/.hermes/cache/copy-watcher-state.json"
 CD_DB = "3ccdf8d8-8d8c-81ae-bdf8-cb9eb1821520"
+GP_DB = "303df8d8-8d8c-8013-baa1-c2fd25e7c9a5"
 CONTAINER = "openbot-real-openbot-1"
 MIN_AGE_SEC = 480  # 8 นาที
+
+def gp_contentid_set():
+    """คืน set ของ GP.ContentID (filename uppercase) ทั้งหมด — ใช้เช็คว่า copy เคยทำแล้ว (กัน GP ซ้ำ)"""
+    out = set()
+    cursor = None
+    while True:
+        body = {"page_size": 100}
+        if cursor:
+            body["start_cursor"] = cursor
+        g = api_notion("POST", f"/databases/{GP_DB}/query", body)
+        for p in g.get("results", []):
+            cid = "".join(x.get("plain_text", "") for x in p.get("properties", {}).get("ContentID", {}).get("rich_text", [])).strip().upper()
+            if cid:
+                out.add(cid)
+        if not g.get("has_more"):
+            break
+        cursor = g.get("next_cursor")
+    return out
 
 def api_notion(method, url, data=None):
     key = None
@@ -43,6 +62,9 @@ def main():
         return
     sec = json.load(open(SECRETS))["webhooks"]
     copy_url = "https://signal.openbot.run/v1/webhooks/1234d51b-ef50-43a8-9d7d-dac220fe21c9/" + sec["1234d51b-ef50-43a8-9d7d-dac220fe21c9"]
+    # 🆕 25 ธ.ค. (root fix GP twin): เช็ค GP มีหน้าของเนื้อหานี้อยู่แล้วหรือยัง — มีแล้ว = ห้ามยิงซ้ำ
+    gp_ids = gp_contentid_set()
+    print(f"[{time.strftime('%H:%M')}] GP มี {len(gp_ids)} content id (ตรวจกันยิงซ้ำ)")
     for page in pages:
         pid = page["id"]
         if state.get(pid, {}).get("copy_fired"):
@@ -60,9 +82,17 @@ def main():
         if not fn:
             print(f"[{time.strftime('%H:%M')}] {pid[:8]}: 📥 แต่ไม่มี Filename — ข้าม")
             continue
+        fn = fn.replace(".md", "").strip()
+        # 🆕 25 ธ.ค. (root fix GP twin): GP มีหน้านี้แล้ว = copy เคยทำ (โดย flow ใดก็ได้) — ห้ามยิงซ้ำ
+        if fn.upper() in gp_ids:
+            print(f"[{time.strftime('%H:%M')}] {pid[:8]} ({fn}): GP มีอยู่แล้ว — ข้าม (กันซ้ำ)")
+            state.setdefault(pid, {})["copy_fired"] = time.strftime("%Y-%m-%dT%H:%M:%S")
+            json.dump(state, open(STATE_F, "w"), ensure_ascii=False, indent=1)
+            continue
         age = None
         cpath = None
-        # หาปกด้วย slug (ชื่อไฟล์จริงมีวันที่นำหน้า: YYYYMMDD-cnt-<fn>.png)
+        # หาปกด้วย slug (ชื่อไฟล์จริงมีวันที่นำหน้า: YYYYMMDD-cnt-<fn>.png) — ตัด .md ท้ายออกก่อน (บั๊ก glob หาไม่เจอ)
+        fn = fn.replace(".md", "").strip()
         gl = subprocess.run(["docker", "exec", CONTAINER, "sh", "-c",
                              f"ls -1 /data/outbox/covers/*{fn}*.png 2>/dev/null | head -1"],
                             capture_output=True, text=True, timeout=30)

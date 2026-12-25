@@ -173,6 +173,12 @@ def cd_flip_handler(page_id):
                         if imgw:
                             fire = imgw
                             log(f"CD {page_id[:8]}: ยังไม่มีปก → ยิง image แทน copy")
+                    elif st == "📥 รอ copy":
+                        # 🆕 25 ธ.ค. (root fix GP twin): ปกพร้อมแล้วก็ห้ามยิง copy ตรง —
+                        # copy_watcher เป็นผู้ยิง copy ตัวเดียว (state ต่อหน้า) มิฉะนั้น hook ยิงรอบแรก
+                        # (GP ไม่มีปก) และ watcher ยิงรอบสอง (GP มีปก) = GP ซ้ำ 2 หน้า
+                        fire = None
+                        log(f"CD {page_id[:8]}: ปกพร้อม — ส่งต่อ copy_watcher ยิง copy (single dispatcher)")
             # 🆕 19 ธ.ค.: collector Benz Verdict ตัวจริง → คลัง reverse engineering
             bv = ""
             for k, v in (d.get("properties") or {}).items():
