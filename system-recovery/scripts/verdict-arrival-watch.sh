@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# verdict-arrival-watch v4 — ตรวจบอร์ดทุก 5 นาที (owner 3 ธ.ค. 2026):
+# verdict-arrival-watch v5 — ตรวจบอร์ดทุก 5 นาที (owner 3 ธ.ค. 2026):
+# v5 [25 ธ.ค. 2026, owner อนุมัติ]: ตัด legacy copy path (สร้างแถว GP เอง) ทิ้ง — ต้นตอ GP ซ้ำ 2 แถว (Inferrax)
+#   📥 รอ copy = OpenBot content-copy เป็นเจ้าภาพตัวเดียว · watcher = ตรวจปก + แจ้งเท่านั้น
 # 1) 🧬 DNA review + Benz Verdict = fix-verdict ใหม่ → ยิง AW + ตั้ง 🔧 (AUTO)
 # 2) 🧬 + Benz Verdict มีคำยืนยัน → แจ้งรอ owner flip เป็น 🏁 เอง (ไม่ auto-flip ขั้นนี้)
 # 3) FLIP ใด ๆ หรือ 📝 Metadata + meta ขาด → **Hermes คัดลอกจาก md ให้เอง (AUTO — ไม่สั่ง AW)** (AW = body เท่านั้น)
@@ -9,7 +11,9 @@ set -uo pipefail
 # flock: กัน watcher วิ่งซ้อนกัน (ต้นตอ copy ซ้ำ 2 แถว — 4 ธ.ค. 22:38) [owner 4 ธ.ค.]
 exec 9>"$HOME/.hermes/state/watcher.lock"
 flock -n 9 || exit 0
+set -a  # export ทุกตัวที่ source เข้ามา — ไม่งั้น python ลูกไม่เห็น NOTION_API_KEY (401 เงียบ ๆ ตอนรันนอก Hermes cron)
 source "$HOME/.hermes/.env" 2>/dev/null || true
+set +a
 [ -n "${NOTION_API_KEY:-}" ] || exit 0
 mkdir -p "$HOME/.hermes/state"
 touch "$HOME/.hermes/state/verdict-watch-dispatched.txt" "$HOME/.hermes/state/ready-embedded-done.txt" "$HOME/.hermes/state/status-seen.tsv" "$HOME/.hermes/state/meta-dispatched.tsv"
@@ -96,65 +100,6 @@ def clean_block(b, depth=0):
         except Exception:
             pass
     return out
-
-def copy_to_adduckivity(src, pr):
-    """📥 รอ copy: สร้างแถวใหม่เสมอ + copy meta + body (ตัด: ย่อหน้าแรก, รูป, และทุกอย่างตั้งแต่ ===== ลงไป)"""
-    title = field_text(pr, "Name")
-    src_url = src.get("url", "")
-    src_id = src["id"]
-    body = notion("pages", {"parent": {"database_id": ADDUCK_DB}, "icon": {"type": "external", "external": {"url": "https://www.notion.so/icons/duck_brown.svg"}},
-        "properties": {"Headline": {"title": [{"text": {"content": title}}]},
-                       "Status": {"select": {"name": "🟨 Drafting"}},
-                       "Type": {"select": {"name": "🔴 Core"}},
-                       "Draft Link": {"url": src_url}}}, "POST")
-    tgt = body
-    tid = tgt["id"]
-    # meta ชุดเต็ม (หน้าใหม่ = ว่างทุกช่อง)
-    fills = {}
-    for key, val in [("ContentID", field_text(pr, "Content ID")), ("FileName", field_text(pr, "Filename")),
-                     ("Excerpt", field_text(pr, "Excerpt")), ("AltText", field_text(pr, "Alt Text (EN)")),
-                     ("Slug", field_text(pr, "Slug")), ("Hashtag", field_text(pr, "Hashtag"))]:
-        if val: fills[key] = {"rich_text": [{"text": {"content": val}}]}
-    now_bkk = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=7)))
-    fills["Publish Date"] = {"date": {"start": now_bkk.isoformat(timespec="seconds")}}
-    laws = [o["name"] for o in pr.get("Law Alignment", {}).get("multi_select", [])]
-    if laws: fills["Law / Category"] = {"multi_select": [{"name": n} for n in laws]}
-    fills["Platform"] = {"multi_select": [{"name": n} for n in ("WP", "FB", "IG", "TH")]}  # default ทุกแพลตฟอร์ม [owner 5 ธ.ค.]
-    cats = [c["name"] for c in pr.get("Categories", {}).get("multi_select", [])]
-    for c in cats:
-        if c in SITE_CAT_MAP: fills["Site Category"] = {"select": {"name": SITE_CAT_MAP[c]}}; break
-    if fills:
-        notion(f"pages/{tid}", {"properties": fills}, "PATCH")
-    # body: ข้ามย่อหน้าแรก + รูป + ตัดทุกอย่างตั้งแต่ ===== (หรือ Sources ถ้าไม่มี =====)
-    kids = notion(f"blocks/{src_id}/children", None, "GET").get("results", [])
-    texts = ["".join(x["plain_text"] for x in b.get(b["type"],{}).get("rich_text",[])) for b in kids]
-    i_eq = next((i for i,tx in enumerate(texts) if tx.strip()=="==========="), None)
-    i_src = next((i for i,tx in enumerate(texts) if tx.startswith("Sources เปิดตรวจ")), None)
-    boundary = min([i for i in (i_eq, i_src) if i is not None], default=len(kids))
-    blocks = []
-    _top_dot_skipped = False  # จุดกั้นบนสุดของ body ไม่เอา (owner 5 ธ.ค. — จุดที่เหลือทำเหมือนเดิม)
-    for i, b in enumerate(kids[:boundary]):
-        if b["type"] == "image": continue
-        if i == 0 and b["type"] == "paragraph": continue  # ย่อหน้าแรก (ส่วนหัว) ไม่เอา
-        if b["type"] == "paragraph" and texts[i].strip() == "." and not _top_dot_skipped:
-            _top_dot_skipped = True
-            continue  # จุดบนสุดตัดออก
-        inner = {k: v for k, v in b.get(b["type"], {}).items() if v is not None and k != "children"}
-        blk = {"object": "block", "type": b["type"], b["type"]: inner}
-        # หัวข้อสรุป: paragraph "#สรุปแบบวิศวกรเป็ด" -> heading_2 ใหญ่ (สไตล์หน้าจริงของพร)
-        if b["type"] == "paragraph" and texts[i].strip() == "#สรุปแบบวิศวกรเป็ด":
-            blk = {"object": "block", "type": "heading_2", "heading_2": {"rich_text": inner.get("rich_text", [{"type": "text", "text": {"content": texts[i].strip()}}])}}
-        blocks.append(blk)
-    for i in range(0, len(blocks), 90):
-        notion(f"blocks/{tid}/children", {"children": blocks[i:i + 90]}, "PATCH")
-    # AltText: caption ของรูปปกจากต้นทาง (EN) → property AltText ของแถวใหม่ — เว็บดึง alt จาก property นี้ [owner 4 ธ.ค.]
-    _cap = ""
-    for _b in kids:
-        if _b.get("type") == "image":
-            _cap = "".join(x["plain_text"] for x in _b[_b["type"]].get("caption", []))
-    if _cap:
-        notion(f"pages/{tid}", {"properties": {"AltText": {"rich_text": [{"text": {"content": _cap}}]}}}, "PATCH")
-    return f"📥 copy ให้พรแล้ว: [{title[:45]}] -> Adduckivity Content แถวใหม่ {tid[:8]} (meta {len(fills)} ช่อง + body {len(blocks)} blocks ไม่เอาหัว/รูป/Sources)"
 
 def field_text(pr, name):
     v = pr.get(name, {})
@@ -361,24 +306,11 @@ for p in d.get("results", []):
             if not (_has_cover_prop or _has_body_img):
                 notes.append(f"🖼️ [{title[:40]}] 📥 แต่ไม่มีรูปเลย (ปก+body) — หยุด copy รอ gen ปกก่อน (Image Gen)")
                 continue
-            # gate กันซ้ำ [owner 6 ธ.ค.]: มีแถว FileName เดิมใน Adduckivity แล้ว = ข้าม (กัน manual + cron ชนกันสองแถว)
-            _fnQ = field_text(pr, "Filename")
-            if _fnQ:
-                try:
-                    _dupe = notion(f"databases/{ADDUCK_DB}/query", {"filter": {"property": "FileName", "rich_text": {"equals": _fnQ}}, "page_size": 1}, "POST")
-                    if _dupe.get("results"):
-                        copy_done.add(ckey)
-                        CD.add(p["id"])
-                        acts.append(f"⏭️ [{title[:40]}] มีแถวใน Adduckivity อยู่แล้ว (FileName ตรงกัน) — ข้าม copy กันซ้ำ")
-                        continue
-                except Exception as _e:
-                    notes.append(f"⚠️ ตรวจแถวซ้ำล้ม: {_e}")
+            # [25 ธ.ค. 2026, owner อนุมัติ] ตัด legacy copy path — OpenBot content-copy เป็นเจ้าภาพ 📥 ตัวเดียว
+            # ต้นตอ GP ซ้ำ 2 แถว (Inferrax): watcher เคยสร้างแถวคู่กับ copy workflow (gate FileName เดิมพลาดเมื่อ Filename ว่าง/เพี้ยน)
+            # จากนี้ watcher = ตรวจปก + แจ้งสถานะเท่านั้น ห้ามสร้าง/แก้แถว GP
             copy_done.add(ckey)
-            try:
-                acts.append(copy_to_adduckivity(p, pr))
-            except Exception as e:
-                acts.append(f"⚠️ copy หน้า [{title[:40]}] ผิดพลาด: {e}")
-                copy_done.discard(ckey)
+            acts.append(f"📥 [{title[:40]}] พร้อม copy — ให้ OpenBot content-copy จัดการ (watcher ไม่สร้างแถว GP แล้ว)")
 
 # 4) 🏁 ฝังปกอัตโนมัติ
 d2 = notion(f"databases/{DB}/query", {"page_size": 100}, "POST")
