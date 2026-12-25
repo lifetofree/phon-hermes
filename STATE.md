@@ -687,3 +687,9 @@
 - **✅ เก็บแถวซ้ำแล้ว:** kb_guard GP-Drafting guard เก็บเอง (18:00) — แถมแก้บั๊ก guard เงียบ: strptime โดน .000 มิลลิวินาทีตายทุกแถว (skip เงียบ วน "อายุน้อย" ทั้งวัน) + mktime อ่าน UTC เป็น local บวม 7 ชม. → แก้ = split(".")[0] + calendar.timegm · พิสูจน์จริง: เก็บแถวซ้ำในรอบแรก อายุ 40 นาทีถูกต้อง · sync repo แล้ว
 - **เสนอแก้ถาวร (รอพรเลือก):** a) ตัดข้อ 6 ของ watcher (📥→copy_to_adduckivity) ทิ้ง — OpenBot copy เป็นเจ้าภาพ 📥 ตัวเดียว · b) เก็บไว้แต่เพิ่ม dedupe query GP ด้วย ContentID ก่อนสร้าง
 - **พบเพิ่ม:** bridge วน crosspost แถวเก่า "Time is a Lie" ทุก ~30 วิ ทั้งคืน (wp-done รอ FB/IG) — แยกจาก GP ซ้ำ ยังไม่แก้
+
+### 25 ธ.ค. 18:2x — ✅ แก้ถาวร GP ซ้ำ (owner อนุมัติ "แก้ทั้งคู่")
+- **(a) verdict-arrival-watch v5:** ตัด legacy copy path ทิ้ง — ลบ `copy_to_adduckivity()` 59 บรรทัด + ตัด call site ข้อ 6 → watcher = ตรวจปก + แจ้งเท่านั้น (ข้อความใหม่ "พร้อม copy — ให้ OpenBot content-copy จัดการ") · บังเอิญเจอบั๊กซ้อน: `source .env` ไม่ export → python ลูกเห็น key ว่าง 401 ตอนรันนอก Hermes cron — แก้ด้วย `set -a/set +a` (cron จริงไม่เคยโดนเพราะ env หลักมี key อยู่แล้ว)
+- **(b) kb_guard dedupe net:** เพิ่มชั้นที่ 3 — สแกน GP 7 วันล่าสุด จับแถวซ้ำ ContentID (ไม่ว่าใครสร้าง) → เก็บตัวไม่ Drafting/เก่าสุด 1 แถว archive ที่เหลือ (cap 10/รอบ) · unit-test 3 เคส ผ่าน · รันจริง: สแกน 45 แถว ไม่มีซ้ำ (twin ถูกเก็บไปแล้ว)
+- **พิสูจน์แล้ว:** watcher รันจริง 2 รอบ = EXIT 0 ไม่สร้างแถว + alert ครบ · Inferrax ใน GP เหลือ active 1 แถว (🟦 Ready ไม่มี icon) · sync repo commit c006d8c
+- **ผลต่อ flip ของพร:** flip 📥 → ทางเดียว = OpenBot copy workflow (ceo_dispatch ยิง webhook ทุก 10 นาที + QC/hook ยิงตาม) — แถว GP ถูกสร้าง 1 แถวเท่านั้น และถ้ามีตัวไหนสร้างซ้ำอีก guard เก็บใน ≤10 นาที
