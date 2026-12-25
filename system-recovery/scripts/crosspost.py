@@ -558,9 +558,13 @@ def run_crosspost(page_id, name, st, log, sys_token, nt_token, edited=None, allo
             wp_status = "WP: ไม่เจอ post จาก slug"
             log(f"CP {name[:30]}: {wp_status}")
     if not divider or not img_urls:
+        # [25 ธ.ค. 2026] wait เดิม = log วนทุกรอบ (บท "Time is a Lie" ค้างรอ divider/รูป ยิง log ทุก ~30 วิ ทั้งคืน)
+        # เงียบเมื่อยังรอที่ edit เดิม — พรแก้แถว (gedit เปลี่ยน) = gate ต้นฟังก์ชันตีกลับอยู่แล้ว → กลับมาตรวจ FB ตามดีไซน์เดิม
+        _was_wait = cp.get("status") == "wait" and cp.get("edited") == (edited or "")
         cp["status"] = "wait"; cp["edited"] = edited or ""
-        log(f"CP {name[:30]}: ยังไม่มี divider/รูป — WP เสร็จแล้ว รอ FB/IG (จับซ้ำเมื่อแถวถูกแก้)")
         cp["attempted"] = True
+        if not _was_wait:
+            log(f"CP {name[:30]}: ยังไม่มี divider/รูป — WP เสร็จแล้ว รอ FB/IG (จับซ้ำเมื่อแถวถูกแก้)")
         return f"wp-done({wp_status})"
     caption = _fb_plain_links(f"{headline}\n.\n{text}")
     png_bytes = b""

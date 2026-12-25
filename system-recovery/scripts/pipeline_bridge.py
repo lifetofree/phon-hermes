@@ -397,6 +397,10 @@ def _main_body():
         allow_create = gedit >= seven_days
         need_fb = getattr(cpmod, "FB_ENABLED", False) and rec.get("fb") != "ok"
         need_ig = getattr(cpmod, "IG_ENABLED", False) and (rec.get("fb") == "ok") and rec.get("ig") != "ok" and (rec.get("ig_attempts") or 0) < 12
+        # [25 ธ.ค.] wait = ค้างรอ divider/รูป (ติดเนื้อหา ไม่ใช่ token) — แถวยังไม่ถูกแก้ = ไม่มีอะไรจะทำ ข้ามทั้งรอบ
+        # (พรแก้แถว = gedit เปลี่ยน → เงื่อนไขตีกลับ → ตรวจและโพสต์ตามดีไซน์เดิม)
+        if rec.get("status") == "wait" and rec.get("edited") == gedit and not (need_ig):
+            continue
         if rec.get("attempted") and rec.get("edited") == gedit and not (need_fb or need_ig or need_wp):
             continue
         if need_fb and gedit < seven_days:
