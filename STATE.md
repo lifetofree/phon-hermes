@@ -680,3 +680,10 @@
 - **แผนล่วงหน้า (รอพรดูก่อน): ตัดคลิป** — พรอาจทำเอง ผมไม่ลงมือจนกว่าสั่งชัด
 - ทิศทาง train โมเดล (คุยคร่าว ๆ): เครื่อง train 35B ไม่ไหว (ต้อง 74GB VRAM) — ถ้าทำจริงใช้ Colab A100 + ต้องชนะ A/B ก่อนรับ — เป้าบทผ่าน 50-100 เล่มก่อนค่อยพิจารณา
 - **คำตัดสิน RT ไม่เพิ่มสถานะ (พรตัดสิน 22 ธ.ค. ~20:00):** ห้ามเพิ่มสถานะ production ใน RT — สถานะการผลิต = CD ที่เดียว (อ้างผ่านลิงก์ CD ใน Note ของ RT ที่ AW เขียนทุกครั้ง) · GP ✓ ใน Note = พักไว้ก่อน (เปิดเมื่อพรรู้สึกต้องเปิดบ่อยเกิน) · และเพิ่มกฎเด็ดขาดใน task ของ AW แล้ว: **ห้ามแตะ Status/property ใดใน RT** (AW เคยพลิก Kimi เป็น "ส่งเขียนแล้ว" เอง 22 ธ.ค. — คืนเป็นเลือกแล้ว + ใส่กฎแล้ว)
+
+### 25 ธ.ค. 18:1x — ต้นตอ GP ซ้ำ 2 แถว (Inferrax) = verdict-arrival-watch legacy copy path
+- **คู่ซ้ำ:** แถวถูก = copy run #353 (manual, 17:15–17:18) สร้าง 17:17 🟦 Ready ไม่มี icon · แถวซ้ำ = 17:21 🟨 Drafting + icon เป็ดน้ำตาล — created_by **Hermes-connection** ทั้งคู่ (OpenBot ใช้ token เดียวกัน)
+- **ตัวสร้างแถวซ้ำ (พิสูจน์ปลายทาง):** `verdict-arrival-watch.sh` ฟังก์ชัน `copy_to_adduckivity()` — legacy path ยุค Adduckivity: เจอ CD 📥 + รูปครบ → **สร้างแถว GP ใหม่เสมอ** (Drafting + duck_brown.svg + Publish Date=now + body 29 blocks) · gate เดียว = copy-done.tsv (จำต่อ CD ไม่ต่อแถว) **ไม่ query GP ก่อนสร้าง** → ชนกับ OpenBot content-copy workflow ที่เป็นเจ้าภาพตัวจริง (Inferrax: ปกมาช้า copy workflow ไปก่อน 17:17 watcher ตามมาซ้ำ 17:21)
+- **✅ เก็บแถวซ้ำแล้ว:** kb_guard GP-Drafting guard เก็บเอง (18:00) — แถมแก้บั๊ก guard เงียบ: strptime โดน .000 มิลลิวินาทีตายทุกแถว (skip เงียบ วน "อายุน้อย" ทั้งวัน) + mktime อ่าน UTC เป็น local บวม 7 ชม. → แก้ = split(".")[0] + calendar.timegm · พิสูจน์จริง: เก็บแถวซ้ำในรอบแรก อายุ 40 นาทีถูกต้อง · sync repo แล้ว
+- **เสนอแก้ถาวร (รอพรเลือก):** a) ตัดข้อ 6 ของ watcher (📥→copy_to_adduckivity) ทิ้ง — OpenBot copy เป็นเจ้าภาพ 📥 ตัวเดียว · b) เก็บไว้แต่เพิ่ม dedupe query GP ด้วย ContentID ก่อนสร้าง
+- **พบเพิ่ม:** bridge วน crosspost แถวเก่า "Time is a Lie" ทุก ~30 วิ ทั้งคืน (wp-done รอ FB/IG) — แยกจาก GP ซ้ำ ยังไม่แก้
