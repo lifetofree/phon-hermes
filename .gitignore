@@ -19,3 +19,4 @@ hermes-profile/memories/
 .superseded-archives/
 secrets/
 content-study/watchdog-inbox/.notion-env
+__pycache__/
