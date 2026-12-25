@@ -704,3 +704,7 @@
 - **แก้:** เพิ่ม "🔒 กติกาสูงสุดก่อนคัดลอกทุกครั้ง" บนสุดของ task copy node (workflow_nodes.fields_json — backup /data/outbox/backup-copy-fields-20261225.json): webhook ส่ง contentId มา = ต้อง query สด Status อีกครั้ง ≠ 📥 = SKIP ห้ามแตะ GP
 - **พิสูจน์ end-to-end:** ยิง copy webhook จริงด้วย contentId ของ SHELP (🏁 อยู่) + payload อ้าง "รอ copy" → run #358 (21 วิ) ตอบ "SKIP (status เปลี่ยนกลางทาง)" ตรงตามกฎ ไม่สร้างแถว (GP 292MB ยัง 1 แถว) · backup เก็บก่อนแก้ + read-back json valid
 - **หมายเหตุ Critic:** วิ่งปกติ (รอบล่าสุด 18:11-18:18 ตรวจ "ชิป" รอบใหม่ 1/3 ตามคำสั่ง owner) — กอง 🔍 5 ตัว = ทุกตัวมี Review Note แล้ว อยู่ในวง AW แก้→Critic ตรวจ, ชั่วโมงละ 1 หน้า, รอบถัดไป 19:00
+
+### 25 ธ.ค. 19:3x — ✅ copy gate เพิ่ม "จำกัด query 3 วัน" (owner สั่ง)
+- GATE ของ copy node: หน้า 📥 ต้อง filter created_time ≥ (วันนี้−3วัน) ทุกครั้ง ห้าม query ทั้งฐาน — กัน query บวมเมื่อ content โต · หน้าเก่ากว่านั้นที่ flip 📥 = webhook path (มี contentId) จัดการอยู่แล้ว · schedule safety-net = วันละครั้ง 08:30
+- read-back json valid ✓ · พิสูจน์ delivery แล้วว่า task ใหม่เดินทางถึง agent จริง (run #358 input 10,356 ตัวอักษร มีกฎ 🔒 กติกาสูงสุด ✓) · backup fields_json /data/outbox/backup-copy-fields-20261225.json
