@@ -12,10 +12,26 @@ metadata:
 
 # Video Transcription Pipeline (Mac → PHON-SERVER → Notion)
 
-Working pipeline, built 2026-11-16 for OPB course videos (reusable for the remaining ~75). All code lives in `~/hermes-agent/opb/legacy/` (git-backed).
+Two working pipelines:
+- **Pipeline B — faster-whisper venv (CURRENT for the OPB#4 course, Dec 2026+)**: output = repo files `~/hermes-agent/opb/{PLAYBOOK.md,lessons/,transcripts/}`, not Notion. See the section below.
+- **Pipeline A — whisper.cpp → Notion 'OPB Summary' DB**: the original 2026-11-16 flow, kept for the old course backlog.
 
-## When to Use
-- User asks to transcribe videos from the MacBook (`focusroom-opb/legacy/videos`), save transcripts as markdown, and store summaries in a Notion database.
+All code lives in `~/hermes-agent/` (git-backed).
+
+## Pipeline B — faster-whisper venv (current)
+
+Course source: MacBook `~/Documents/Projects/focusroom-opb-notes/videos/` (125 clips, 103 GB, episode-renamed `live-01a-…` / `s02-…` / `gang4-…`; the OPB#4 originals also sit in `~/Documents/OPB#4/`). The `focusroom-opb-notes/sprint-summaries.md` on the Mac is the owner's own COURSE MAP (structure + episode names only — it explicitly does not transcribe slides); use it as the reading order and gap-check target, not as content.
+
+Setup (one-time, done): venv `~/.hermes/venvs/whisper` (python 3.14 venv, faster-whisper 1.2.1, plus `nvidia-cublas-cu12 nvidia-cudnn-cu12` pip wheels). Transcribe on **GPU1** (`device="cuda", device_index=1`) — GPU0 belongs to llama-server — with `compute_type="float16"`, model `large-v3` (cached in the HF cache; first download ≈ 20 min). `LD_LIBRARY_PATH` must include the venv's `site-packages/nvidia/{cublas,cudnn}/lib` dirs or CUDA init fails. Speed ≈ 2× realtime (44-min Thai audio → 22 min). Settings: `language="th", vad_filter=True, beam_size=5`; output `[MM:SS] text` lines (~42K chars per 44-min episode; proper nouns like OPB/เบ้น come out correct).
+
+**Never pass a file path to `model.transcribe`** — faster-whisper's decode_audio calls `av.open(..., metadata_errors=…)`, which the installed PyAV no longer accepts (TypeError mid-pipeline after the model is loaded). Convert with ffmpeg to 16 kHz mono s16le PCM, `np.fromfile(dtype=np.int16).astype(np.float32)/32768`, and pass the numpy ARRAY — this bypasses av entirely. Reusable runner: `scripts/transcribe_fw.sh <audio-or-video> <out.txt>`.
+
+Transfer: scp from the Mac via the Tailscale IP ran at only ~1.8 MB/s (12 min per 1.3 GB) — for bulk pulls use the LAN IP per the pitfall below. Disk on the server is not a constraint (1.3 TB free).
+
+Queue discipline (owner-set): **1–2 episodes/day max** — transcription itself is free (GPU whisper), only the ANALYSIS + lesson-writing burns GLM tokens (~10–20K/episode measured; report actual per episode). Lesson file per `opb/lessons/_TEMPLATE.md`; commit lessons + raw transcripts to the repo.
+
+## When to Use (Pipeline A — old course → Notion)
+- User asks to transcribe videos from the MacBook (`focusroom-opb-notes/videos`), save transcripts as markdown, and store summaries in a Notion database.
 
 ## Procedure
 1. **Copy videos over LAN IP, not Tailscale IP.** `tailscale status` shows each node's LAN address (e.g. macbook = 192.168.1.34). rsync via that IP ≈ 7 MB/s vs 4-5 via 100.x. Add `-o StrictHostKeyChecking=accept-new` — a new host IP means a new known_hosts entry and BatchMode can't prompt. Verify byte-exact with `stat -c %s` (Linux) vs `stat -f %z` (macOS).

@@ -27,6 +27,7 @@ Use [OpenCode](https://opencode.ai) as an autonomous coding worker orchestrated 
 - OpenCode installed: `npm i -g opencode-ai@latest` or `brew install anomalyco/tap/opencode`
 - Auth configured: `opencode auth login` or set provider env vars (OPENROUTER_API_KEY, etc.)
 - Verify: `opencode auth list` should show at least one provider
+- **PHON-SERVER setup runs on the Go Plus subscription**: model prefix MUST be `opencode-go/<model-id>` (e.g. `opencode-go/claude-haiku-5-5`); plain `opencode/<model-id>` routes to workspace balance and fails with "balance is empty" even though the model is listed. Full working setup → `references/opencode-go-setup.md`
 - Git repository for code tasks (recommended)
 - `pty=true` for interactive TUI sessions
 
@@ -188,6 +189,7 @@ terminal(command="opencode stats --days 7 --models anthropic/claude-sonnet-4")
 
 ## Pitfalls
 
+- Billing prefixes: `opencode-go/<id>` draws from the Go subscription quota; `opencode/<id>` bills workspace balance. `agent.build`/`agent.plan` entries in `opencode.jsonc` override the top-level `model` — set the model in both places or the build agent silently runs its old default.
 - Interactive `opencode` (TUI) sessions require `pty=true`. The `opencode run` command does NOT need pty.
 - `/exit` is NOT a valid command — it opens an agent selector. Use Ctrl+C to exit the TUI.
 - PATH mismatch can select the wrong OpenCode binary/model config.

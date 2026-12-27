@@ -1,5 +1,11 @@
 # Notion blocks + OpenBot db gotchas (เรียนจากงานจริง 9 ธ.ค. 2026)
 
+## Parsing Notion timestamps in Python (age checks, dedupe sweeps)
+Notion returns ISO stamps with milliseconds (`2026-12-25T10:21:00.000Z`). Split before parsing: `s.replace("T", " ").split(".")[0]` then `calendar.timegm(time.strptime(s, "%Y-%m-%d %H:%M:%S"))`. Two failure modes, both silent:
+- `strptime("%Y-%m-%d %H:%M:%S")` RAISES on the `.000` remainder — a `try/except ValueError: continue` around it turns that into a silent skip of EVERY row, so a guard/dupe-sweep reports 'no rows' forever while claiming to run.
+- Never `time.mktime` on the parsed stamp — Notion times are UTC and mktime reads them as LOCAL, inflating computed ages by the UTC offset (here +7h, enough to trip a ≥30-min threshold instantly on brand-new rows once the parse bug is fixed).
+Verify age math against one known row before trusting the sweep.
+
 ## Notion blocks API
 - PATCH /v1/blocks/{block_id}/children = append ลงในลูกของ block นั้น → **nest/indent** (ไม่ใช่ย้ายตำแหน่ง) — ต้องการระดับบนสุดใช้ PATCH /v1/blocks/{page_id}/children
 - append ทุกครั้งต้องมี type wrapper: {"object":"block","type":"paragraph","paragraph":{"rich_text":[...]}} — ลืม wrapper = 400 validation_error

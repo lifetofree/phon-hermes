@@ -22,6 +22,19 @@ Column names differ from guesses — always `PRAGMA table_info(<table>)` first.
   (`local-unsloth/...`) genuinely cannot see images — the fix is an owner UI swap to a
   vision model (Qwen/Gemini), not code. Join `workflow_steps.agent_id` to know which
   agent served a run.
+
+  **Model swap & task-text edit (proven):** `UPDATE projection_agents SET
+  model='opencode-go/deepseek-v4.1-flash' WHERE agent_id=?` — takes effect on the
+  agent's NEXT run with NO container restart (the first turn of the next run logged the
+  new model). The runtime rewrites this column itself sometimes (fallback decisions) —
+  re-read it before assuming your last edit is still in place. Editing `agent_json` (the
+  task text lives in its `description`): save a backup copy first
+  (`/data/outbox/backup-<agent>-agent_json-<date>.json`), round-trip via
+  `json.loads`/`json.dumps(ensure_ascii=False)`, and note the edit lands on runs STARTED
+  after it — the in-flight run keeps the task it loaded. For the workflow-graph node
+  text (`workflow_nodes.fields_json`) use the clash procedure in SKILL.md instead.
+  `workflow_runs.number` repeats across days — select runs by `rowid`/`run_id`, never
+  by number alone.
 - `workflow_runs` — `run_id`, `workflow_id`, `started_at`, `status`. A run marked 'done'
   can still mean the payload was skipped internally — read the steps, not just the run.
 - `workflow_steps` — `node_id`, `kind` (trigger/agent/condition/output), `agent_id`,
