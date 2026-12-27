@@ -6,7 +6,7 @@ name: "🛡️ Law 3: Protect System"
 
 # 🛡️ Law 3: Protect System
 
-191 content (191 published, 0 ยังไม่ published)
+192 content (191 published, 1 ยังไม่ published)
 
 ## ✅ Published
 
@@ -201,3 +201,7 @@ name: "🛡️ Law 3: Protect System"
 - [[meta-ai-content-label|Meta กำหนดให้ติดป้ายภาพ AI สมจริง บน Facebook แล]] — 2026-12-10
 - [[google-mozilla-ditch-p256|Google และ Mozilla ขยับเลิกเชื่อถือกุญแจ P-256 ห]] — 2026-12-12
 - [[amazon-ai-toys-delist|Amazon ถอดของเล่น AI สำหรับเด็กส่วนใหญ่ออกจากร้า]] — 2026-12-13
+
+## · ยังไม่ published
+
+- [[cloudflare-3000-response-calls|ระบบที่ทีมกำลังดูแล มีหน้าทดสอบที่ลืมปิดไว้ไหม]] — 2026-12-25

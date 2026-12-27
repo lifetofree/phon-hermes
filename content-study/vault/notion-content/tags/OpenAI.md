@@ -6,7 +6,7 @@ name: "OpenAI"
 
 # OpenAI
 
-6 content (6 published, 0 ยังไม่ published)
+7 content (7 published, 0 ยังไม่ published)
 
 ## ✅ Published
 
@@ -16,3 +16,4 @@ name: "OpenAI"
 - [[openai-dots-chatgpt-plus-global|OpenAI เปิด Dots ให้คนใช้ ChatGPT Plus ทั่วโลก ผ]] — 2026-12-07
 - [[chatgpt-voice-live-video|ChatGPT คุยเสียงแล้วเห็นภาพสด ชี้กล้องให้ดูป้ายห]] — 2026-12-19
 - [[gpt-63-astra-surveillance|คลิปไวรัลแห่ใช้ GPT-6.3 Astra ทำเป็นเครื่องสอดแน]] — 2026-12-20
+- [[altman-federal-ai-agency|Altman ขอรัฐตั้งเพดานความสามารถ AI แต่ไม้บรรทัดย]] — 2026-12-26

@@ -6,7 +6,7 @@ name: "GapProgrammer"
 
 # GapProgrammer
 
-39 content (36 published, 3 ยังไม่ published)
+77 content (72 published, 5 ยังไม่ published)
 
 ## ✅ Published
 
@@ -44,11 +44,49 @@ name: "GapProgrammer"
 - [[perplexity-for-engineering|Perplexity เปิดตัว AI เขียนโค้ดสลับโมเดลกลางงานไ]] — 2026-12-19
 - [[google-search-login-wall|Google ค้นหาแบบไม่ล็อกอิน: เห็นแค่ 3 หน้าแรก หน้]] — 2026-12-19
 - [[apple-icloud-plus-th-tv-arcade|Apple เปิด iCloud+ ในไทย 35 บาท/เดือน แถม Apple ]] — 2026-12-19
+- [[google-search-history-ai-training-off|Google เปิดให้ปิด "ใช้ประวัติค้นหาฝึก AI" โดยไม่]] — 2026-12-20
+- [[claude-voice-quick-write|Claude สั่งงานด้วยเสียงและให้พิมพ์แทนในแอปอื่นได]] — 2026-12-20
 - [[gpt-63-astra-surveillance|คลิปไวรัลแห่ใช้ GPT-6.3 Astra ทำเป็นเครื่องสอดแน]] — 2026-12-20
 - [[meta-muse-interests-connector|Meta ประกาศเริ่มแชร์สรุปความสนใจจากแชตกับ AI Mus]] — 2026-12-20
+- [[ai-agent-phone-calls|AI agent โทรแทนได้แล้ว: BBC ส่งบอท OsmO โทรถามเม]] — 2026-12-21
+- [[glm-5-4-bedrock|GLM-5.4 บน Bedrock: ตัวเลข AA ชี้จบงานเร็วกว่า 5]] — 2026-12-21
+- [[meta-teen-account-time-limits|Meta เริ่มใช้กฎ Teen Account ในสหรัฐฯ: เตือนทุก ]] — 2026-12-21
+- [[hermes-mobile-app-store-markup|Hermes Mobile: คุยกับเอเจนต์ที่บ้านจากมือถือ แต่]] — 2026-12-21
+- [[anthropic-speed-limit|Anthropic กดเบรกตัวเอง 14 วันไป 1 รอบแล้ว: ห้ามโ]] — 2026-12-22
+- [[proton-translate|Proton Translate แปล 75 ภาษา ฟรีไม่ต้องสมัคร: เป]] — 2026-12-22
+- [[grok-bot-carplay|Grok Bot สั่งงานจากจอ CarPlay ได้แล้ว: โทรสั่งบอ]] — 2026-12-22
+- [[patchbay-agent-dashboard|Patchbay: แดชบอร์ดโอเพนซอร์สดู AI agent ทำงานสดใ]] — 2026-12-22
+- [[iphone-synthid-watermark|ภาพที่แก้ด้วย AI บน iPhone อาจติดลายน้ำล่องหน: ต]] — 2026-12-22
+- [[wendy-suzuki-brain-exercise|นักประสาทวิทยา Wendy Suzuki บอกว่าการออกกำลังกาย]] — 2026-12-22
+- [[gemini-helium|Google เปิดตัว Gemini Helium: คะแนนเท่า Claude O]] — 2026-12-22
+- [[tv-acr-privacy|ทีวีที่บ้านอาจจำว่าเราดูอะไร ดูนานแค่ไหน: ปิด AC]] — 2026-12-22
+- [[anthropic-opus-5-6-sonnet-5-6|AI ที่ถูกห้ามช่วยฝึก AI ตัวถัดไป: กฎความปลอดภัย ]] — 2026-12-23
+- [[context-bloat-handoff|บอทที่จำทุกอย่าง ช้าเพราะจำทุกอย่าง: พรโทษโมเดลก]] — 2026-12-23
+- [[huberman-10-daily-protocols|Andrew Huberman 10 โปรโตคอลประจำวัน: หายใจ เดินห]] — 2026-12-23
+- [[jfrog-skills-sh|สกิล AI ยอดนิยมที่ป้ายบอกว่า “ปลอดภัย” แต่ข้างใน]] — 2026-12-23
+- [[meta-muse-network|Meta เปิด Muse Network: ให้ AI ส่วนตัวคุยกับ AI ]] — 2026-12-23
+- [[kimi-k3-2-flash|AI ราคาต่อคำถูกลง แต่พูดเยอะขึ้น บิลจะถูกจริงไหม]] — 2026-12-23
+- [[openai-voyager-gpt-ada|OpenAI Voyager: โมเดลล้ำสุดไม่เปิดให้ทุกคนสมัคร ]] — 2026-12-24
+- [[strava-yearbib|สรุปปี Strava ปี 2026 อยู่หลังกำแพงเงิน: ไทย ฿1,]] — 2026-12-24
+- [[aas-awesome-skills|คลังสกิลฟรีดาวเกินห้าหมื่น ควรเชื่อแค่ไหน ถ้ายัง]] — 2026-12-24
+- [[opentv|เคลมว่าทำคลิปถูกลง 10 เท่า รันบนเครื่องเราเอง ก่]] — 2026-12-24
+- [[google-antigravity-mobile|สั่ง AI เขียนโค้ดจากมือถือได้แล้ว แต่ก่อนกดเริ่ม]] — 2026-12-24
+- [[mistral-discovery|Mistral Discovery: ประกาศทีมวิจัยวิทยาศาสตร์แบบเ]] — 2026-12-25
+- [[amazon-instinct-checkout|AI ช่วยเลือกของให้ แต่กดจ่ายแทนไม่ได้: Amazon เป]] — 2026-12-25
+- [[google-gnm-body-preview|เปลี่ยนหน้ากล้องรูปเดียวเป็นหัว 3D ที่ขยับได้: G]] — 2026-12-25
+- [[earendil-pi-roam|Earendil เปิดตัว Pi Roam ให้หลาย AI agent ทำงานร]] — 2026-12-25
+- [[shelp-tiny-terminal-ai|AI 292MB ที่แปลภาษาคนเป็นคำสั่งเทอร์มินัล: ไม่รั]] — 2026-12-26
+- [[gemjam-music-skills|Google Creative Lab ปล่อย GemJam: สกิลดนตรี 8 ชุ]] — 2026-12-26
+- [[inferrax-rust-metal|Inferrax: โมเดล 95B รันบน Mac แรม ~23 GiB แต่ตัว]] — 2026-12-26
+- [[gemini4-neon2-rumor|ข่าวลือ "Gemini 4 Neon 2": ชื่อเดียวในหน้าโควตา ]] — 2026-12-26
+- [[altman-federal-ai-agency|Altman ขอรัฐตั้งเพดานความสามารถ AI แต่ไม้บรรทัดย]] — 2026-12-26
+- [[noca-computer-agent|NOCA ของ NVIDIA Labs: AI agent ที่คุมคอมพิวเตอร์]] — 2026-12-27
+- [[claim-10x-clip-decline|สั่งงานบอทแล้วได้วิดีโอ MP4: HyperFrames ฟรีแค่ไ]] — no date
 
 ## · ยังไม่ published
 
-- [[claude-voice-quick-write|Claude สั่งงานด้วยเสียงและให้พิมพ์แทนในแอปอื่นได]] — 2026-12-19
-- [[hermes-mobile-app-store-markup|Hermes Mobile: คุยกับเอเจนต์ที่บ้านจากมือถือ แต่]] — 2026-12-19
-- [[google-search-history-ai-training-off|Google เปิดให้ปิด "ใช้ประวัติค้นหาฝึก AI" โดยไม่]] — 2026-12-20
+- [[3-ways-ai-agent-control|LinkedIn, DoorDash และ Honeycomb เล่าวิธีคุม AI ]] — 2026-12-25
+- [[anarlog-local-first|Anarlog: แอปจดประชุมที่อ้างว่าข้อมูลอยู่ในเครื่อ]] — 2026-12-25
+- [[devin-coding-on-phone|Devin สั่งงานเขียนโค้ดจากมือถือได้ แต่ราคาใน App]] — 2026-12-25
+- [[cloudflare-3000-response-calls|ระบบที่ทีมกำลังดูแล มีหน้าทดสอบที่ลืมปิดไว้ไหม]] — 2026-12-25
+- [[custom-chips-outship-gpu-2027|คาดปี 2027 ชิปที่บริษัทออกแบบเองจะแซง GPU แต่วัด]] — 2026-12-26

@@ -6,7 +6,7 @@ name: "Productivity"
 
 # Productivity
 
-39 content (38 published, 1 ยังไม่ published)
+39 content (39 published, 0 ยังไม่ published)
 
 ## ✅ Published
 
@@ -48,7 +48,4 @@ name: "Productivity"
 - [[gpt6-cyber-discovery-bottleneck-triage|GPT-6 Cyber — โมเดลที่ค้นพบช่องโหว่ได้เป็นชุด แล]] — 2026-11-08
 - [[focus-sprint-bounded-output-definition-of-done|ทำงานทั้งวัน แต่ทำไมยังรู้สึกว่าไม่มีอะไรเสร็จ?]] — 2026-11-14
 - [[openai-dots-chatgpt-plus-global|OpenAI เปิด Dots ให้คนใช้ ChatGPT Plus ทั่วโลก ผ]] — 2026-12-07
-
-## · ยังไม่ published
-
-- [[claude-voice-quick-write|Claude สั่งงานด้วยเสียงและให้พิมพ์แทนในแอปอื่นได]] — 2026-12-19
+- [[claude-voice-quick-write|Claude สั่งงานด้วยเสียงและให้พิมพ์แทนในแอปอื่นได]] — 2026-12-20

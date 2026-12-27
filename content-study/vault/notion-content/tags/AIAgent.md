@@ -6,7 +6,7 @@ name: "AIAgent"
 
 # AIAgent
 
-17 content (16 published, 1 ยังไม่ published)
+26 content (22 published, 4 ยังไม่ published)
 
 ## ✅ Published
 
@@ -26,7 +26,16 @@ name: "AIAgent"
 - [[nvidia-nemotron-3-5-decision|NVIDIA Nemotron 3.5 Decision โมเดลตัดสินใจที่ไม่]] — 2026-12-17
 - [[tailscale-ai-agent-identity|AI agent เข้า network ของ Tailscale เป็น "เจ้าขอ]] — 2026-12-18
 - [[ai-shopping-agents-blockers|AI พาคนเข้าสู่การซื้อมากขึ้นตามที่ร้านรายงาน แต่]] — 2026-12-19
+- [[glm-5-4-bedrock|GLM-5.4 บน Bedrock: ตัวเลข AA ชี้จบงานเร็วกว่า 5]] — 2026-12-21
+- [[hermes-mobile-app-store-markup|Hermes Mobile: คุยกับเอเจนต์ที่บ้านจากมือถือ แต่]] — 2026-12-21
+- [[context-bloat-handoff|บอทที่จำทุกอย่าง ช้าเพราะจำทุกอย่าง: พรโทษโมเดลก]] — 2026-12-23
+- [[openai-voyager-gpt-ada|OpenAI Voyager: โมเดลล้ำสุดไม่เปิดให้ทุกคนสมัคร ]] — 2026-12-24
+- [[gemjam-music-skills|Google Creative Lab ปล่อย GemJam: สกิลดนตรี 8 ชุ]] — 2026-12-26
+- [[noca-computer-agent|NOCA ของ NVIDIA Labs: AI agent ที่คุมคอมพิวเตอร์]] — 2026-12-27
 
 ## · ยังไม่ published
 
-- [[hermes-mobile-app-store-markup|Hermes Mobile: คุยกับเอเจนต์ที่บ้านจากมือถือ แต่]] — 2026-12-19
+- [[3-ways-ai-agent-control|LinkedIn, DoorDash และ Honeycomb เล่าวิธีคุม AI ]] — 2026-12-25
+- [[anarlog-local-first|Anarlog: แอปจดประชุมที่อ้างว่าข้อมูลอยู่ในเครื่อ]] — 2026-12-25
+- [[devin-coding-on-phone|Devin สั่งงานเขียนโค้ดจากมือถือได้ แต่ราคาใน App]] — 2026-12-25
+- [[cloudflare-3000-response-calls|ระบบที่ทีมกำลังดูแล มีหน้าทดสอบที่ลืมปิดไว้ไหม]] — 2026-12-25

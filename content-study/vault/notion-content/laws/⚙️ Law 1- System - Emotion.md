@@ -6,7 +6,7 @@ name: "⚙️ Law 1: System > Emotion"
 
 # ⚙️ Law 1: System > Emotion
 
-182 content (182 published, 0 ยังไม่ published)
+183 content (182 published, 1 ยังไม่ published)
 
 ## ✅ Published
 
@@ -192,3 +192,7 @@ name: "⚙️ Law 1: System > Emotion"
 - [[openai-dots-chatgpt-plus-global|OpenAI เปิด Dots ให้คนใช้ ChatGPT Plus ทั่วโลก ผ]] — 2026-12-07
 - [[cohere-transcribe-2-nano|Cohere เปิด Transcribe 2 + Nano โมเดลถอดเสียงโอเ]] — 2026-12-09
 - [[krea-bots-ai-teammate|Krea เปิดตัว Krea Bots ผู้ช่วย AI มีหน้า มีงานปร]] — 2026-12-10
+
+## · ยังไม่ published
+
+- [[cloudflare-3000-response-calls|ระบบที่ทีมกำลังดูแล มีหน้าทดสอบที่ลืมปิดไว้ไหม]] — 2026-12-25

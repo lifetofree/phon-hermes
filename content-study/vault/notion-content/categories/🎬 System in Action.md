@@ -6,7 +6,7 @@ name: "🎬 System in Action"
 
 # 🎬 System in Action
 
-26 content (26 published, 0 ยังไม่ published)
+32 content (29 published, 3 ยังไม่ published)
 
 ## ✅ Published
 
@@ -36,3 +36,12 @@ name: "🎬 System in Action"
 - [[openbot-6days-story|6 วันกับโรงงานคอนเทนต์อัตโนมัติ สิ่งที่ OpenBot ]] — 2026-12-14
 - [[openrouter-fallback-experience|ใช้ OpenRouter เป็นตัวสำรองมา 2 สัปดาห์: ถูกจริง]] — 2026-12-16
 - [[on-screen-hook-text-3s|คลิปที่เปิดดูแบบปิดเสียงแล้วไม่รู้เรื่อง: ทำไมข้]] — 2026-12-17
+- [[gemjam-music-skills|Google Creative Lab ปล่อย GemJam: สกิลดนตรี 8 ชุ]] — 2026-12-26
+- [[inferrax-rust-metal|Inferrax: โมเดล 95B รันบน Mac แรม ~23 GiB แต่ตัว]] — 2026-12-26
+- [[noca-computer-agent|NOCA ของ NVIDIA Labs: AI agent ที่คุมคอมพิวเตอร์]] — 2026-12-27
+
+## · ยังไม่ published
+
+- [[3-ways-ai-agent-control|LinkedIn, DoorDash และ Honeycomb เล่าวิธีคุม AI ]] — 2026-12-25
+- [[devin-coding-on-phone|Devin สั่งงานเขียนโค้ดจากมือถือได้ แต่ราคาใน App]] — 2026-12-25
+- [[custom-chips-outship-gpu-2027|คาดปี 2027 ชิปที่บริษัทออกแบบเองจะแซง GPU แต่วัด]] — 2026-12-26

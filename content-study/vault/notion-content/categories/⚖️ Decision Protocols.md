@@ -6,7 +6,7 @@ name: "⚖️ Decision Protocols"
 
 # ⚖️ Decision Protocols
 
-31 content (30 published, 1 ยังไม่ published)
+32 content (32 published, 0 ยังไม่ published)
 
 ## ✅ Published
 
@@ -40,7 +40,5 @@ name: "⚖️ Decision Protocols"
 - [[rakazo-to-openbot|ปิด Rakazo เปิด OpenBot: เล่าสองยุคของการ self-h]] — 2026-12-15
 - [[perplexity-for-engineering|Perplexity เปิดตัว AI เขียนโค้ดสลับโมเดลกลางงานไ]] — 2026-12-19
 - [[apple-icloud-plus-th-tv-arcade|Apple เปิด iCloud+ ในไทย 35 บาท/เดือน แถม Apple ]] — 2026-12-19
-
-## · ยังไม่ published
-
-- [[hermes-mobile-app-store-markup|Hermes Mobile: คุยกับเอเจนต์ที่บ้านจากมือถือ แต่]] — 2026-12-19
+- [[ai-agent-phone-calls|AI agent โทรแทนได้แล้ว: BBC ส่งบอท OsmO โทรถามเม]] — 2026-12-21
+- [[hermes-mobile-app-store-markup|Hermes Mobile: คุยกับเอเจนต์ที่บ้านจากมือถือ แต่]] — 2026-12-21

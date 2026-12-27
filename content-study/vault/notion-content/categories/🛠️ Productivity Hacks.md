@@ -6,7 +6,7 @@ name: "🛠️ Productivity Hacks"
 
 # 🛠️ Productivity Hacks
 
-46 content (46 published, 0 ยังไม่ published)
+47 content (46 published, 1 ยังไม่ published)
 
 ## ✅ Published
 
@@ -56,3 +56,7 @@ name: "🛠️ Productivity Hacks"
 - [[google-favorites|Google รวมแหล่งข่าวโปรดไว้ใน Favorites: เลือกครั]] — 2026-12-17
 - [[agent-staged-filesystem|AI agent แก้ไฟล์แล้วมีทางย้อนกลับ: แยกพื้นที่ลอง]] — 2026-12-17
 - [[google-lyria-4|Google Lyria 4 วางแผนเพลงก่อนสร้าง แก้ทีละท่อนได]] — 2026-12-18
+
+## · ยังไม่ published
+
+- [[anarlog-local-first|Anarlog: แอปจดประชุมที่อ้างว่าข้อมูลอยู่ในเครื่อ]] — 2026-12-25
