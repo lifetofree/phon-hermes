@@ -5,7 +5,7 @@ category: tech
 tags: GapProgrammer, ai, nvidia, agents, llm, OpenSource
 source: https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/
 created: 2026-12-16
-updated: 2026-12-20
+updated: 2026-12-27
 ---
 
 # NVIDIA เปิด Nemotron 3.5 Decision: โมเดลเปิด 8B ให้ AI agent ตัดสินใจใน 18 มิลลิวินาที

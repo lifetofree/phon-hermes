@@ -5,7 +5,7 @@ category: tech
 tags: networking, vpn, wireguard, security, self-hosted, ai, agents
 source: https://tailscale.com/blog/how-tailscale-works
 created: 2026-08-27
-updated: 2026-12-20
+updated: 2026-12-27
 ---
 
 # Tailscale — Mesh VPN บน WireGuard สำหรับเข้าถึงอุปกรณ์ส่วนตัว

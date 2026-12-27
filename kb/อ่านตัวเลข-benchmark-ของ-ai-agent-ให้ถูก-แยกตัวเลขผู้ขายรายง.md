@@ -5,7 +5,7 @@ category: tech
 tags: Benchmark, ai, agents, reference
 source: https://artificialanalysis.ai/articles/perplexity-cli-ties-github-copilot-fusion-to-lead-the-artificial-analysis-coding-agent-index-at-60 ; https://labs.scale.com/psi-bench ; https://www.perplexity.ai/help-center/en/articles/10352986-enterprise-pricing-and-billing-frequently-asked-questions ; https://hermesagent.com/ ; https://apps.apple.com/th/app/id6807440627
 created: 2026-12-18
-updated: 2026-12-20
+updated: 2026-12-27
 ---
 
 # อ่านตัวเลข benchmark ของ AI agent ให้ถูก: แยกตัวเลขผู้ขายรายงานเองออกจากดัชนีอิสระ และดู harness/วันที่วัด

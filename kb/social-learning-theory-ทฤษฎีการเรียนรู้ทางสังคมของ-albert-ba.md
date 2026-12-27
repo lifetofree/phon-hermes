@@ -5,7 +5,7 @@ category: life
 tags: reference, psychology
 source: https://www.simplypsychology.org/bandura.html
 created: 2026-11-17
-updated: 2026-12-20
+updated: 2026-12-27
 ---
 
 # Social Learning Theory — ทฤษฎีการเรียนรู้ทางสังคมของ Albert Bandura: กลไก 4 ขั้น, Bobo Doll, การประยุกต์ใช้

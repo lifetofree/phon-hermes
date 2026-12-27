@@ -5,7 +5,7 @@ category: tech
 tags: ai, agents, mcp, self-hosted, reference, tech
 source: https://developers.beeper.com/desktop-api/mcp
 created: 2026-12-17
-updated: 2026-12-20
+updated: 2026-12-27
 ---
 
 # Beeper — แอปรวมแชท 20+ เครือข่ายในกล่องเดียว + built-in MCP server ให้ AI agent อ่าน/ส่งแชทบนเครื่อง

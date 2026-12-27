@@ -5,7 +5,7 @@ category: tech
 tags: GapProgrammer, ai, Gemini, AIMusic, GoogleLabs, agents, video-generation
 source: https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/
 created: 2026-12-16
-updated: 2026-12-20
+updated: 2026-12-27
 ---
 
 # Google เปิด Lyria 4 + Flow agent: แต่งเพลงจากเสียงฮัม สั่งแก้ทีละท่อน และทำวิดีโอ 60 วิในแชทเดียว
