@@ -708,3 +708,11 @@
 ### 25 ธ.ค. 19:3x — ✅ copy gate เพิ่ม "จำกัด query 3 วัน" (owner สั่ง)
 - GATE ของ copy node: หน้า 📥 ต้อง filter created_time ≥ (วันนี้−3วัน) ทุกครั้ง ห้าม query ทั้งฐาน — กัน query บวมเมื่อ content โต · หน้าเก่ากว่านั้นที่ flip 📥 = webhook path (มี contentId) จัดการอยู่แล้ว · schedule safety-net = วันละครั้ง 08:30
 - read-back json valid ✓ · พิสูจน์ delivery แล้วว่า task ใหม่เดินทางถึง agent จริง (run #358 input 10,356 ตัวอักษร มีกฎ 🔒 กติกาสูงสุด ✓) · backup fields_json /data/outbox/backup-copy-fields-20261225.json
+
+### 28 ธ.ค. 15:5x — ✅ อัป OpenBot 0.96.3 → 0.96.9 (owner สั่ง; 6 releases ใน 3 วัน, ~570 PR)
+- **Runbook ครบ:** backup db 1.79GB (sqlite backup API → ~/backups/openbot.db.bak-pre-0.96.9 + ใน volume) · หยุด draft run #629 นุ่มนวล (paused + stopping ก่อน restart) · bump tag → background pull → up -d
+- **ยืนยันหลังอัป:** container = 0.96.9 Up ✓ · boot error = dbus headless noise เท่านั้น ✓ · zombie #629 เคลียร์ + in-flight 0 ✓ · **model binding 14 ตัว diff แล้วตรงเดิมหมด** (0.96.9 ไม่ revert — ต่างจาก 0.94) · schema workflows.paused อยู่ ✓ · content-draft unpause ✓ · healthcheck webhook copy/image/draft = 200 ทั้งหมด ✓ · schedule re-arm แล้ว (run #630 fire หลัง boot ~1 นาที + next_due ทุก trigger ไปข้างหน้า) ✓
+- **บั๊กเก่าจับได้ตอน healthcheck:** ceo_dispatch ยิง draft webhook ไป route 8092043a ที่ถูกถอดจาก canvas ไปนานแล้ว → relay 503 (ไม่ใช่ผลจากอัปเดต — route หายมาก่อนหน้า) — แก้ WEBHOOKS['draft'] ชี้ route ปัจจุบัน f627d42a (secret-in-URL แบบ 0.91) + fire() รองรับสองแบบ (whsec sign / plain) → ยิงจริง 200 ✓ · mirror repo แล้ว
+- **rollback ถ้าจำเป็น:** compose tag กลับ 0.96.3 + restore db ~/backups/openbot.db.bak-pre-0.96.9
+- **⏰ owner ต้องทำ:** รีสตาร์ทแอป OpenBot ใน Mac 1 ครั้ง (push pipe ดับหลัง server restart เสมอ)
+- **สรุป changes 0.96.4-9 ที่ส่ง owner:** SQLite/streaming perf (0.96.9), headless memory/startup (0.96.6), workflow/routine fixes (settle รอบที่ db ปฏิเสธ · ปฏิเสธ failure-report มั่ว · routine ไม่รับ report ตัวเอง = fail), model failover ละเอียดขึ้น (usage-limit → backup เอง · บันทึก usage ใต้ backup model), Telegram กันข้อความหล่น (one Signal home at a time), session db cleanup, workflow หลาย run ต่อ request ได้
