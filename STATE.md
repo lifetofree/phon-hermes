@@ -716,3 +716,9 @@
 - **rollback ถ้าจำเป็น:** compose tag กลับ 0.96.3 + restore db ~/backups/openbot.db.bak-pre-0.96.9
 - **⏰ owner ต้องทำ:** รีสตาร์ทแอป OpenBot ใน Mac 1 ครั้ง (push pipe ดับหลัง server restart เสมอ)
 - **สรุป changes 0.96.4-9 ที่ส่ง owner:** SQLite/streaming perf (0.96.9), headless memory/startup (0.96.6), workflow/routine fixes (settle รอบที่ db ปฏิเสธ · ปฏิเสธ failure-report มั่ว · routine ไม่รับ report ตัวเอง = fail), model failover ละเอียดขึ้น (usage-limit → backup เอง · บันทึก usage ใต้ backup model), Telegram กันข้อความหล่น (one Signal home at a time), session db cleanup, workflow หลาย run ต่อ request ได้
+
+### 28 ธ.ค. 16:4x — ✅ ปก CINETIC-V3 ปิดวงจรสำเร็จ (รอบ 4 ผ่าน QC — เปลี่ยนโจทย์ตามอนุมัติ owner)
+- รอบ 1-3 FAIL ซ้ำ 9 seed: โมเดล gen ไม่ฟังข้อห้ามละเอียด (แล็ปท็อปเปิด+โลโก้ Apple จาง · ม้วนฟิล์มวาดเป็นจานมีรู) — บทเรียน: negative constraints เรื่องวัตถุจำเพาะใช้ไม่ได้กับโมเดลนี้ ต้อง "เปลี่ยนวัตถุเป็นของที่วาดง่าย" (owner อนุมัติรอบ 4: ตัดแล็ปท็อป → จอดำตันตั้งพื้น · ตัดม้วนฟิล์ม → ม้วนกระดาษสคริปต์มัดเชือก)
+- **ผลรอบ 4: PASS** (seed 1911938284) → IG ยิง /copy เอง (source=image-qc) → copy run #371 สร้าง GP row `444df8d8` 🟦 Ready 31 บล็อก แถวเดียว (กันซ้ำ 4 ชั้นทำงานครบ) · ปกฝังหน้า CD แล้ว 1 รูปบนสุด · ผมตรวจภาพจริงด้วยตา = ผ่านทุกข้อจริง
+- สถานะหน้า: CD ยัง 📥 รอ copy (ตาม flow รอ publish แล้ว flip ✅) · ชุด QC-fail รอบ 1-3 เก็บ covers/old/{,r2,r3}/
+- บทเรียนไป playbook/skill: โจทย์ภาพที่มี "วัตถุจำเพาะที่โมเดลมักวาดผิดแบรนด์" (แล็ปท็อปไร้โลโก้ ฯลฯ) = เปลี่ยนวัตถุให้วาดง่ายตั้งแต่แรก อย่าใช้ข้อห้ามละเอียด
