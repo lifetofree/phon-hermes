@@ -10,8 +10,9 @@ import json, os, re, time, uuid, base64, hashlib, hmac, urllib.request
 # ============ CONFIG (ใส่ secret สดจาก UI — ยังเป็น PLACEHOLDER = script จะไม่ยิง) ============
 WEBHOOKS = {
     "draft": {
-        "url": "https://signal.openbot.run/v1/webhooks/8092043a-c57b-41bc-a54e-32dd5094cde7",
-        "secret": "whsec_nxIODW5uh7UVvPpF7QlIwf08udO/AuIa5UpewyciT/8=",
+        # [28 ธ.ค. 2026] route เดิม 8092043a ถูกถอดไปจาก canvas (ยิงแล้ว 503 จาก relay) — ชี้ route ปัจจุบัน f627d42a (secret-in-URL แบบ 0.91)
+        "url": "https://signal.openbot.run/v1/webhooks/f627d42a-519c-417e-91f6-f52544bcf4f6/xqCzlnVLdCXi6Dbs0ZFGSX4Ly4zys_7O4MJjGzvIY8E",
+        "secret": "",
     },
     "copy": {
         "url": "https://signal.openbot.run/v1/webhooks/1234d51b-ef50-43a8-9d7d-dac220fe21c9",
@@ -85,17 +86,21 @@ def subprocess_run(cmd):
 
 def fire(name, note):
     w = WEBHOOKS[name]
-    if w["secret"].startswith("PLACEHOLDER"):
+    if w.get("secret", "").startswith("PLACEHOLDER"):
         log(f"  ⏳ {name}: ยังรอ secret สด — ข้าม")
         return False
     payload = json.dumps({"source": "ceo-dispatcher-script", "data": {"note": note}, "ts": int(time.time())},
                          ensure_ascii=False)
-    msg_id = "msg_" + str(uuid.uuid4())
-    ts = str(int(time.time()))
-    key = base64.b64decode(w["secret"].split("whsec_")[1])
-    sig = "v1," + base64.b64encode(hmac.new(key, f"{msg_id}.{ts}.{payload}".encode(), hashlib.sha256).digest()).decode()
-    req = urllib.request.Request(w["url"], data=payload.encode("utf-8"), method="POST", headers={
-        "Content-Type": "application/json", "svix-id": msg_id, "svix-timestamp": ts, "svix-signature": sig})
+    headers = {"Content-Type": "application/json"}
+    if w.get("secret", "").startswith("whsec_"):
+        # route แบบ signed (svix)
+        msg_id = "msg_" + str(uuid.uuid4())
+        ts = str(int(time.time()))
+        key = base64.b64decode(w["secret"].split("whsec_")[1])
+        sig = "v1," + base64.b64encode(hmac.new(key, f"{msg_id}.{ts}.{payload}".encode(), hashlib.sha256).digest()).decode()
+        headers.update({"svix-id": msg_id, "svix-timestamp": ts, "svix-signature": sig})
+    # route แบบ secret-in-URL = ยิงเปล่าได้ (secret อยู่ใน path)
+    req = urllib.request.Request(w["url"], data=payload.encode("utf-8"), method="POST", headers=headers)
     try:
         r = urllib.request.urlopen(req, timeout=30)
         log(f"  ✅ {name}: HTTP {r.status} ({note})")
