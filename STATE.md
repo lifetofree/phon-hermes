@@ -761,3 +761,5 @@
 - พลาดระหว่างทางแก้แล้ว: (1) INSERT ลง projection_agents ตรง ๆ ถูก projection rebuild ลบทิ้ง → เปลี่ยนไป reuse persona 377d48cc (2) fields_json ใช้ {"prompt":...} ผิดรูปแบบรุ่น → แก้เป็น {agentId/model/provider/task}
 - backup: ~/.hermes/cache/backup_scout_before_rtcleanup_20261229.json (nodes+edges ก่อนแก้)
 - รอตรวจ: run คืนนี้ 19:00 น. ไทย (cron scout ยิงตามเวลาไทย 07:00/13:00/19:00 น. — พิสูจน์จาก 12 runs ย้อนหลัง) ต้องมี 4 nodes ใน snapshot + รายงานของ RT Cleanup; ถ้า runner ยังอ่าน 3 nodes = workflow_versions เป็น source จริง ต้องย้ายวิธีแก้
+
+### 29 ธ.ค. ~19:1x — 🔒 owner ยืนยันตาราง scout: 07:00 / 13:00 / 19:00 น. ไทย (7 โมงเช้า บ่ายโมง 1 ทุ่ม) — ตาม cron เดิม ไม่ต้องแก้อะไร
