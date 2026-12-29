@@ -760,4 +760,4 @@
 - หมายเหตุ: workflow "Research — Watchdog + Critic (สาย 1)" 6ef2b612 เป็นเปลือกเก่า 0 runs ตั้งแต่สร้าง — ไม่ใช้; dry-run logic = จะ archive 0 ข้าม in-flight 3 ถูกต้อง
 - พลาดระหว่างทางแก้แล้ว: (1) INSERT ลง projection_agents ตรง ๆ ถูก projection rebuild ลบทิ้ง → เปลี่ยนไป reuse persona 377d48cc (2) fields_json ใช้ {"prompt":...} ผิดรูปแบบรุ่น → แก้เป็น {agentId/model/provider/task}
 - backup: ~/.hermes/cache/backup_scout_before_rtcleanup_20261229.json (nodes+edges ก่อนแก้)
-- รอตรวจ: run คืนนี้ 19:00 UTC (02:00 ไทย) ต้องมี 4 nodes ใน snapshot + รายงานของ RT Cleanup; ถ้า runner ยังอ่าน 3 nodes = workflow_versions เป็น source จริง ต้องย้ายวิธีแก้
+- รอตรวจ: run คืนนี้ 19:00 น. ไทย (cron scout ยิงตามเวลาไทย 07:00/13:00/19:00 น. — พิสูจน์จาก 12 runs ย้อนหลัง) ต้องมี 4 nodes ใน snapshot + รายงานของ RT Cleanup; ถ้า runner ยังอ่าน 3 nodes = workflow_versions เป็น source จริง ต้องย้ายวิธีแก้
