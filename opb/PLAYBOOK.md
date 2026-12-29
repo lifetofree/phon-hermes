@@ -9,7 +9,7 @@
 - `legacy/` — ของเดิมทั้งก้อน (จดเอง + สรุปโครง + json) — backup ไม่ลบ
 - แหล่งวิดีโอ: MacBook `~/Documents/Projects/focusroom-opb-notes/videos/` (125 คลิป 103GB)
 
-## สถานะการถอด: 4/37 (Live 01 ครบ: 01a/01b/01c/01d ✓ 20:45)
+## สถานะการถอด: 6/37 (Live 01 ครบ: 01a/01b/01c/01d ✓ 20:45 · Live 02 ครบ: 02a/02b ✓ 29 ธ.ค. รอ owner ตรวจ)
 📁 ฉบับรวมตรวจ: [`opb/lessons/live-01-complete.md`](lessons/live-01-complete.md) (รอ owner ตรวจ)
 
 ## 🧠 Framework แกนหลัก (จาก Live 01)
@@ -28,6 +28,16 @@
 13. **ลำดับ 5 โมเดล OPB (จาก 01d)** — E-commerce/Software/Education/Service/Media · คนยังไม่มีรายได้เริ่ม **Service → Education → Media → ค่อย Software/E-commerce** (ได้เงิน Day 1 ไม่นั่งรอสปอนด์ 2 ปี) · Attention ≠ Demand — test demand = หาคนยอมจ่ายก่อน build
 14. **Freedom Equation (จาก 01d)** — Magic Number (ค่าใช้จ่ายขั้นต่ำ ไม่หรูหรา = ตัวเลขที่ซื้ออิสระ พอให้ exit เกมที่ไม่อยากเล่น) + 1,000 True Fans (Kevin Kelly) · สูตร: **Magic ÷ 1,000 = ราคาของ** · serve วงแคบได้แฟนจริง ไม่ล่าไวรัล
 15. **โพสต์ทุกวัน 90 วัน + Embarrassment (จาก 01d)** — 3 เหตุผล: Habit / Platform (เห็นคอนเทนต์ต่อเนื่อง **6-8 สัปดาห์** ถึงตัดสินใจซื้อ) / Skill (ไม่ใช่ 10,000 ชั่วโมง แต่ **10,000 ครั้ง** · ช่วงแรกเขียนเอง ไม่ให้ AI เจนแทน) · "Embarrassment is the price of entry" — คอนเทนต์แรกเงียบ = ราคาที่ต้องจ่าย
+
+### จาก Live 02 — Design Your Own Game
+16. **Finite → Infinite Game** — เก่งที่สุดในเกมของ expert ถูกปิดไปแล้ว (ยีน/DNA ตั้งแต่เกิด); คนธรรมดาชนะทางเดียว = ออกแบบ infinite game ของตัวเอง ("No one can beat you at being you")
+17. **Game Design System 4 ตัว** — Player (การ์ด/Unfair Advantage 5 ตัว) → Weakness → Stack (Skill stacking 3 ชั้น: Core + Supporting + Differentiate; เก่ง Top 25% × 6 ด้าน = No.1) → Arena (สนามที่สกิลเราหายาก)
+18. **Player Stats 4 สแตท** — Attention / Sell / Build / System: เก่งอะไรทำเยอะ อ่อนอะไร distribute — อย่าทำหนักในสแตทที่ตัวเองต่ำ
+19. **อย่าเก่งลึกเกิน (กฎ 8 ใน 10)** — เล่าให้ 10 คนฟัง เกิน 8 คนไม่เข้าใจ = expert เกิน ให้ถอยมาเก่งกว้าง · ระวัง Five Dollar Illusion (ยึดทรัพยากรที่โดนแจก = ปริญญา 4 ปี ตัดสิน 80 ปี)
+20. **Sell first, Build last** — ยุคนี้คนสร้างของเก่งเสียเปรียบ; Attention+Sell แรง = ทำอะไรก็ได้ (สปอนเซอร์/ขายของคนอื่น/partner แบ่ง 30%) — อย่าบังคับตัวเอง One Person ทุกช่อง
+21. **14 วันแรก = เปลี่ยนนิสัย ไม่ใช่ทำธุรกิจ** — ไอเดีย "หวยแตก" กลายเป็นไอเดียดีที่สุดเมื่อเริ่มปล่อย; ห้ามเทียบตัวเองกับคนที่ผ่านเฟสค้นหาตัวเองแล้ว
+22. **สมการหมู่บ้าน 3% + Limit Your Input** — คนด่าคงที่ ~3% แต่คูณตาม reach (10,000 คน = 300 คน) — ด่าเยอะขึ้น = reach โต; อ่าน 4-5 ประโยค กดลบ ไม่อ่าน (Stillness is the Key)
+23. **กฎ Input = Output** — ดู 1 คลิป = เขียน 1 บทความ (ตัด FOMO/dopamine หลอกของสายพัฒนาตัวเอง) · 14 วันแรกหัวข้อเพี้ยนก็ได้ วันที่ ~30 ค่อยตอบตัวเอง
 
 ## ลำดับการเรียน (คิวทยอยถอด 1-2 ตอน/วัน)
 Live 01 (Survive OPB era + Blueprint) → 02 (Design your game) → 03 (Second brain + Content machine) → 04 (Physics of attention) → 05 (Discover product) → 06 (Product + Blackhole funnel + Email) → 07 (Meteor offer) → 08 (Value path) → 09 (Tiny experiments + AI 101) → 10-12 (AI automation + Scale)
