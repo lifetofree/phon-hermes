@@ -763,3 +763,11 @@
 - รอตรวจ: run คืนนี้ 19:00 น. ไทย (cron scout ยิงตามเวลาไทย 07:00/13:00/19:00 น. — พิสูจน์จาก 12 runs ย้อนหลัง) ต้องมี 4 nodes ใน snapshot + รายงานของ RT Cleanup; ถ้า runner ยังอ่าน 3 nodes = workflow_versions เป็น source จริง ต้องย้ายวิธีแก้
 
 ### 29 ธ.ค. ~19:1x — 🔒 owner ยืนยันตาราง scout: 07:00 / 13:00 / 19:00 น. ไทย (7 โมงเช้า บ่ายโมง 1 ทุ่ม) — ตาม cron เดิม ไม่ต้องแก้อะไร
+
+### 29 ธ.ค. ~20:0x — 🎚️ scout ลด scale + 🤖 RT Cleanup รอบแรกสำเร็จ
+- โพสต์ Unsloth UD3.5 publish ครบ (WP/FB post+story+reel/IG feed+reel+story) เวลา 19:35-19:38 น. → ถึงคิวแก้ scout ตาม owner
+- scout task แก้ 4 จุด (backup ไว้ ~/.hermes/cache/scout_task_backup_20261229.json): 5 ข่าว → **2-3 ข่าว/รอบ** (คุณภาพมาก่อนจำนวน) · 5 แถว → 2-3 แถว · 4 แหล่งต่าง → ทุกเรื่องคนละแหล่ง · ย้อนหลัง 3 วัน → **ไม่เกิน 12 ชั่วโมงนับจากรอบนี้** — ตรวจย้อน 5/5 ✓ ไม่เหลือ "5 แถว/ทั้ง 5"
+- run #62 (19:00 น.) ยิงก่อนแก้เลยยังใช้ task เก่า: เพิ่ม 5 แถว รอเลือก (Meta Stem Fission, Milbotix SmartSocks ฯลฯ) — รอบถัดไป 07:00 น. พรุ่งนี้เริ่มใช้ scale ใหม่
+- **RT Cleanup รอบแรกสำเร็จ (run #62 ขั้นที่ 4)**: archive 7 แถว (publish 4: nexu-io/opentv, sickn33, Opus/Sonnet 5.6, JFrog — domain tier เจ็ดตัวไม่ชัดเมื่อเช้าหาได้ด้วย Source matching · drop 3: lusor, Rein Security, Agent-Reach — เจอ CD drop ในถัง) · ข้าม 8 ถูกต้อง (in-flight + คิว) · RT Status ไม่ถูกแตะ ✓ GET กลับครบ
+- RT ตอนนี้ active 12 แถว: 5 รอเลือก (คืนนี้) + 7 เลือกแล้ว (3 in-flight: demolab 🔧, Umber Finch/Sprite Forge 🏁, Unsloth ✅เขียนกลับแล้ว + 4 คิว/ไม่ชัด)
+- ค้าง: เสียง voice ของพรมาว่าง รอพรพิมพ์ใหม่; โหลด UD3.5 ยังวิ่ง เสร็จจะสลับ+วัดก่อน-หลัง
