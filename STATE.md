@@ -752,3 +752,12 @@
 - ยังไม่ชัจึงคงไว้ 7: FCA, OpenAI Codex iPhone, Rein Security, nexu-io/opentv, sickn33, Opus 5.6, Google คุม agent
 - RT คงเหลือ 14: 3 in-flight 🔍 + lusor/Agent-Reach (CD ยังอยู่ ลิงก์หลุด) + 9 คิว/ไม่ชัด
 - spec watchdog (รอโอเค): match 3 ชั้น — id ใน Topic → domain ใน Source → trash search; publish/drop → archive RT
+
+### 29 ธ.ค. ~19:4x — 🔧 เพิ่ม node "RT Cleanup" ใน scout workflow (owner อนุมัติแก้ flow แล้ว)
+- ค้นพบโครง runner: agent node พก fields {agentId, model, provider, task} ในตัว (graph snapshot ต่อ run) — task ใน node เป็นคำสั่งหลัก, persona เป็นรสชาติ
+- แทรก node b68a544e (pos=3) ต่อท้าย Critic ใน scout workflow 65ef7e2b (สายจริง 3 รอบ/วัน 14:00/20:00/02:00 ไทย) + edge agent-2d7af33b → b68a544e
+- fields = {agentId: agent-377d48cc (Critic persona), model: opencode/big-pickle, provider: opencode, task: 5 ขั้น cleanup + จับคู่ 3 ชั้น (id ใน Topic → domain Source → trash search) + ข้อห้าม + cap 20}
+- หมายเหตุ: workflow "Research — Watchdog + Critic (สาย 1)" 6ef2b612 เป็นเปลือกเก่า 0 runs ตั้งแต่สร้าง — ไม่ใช้; dry-run logic = จะ archive 0 ข้าม in-flight 3 ถูกต้อง
+- พลาดระหว่างทางแก้แล้ว: (1) INSERT ลง projection_agents ตรง ๆ ถูก projection rebuild ลบทิ้ง → เปลี่ยนไป reuse persona 377d48cc (2) fields_json ใช้ {"prompt":...} ผิดรูปแบบรุ่น → แก้เป็น {agentId/model/provider/task}
+- backup: ~/.hermes/cache/backup_scout_before_rtcleanup_20261229.json (nodes+edges ก่อนแก้)
+- รอตรวจ: run คืนนี้ 19:00 UTC (02:00 ไทย) ต้องมี 4 nodes ใน snapshot + รายงานของ RT Cleanup; ถ้า runner ยังอ่าน 3 nodes = workflow_versions เป็น source จริง ต้องย้ายวิธีแก้
