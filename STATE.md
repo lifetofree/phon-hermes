@@ -771,3 +771,6 @@
 - **RT Cleanup รอบแรกสำเร็จ (run #62 ขั้นที่ 4)**: archive 7 แถว (publish 4: nexu-io/opentv, sickn33, Opus/Sonnet 5.6, JFrog — domain tier เจ็ดตัวไม่ชัดเมื่อเช้าหาได้ด้วย Source matching · drop 3: lusor, Rein Security, Agent-Reach — เจอ CD drop ในถัง) · ข้าม 8 ถูกต้อง (in-flight + คิว) · RT Status ไม่ถูกแตะ ✓ GET กลับครบ
 - RT ตอนนี้ active 12 แถว: 5 รอเลือก (คืนนี้) + 7 เลือกแล้ว (3 in-flight: demolab 🔧, Umber Finch/Sprite Forge 🏁, Unsloth ✅เขียนกลับแล้ว + 4 คิว/ไม่ชัด)
 - ค้าง: เสียง voice ของพรมาว่าง รอพรพิมพ์ใหม่; โหลด UD3.5 ยังวิ่ง เสร็จจะสลับ+วัดก่อน-หลัง
+
+### 29 ธ.ค. ~20:3x — 🧹 RT ปิดคลีนล็อคสุดท้าย: archive คิวเก่า 3 (FCA/OpenAI Codex/sanoTTS — owner สั่ง) · voice ที่มาหาย = กดผิด ไม่สนใจ (owner ยืนยัน)
+- RT active สุดท้าย 4 แถว: Meta Stem Fission (รอเลือก) + demolab 🔧 / Umber Finch 🏁 / Agent Sprite Forge 🏁 — ตารางตรงกับ CD live 3 ตัว + คิวใหม่ 1
