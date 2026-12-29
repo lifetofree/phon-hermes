@@ -772,5 +772,13 @@
 - RT ตอนนี้ active 12 แถว: 5 รอเลือก (คืนนี้) + 7 เลือกแล้ว (3 in-flight: demolab 🔧, Umber Finch/Sprite Forge 🏁, Unsloth ✅เขียนกลับแล้ว + 4 คิว/ไม่ชัด)
 - ค้าง: เสียง voice ของพรมาว่าง รอพรพิมพ์ใหม่; โหลด UD3.5 ยังวิ่ง เสร็จจะสลับ+วัดก่อน-หลัง
 
+### 29 ธ.ค. ~23:5x — 🔄 สลับ local model v3.0 → UD3.5 สำเร็จ (วัดก่อน-หลังจริง)
+- โหลด UD3.5 (28.8GB) เสร็จ 23:44 → kill llama-server เก่า → ยิงใหม่ path UD-Q3_K_XL_UD35 (alias/args เดิม, background persist pid 2140040) → health 200, proxy 8081 ปกติ
+- baseline v3.0 เก็บ ~/.hermes/cache/baseline_v30_20261229.json (115.2 tok/s เฉลี่ย) · ผลใหม่: coding +28% reasoning +22% ไทย -3% = **เฉลี่ย +17.2% (135.1 tok/s)** reasoning ถูกต้อง
+- ตัวจีนลั่นยังอยู่ ("进行") = พฤติกรรม base model Qwen4 ไม่ใช่ quant — รอ base ใหม่เท่านั้น
+- rollback: ไฟล์ v3.0 ครบที่ /home/lifetofree/models/qwen4-35b/UD-Q3_K_XL/
+- ย้าย model ไม่ใช้ 3 ไฟล์ (27GB) → /mnt/storage1tb/models-archive/ (gemma-4-12B คงไว้เพราะ revert-fleet script อ้าง)
+- OPB: เรียน Live 02 เสร็จ — lessons 02a/02b + PLAYBOOK 6/37 commit a6cdeba push แล้ว (รอ owner ตรวจ)
+
 ### 29 ธ.ค. ~20:3x — 🧹 RT ปิดคลีนล็อคสุดท้าย: archive คิวเก่า 3 (FCA/OpenAI Codex/sanoTTS — owner สั่ง) · voice ที่มาหาย = กดผิด ไม่สนใจ (owner ยืนยัน)
 - RT active สุดท้าย 4 แถว: Meta Stem Fission (รอเลือก) + demolab 🔧 / Umber Finch 🏁 / Agent Sprite Forge 🏁 — ตารางตรงกับ CD live 3 ตัว + คิวใหม่ 1
