@@ -738,3 +738,10 @@
 - ตรวจย้อน: เหลือ 'สำหรับบทนี้' 0 · prefix ซ้ำข้ามบท 0 · GP row ของ X สะอาดแล้ว
 - **ระบบวิ่งเองขณะแก้:** Benz รับ 🧬 แล้วเรียบร้อย — AgentReach ผ่าน → 🏁, X ผ่าน → 📥 รอ copy (GP 🟦 Ready แล้ว), T3/ClaudeDesktop/demolab ถูกส่งกลับ 🔍 Review, lusor ยัง 🧬, **RAE + LZ4 หลุดออกจากบอร์ด (trash)** — ตัวไหนตัดไปแล้วแต่พรยังเห็นเป็นค้าง ต้องแจ้งให้ทราบ
 - รออนุมัติค้าง: เติม VOICE-PHR.md ใน STEP 0 ของ AW task + เพิ่มกฎ "ห้ามเปิด disclosure ด้วยสูตรเดียวกันทุกบท (ให้ AW สุ่ม 6 รูปแบบ)" เข้า VOICE-PHR
+
+### 29 ธ.ค. ~18:3x — 🧹 RT cleanup รอบแรก (กติกาใหม่ owner: CD publish/drop → archive RT) + เสนอ watchdog เป็นเจ้าภาพ
+- owner อนุมัติแก้กติกา 22 ธ.ค.: CD publish หรือ drop → archive แถว RT ต้นทาง (soft delete เก็บในถัง)
+- ค้นพบลิงก์เชื่อม RT↔CD แบบเป๊ะ: CD.Topic ฝัง URL ที่มี id-prefix ของแถว RT (www.notion.so/<uuid> เต็ม หรือ app.notion.com/p/<slug>-<hex-prefix>) — จับคู่ได้โดยไม่ต้องเดาชื่อ
+- archive 6 แถว: T3 Code, X Articles, UI UX Pro Max (✅ Published) + Reverse API Engineer, LZ4, MINISFORUM (CD โดน drop/CUT — ยืนยันผ่าน trash search) — RT เหลือ 19 active ทั้งหมด เลือกแล้ว
+- คงไว้: demolab + Umber Finch + Agent Sprite Forge (🔍 กำลังไหล), Agent-Reach + lusor (CD ยังอยู่ แต่ Topic ไม่มีลิงก์ id — ต้องจับคู่มือ), 14 แถวคิวที่ยังไม่ถูกเขียน (AW fair queue ยังต้องใช้)
+- รอโอเค: เสนอ watchdog (6ef2b612) เป็นเจ้าภาพถาวร — sweep ทุกชั่วโมง: RT เลือกแล้ว → จับคู่ id ใน Topic → CD ✅ Published หรือหายจาก active + เจอใน trash → archive RT; ไม่แตะ copy path; task text จะอ้างอิงอนุมัติ 29 ธ.ค.
