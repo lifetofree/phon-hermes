@@ -745,3 +745,10 @@
 - archive 6 แถว: T3 Code, X Articles, UI UX Pro Max (✅ Published) + Reverse API Engineer, LZ4, MINISFORUM (CD โดน drop/CUT — ยืนยันผ่าน trash search) — RT เหลือ 19 active ทั้งหมด เลือกแล้ว
 - คงไว้: demolab + Umber Finch + Agent Sprite Forge (🔍 กำลังไหล), Agent-Reach + lusor (CD ยังอยู่ แต่ Topic ไม่มีลิงก์ id — ต้องจับคู่มือ), 14 แถวคิวที่ยังไม่ถูกเขียน (AW fair queue ยังต้องใช้)
 - รอโอเค: เสนอ watchdog (6ef2b612) เป็นเจ้าภาพถาวร — sweep ทุกชั่วโมง: RT เลือกแล้ว → จับคู่ id ใน Topic → CD ✅ Published หรือหายจาก active + เจอใน trash → archive RT; ไม่แตะ copy path; task text จะอ้างอิงอนุมัติ 29 ธ.ค.
+
+### 29 ธ.ค. ~19:0x — 🧹 RT cleanup รอบสอง (ตามที่ owner flag HeyGen/Strava ยังค้าง)
+- วิธีจับคู่เพิ่มเติมเมื่อ Topic ไม่มี id: match domain ใน RT.Source ↔ CD.Source + trash search ด้วยคำแบรนด์
+- archive เพิ่ม 5 แถว: Strava Year-in-Sport (CD "สรุปปี Strava 2026" ✅), Amazon Instinct (CD "AI ช่วยเลือกของให้" ✅), HeyGen HyperFrames (CD "สั่งงานบอทแล้วได้วิดีโอ MP4" ✅ — รุ่นแรกอยู่ถัง), Google Antigravity (CD "สั่ง AI เขียนโค้ดจากมือถือ" ✅), Google GNM (CD "เปลี่ยนหน้ากล้องเป็นหัว 3D" ✅ — confidence รอง ดึงคืนได้)
+- ยังไม่ชัจึงคงไว้ 7: FCA, OpenAI Codex iPhone, Rein Security, nexu-io/opentv, sickn33, Opus 5.6, Google คุม agent
+- RT คงเหลือ 14: 3 in-flight 🔍 + lusor/Agent-Reach (CD ยังอยู่ ลิงก์หลุด) + 9 คิว/ไม่ชัด
+- spec watchdog (รอโอเค): match 3 ชั้น — id ใน Topic → domain ใน Source → trash search; publish/drop → archive RT
