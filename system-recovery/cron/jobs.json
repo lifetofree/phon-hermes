@@ -25,15 +25,15 @@
       "schedule_display": "0 1 * * *",
       "repeat": {
         "times": null,
-        "completed": 124
+        "completed": 126
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-09-01T18:21:15.629693+07:00",
-      "next_run_at": "2026-12-29T01:00:00+07:00",
-      "last_run_at": "2026-12-28T01:05:48.015704+07:00",
+      "next_run_at": "2026-12-31T01:00:00+07:00",
+      "last_run_at": "2026-12-30T01:06:25.114396+07:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -46,9 +46,9 @@
       "workdir": null,
       "fire_claim": null,
       "last_dispatch": {
-        "scheduled_at": "2026-12-28T01:00:00+07:00",
-        "dispatched_at": "2026-12-28T01:00:28.338771+07:00",
-        "lateness_seconds": 28.3,
+        "scheduled_at": "2026-12-30T01:00:00+07:00",
+        "dispatched_at": "2026-12-30T01:00:23.077482+07:00",
+        "lateness_seconds": 23.1,
         "kind": "on_time"
       },
       "last_failure": {
@@ -56,7 +56,7 @@
         "detail": "The web_search tool failed to return results due to a persistent \"Temporary failure in name resolution\" and timeout error from the search provider (DuckDuckGo/Exa). This indicates a network or DNS issue within the execution environment, preventing the retrieval of current news items."
       },
       "canonical_completions": [
-        "3dead6e58f8b479db51f67b9de446d1c"
+        "c57642f46e624e159650916a15ec68d9"
       ],
       "last_delivery_reached_none": null,
       "last_run_silent": false
@@ -145,15 +145,15 @@
       "schedule_display": "every 30m",
       "repeat": {
         "times": null,
-        "completed": 3994
+        "completed": 4084
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-10-03T15:29:58.217057+07:00",
-      "next_run_at": "2026-12-28T15:56:34.025350+07:00",
-      "last_run_at": "2026-12-28T15:26:34.025350+07:00",
+      "next_run_at": "2026-12-30T14:26:27.370614+07:00",
+      "last_run_at": "2026-12-30T13:56:27.370614+07:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -165,9 +165,9 @@
       "workdir": null,
       "failure_deliver": "local",
       "last_dispatch": {
-        "scheduled_at": "2026-12-28T15:25:33.588150+07:00",
-        "dispatched_at": "2026-12-28T15:26:28.323051+07:00",
-        "lateness_seconds": 54.7,
+        "scheduled_at": "2026-12-30T13:55:27.371104+07:00",
+        "dispatched_at": "2026-12-30T13:56:23.063742+07:00",
+        "lateness_seconds": 55.7,
         "kind": "on_time"
       },
       "fire_claim": null,
@@ -175,7 +175,7 @@
         "at": "2026-12-16T14:39:57.970619+07:00",
         "detail": "Script exited with code 1\nstderr:\nTraceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n    exec(code, main.__dict__)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lifetofree/.hermes/scripts/notion_drafts_watcher.py\", line 99, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/home/lifetofree/.hermes/scripts/notion_drafts_watcher.py\", line 66, in main\n    pages = collect_pages(notion_query(token))\n                          ~~~~~~~~~~~~^^^^^^^\n  File \"/home/lifetofree/.hermes/scripts/notion_drafts_watcher.py\", line 43, in notion_query\n    with urllib.request.urlopen(req, timeout=30) as fh:\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/home/lifetofree/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/urllib/request.py\", line 187, in urlopen\n    return opener.open(url, data, timeout)\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lifetofree/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/urllib/request.py\", line 493, in open\n    response = meth(req, response)\n  File \"/home/lifetofree/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/urllib/request.py\", line 602, in http_response\n    response = self.parent.error(\n        'http', request, response, code, msg, hdrs)\n  File \"/home/lifetofree/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/urllib/request.py\", line 531, in error\n    return self._call_chain(*args)\n           ~~~~~~~~~~~~~~~~^^^^^^^\n  File \"/home/lifetofree/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/urllib/request.py\", line 464, in _call_chain\n    result = func(*args)\n  File \"/home/lifetofree/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/urllib/request.py\", line 611, in http_error_default\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\nurllib.error.HTTPError: HTTP Error 404: Not Found"
       },
-      "last_run_silent": false
+      "last_run_silent": true
     },
     {
       "id": "578a24d9a04a",
@@ -428,15 +428,15 @@
       "schedule_display": "every 5m",
       "repeat": {
         "times": null,
-        "completed": 6043
+        "completed": 6505
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-12-03T10:19:04.374978+07:00",
-      "next_run_at": "2026-12-28T15:54:40.838303+07:00",
-      "last_run_at": "2026-12-28T15:49:40.838303+07:00",
+      "next_run_at": "2026-12-30T14:07:30.091218+07:00",
+      "last_run_at": "2026-12-30T14:02:30.091218+07:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -458,9 +458,9 @@
       "enabled_toolsets": null,
       "workdir": null,
       "last_dispatch": {
-        "scheduled_at": "2026-12-28T15:48:33.989004+07:00",
-        "dispatched_at": "2026-12-28T15:49:28.333777+07:00",
-        "lateness_seconds": 54.3,
+        "scheduled_at": "2026-12-30T14:01:31.948185+07:00",
+        "dispatched_at": "2026-12-30T14:02:23.062971+07:00",
+        "lateness_seconds": 51.1,
         "kind": "on_time"
       },
       "fire_claim": null,
@@ -489,15 +489,15 @@
       "schedule_display": "every 5m",
       "repeat": {
         "times": null,
-        "completed": 4735
+        "completed": 5198
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-12-08T21:46:18.706209+07:00",
-      "next_run_at": "2026-12-28T15:54:31.588572+07:00",
-      "last_run_at": "2026-12-28T15:49:31.588572+07:00",
+      "next_run_at": "2026-12-30T14:12:28.741034+07:00",
+      "last_run_at": "2026-12-30T14:07:28.741034+07:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -520,13 +520,13 @@
       "workdir": null,
       "failure_deliver": "local",
       "last_dispatch": {
-        "scheduled_at": "2026-12-28T15:48:40.475036+07:00",
-        "dispatched_at": "2026-12-28T15:49:28.333777+07:00",
-        "lateness_seconds": 47.9,
+        "scheduled_at": "2026-12-30T14:06:30.182404+07:00",
+        "dispatched_at": "2026-12-30T14:07:23.064304+07:00",
+        "lateness_seconds": 52.9,
         "kind": "on_time"
       },
       "fire_claim": null,
-      "last_run_silent": true
+      "last_run_silent": false
     },
     {
       "id": "25a49f82612f",
@@ -732,15 +732,15 @@
       "schedule_display": "every 12h",
       "repeat": {
         "times": null,
-        "completed": 35
+        "completed": 39
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-12-10T17:51:19+07:00",
-      "next_run_at": "2026-12-28T18:23:30.547370+07:00",
-      "last_run_at": "2026-12-28T06:23:30.547370+07:00",
+      "next_run_at": "2026-12-30T18:27:25.353812+07:00",
+      "last_run_at": "2026-12-30T06:27:25.353812+07:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -760,9 +760,9 @@
       "workdir": null,
       "failure_deliver": "local",
       "last_dispatch": {
-        "scheduled_at": "2026-12-28T06:22:30.625168+07:00",
-        "dispatched_at": "2026-12-28T06:23:28.337798+07:00",
-        "lateness_seconds": 57.7,
+        "scheduled_at": "2026-12-30T06:26:25.783208+07:00",
+        "dispatched_at": "2026-12-30T06:27:23.080484+07:00",
+        "lateness_seconds": 57.3,
         "kind": "on_time"
       },
       "fire_claim": null,
@@ -791,15 +791,15 @@
       "schedule_display": "every day 08:00",
       "repeat": {
         "times": null,
-        "completed": 18
+        "completed": 20
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-12-10T22:00:08+07:00",
-      "next_run_at": "2026-12-29T08:00:00+07:00",
-      "last_run_at": "2026-12-28T08:00:33.171477+07:00",
+      "next_run_at": "2026-12-31T08:00:00+07:00",
+      "last_run_at": "2026-12-30T08:00:28.490836+07:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -819,9 +819,9 @@
       "workdir": null,
       "failure_deliver": "local",
       "last_dispatch": {
-        "scheduled_at": "2026-12-28T08:00:00+07:00",
-        "dispatched_at": "2026-12-28T08:00:28.336272+07:00",
-        "lateness_seconds": 28.3,
+        "scheduled_at": "2026-12-30T08:00:00+07:00",
+        "dispatched_at": "2026-12-30T08:00:23.078479+07:00",
+        "lateness_seconds": 23.1,
         "kind": "on_time"
       },
       "fire_claim": null,
@@ -850,15 +850,15 @@
       "schedule_display": "ทุก 6 ชั่วโมง (00:00, 06:00, 12:00, 18:00 ไทย)",
       "repeat": {
         "times": null,
-        "completed": 77
+        "completed": 85
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-12-11T11:32:26+07:00",
-      "next_run_at": "2026-12-28T18:00:00+07:00",
-      "last_run_at": "2026-12-28T12:00:33.189700+07:00",
+      "next_run_at": "2026-12-30T18:00:00+07:00",
+      "last_run_at": "2026-12-30T12:00:30.005751+07:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -883,14 +883,14 @@
       "workdir": "/home/lifetofree/hermes-agent",
       "failure_deliver": "local",
       "last_dispatch": {
-        "scheduled_at": "2026-12-28T12:00:00+07:00",
-        "dispatched_at": "2026-12-28T12:00:28.338117+07:00",
-        "lateness_seconds": 28.3,
+        "scheduled_at": "2026-12-30T12:00:00+07:00",
+        "dispatched_at": "2026-12-30T12:00:23.064007+07:00",
+        "lateness_seconds": 23.1,
         "kind": "on_time"
       },
       "fire_claim": null,
       "canonical_completions": [
-        "e904e0d7bac74e589dd959e9f3e45633"
+        "0a7f66d04ddf4577b7a6b1495d5ef4a9"
       ],
       "last_run_silent": false
     },
@@ -963,15 +963,15 @@
       "schedule_display": "ทุก 5 นาที",
       "repeat": {
         "times": null,
-        "completed": 4639
+        "completed": 5194
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-12-12T12:45:43+07:00",
-      "next_run_at": "2026-12-28T15:55:00+07:00",
-      "last_run_at": "2026-12-28T15:50:30.026406+07:00",
+      "next_run_at": "2026-12-30T14:10:00+07:00",
+      "last_run_at": "2026-12-30T14:05:24.693023+07:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -984,9 +984,9 @@
       "workdir": "/home/lifetofree",
       "failure_deliver": "local",
       "last_dispatch": {
-        "scheduled_at": "2026-12-28T15:50:00+07:00",
-        "dispatched_at": "2026-12-28T15:50:28.337717+07:00",
-        "lateness_seconds": 28.3,
+        "scheduled_at": "2026-12-30T14:05:00+07:00",
+        "dispatched_at": "2026-12-30T14:05:23.065081+07:00",
+        "lateness_seconds": 23.1,
         "kind": "on_time"
       },
       "fire_claim": null,
@@ -1015,15 +1015,15 @@
       "schedule_display": "0 * * * *",
       "repeat": {
         "times": null,
-        "completed": 315
+        "completed": 362
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-12-15T12:52:27.328965+07:00",
-      "next_run_at": "2026-12-28T16:00:00+07:00",
-      "last_run_at": "2026-12-28T15:00:33.469182+07:00",
+      "next_run_at": "2026-12-30T15:00:00+07:00",
+      "last_run_at": "2026-12-30T14:00:27.852709+07:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -1044,9 +1044,9 @@
       "failure_deliver": "local",
       "timezone": "Asia/Bangkok",
       "last_dispatch": {
-        "scheduled_at": "2026-12-28T15:00:00+07:00",
-        "dispatched_at": "2026-12-28T15:00:28.322066+07:00",
-        "lateness_seconds": 28.3,
+        "scheduled_at": "2026-12-30T14:00:00+07:00",
+        "dispatched_at": "2026-12-30T14:00:23.063059+07:00",
+        "lateness_seconds": 23.1,
         "kind": "on_time"
       },
       "fire_claim": null,
@@ -1177,15 +1177,15 @@
       "schedule_display": "10 8 * * *",
       "repeat": {
         "times": null,
-        "completed": 12
+        "completed": 14
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-12-16T21:30:36.777271+07:00",
-      "next_run_at": "2026-12-29T08:10:00+07:00",
-      "last_run_at": "2026-12-28T08:10:32.696826+07:00",
+      "next_run_at": "2026-12-31T08:10:00+07:00",
+      "last_run_at": "2026-12-30T08:10:27.941248+07:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -1206,9 +1206,9 @@
       "timezone": "Asia/Bangkok",
       "wrap_response": false,
       "last_dispatch": {
-        "scheduled_at": "2026-12-28T08:10:00+07:00",
-        "dispatched_at": "2026-12-28T08:10:28.333117+07:00",
-        "lateness_seconds": 28.3,
+        "scheduled_at": "2026-12-30T08:10:00+07:00",
+        "dispatched_at": "2026-12-30T08:10:23.080386+07:00",
+        "lateness_seconds": 23.1,
         "kind": "on_time"
       },
       "fire_claim": null,
@@ -1237,21 +1237,21 @@
       "schedule_display": "*/10 * * * *",
       "repeat": {
         "times": null,
-        "completed": 1604
+        "completed": 1881
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-12-17T12:14:49.893707+07:00",
-      "next_run_at": "2026-12-28T16:00:00+07:00",
-      "last_run_at": "2026-12-28T15:50:32.400952+07:00",
+      "next_run_at": "2026-12-30T14:10:00+07:00",
+      "last_run_at": "2026-12-30T14:00:26.771071+07:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
       "last_delivery_unverified": null,
       "last_failure": {
-        "at": "2026-12-22T01:50:54.177213+07:00",
+        "at": "2026-12-28T19:41:57.718776+07:00",
         "detail": "Script exited with code 1\nstderr:\nTraceback (most recent call last):\n  File \"/home/lifetofree/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/urllib/request.py\", line 1333, in do_open\n    h.request(req.get_method(), req.selector, req.data, headers,\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n              encode_chunked=req.has_header('Transfer-encoding'))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lifetofree/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/http/client.py\", line 1386, in request\n    self._send_request(method, url, body, headers, encode_chunked)\n    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lifetofree/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/http/client.py\", line 1432, in _send_request\n    self.endheaders(body, encode_chunked=encode_chunked)\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lifetofree/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/http/client.py\", line 1381, in endheaders\n    self._send_output(message_body, encode_chunked=encode_chunked)\n    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lifetofree/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/http/client.py\", line 1141, in _send_output\n    self.send(msg)\n    ~~~~~~~~~^^^^^\n  File \"/home/lifetofree/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/http/client.py\", line 1085, in send\n    self.connect()\n    ~~~~~~~~~~~~^^\n  File \"/home/lifetofree/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/http/client.py\", line 1520, in connect\n    super().connect()\n    ~~~~~~~~~~~~~~~^^\n  File \"/home/lifetofree/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/http/client.py\", line 1051, in connect\n    self.sock = self._create_connection(\n                ~~~~~~~~~~~~~~~~~~~~~~~^\n        (self.host,self.port), self.timeout, self.source_addres"
       },
       "failure_streak": 0,
@@ -1269,9 +1269,9 @@
       "timezone": "Asia/Bangkok",
       "wrap_response": false,
       "last_dispatch": {
-        "scheduled_at": "2026-12-28T15:50:00+07:00",
-        "dispatched_at": "2026-12-28T15:50:28.337717+07:00",
-        "lateness_seconds": 28.3,
+        "scheduled_at": "2026-12-30T14:00:00+07:00",
+        "dispatched_at": "2026-12-30T14:00:23.063059+07:00",
+        "lateness_seconds": 23.1,
         "kind": "on_time"
       },
       "fire_claim": null,
@@ -1300,15 +1300,15 @@
       "schedule_display": "0 3 * * *",
       "repeat": {
         "times": null,
-        "completed": 11
+        "completed": 13
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-12-17T12:14:49.912043+07:00",
-      "next_run_at": "2026-12-29T03:00:00+07:00",
-      "last_run_at": "2026-12-28T03:00:31.266178+07:00",
+      "next_run_at": "2026-12-31T03:00:00+07:00",
+      "last_run_at": "2026-12-30T03:00:26.041556+07:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -1329,9 +1329,9 @@
       "timezone": "Asia/Bangkok",
       "wrap_response": false,
       "last_dispatch": {
-        "scheduled_at": "2026-12-28T03:00:00+07:00",
-        "dispatched_at": "2026-12-28T03:00:28.338608+07:00",
-        "lateness_seconds": 28.3,
+        "scheduled_at": "2026-12-30T03:00:00+07:00",
+        "dispatched_at": "2026-12-30T03:00:23.081162+07:00",
+        "lateness_seconds": 23.1,
         "kind": "on_time"
       },
       "fire_claim": null,
@@ -1360,22 +1360,22 @@
       "schedule_display": "* * * * *",
       "repeat": {
         "times": null,
-        "completed": 13902
+        "completed": 16625
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-12-17T19:50:55.118262+07:00",
-      "next_run_at": "2026-12-28T15:52:00+07:00",
-      "last_run_at": "2026-12-28T15:51:42.798881+07:00",
+      "next_run_at": "2026-12-30T14:08:00+07:00",
+      "last_run_at": "2026-12-30T14:07:07.505594+07:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
       "last_delivery_unverified": null,
       "last_failure": {
-        "at": "2026-12-26T11:31:32.489925+07:00",
-        "detail": "Script exited with code 1\nstderr:\nTraceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n    exec(code, main.__dict__)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lifetofree/.hermes/scripts/pipeline_bridge.py\", line 463, in <module>\n    main()\n    ~~~~^^\n  File \"/home/lifetofree/.hermes/scripts/pipeline_bridge.py\", line 257, in main\n    _main_body()\n    ~~~~~~~~~~^^\n  File \"/home/lifetofree/.hermes/scripts/pipeline_bridge.py\", line 266, in _main_body\n    cur = notion_statuses()\n  File \"/home/lifetofree/.hermes/scripts/pipeline_bridge.py\", line 85, in notion_statuses\n    r = urllib.request.urlopen(urllib.request.Request(\n        \"https://api.notion.com/v1/databases/3ccdf8d8-8d8c-81ae-bdf8-cb9eb1821520/query\",\n        data=json.dumps(body).encode(), headers=H, method=\"POST\"), timeout=60)\n  File \"/home/lifetofree/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/urllib/request.py\", line 187, in urlopen\n    return opener.open(url, data, timeout)\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lifetofree/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/urllib/request.py\", line 493, in open\n    response = meth(req, response)\n  File \"/home/lifetofree/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/urllib/request.py\", line 602, in http_response\n    response = self.parent.error(\n        'http', request, response, code, msg, hdrs)\n  File \"/home/lifetofree/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/urllib/request.py\", line 531, in error\n    return self._call_chain(*args)\n           ~~~~~~~~~~~~~~~~^^^^^^^\n  File \"/home/lifetofree/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/urllib/request.py\", line 464, in _call_chain\n    result = func(*args)\n  File \"/home/lifetofree/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/urllib/request.py\", line 611, in http_error_default\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\nurllib.error.HTTPError: HTTP Error 429: To"
+        "at": "2026-12-30T12:09:28.226749+07:00",
+        "detail": "Script exited with code 1\nstderr:\nTraceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n    exec(code, main.__dict__)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lifetofree/.hermes/scripts/pipeline_bridge.py\", line 463, in <module>\n    main()\n    ~~~~^^\n  File \"/home/lifetofree/.hermes/scripts/pipeline_bridge.py\", line 257, in main\n    _main_body()\n    ~~~~~~~~~~^^\n  File \"/home/lifetofree/.hermes/scripts/pipeline_bridge.py\", line 266, in _main_body\n    cur = notion_statuses()\n  File \"/home/lifetofree/.hermes/scripts/pipeline_bridge.py\", line 85, in notion_statuses\n    r = urllib.request.urlopen(urllib.request.Request(\n        \"https://api.notion.com/v1/databases/3ccdf8d8-8d8c-81ae-bdf8-cb9eb1821520/query\",\n        data=json.dumps(body).encode(), headers=H, method=\"POST\"), timeout=60)\n  File \"/home/lifetofree/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/urllib/request.py\", line 187, in urlopen\n    return opener.open(url, data, timeout)\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lifetofree/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/urllib/request.py\", line 493, in open\n    response = meth(req, response)\n  File \"/home/lifetofree/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/urllib/request.py\", line 602, in http_response\n    response = self.parent.error(\n        'http', request, response, code, msg, hdrs)\n  File \"/home/lifetofree/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/urllib/request.py\", line 531, in error\n    return self._call_chain(*args)\n           ~~~~~~~~~~~~~~~~^^^^^^^\n  File \"/home/lifetofree/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/urllib/request.py\", line 464, in _call_chain\n    result = func(*args)\n  File \"/home/lifetofree/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/urllib/request.py\", line 611, in http_error_default\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\nurllib.error.HTTPError: HTTP Error 502: Ba"
       },
       "failure_streak": 0,
       "deliver": "local",
@@ -1392,13 +1392,13 @@
       "timezone": "Asia/Bangkok",
       "wrap_response": false,
       "last_dispatch": {
-        "scheduled_at": "2026-12-28T15:51:00+07:00",
-        "dispatched_at": "2026-12-28T15:51:28.320118+07:00",
-        "lateness_seconds": 28.3,
+        "scheduled_at": "2026-12-30T14:06:00+07:00",
+        "dispatched_at": "2026-12-30T14:06:23.063051+07:00",
+        "lateness_seconds": 23.1,
         "kind": "on_time"
       },
       "fire_claim": null,
-      "last_run_silent": true
+      "last_run_silent": false
     },
     {
       "id": "67bf8ebd4a67",
@@ -1423,15 +1423,15 @@
       "schedule_display": "*/15 * * * *",
       "repeat": {
         "times": null,
-        "completed": 867
+        "completed": 1052
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-12-19T14:45:31.072579+07:00",
-      "next_run_at": "2026-12-28T16:00:00+07:00",
-      "last_run_at": "2026-12-28T15:45:32.605883+07:00",
+      "next_run_at": "2026-12-30T14:15:00+07:00",
+      "last_run_at": "2026-12-30T14:00:25.517127+07:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -1453,13 +1453,13 @@
       "enabled_toolsets": null,
       "workdir": null,
       "last_dispatch": {
-        "scheduled_at": "2026-12-28T15:45:00+07:00",
-        "dispatched_at": "2026-12-28T15:45:28.334018+07:00",
-        "lateness_seconds": 28.3,
+        "scheduled_at": "2026-12-30T14:00:00+07:00",
+        "dispatched_at": "2026-12-30T14:00:23.063059+07:00",
+        "lateness_seconds": 23.1,
         "kind": "on_time"
       },
       "fire_claim": null,
-      "last_run_silent": false
+      "last_run_silent": true
     },
     {
       "id": "3ae1702a9ffb",
@@ -1484,15 +1484,15 @@
       "schedule_display": "*/30 * * * *",
       "repeat": {
         "times": null,
-        "completed": 348
+        "completed": 441
       },
       "enabled": true,
       "state": "scheduled",
       "paused_at": null,
       "paused_reason": null,
       "created_at": "2026-12-21T09:51:37.835051+07:00",
-      "next_run_at": "2026-12-28T16:00:00+07:00",
-      "last_run_at": "2026-12-28T15:30:34.411474+07:00",
+      "next_run_at": "2026-12-30T14:30:00+07:00",
+      "last_run_at": "2026-12-30T14:00:28.226341+07:00",
       "last_status": "ok",
       "last_error": null,
       "last_delivery_error": null,
@@ -1514,14 +1514,123 @@
       "enabled_toolsets": null,
       "workdir": null,
       "last_dispatch": {
-        "scheduled_at": "2026-12-28T15:30:00+07:00",
-        "dispatched_at": "2026-12-28T15:30:28.333560+07:00",
-        "lateness_seconds": 28.3,
+        "scheduled_at": "2026-12-30T14:00:00+07:00",
+        "dispatched_at": "2026-12-30T14:00:23.063059+07:00",
+        "lateness_seconds": 23.1,
         "kind": "on_time"
       },
       "fire_claim": null,
       "last_run_silent": true
+    },
+    {
+      "id": "b0e511c73959",
+      "name": "เตือนเขียนบทตาม UD3.5 (ผลจริงหลังสลับ 1 สัปดาห์)",
+      "prompt": "เตือนพร (ภาษาไทย สั้น กระชับ): ครบอาทิตย์แล้วสำหรับ case Unsloth Dynamic 3.5 GGUFs — เมื่อวันที่ 29 ธ.ค. เราสลับ Qwen4-35B-A3B จาก UD-Q3_K_XL v3.0 เป็น UD3.5 บน llama.cpp และนัดกันว่าจะกลับมาเขียนบทตามจริง ให้ถามพรว่า (1) สลับไปแล้วจริงไหม ผลเป็นยังไง เร็วขึ้น/คิดสั้นลงจริงไหม (2) จะให้เริ่มเขียนบทตามหรือยัง (อ้าง CD \"Unsloth ปล่อย quant รุ่นใหม่ UD3.5\" 20261229-CNT-UNSLOTH-UD35 ที่รอบทำอยู่)",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "once",
+        "run_at": "2027-01-05T09:30:00+07:00",
+        "display": "once at 2027-01-05 09:30"
+      },
+      "schedule_display": "once at 2027-01-05 09:30",
+      "repeat": {
+        "times": 1,
+        "completed": 0
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-12-29T19:08:00.224155+07:00",
+      "next_run_at": "2027-01-05T09:30:00+07:00",
+      "last_run_at": null,
+      "last_status": null,
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "telegram",
+      "origin": {
+        "platform": "telegram",
+        "chat_id": "8780418515",
+        "chat_name": "Phon Chantararat",
+        "thread_id": null,
+        "user_id": "8780418515",
+        "scope_id": null
+      },
+      "enabled_toolsets": [
+        "web",
+        "search",
+        "vision",
+        "session_search",
+        "no_mcp"
+      ],
+      "workdir": null,
+      "timezone": "Asia/Bangkok",
+      "enabled_toolsets_defaulted": true
+    },
+    {
+      "id": "0e6a9a26dc14",
+      "name": "เตือนเปลี่ยน CPAP filter (รอบถัดไป)",
+      "prompt": "ส่งข้อความเตือนภาษาไทยสั้น ๆ กระชับ ไปหาพร 1 ข้อความ: ⏰ ครบกำหนดเปลี่ยน CPAP filter แล้วครับ (รอบก่อนเปลี่ยนเมื่อ 29 ธ.ค. 2026) — เปลี่ยนเสร็จแล้วตอบกลับมาบอกได้เลย เดี๋ยวตั้งเตือนรอบถัดไปให้อีกที ไม่ต้องค้นหาอะไรเพิ่ม ส่งข้อความนี้แล้วจบ",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "once",
+        "run_at": "2027-01-29T09:00:00+07:00",
+        "display": "once at 2027-01-29 09:00"
+      },
+      "schedule_display": "once at 2027-01-29 09:00",
+      "repeat": {
+        "times": 1,
+        "completed": 0
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-12-29T22:26:26.943914+07:00",
+      "next_run_at": "2027-01-29T09:00:00+07:00",
+      "last_run_at": null,
+      "last_status": null,
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "discord:1575833293180641362",
+      "origin": {
+        "platform": "discord",
+        "chat_id": "1587491076183425137",
+        "chat_name": "Adduckivity's HQ / #morning-brief / cpap filter เปลี่ยนแล้วนะ",
+        "thread_id": "1587491076183425137",
+        "user_id": "781719695241773066",
+        "scope_id": "1523000522070687914"
+      },
+      "enabled_toolsets": null,
+      "workdir": null,
+      "timezone": "Asia/Bangkok"
     }
   ],
-  "updated_at": "2026-12-28T15:51:42.818468+07:00"
+  "updated_at": "2026-12-30T14:07:28.748695+07:00"
 }

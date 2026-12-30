@@ -6,7 +6,7 @@
 import json, base64, os, urllib.request, urllib.error, mimetypes
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-UPSTREAM = "http://127.0.0.1:8081"
+UPSTREAM = "http://127.0.0.1:39157"  # llama-server เราเอง (ctx 240K) — เดิม 8081 studio ที่ spawn -c 32768 จน AW ล้น context
 KEY = open(os.path.expanduser("~/.unsloth/studio/auth/hermes_api_key")).read().strip()
 PREFIX = "file:///data/outbox/"
 HOST_ROOT = "/home/lifetofree/hermes-agent/content-study/watchdog-inbox/"
