@@ -795,3 +795,9 @@
 - ตอนนี้ 39157 = UD3.5 (bind 0.0.0.0, key hermes_api_key, ctx 240K, persist pid 2524974) · v3.0 ไฟล์ครบ rollback 1 คำสั่ง · รอบแรกที่จะเจอ = ปก mattpocock (CD 446df8d8 สถานะ 🏁 ที่ owner ตั้งเอง)
 - บท mattpocock: owner ให้เติมมุมใช้จริง (ใช้สกิลผ่าน ZCode หลายตัวร่วมกัน AI ถามก่อนแก้โค้ดมากขึ้น) — แก้ 4 ย่อหน้าแล้วด้วยเสียงพร ยืนยัน 4/4 ✓ ตัวเลข fact-pack ไม่แตะ
 - skill openbot-selfhost: บทเรียน benchmark ผิดวัตถุประสงค์ + ข้อจำกัด prefill ถูกแก้/ถอน — ตัวเลขสุดท้าย: UD3.5 ใช้งานได้จริง (ทฤษฎี 23 tok/s = sample warm-up เดียว ผิด)
+
+### 30 ธ.ค. ~23:4x — 🔗 ปิดเคส pipeline วันนี้ + Notion webhook กลับมา
+- สาย copy ค้างวันนี้ = (1) image tick 15:00 น. ล้มช่วงสลับโมเดล (2) Notion subscription โดน pause เงียบ (receiver ไม่ได้ยิน IN ตั้งแต่ 29 ธ.ค. 22:14) — owner กด resume แล้ว ยืนยันด้วย 401+IN 16:40:01 ✓
+- ผลปลายทาง: Impeccable + Matt Pocock ✅ Published ครบ FB/IG/เขียนกลับ GP · Stem Fission ค้างรอ owner flip GP → ✅ (สัญญาณ cross-post = มือพรตาม design — bridge CP trigger = GP status ✅ เท่านั้น อ่านจาก pipeline_bridge.py line ~383)
+- สถาปัตยกรรมใหม่ตอนนี้: OpenBot ทุกสาย → vision-proxy 8082 → llama เราเอง 39157 (UD3.5) — Studio 8081 นอกวงจร (unit inactive, supervisor ยังมีชีวิตแต่ไม่มีใครเรียก; ลูก 2534760 D-state kill ไม่ตาย แชร์ VRAM อยู่ ~14GB ระวังพื้นที่ GPU รวม)
+- ComfyUI อยู่ร่วมกับ llama ได้เมื่อ llama ไม่โหลดซ้ำ 2 ตัว (เคส 15:00 น. ล้มเพราะ 3 ตัวบน 2 GPU)
