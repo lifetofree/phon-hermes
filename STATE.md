@@ -782,3 +782,10 @@
 
 ### 29 ธ.ค. ~20:3x — 🧹 RT ปิดคลีนล็อคสุดท้าย: archive คิวเก่า 3 (FCA/OpenAI Codex/sanoTTS — owner สั่ง) · voice ที่มาหาย = กดผิด ไม่สนใจ (owner ยืนยัน)
 - RT active สุดท้าย 4 แถว: Meta Stem Fission (รอเลือก) + demolab 🔧 / Umber Finch 🏁 / Agent Sprite Forge 🏁 — ตารางตรงกับ CD live 3 ตัว + คิวใหม่ 1
+
+### 30 ธ.ค. 15:0x-16:0x — 🔧 OpenBot 0.97.0 + เคส AW ล้ม (root cause 4 ชั้น + บทเรียน benchmark ผิดวัตถุประสงค์)
+- อัป 0.96.9 → 0.97.0 สำเร็จ: image/marker 0.97.0, webhook copy+image 200 (secrets รอด), bindings 14 agents คงเดิม, boot log สะอาด (noise เก่าเท่านั้น) · release notes 0.97 ส่วนใหญ่ = แก้ agent-comms/UX; 2 ข้อเกี่ยว fleet: instruction files ชนะ default reply style + บอก workflow agent ที่อยู่ input ของ manual run
+- AW ล้มตั้งแต่ 11:00 น. — root cause ซ้อน 4 ชั้น: (1) llama-server ซ้ำ 2 ตัวจากการสลับคืนก่อน → VRAM ตีกัน (kill ตัวซ้ำ 13:29 น. — เหลือตัว Studio เป็นเจ้าภาพ 40845 หลัง 8081) (2) Studio spawn -c 32768 สั้นกว่า AW prompt 80K → ชี้ vision-proxy ขึ้น llama ของเรา 39157 (ctx 240K, bind 0.0.0.0, key hermes_api_key — baseUrl/คีย์ของ provider OpenBot ไม่ต้องแตะ) (3) reasoning_effort medium ไม่รองรับ template ใหม่ (แก้: provider efforts = low/high/xhigh + AW reasoningEffort = high) (4) auto-fallback เขียน binding AW หนีไป gemini-4-neon/claude-sonnet-5-5 + openrouter โดน cap key (restore binding แล้ว)
+- ผลสุดท้าย: AW ยิงถึงโมเดลจริงแล้ว ✓ แต่ prompt 80K × prefill ~23 tok/s ≈ ~1 ชม./รอบ (UD3.5 arch สตรีม embedding 11GB จาก CPU — ตัวเลข metrics จริง) → รอ owner ตัดสิน a/b/c (แนะนำ AW กลับ deepseek ตามกติกา 23 ธ.ค. + เพิ่ม cap OpenRouter key)
+- บทเรียนบันทึก skill openbot-selfhost (version-upgrade-runbook): benchmark หลังสลับต้องยิงผ่าน consumer จริงด้วย prompt ขนาด production — ผิดตัวเองตอนสลับคืนวาน (benchmark จิ๋ว +17% แล้วสรุปเกินหลักฐาน — แจ้ง owner ตรงแล้ว 30 ธ.ค.)
+- vision_proxy.py เปลี่ยน UPSTREAM 8081→39157 (mirror ผ่าน sync_cron_backup แล้ว); AW ซ้ำ big-pickle (agent-f84ca0d2) = ซาก 18 ธ.ค. ไม่ผูกอะไร — owner จะลบในแอปเอง
