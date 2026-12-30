@@ -801,3 +801,6 @@
 - ผลปลายทาง: Impeccable + Matt Pocock ✅ Published ครบ FB/IG/เขียนกลับ GP · Stem Fission ค้างรอ owner flip GP → ✅ (สัญญาณ cross-post = มือพรตาม design — bridge CP trigger = GP status ✅ เท่านั้น อ่านจาก pipeline_bridge.py line ~383)
 - สถาปัตยกรรมใหม่ตอนนี้: OpenBot ทุกสาย → vision-proxy 8082 → llama เราเอง 39157 (UD3.5) — Studio 8081 นอกวงจร (unit inactive, supervisor ยังมีชีวิตแต่ไม่มีใครเรียก; ลูก 2534760 D-state kill ไม่ตาย แชร์ VRAM อยู่ ~14GB ระวังพื้นที่ GPU รวม)
 - ComfyUI อยู่ร่วมกับ llama ได้เมื่อ llama ไม่โหลดซ้ำ 2 ตัว (เคส 15:00 น. ล้มเพราะ 3 ตัวบน 2 GPU)
+
+### 31 ธ.ค. — 🎚️ scout คืน scale 5 ข่าว/รอบ (owner สั่ง 31 ธ.ค.: มีตัวเลือกน้อยเกิน ตัดเองทีหลังได้)
+- แก้ task คืน: 2-3 → 5 ข่าว/รอบ · 5 แถว RT · 5 ข่าวจาก ≥4 แหล่ง (ยืนยัน 5/5) · **คงไว้**: อายุข่าว ≤12 ชม. + RT/CD query 3 วัน + กฎ hygiene อื่น — มีผลทุกรอบ (scout วิ่งทุกชั่วโมง)
