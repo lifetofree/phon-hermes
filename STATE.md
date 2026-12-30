@@ -789,3 +789,9 @@
 - ผลสุดท้าย: AW ยิงถึงโมเดลจริงแล้ว ✓ แต่ prompt 80K × prefill ~23 tok/s ≈ ~1 ชม./รอบ (UD3.5 arch สตรีม embedding 11GB จาก CPU — ตัวเลข metrics จริง) → รอ owner ตัดสิน a/b/c (แนะนำ AW กลับ deepseek ตามกติกา 23 ธ.ค. + เพิ่ม cap OpenRouter key)
 - บทเรียนบันทึก skill openbot-selfhost (version-upgrade-runbook): benchmark หลังสลับต้องยิงผ่าน consumer จริงด้วย prompt ขนาด production — ผิดตัวเองตอนสลับคืนวาน (benchmark จิ๋ว +17% แล้วสรุปเกินหลักฐาน — แจ้ง owner ตรงแล้ว 30 ธ.ค.)
 - vision_proxy.py เปลี่ยน UPSTREAM 8081→39157 (mirror ผ่าน sync_cron_backup แล้ว); AW ซ้ำ big-pickle (agent-f84ca0d2) = ซาก 18 ธ.ค. ไม่ผูกอะไร — owner จะลบในแอปเอง
+
+### 30 ธ.ค. ~22:2x — 🔄 สลับกลับ UD3.5 ตาม owner สั่ง (หน้าต่างไม่มี run วิ่ง)
+- ผลวัดเทียบวันนี้: v3.0 gate เต็ม 18.5 นาที (วัดสะอาด #689) · UD3.5 ทำงานจริงจบ 2:49 (#691 cache อุ่น ไม่สะอาด) · decode UD3.5 +17% · arch ทั้งคู่เหมือนกัน (qwen4exp 911 tensors — ทฤษฎี arch ใหม่หนักกว่าผิด ถอนแล้ว)
+- ตอนนี้ 39157 = UD3.5 (bind 0.0.0.0, key hermes_api_key, ctx 240K, persist pid 2524974) · v3.0 ไฟล์ครบ rollback 1 คำสั่ง · รอบแรกที่จะเจอ = ปก mattpocock (CD 446df8d8 สถานะ 🏁 ที่ owner ตั้งเอง)
+- บท mattpocock: owner ให้เติมมุมใช้จริง (ใช้สกิลผ่าน ZCode หลายตัวร่วมกัน AI ถามก่อนแก้โค้ดมากขึ้น) — แก้ 4 ย่อหน้าแล้วด้วยเสียงพร ยืนยัน 4/4 ✓ ตัวเลข fact-pack ไม่แตะ
+- skill openbot-selfhost: บทเรียน benchmark ผิดวัตถุประสงค์ + ข้อจำกัด prefill ถูกแก้/ถอน — ตัวเลขสุดท้าย: UD3.5 ใช้งานได้จริง (ทฤษฎี 23 tok/s = sample warm-up เดียว ผิด)
