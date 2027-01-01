@@ -9,7 +9,7 @@
 - `legacy/` — ของเดิมทั้งก้อน (จดเอง + สรุปโครง + json) — backup ไม่ลบ
 - แหล่งวิดีโอ: MacBook `~/Documents/Projects/focusroom-opb-notes/videos/` (125 คลิป 103GB)
 
-## สถานะการถอด: 19/37 (Live 01 ครบ: 01a-01d ✓ · Live 02 ครบ: 02a/02b ✓ 29 ธ.ค. รอ owner ตรวจ · Live 03 ครบ: 03a-03d ✓ 1 ม.ค. · Live 04 ครบ: 04a-04c ✓ 1 ม.ค. · Live 05 ครบ: 05a-05c ✓ 1 ม.ค. · 06a/06b/06c ✓ 1 ม.ค. 2027 บทเรียนรอ owner ตรวจ)
+## สถานะการถอด: 20/37 (Live 01 ครบ: 01a-01d ✓ · Live 02 ครบ: 02a/02b ✓ 29 ธ.ค. รอ owner ตรวจ · Live 03 ครบ: 03a-03d ✓ 1 ม.ค. · Live 04 ครบ: 04a-04c ✓ 1 ม.ค. · Live 05 ครบ: 05a-05c ✓ 1 ม.ค. · Live 06 ครบ: 06a-06d ✓ 1 ม.ค. 2027 บทเรียนรอ owner ตรวจ)
 📁 ฉบับรวมตรวจ: [`opb/lessons/live-01-complete.md`](lessons/live-01-complete.md) (รอ owner ตรวจ)
 
 ## 🧠 Framework แกนหลัก (จาก Live 01)
@@ -97,6 +97,10 @@
 ### จาก Live 06c — Email Marketing (Home)
 
 43. **Own Media = Email + Line OA + Website** (social ทั้งหมดไม่ใช่บ้าน) · top creators เสียใจเริ่ม email ช้า · Dan Koe ไม่โพสต์ขายเลย ขายผ่าน email ทั้งหมด · James Clear: Atomic Habits เกิดจาก newsletter → 90% revenue จาก email (sub 1M) · email-first สาย deep knowledge (coding/AI/productivity อยู่ในแกง) · open-rate 30% = happy · automation sequence (เบ๊น 81%) · ขายในที่ที่คนไว้ใจ = ไม่น่ารำคาญ (เบ๊นขายปีละ 1-2 ครั้ง) · ไม่มี website = ตาย (ยุค AI)
+
+### จาก Live 06d — Q&A (ปิด Sprint 6)
+
+44. **Skill Speed Test** (สกิลดีขึ้น = ทำชิ้นเดิมเร็วขึ้น — เบ๊น 1.5 ชม.→30-40 นาที, 500+ ชิ้น) · **Outcome-based KPI** สำหรับคลาส (วัดผลนักเรียนจริง — "ถ้าอยากรู้ว่าเข้าใจไหม จัดสอบสิ = active recall") · Testimonial ไม่เฟค = เอาผล application จริงมาเป็นรีวิว · **Niche Subset**: ของเดิมห่อกลุ่มเฉพาะ (คอร์สสำหรับนักบัญชี/นักแข่งการ์ตูน) = ตลาดแข่งน้อย ขายง่าย · Bootcamp: วัน 14-21 หยุด วัน 21 กลับมาเรียน "สร้าง Offer"
 
 ## ลำดับการเรียน (คิวทยอยถอด 1-2 ตอน/วัน)
 Live 01 (Survive OPB era + Blueprint) → 02 (Design your game) → 03 (Second brain + Content machine) → 04 (Physics of attention) → 05 (Discover product) → 06 (Product + Blackhole funnel + Email) → 07 (Meteor offer) → 08 (Value path) → 09 (Tiny experiments + AI 101) → 10-12 (AI automation + Scale)
