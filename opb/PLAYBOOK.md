@@ -9,7 +9,7 @@
 - `legacy/` — ของเดิมทั้งก้อน (จดเอง + สรุปโครง + json) — backup ไม่ลบ
 - แหล่งวิดีโอ: MacBook `~/Documents/Projects/focusroom-opb-notes/videos/` (125 คลิป 103GB)
 
-## สถานะการถอด: 10/37 (Live 01 ครบ: 01a-01d ✓ · Live 02 ครบ: 02a/02b ✓ 29 ธ.ค. รอ owner ตรวจ · Live 03 ครบ: 03a/03b/03c/03d ✓ 1 ม.ค. 2027 บทเรียนรอ owner ตรวจ)
+## สถานะการถอด: 11/37 (Live 01 ครบ: 01a-01d ✓ · Live 02 ครบ: 02a/02b ✓ 29 ธ.ค. รอ owner ตรวจ · Live 03 ครบ: 03a-03d ✓ 1 ม.ค. · 04a ✓ 1 ม.ค. 2027 บทเรียนรอ owner ตรวจ)
 📁 ฉบับรวมตรวจ: [`opb/lessons/live-01-complete.md`](lessons/live-01-complete.md) (รอ owner ตรวจ)
 
 ## 🧠 Framework แกนหลัก (จาก Live 01)
@@ -61,6 +61,10 @@
 ### จาก Live 03d — Notion 101 (PARA)
 
 34. **Notion PARA + Inbox-first** — Projects (กำลังทำ) · Areas (ภาระยาว) · Resources (คลัง) · Archive + Inbox หน้าแรก (แปะก่อน คัดทีหลัง) · คอนเทนต์ pipeline เป็น Board (Idea→Writing→Posted) · Books DB ให้คะแนน 5 ดาว + filter · "ทำ Notion เหมือนสร้างบ้าน ค่อย ๆ ปั้น" — อย่าตกแต่งก่อนมีข้อมูล
+
+### จาก Live 04a — Physics of Attention (ครึ่งแรก)
+
+35. **Reverse Engineering + Judgment** — ยุค Agentic คือยุคของ Judgment (Musk ถอดย้อนจรวด: ต้นทุน 2% ของราคาขาย → ทำเอง) · **3 ระบบมนุษย์ที่ถอดมาได้**: Fear (negative bias ยุคถ้ำ) · Dopamine (เป้า/ความก้าวหน้า/curiosity) · Community (Oxytocin/Serotonin, story lover) · **Same as Ever**: หยุดถาม "อะไรจะเปลี่ยน" ให้ถาม "อะไรจะยังอยู่" (Bezos: cheap/fast/easy; สนิกเกอร์ 1962=2009) · Hook = ของชิม ต้อง make it tasty · WeLearn เปลี่ยนปกขายดี = ปกสู้ไม่ได้ไม่มีใครซื้อ
 
 ## ลำดับการเรียน (คิวทยอยถอด 1-2 ตอน/วัน)
 Live 01 (Survive OPB era + Blueprint) → 02 (Design your game) → 03 (Second brain + Content machine) → 04 (Physics of attention) → 05 (Discover product) → 06 (Product + Blackhole funnel + Email) → 07 (Meteor offer) → 08 (Value path) → 09 (Tiny experiments + AI 101) → 10-12 (AI automation + Scale)
