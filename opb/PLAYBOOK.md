@@ -9,7 +9,7 @@
 - `legacy/` — ของเดิมทั้งก้อน (จดเอง + สรุปโครง + json) — backup ไม่ลบ
 - แหล่งวิดีโอ: MacBook `~/Documents/Projects/focusroom-opb-notes/videos/` (125 คลิป 103GB)
 
-## สถานะการถอด: 17/37 (Live 01 ครบ: 01a-01d ✓ · Live 02 ครบ: 02a/02b ✓ 29 ธ.ค. รอ owner ตรวจ · Live 03 ครบ: 03a-03d ✓ 1 ม.ค. · Live 04 ครบ: 04a-04c ✓ 1 ม.ค. · Live 05 ครบ: 05a-05c ✓ 1 ม.ค. · 06a ✓ 1 ม.ค. 2027 บทเรียนรอ owner ตรวจ)
+## สถานะการถอด: 18/37 (Live 01 ครบ: 01a-01d ✓ · Live 02 ครบ: 02a/02b ✓ 29 ธ.ค. รอ owner ตรวจ · Live 03 ครบ: 03a-03d ✓ 1 ม.ค. · Live 04 ครบ: 04a-04c ✓ 1 ม.ค. · Live 05 ครบ: 05a-05c ✓ 1 ม.ค. · 06a/06b ✓ 1 ม.ค. 2027 บทเรียนรอ owner ตรวจ)
 📁 ฉบับรวมตรวจ: [`opb/lessons/live-01-complete.md`](lessons/live-01-complete.md) (รอ owner ตรวจ)
 
 ## 🧠 Framework แกนหลัก (จาก Live 01)
@@ -89,6 +89,10 @@
 ### จาก Live 06a — Craft Your First Product Pt.1
 
 41. **Product = Plug & Play ยุค AI** (ความรู้ใกล้ฟรี; ของที่เสียบแล้วเล่นได้ทันทียังหายาก) · ส่งมอบ 10 > คาดไว้ + ส่งไม่ถึงสัญญา = คืนเงินทันที · **Decode 4 คำถาม** (เริ่มยังไง/ทำยังไง/เครื่องมืออะไร/รู้สึกไง) → เรียง step = วัตถุดิบ product (product = unconscious process ทำให้ visible) · Document ตั้งแต่วันแรก = decode ง่าย (เคสหัวหน้าหง) · มือเก่าออกไปขายนอกบ้าน (Obstacle is the way), มือใหม่ฝึกในบ้าน
+
+### จาก Live 06b — Blackhole Funnel
+
+42. **G = Mass × Proximity × Curvature** (มวลความเชื่อ Stand for something × ความใกล้ชิดที่รู้สึก (interact แบบมนุษย์ + Meet & Greet) × วินาทีที่คนตัดสินใจเดินตามวิธีคิดเรา) · ท่อ **Attention → Feel → Task → Home** (Home = moment commitment happens; ปลายทาง 1,000 True Fans จาก Kevin Kelly) · Task = แจกของแตะได้ (คน task แล้วเราจำหน้าได้ — เคสพี่ตั้ง comment ทุกโพสต์) · Friction สร้างความหมาย ("ยิ่งอยู่ในโลกเรานาน หัวใจยิ่งใกล้") แต่คอนเทนต์ยาว = ดาบสองคม สั้นก่อนค่อยยาว
 
 ## ลำดับการเรียน (คิวทยอยถอด 1-2 ตอน/วัน)
 Live 01 (Survive OPB era + Blueprint) → 02 (Design your game) → 03 (Second brain + Content machine) → 04 (Physics of attention) → 05 (Discover product) → 06 (Product + Blackhole funnel + Email) → 07 (Meteor offer) → 08 (Value path) → 09 (Tiny experiments + AI 101) → 10-12 (AI automation + Scale)
