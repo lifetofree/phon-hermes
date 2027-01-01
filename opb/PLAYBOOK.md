@@ -9,7 +9,7 @@
 - `legacy/` — ของเดิมทั้งก้อน (จดเอง + สรุปโครง + json) — backup ไม่ลบ
 - แหล่งวิดีโอ: MacBook `~/Documents/Projects/focusroom-opb-notes/videos/` (125 คลิป 103GB)
 
-## สถานะการถอด: 6/37 (Live 01 ครบ: 01a/01b/01c/01d ✓ 20:45 · Live 02 ครบ: 02a/02b ✓ 29 ธ.ค. รอ owner ตรวจ)
+## สถานะการถอด: 7/37 (Live 01 ครบ: 01a-01d ✓ · Live 02 ครบ: 02a/02b ✓ 29 ธ.ค. รอ owner ตรวจ · 03a ✓ 1 ม.ค. 2027 บทเรียนรอ owner ตรวจ)
 📁 ฉบับรวมตรวจ: [`opb/lessons/live-01-complete.md`](lessons/live-01-complete.md) (รอ owner ตรวจ)
 
 ## 🧠 Framework แกนหลัก (จาก Live 01)
@@ -38,6 +38,13 @@
 21. **14 วันแรก = เปลี่ยนนิสัย ไม่ใช่ทำธุรกิจ** — ไอเดีย "หวยแตก" กลายเป็นไอเดียดีที่สุดเมื่อเริ่มปล่อย; ห้ามเทียบตัวเองกับคนที่ผ่านเฟสค้นหาตัวเองแล้ว
 22. **สมการหมู่บ้าน 3% + Limit Your Input** — คนด่าคงที่ ~3% แต่คูณตาม reach (10,000 คน = 300 คน) — ด่าเยอะขึ้น = reach โต; อ่าน 4-5 ประโยค กดลบ ไม่อ่าน (Stillness is the Key)
 23. **กฎ Input = Output** — ดู 1 คลิป = เขียน 1 บทความ (ตัด FOMO/dopamine หลอกของสายพัฒนาตัวเอง) · 14 วันแรกหัวข้อเพี้ยนก็ได้ วันที่ ~30 ค่อยตอบตัวเอง
+
+### จาก Live 03a — Intro Second Brain (เปิด Sprint 2: Attention)
+
+24. **ออกคำสั่งให้ตัวเองได้ก่อน (Kevin O'Leary)** — โลกมีแต่คนสั่งกับคนถูกสั่ง; ข้อที่ 1 ของ OPB = สั่งให้ตัวเองพัฒนาตัวเองได้
+25. **Entrepreneur = okay with uncertainty (Naval)** — งานประจำมี JD, ธุรกิจ 80% เดินเอง; ธุรกิจเหมือนงานบ้านไม่มีวันจบ; The Hard Thing Curve: sprint 1 ยากสุดโดยจงใจ เพื่อจำหน้าความรู้สึกตอนหลงทาง (เบ๊นเองยังกุมขวดอับทุกวัน)
+26. **ห่วงโซ่ Attention (4 ขั้น)**: Attention ← Hook ← Content ← Idea ← **System** — ไอเดียไม่ใช่พรสวรรค์ มาจากระบบจัดการความรู้ → เรียน BASB (CODE: Capture Organize Distill Express) เป็นพื้นก่อน Content Machine
+27. **Second Brain ใช้กับ "คน" ได้ (Relationship File)** — สมองมีไว้คิด ไม่ได้มีไว้ถือ; เก็บโน้ตความชอบ/วันเกิด/ข้อมูลคนสำคัญ = เครื่องมือใส่ใจคน (เคสเพื่อนคุณพ่อชอบกินเกาหรัก)
 
 ## ลำดับการเรียน (คิวทยอยถอด 1-2 ตอน/วัน)
 Live 01 (Survive OPB era + Blueprint) → 02 (Design your game) → 03 (Second brain + Content machine) → 04 (Physics of attention) → 05 (Discover product) → 06 (Product + Blackhole funnel + Email) → 07 (Meteor offer) → 08 (Value path) → 09 (Tiny experiments + AI 101) → 10-12 (AI automation + Scale)
