@@ -1,15 +1,15 @@
-# Phon Mascot Spec (ร่าง — รอ owner ยืนยัน)
+# Phon Mascot Spec (CONFIRMED — owner ยืนยัน 1 ม.ค. 2027)
 
-> ตัวตนใหม่ปี 2027 แทน mascot เป็ดขาว — สถานะ: ทดลอง gen แล้ว 4 รอบ, ยังไม่เข้า pipeline
+> ตัวตนใหม่ปี 2027 แทน mascot เป็ดขาว — สถานะ: **CONFIRMED สไตล์ 2D anime chibi** ตามรูปอ้างอิง 480102 · canonical = brand/mascot-phon-character.png (+ /data/outbox/mascot-phon-character.png) · dataset LoRA 16 ใบ = ~/lora-training/dataset · ปกแรกที่ใช้จริง = marketingskills (1 ม.ค.)
 
 ## Identity formula (ตรงแบบเป็ด)
-`a chibi 3D render mascot of a cute young Asian man named Phon, dark brown almost black curly hair, wearing a red baseball cap with a small white letter G embroidered on the front, brim raised half-raised, round dark navy glasses with clear lenses, mischievous cheerful face, open red hoodie jacket over plain white t-shirt, plain brown long pants, red and white sneakers, big head small body adorable proportions, single character alone in the frame, <scene>, no text, no letters, no words in image`
+`a chibi 3D render mascot of a cute young Asian man named Phon, dark brown almost black curly hair, wearing a red baseball cap with a small white letter G embroidered on the front, brim raised half-raised, round dark navy glasses with clear lenses, mischievous cheerful face, open red jacket over plain white t-shirt, plain long pants, red and white sneakers, big head small body adorable proportions, single character alone in the frame, <scene>, no text, no letters, no words in image`
 
-## ชุดล็อก (outfit lock)
+## ชุดล็อก (outfit lock) — อัปเดต owner 31 ธ.ค.
 - หมวกแก๊ปแดง ปีกเปิดครึ่ง + โลโก้ G ขาวเฉพาะหน้าหมวก (G ห้ามกระจายที่อื่น)
 - แว่นกรอบเข้มน้ำเงิน เลนส์ใส
-- ฮู้ดดี้แดงเปิด + เสื้อยืดขาวใน (ไม่มีซิป ไม่มีลาย)
-- กางเกงขายาวสีน้ำตาลเปล่า
+- **แจ็คเก็ตแดงเปิด (ไม่มีลาย/โลโก้/แผลพิมพ์) + เสื้อยืดขาวใน** (เดิมเป็นฮู้ดดี้ — owner เปลี่ยน 31 ธ.ค. เพราะ SDXL ผูก hood-up แน่น)
+- **กางเกงขายาวเรียบ สีอิสระ** (เดิมบังคับน้ำตาล — owner ยืดหย่อน 31 ธ.ค.; เลี่ยงขาสั้น/ยีนส์ขาด/ลาย)
 - รองเท้าผ้าใบแดง-ขาว
 
 ## ฉากที่ gen ทดสอบแล้ว (แบบเป็ด)

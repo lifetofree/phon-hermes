@@ -6,7 +6,7 @@
 ## 0. กฎเหล็ก (อ่านก่อนทุกครั้ง)
 
 1. **ภาพปกห้ามมี Text/Logo/Headline ในภาพ** — title บน/ล่างที่เราแนะนำ = ข้อความสำหรับพรวางทับเองภายหลัง
-2. **มาสคอตบังคับในทุกภาพ content** — "a white duck mascot with a mischievous face, wearing a red backwards cap and black glasses" (อ่าน /mnt/hermes-agent/rakazo/kit/adduck-SOUL.md ก่อนงานแรก)
+2. **มาสคอตบังคับในทุกภาพ content** — ตั้งแต่ 1 ม.ค. 2027: มาสคอตคือ **Phon (2D anime chibi)** ใช้ identity block ใหม่จาก IG-BRIEF.md + รูปอ้างอิง /data/outbox/mascot-phon-character.png (ส่วนเป็ด 3D ด้านล่าง = ประวัติ อย่าใช้สร้างปกใหม่)
 3. **การจัดวาง/ตัดต่อ title ลงภาพ = พรทำเอง** — เราส่งแค่: ภาพ + title บน + title ล่าง + คำเน้น + alt text
 4. dispatch งาน gen = ผ่าน routine one-shot ให้ Image Gen (ห้าม gen เอง)
 
