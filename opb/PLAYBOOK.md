@@ -9,7 +9,7 @@
 - `legacy/` — ของเดิมทั้งก้อน (จดเอง + สรุปโครง + json) — backup ไม่ลบ
 - แหล่งวิดีโอ: MacBook `~/Documents/Projects/focusroom-opb-notes/videos/` (125 คลิป 103GB)
 
-## สถานะการถอด: 9/37 (Live 01 ครบ: 01a-01d ✓ · Live 02 ครบ: 02a/02b ✓ 29 ธ.ค. รอ owner ตรวจ · 03a/03b/03c ✓ 1 ม.ค. 2027 บทเรียนรอ owner ตรวจ)
+## สถานะการถอด: 10/37 (Live 01 ครบ: 01a-01d ✓ · Live 02 ครบ: 02a/02b ✓ 29 ธ.ค. รอ owner ตรวจ · Live 03 ครบ: 03a/03b/03c/03d ✓ 1 ม.ค. 2027 บทเรียนรอ owner ตรวจ)
 📁 ฉบับรวมตรวจ: [`opb/lessons/live-01-complete.md`](lessons/live-01-complete.md) (รอ owner ตรวจ)
 
 ## 🧠 Framework แกนหลัก (จาก Live 01)
@@ -57,6 +57,10 @@
 ### จาก Live 03c — Game Update + Q&A
 
 33. **Focus Platform Rule** — มือใหม่ล็อก 1 แพลตฟอร์มที่ "เล่นบ่อยที่สุด" (ไม่ใช่ที่มีลูกค้า) เพื่อ build habit; 90 วันผ่านค่อยย้ายไปที่ลูกค้าอยู่; คอนเทนต์เดียวกัน cross-post = นับ 1 ชิ้น · **Low-lift ก่อน Quality** (quality ต้องมาจากประสบการณ์; Mr. Beast mode = จุดปลายทาง) · **True Fan over Viral** (ไม่วิ่งตามอัลกอริทึม) · เทคนิคลึก → เล่าเป็นเคสชีวิต; เคส confidential → เหตุการณ์คู่ขนาน
+
+### จาก Live 03d — Notion 101 (PARA)
+
+34. **Notion PARA + Inbox-first** — Projects (กำลังทำ) · Areas (ภาระยาว) · Resources (คลัง) · Archive + Inbox หน้าแรก (แปะก่อน คัดทีหลัง) · คอนเทนต์ pipeline เป็น Board (Idea→Writing→Posted) · Books DB ให้คะแนน 5 ดาว + filter · "ทำ Notion เหมือนสร้างบ้าน ค่อย ๆ ปั้น" — อย่าตกแต่งก่อนมีข้อมูล
 
 ## ลำดับการเรียน (คิวทยอยถอด 1-2 ตอน/วัน)
 Live 01 (Survive OPB era + Blueprint) → 02 (Design your game) → 03 (Second brain + Content machine) → 04 (Physics of attention) → 05 (Discover product) → 06 (Product + Blackhole funnel + Email) → 07 (Meteor offer) → 08 (Value path) → 09 (Tiny experiments + AI 101) → 10-12 (AI automation + Scale)
