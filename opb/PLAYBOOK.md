@@ -9,7 +9,7 @@
 - `legacy/` — ของเดิมทั้งก้อน (จดเอง + สรุปโครง + json) — backup ไม่ลบ
 - แหล่งวิดีโอ: MacBook `~/Documents/Projects/focusroom-opb-notes/videos/` (125 คลิป 103GB)
 
-## สถานะการถอด: 12/37 (Live 01 ครบ: 01a-01d ✓ · Live 02 ครบ: 02a/02b ✓ 29 ธ.ค. รอ owner ตรวจ · Live 03 ครบ: 03a-03d ✓ 1 ม.ค. · 04a/04b ✓ 1 ม.ค. 2027 บทเรียนรอ owner ตรวจ)
+## สถานะการถอด: 13/37 (Live 01 ครบ: 01a-01d ✓ · Live 02 ครบ: 02a/02b ✓ 29 ธ.ค. รอ owner ตรวจ · Live 03 ครบ: 03a-03d ✓ 1 ม.ค. · Live 04 ครบ: 04a/04b/04c ✓ 1 ม.ค. 2027 บทเรียนรอ owner ตรวจ)
 📁 ฉบับรวมตรวจ: [`opb/lessons/live-01-complete.md`](lessons/live-01-complete.md) (รอ owner ตรวจ)
 
 ## 🧠 Framework แกนหลัก (จาก Live 01)
@@ -69,6 +69,10 @@
 ### จาก Live 04b — Cheat Code Algorithm
 
 36. **Social Media First Principle**: ธุรกิจ→เงิน→แอด→คนอยู่นาน→platform รักคอนเทนต์ที่ make people spend more time (เข้าใจแล้วไม่ตกยุกแม้ platform เปลี่ยน) · Media 4 ยุค: Social→Interest→Identity→Intention (สองยุคหลัง = prediction) · **Full Law of Creator 4 ข้อ**: Stay Long (Mr. Beast hook ทุก 5 วิ) · Stand for Something · Feel Return · Clarity · **Be Signal Not Noise** (หมานอนในพับ: context ตัดสิน) · Baseline Dopamine = secret sauce · วงจร Signal↔Noise (infographic→NAS Daily→ตายหมด) + Meta 1/2026 reward original · AI Slop = โอกาสของมนุษย์จริง
+
+### จาก Live 04c — Q&A (ปิด Sprint 4)
+
+37. **ธุรกิจ = Product · Marketing · Delivery (· Management)** — รายได้ = ราคา × จำนวนชิ้น → หาเงินยาก = ถอดว่าตัวไหนขาด · Delivery ต้องตรง Expectation ไม่งั้นคืนเงิน (เบ๊นเคยแอดให้แล้วยังคืน) · 20-Year Test เลิก/ทำต่อ + Sell/หา Partner แทนปล่อยของนอน · "ไม่เก่ง" วัดผิดฐาน (5 ปีประสบการณ์สอนได้) · **Bootcamp = สนามฝึก ไม่ใช่สนามจริง — คนใน bootcamp ไม่ใช่ลูกค้าจริง** (หา feedback จากคนนอก: แจก/ลดจัดใหญ่) · ลูกค้าถามโน่นตอบนี่ = สัญญาณอัปสกิล
 
 ## ลำดับการเรียน (คิวทยอยถอด 1-2 ตอน/วัน)
 Live 01 (Survive OPB era + Blueprint) → 02 (Design your game) → 03 (Second brain + Content machine) → 04 (Physics of attention) → 05 (Discover product) → 06 (Product + Blackhole funnel + Email) → 07 (Meteor offer) → 08 (Value path) → 09 (Tiny experiments + AI 101) → 10-12 (AI automation + Scale)
