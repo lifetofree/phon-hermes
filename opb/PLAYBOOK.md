@@ -9,7 +9,7 @@
 - `legacy/` — ของเดิมทั้งก้อน (จดเอง + สรุปโครง + json) — backup ไม่ลบ
 - แหล่งวิดีโอ: MacBook `~/Documents/Projects/focusroom-opb-notes/videos/` (125 คลิป 103GB)
 
-## สถานะการถอด: 7/37 (Live 01 ครบ: 01a-01d ✓ · Live 02 ครบ: 02a/02b ✓ 29 ธ.ค. รอ owner ตรวจ · 03a ✓ 1 ม.ค. 2027 บทเรียนรอ owner ตรวจ)
+## สถานะการถอด: 8/37 (Live 01 ครบ: 01a-01d ✓ · Live 02 ครบ: 02a/02b ✓ 29 ธ.ค. รอ owner ตรวจ · 03a/03b ✓ 1 ม.ค. 2027 บทเรียนรอ owner ตรวจ)
 📁 ฉบับรวมตรวจ: [`opb/lessons/live-01-complete.md`](lessons/live-01-complete.md) (รอ owner ตรวจ)
 
 ## 🧠 Framework แกนหลัก (จาก Live 01)
@@ -45,6 +45,14 @@
 25. **Entrepreneur = okay with uncertainty (Naval)** — งานประจำมี JD, ธุรกิจ 80% เดินเอง; ธุรกิจเหมือนงานบ้านไม่มีวันจบ; The Hard Thing Curve: sprint 1 ยากสุดโดยจงใจ เพื่อจำหน้าความรู้สึกตอนหลงทาง (เบ๊นเองยังกุมขวดอับทุกวัน)
 26. **ห่วงโซ่ Attention (4 ขั้น)**: Attention ← Hook ← Content ← Idea ← **System** — ไอเดียไม่ใช่พรสวรรค์ มาจากระบบจัดการความรู้ → เรียน BASB (CODE: Capture Organize Distill Express) เป็นพื้นก่อน Content Machine
 27. **Second Brain ใช้กับ "คน" ได้ (Relationship File)** — สมองมีไว้คิด ไม่ได้มีไว้ถือ; เก็บโน้ตความชอบ/วันเกิด/ข้อมูลคนสำคัญ = เครื่องมือใส่ใจคน (เคสเพื่อนคุณพ่อชอบกินเกาหรัก)
+
+### จาก Live 03b — The Content Machine
+
+28. **ทุกปัญหาคือคอนเทนต์ / Content = System Design ไม่ใช่ creativity** — แก้ปัญหาตัวเอง → ชีวิตดีขึ้น → คอนเทนต์ไหลเอง
+29. **3 framework ทำให้ไอเดียไม่หมด**: OTP (Observe ปัญหาตัวเอง → Transformation สะพาน Level 1→2 → Plain คำชัดที่คนอยากได้) · Document Your Life (Gary Vee: Observe→Reflect→Connect→Share — ข่าว/หนัง/อีเวนต์ + มุมเรา) · Past Experience (Recall→Reflect→Reframe→Relate หลังผ่าน 90 วัน)
+30. **3E + สะพาน**: Entertainment/Education/Empower = transform ทางอารมณ์ 3 ทาง; bad content = พูดอยากพูด, great content = พูดสิ่งที่คนรู้สึกแต่อธิบายไม่ออก; คอนเทนต์คือสะพานระหว่างปัญหากับ "คำที่คนอยากได้" (ตื่นเช้าทรมาน + อยากตื่นแบบมีไฟ → "6 Neuroscience Hack...")
+31. **Mr. PooPoo**: มือใหม่เล่าเรื่องตัวเอง = ไม่มีใครฟัง เว้นแต่ story fancy พอ; อย่า copy คนดัง (ของเขาเวิร์คเพราะเขาดัง) — ego โลว์: ให้คนเจอตัวเองผ่านคอนเทนต์เรา
+32. **Attention ก่อนยอดขาย + Tiny Experiment loop**: Sprint 2 build attention เท่านั้น; ทดลองรายสัปดาห์แบบ +/− (work = เรารู้สึกดี + คนสนใจ → ทำต่อ, ไม่ work → เลิก); "Business = playing with unknown with discipline"
 
 ## ลำดับการเรียน (คิวทยอยถอด 1-2 ตอน/วัน)
 Live 01 (Survive OPB era + Blueprint) → 02 (Design your game) → 03 (Second brain + Content machine) → 04 (Physics of attention) → 05 (Discover product) → 06 (Product + Blackhole funnel + Email) → 07 (Meteor offer) → 08 (Value path) → 09 (Tiny experiments + AI 101) → 10-12 (AI automation + Scale)
