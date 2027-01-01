@@ -25,10 +25,12 @@ Numbered folds live in two places:
 | 373 | File maintenance | #105 data-forward redo (research catches→body as win-conditions, title EXPECT-KEEP re-audit on redo) |
 | 552–553 | Benz verdict ops | verdict landing (latest-wins `Benz Verdict`/`Review Note`/`Benz Title` properties vs per-round body sections; `Benz Verdict` reserved for real Benz DNA only) + standing loop: every Benz verdict → Hermes reads, reverse-engineers catch+method, folds it, teaches AW in next dispatch brief (owner 1 ธ.ค. 2026) |
 | 554–557 | real Benz DNA — #anthropic-delay | primary-source rule for exec-essay announcements, announce≠measured self-contradiction, translation-drift/quote-length/one-sided-critique, reviewer bias disclosure (owner 2 ธ.ค. 2026) |
+| 558 | Benz verdict ops | แก้บทเก่ายังไม่ publish = flip 🔧 + แก้ตาม verdict + คำสั่งแก้อยู่ใน property `Benz Verdict` (owner 1 ม.ค. 2027) |
 
 ## Cross-skill pointers
 
 - **Critic-side cycle** (how to run a Benz round: intake, gates, publish-keys, closure): `content-critique-cycle` — plus the r2-cycle pattern and r3 round shape paragraphs inside SKILL.md's Benz section.
 - **Notion transport** (converters, rebuild loop, read-back contract, error triage): `content-notion-ops` — `scripts/markdown_to_blocks.py` + `scripts/rebuild_page.py` are the canonical tools.
 - **Research input** (sources, books, vault, unit-vocabulary discipline): `content-research`.
+- **AW source-material rules** (RT rows = RAW MATERIAL — Hook / Post ideas / CTA เป็นวัตถุดิบห้ามลอกทั้งยวง; image/cover = Image Gen bot lane): `references/aw-source-rules.md` (operator-facing) + AW-BRIEF.md (bot-facing).
 - **Pair ledger:** `references/pair-history.md` (in content-pipeline) + `content-study/index.json` + `content-study/STYLE_CORPUS.md`.
