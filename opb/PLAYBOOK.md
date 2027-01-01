@@ -9,7 +9,7 @@
 - `legacy/` — ของเดิมทั้งก้อน (จดเอง + สรุปโครง + json) — backup ไม่ลบ
 - แหล่งวิดีโอ: MacBook `~/Documents/Projects/focusroom-opb-notes/videos/` (125 คลิป 103GB)
 
-## สถานะการถอด: 14/37 (Live 01 ครบ: 01a-01d ✓ · Live 02 ครบ: 02a/02b ✓ 29 ธ.ค. รอ owner ตรวจ · Live 03 ครบ: 03a-03d ✓ 1 ม.ค. · Live 04 ครบ: 04a-04c ✓ 1 ม.ค. · 05a ✓ 1 ม.ค. 2027 บทเรียนรอ owner ตรวจ)
+## สถานะการถอด: 15/37 (Live 01 ครบ: 01a-01d ✓ · Live 02 ครบ: 02a/02b ✓ 29 ธ.ค. รอ owner ตรวจ · Live 03 ครบ: 03a-03d ✓ 1 ม.ค. · Live 04 ครบ: 04a-04c ✓ 1 ม.ค. · 05a/05b ✓ 1 ม.ค. 2027 บทเรียนรอ owner ตรวจ)
 📁 ฉบับรวมตรวจ: [`opb/lessons/live-01-complete.md`](lessons/live-01-complete.md) (รอ owner ตรวจ)
 
 ## 🧠 Framework แกนหลัก (จาก Live 01)
@@ -77,6 +77,10 @@
 ### จาก Live 05a — Discover Your Product
 
 38. **3 Engine of Earning: Do for them → Do with them → Do by themselves** — 1 solution ขยาย 3 product; มือใหม่เริ่ม Do for them (เงินก้อนแรกมาจาก skill ไม่ใช่ follower; ขายผลลัพธ์ไม่ใช่การเรียนรู้) · Invisible Knowledge → framework/template/checklist/playbook = จุดเริ่ม digital product · **Validate: ตลาดระเบิดไว้หรือยัง + Pricing tier (Udemy low/Skillshare กลาง/Gumroad/Coach แพง) + 3% Rule × Magic Number** (ไม่ match = เปลี่ยน idea) · Positioning Gap (หามุมว่างในตลาดแดง) · ห้ามเริ่มของมีสต๊อก
+
+### จาก Live 05b — Audience Ecosystem + SPCL
+
+39. **Follower ≠ Influence, Attention ≠ Trust** (เคสพี่ยู talk show ขายบัตรไม่ออก, TikToker จีน 50M launch 13 ครั้งล้ม) · **SPCL (Hormozi)**: Status (จาก position) · Power (ผลลัพธ์จริง = act cheat) · Credibility (proof/testimonial) · Likeability (ความจริงที่โกหกไม่ได้) — มือใหม่ไม่มี = เปลี่ยนคำถาม · **Output คือ Signal ก่อน Framework** (ต้องมี 15-30 ชิ้นก่อน) · Big Attention Scope (POV + Cross Domain) ก่อน Identity Scope (ใช้เมื่อ audience >1,000) · เขียนยาวเพราะขาย value
 
 ## ลำดับการเรียน (คิวทยอยถอด 1-2 ตอน/วัน)
 Live 01 (Survive OPB era + Blueprint) → 02 (Design your game) → 03 (Second brain + Content machine) → 04 (Physics of attention) → 05 (Discover product) → 06 (Product + Blackhole funnel + Email) → 07 (Meteor offer) → 08 (Value path) → 09 (Tiny experiments + AI 101) → 10-12 (AI automation + Scale)
