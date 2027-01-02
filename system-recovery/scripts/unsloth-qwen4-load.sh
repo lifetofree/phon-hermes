@@ -12,7 +12,7 @@ done
 curl -s -m 60 -X POST \
   -H "Authorization: Bearer $KEY" \
   -H "Content-Type: application/json" \
-  -d '{"model_path":"/home/lifetofree/models/qwen4-35b/UD-Q3_K_XL","max_seq_length":117248}' \
+  -d '{"model_path":"/home/lifetofree/models/qwen4-35b/UD-Q3_K_XL_UD35/UD-Q3_K_XL","max_seq_length": 117248}' \
   http://127.0.0.1:8081/api/inference/load \
   > /home/lifetofree/.hermes/cache/unsloth-qwen4-load.log 2>&1
 echo "load requested at $(date)"

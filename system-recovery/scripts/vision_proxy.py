@@ -6,7 +6,7 @@
 import json, base64, os, urllib.request, urllib.error, mimetypes
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-UPSTREAM = "http://127.0.0.1:39157"  # llama-server เราเอง (ctx 240K) — เดิม 8081 studio ที่ spawn -c 32768 จน AW ล้น context
+UPSTREAM = "http://127.0.0.1:8081"  # llama-server เราเอง (ctx 240K) — เดิม 8081 studio ที่ spawn -c 32768 จน AW ล้น context
 KEY = open(os.path.expanduser("~/.unsloth/studio/auth/hermes_api_key")).read().strip()
 PREFIX = "file:///data/outbox/"
 HOST_ROOT = "/home/lifetofree/hermes-agent/content-study/watchdog-inbox/"
@@ -74,5 +74,5 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
 if __name__ == "__main__":
-    print("vision-proxy on 0.0.0.0:8082 → 127.0.0.1:8081", flush=True)
+    print("vision-proxy on 0.0.0.0:8082 → 127.0.0.1:8081 (studio, ctx 240k)", flush=True)
     ThreadingHTTPServer(("0.0.0.0", 8082), Handler).serve_forever()
