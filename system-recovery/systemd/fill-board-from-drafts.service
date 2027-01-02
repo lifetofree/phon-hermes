@@ -1,0 +1,6 @@
+[Unit]
+Description=Fill Phon board fields from Ready drafts (KhaoKlong exclusive)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /home/lifetofree/hermes-agent/scripts/fill-board-from-drafts.py

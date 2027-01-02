@@ -1,0 +1,11 @@
+[Unit]
+Description=Restore Qwen4-35B UD3.5 into Unsloth Studio after boot (ctx 131072)
+After=default.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/env bash /home/lifetofree/.hermes/scripts/restore-qwen-ud35.sh
+TimeoutStartSec=1800
+
+[Install]
+WantedBy=default.target

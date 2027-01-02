@@ -1,0 +1,6 @@
+[Unit]
+Description=llama-server: erase idle slot contexts (free KV cache)
+
+[Service]
+Type=oneshot
+ExecStart=%h/scripts/llama-clear-slots.sh

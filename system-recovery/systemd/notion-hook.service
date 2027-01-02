@@ -1,0 +1,11 @@
+[Unit]
+Description=Notion webhook receiver (CD flip -> image/copy webhook + bridge wake)
+After=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 /home/lifetofree/.hermes/scripts/notion_hook.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

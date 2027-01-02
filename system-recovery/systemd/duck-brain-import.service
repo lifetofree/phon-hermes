@@ -1,0 +1,6 @@
+[Unit]
+Description=duck-brain weekly content import
+
+[Service]
+Type=oneshot
+ExecStart=/home/lifetofree/duck-brain-import/run-import.sh

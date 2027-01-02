@@ -1,0 +1,6 @@
+[Unit]
+Description=Sync Phon production board -> Content Drafts publish status
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /home/lifetofree/hermes-agent/scripts/sync-phons-board.py

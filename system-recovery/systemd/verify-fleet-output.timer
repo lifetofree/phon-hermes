@@ -1,0 +1,7 @@
+[Unit]
+Description=run verify-fleet-output every 10 min
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=10min
+[Install]
+WantedBy=timers.target

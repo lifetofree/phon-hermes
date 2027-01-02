@@ -1,0 +1,6 @@
+[Unit]
+Description=llama-server: erase idle slot contexts when pool usage >65%
+
+[Service]
+Type=oneshot
+ExecStart=%h/scripts/llama-clear-slots.sh --if-over 65

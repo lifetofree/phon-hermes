@@ -12,7 +12,6 @@ Type=simple
 # Load Qwen4 after boot: POST /api/inference/load
 # {"model_path":"/home/lifetofree/models/qwen4-35b/UD-Q3_K_XL","max_seq_length":65536}
 ExecStartPre=/home/lifetofree/.hermes/scripts/wait-for-cuda.sh
-Environment=CUDA_VISIBLE_DEVICES=0
 ExecStart=/home/lifetofree/.unsloth/studio/unsloth_studio/bin/unsloth studio -p 8081 -H 0.0.0.0
 Restart=on-failure
 RestartSec=10

@@ -1,0 +1,11 @@
+[Unit]
+Description=OpenBot webhook mini-relay (container -> signed relay)
+After=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 /home/lifetofree/.hermes/scripts/openbot_wh_relay.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

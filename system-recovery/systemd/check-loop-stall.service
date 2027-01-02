@@ -1,0 +1,6 @@
+[Unit]
+Description=AW-Benz loop stall detector
+
+[Service]
+Type=oneshot
+ExecStart=/home/lifetofree/hermes-agent/scripts/check-loop-stall.sh

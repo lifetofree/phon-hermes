@@ -1,0 +1,6 @@
+[Unit]
+Description=Weekly hermes home backup to GitHub (hermes-home-backup)
+
+[Service]
+Type=oneshot
+ExecStart=/home/lifetofree/hermes-agent/scripts/backup-hermes-home.sh

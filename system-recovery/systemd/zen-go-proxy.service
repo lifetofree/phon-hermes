@@ -1,0 +1,12 @@
+[Unit]
+Description=Zen Go header proxy (x-opencode-session) for 9router
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/home/lifetofree/.hermes/tools/python-3.14.9+20261021-linux-x64/bin/python3 /home/lifetofree/.hermes/scripts/zen-go-proxy.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

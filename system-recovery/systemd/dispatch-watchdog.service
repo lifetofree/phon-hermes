@@ -1,0 +1,6 @@
+[Unit]
+Description=Watchdog digest dispatcher (one-shot per new file)
+
+[Service]
+Type=oneshot
+ExecStart=/home/lifetofree/hermes-agent/scripts/dispatch-watchdog.sh

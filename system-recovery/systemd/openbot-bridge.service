@@ -1,0 +1,12 @@
+[Unit]
+Description=OpenBot Pipeline Bridge (flip detector + crosspost driver)
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /home/lifetofree/.hermes/scripts/pipeline_bridge.py
+Restart=always
+RestartSec=15
+
+[Install]
+WantedBy=default.target

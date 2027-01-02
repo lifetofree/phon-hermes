@@ -1,0 +1,9 @@
+[Unit]
+Description=Watch llama-server KV pool usage (every 1 min, clear over 65%)
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=60
+
+[Install]
+WantedBy=timers.target

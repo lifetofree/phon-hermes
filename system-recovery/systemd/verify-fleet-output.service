@@ -1,0 +1,5 @@
+[Unit]
+Description=Part C verify fleet real outputs (not just completed status)
+[Service]
+Type=oneshot
+ExecStart=/home/lifetofree/hermes-agent/scripts/verify-fleet-output.sh

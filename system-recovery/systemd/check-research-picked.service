@@ -1,0 +1,6 @@
+[Unit]
+Description=Research Topics pick watcher (Status=เลือกแล้ว → dispatch Chief)
+
+[Service]
+Type=oneshot
+ExecStart=/home/lifetofree/hermes-agent/scripts/check-research-picked.sh

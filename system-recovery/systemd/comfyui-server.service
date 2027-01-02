@@ -1,0 +1,15 @@
+[Unit]
+Description=ComfyUI (server, Z-Image Turbo — GPU1 only, port 8190)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/lifetofree/ComfyUI
+Environment=CUDA_VISIBLE_DEVICES=0
+ExecStart=/home/lifetofree/ComfyUI/.venv/bin/python main.py --listen 0.0.0.0 --port 8190 --lowvram --output-directory /home/lifetofree/ComfyUI-Shared/output
+Restart=on-failure
+RestartSec=10
+Nice=5
+
+[Install]
+WantedBy=default.target
