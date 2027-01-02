@@ -58,6 +58,20 @@ def main():
             open(dst, "wb").write(data)
             changed.append(f"home-scripts/{os.path.basename(f)}")
 
+    # 3.5) systemd user units (เผื่อย้ายเครื่อง — ไม่มี secret)
+    DEST_SYSTEMD = f"{REPO}/system-recovery/systemd"
+    os.makedirs(DEST_SYSTEMD, exist_ok=True)
+    for f in glob.glob(f"{HOME}/.config/systemd/user/*.service") + glob.glob(f"{HOME}/.config/systemd/user/*.timer"):
+        dst = f"{DEST_SYSTEMD}/{os.path.basename(f)}"
+        data = open(f, "rb").read()
+        hits = [p for p in SECRET_PATTERNS if re.search(p, data.decode("utf-8", "ignore"))]
+        if hits:
+            print(f"⚠️ {os.path.basename(f)} มี pattern คล้าย secret: {hits} — ข้าม")
+            continue
+        if not os.path.exists(dst) or sha(open(dst, "rb").read()) != sha(data):
+            open(dst, "wb").write(data)
+            changed.append(f"systemd/{os.path.basename(f)}")
+
     if not changed:
         sys.exit(0)
     git("add", "-A", "system-recovery")
